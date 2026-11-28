@@ -1,5 +1,5 @@
 {
- "captured": "2026-11-28T13:34:26.577Z",
+ "captured": "2026-11-28T22:58:32.858Z",
  "sport": "nfl",
  "league_id": 1912619648,
  "season": 2026,
@@ -183,7 +183,7 @@
    "pos": 2,
    "injury": "ACTIVE",
    "proj": 11.4,
-   "owned": 86.5,
+   "owned": 86.4,
    "slot": 20
   },
   {
@@ -219,7 +219,7 @@
    ],
    "pos": 2,
    "injury": "ACTIVE",
-   "proj": 13.2,
+   "proj": 13.3,
    "owned": 89.1,
    "slot": 20
   },
@@ -259,7 +259,7 @@
    "pos": 3,
    "injury": "INJURY_RESERVE",
    "proj": 0,
-   "owned": 17.9,
+   "owned": 17.8,
    "slot": 21
   },
   {
@@ -295,7 +295,7 @@
    "pos": 2,
    "injury": "ACTIVE",
    "proj": 14.2,
-   "owned": 89.2,
+   "owned": 89.1,
    "slot": 20
   },
   {
@@ -417,7 +417,7 @@
    "pos": 16,
    "injury": null,
    "proj": 6.3,
-   "owned": 85.5
+   "owned": 85.4
   },
   {
    "id": 4047646,
@@ -433,9 +433,9 @@
     21
    ],
    "pos": 3,
-   "injury": "OUT",
+   "injury": "INJURY_RESERVE",
    "proj": 0,
-   "owned": 79.9
+   "owned": 79.1
   },
   {
    "id": 4688813,
@@ -520,24 +520,7 @@
    "pos": 3,
    "injury": "OUT",
    "proj": 0,
-   "owned": 61.4
-  },
-  {
-   "id": 4360569,
-   "name": "Jordan Mason",
-   "pro_team": 16,
-   "eligible": [
-    2,
-    3,
-    23,
-    7,
-    20,
-    21
-   ],
-   "pos": 2,
-   "injury": "ACTIVE",
-   "proj": 11.7,
-   "owned": 59.6
+   "owned": 61.3
   },
   {
    "id": 4371733,
@@ -554,7 +537,24 @@
    "pos": 2,
    "injury": "ACTIVE",
    "proj": 9.3,
-   "owned": 59.6
+   "owned": 59.5
+  },
+  {
+   "id": 4360569,
+   "name": "Jordan Mason",
+   "pro_team": 16,
+   "eligible": [
+    2,
+    3,
+    23,
+    7,
+    20,
+    21
+   ],
+   "pos": 2,
+   "injury": "ACTIVE",
+   "proj": 11.7,
+   "owned": 59.5
   },
   {
    "id": 4362081,
@@ -568,7 +568,7 @@
    "pos": 5,
    "injury": "ACTIVE",
    "proj": 9,
-   "owned": 59.5
+   "owned": 59.4
   },
   {
    "id": 3054850,
@@ -585,7 +585,7 @@
    "pos": 2,
    "injury": "ACTIVE",
    "proj": 4.9,
-   "owned": 56.6
+   "owned": 56.4
   },
   {
    "id": 4683062,
@@ -635,7 +635,7 @@
    "pos": 3,
    "injury": "ACTIVE",
    "proj": 10.2,
-   "owned": 54.2
+   "owned": 54
   },
   {
    "id": 4430539,
@@ -652,7 +652,7 @@
    "pos": 4,
    "injury": "ACTIVE",
    "proj": 9.3,
-   "owned": 53.7
+   "owned": 53.9
   },
   {
    "id": 2473037,
@@ -683,7 +683,7 @@
    "pos": 2,
    "injury": "ACTIVE",
    "proj": 8.4,
-   "owned": 50.8
+   "owned": 50.6
   },
   {
    "id": 3055899,
@@ -711,7 +711,7 @@
    "pos": 16,
    "injury": null,
    "proj": 3,
-   "owned": 48.5
+   "owned": 48.3
   },
   {
    "id": 4432708,
@@ -729,7 +729,7 @@
    "pos": 3,
    "injury": "ACTIVE",
    "proj": 8.2,
-   "owned": 46.9
+   "owned": 46.8
   },
   {
    "id": 4597500,
@@ -747,7 +747,7 @@
    "pos": 3,
    "injury": "ACTIVE",
    "proj": 10.9,
-   "owned": 44.5
+   "owned": 44.3
   },
   {
    "id": 4432710,
@@ -764,7 +764,7 @@
    "pos": 2,
    "injury": "INJURY_RESERVE",
    "proj": 0,
-   "owned": 43.6
+   "owned": 43.5
   },
   {
    "id": -16019,
@@ -777,8 +777,8 @@
    ],
    "pos": 16,
    "injury": null,
-   "proj": 6.9,
-   "owned": 41.8
+   "proj": 7,
+   "owned": 41.9
   },
   {
    "id": 4870795,
@@ -838,18 +838,22 @@
    "owned": 37.7
   },
   {
-   "id": -16004,
-   "name": "Bengals D/ST",
-   "pro_team": 4,
+   "id": 4432773,
+   "name": "Brian Thomas Jr.",
+   "pro_team": 30,
    "eligible": [
-    16,
+    3,
+    4,
+    5,
+    23,
+    7,
     20,
     21
    ],
-   "pos": 16,
-   "injury": null,
-   "proj": 6.4,
-   "owned": 36.8
+   "pos": 3,
+   "injury": "ACTIVE",
+   "proj": 11.7,
+   "owned": 37.1
   },
   {
    "id": 5082424,
@@ -865,6 +869,20 @@
    "injury": "ACTIVE",
    "proj": 10.5,
    "owned": 36.8
+  },
+  {
+   "id": -16004,
+   "name": "Bengals D/ST",
+   "pro_team": 4,
+   "eligible": [
+    16,
+    20,
+    21
+   ],
+   "pos": 16,
+   "injury": null,
+   "proj": 6.4,
+   "owned": 36.7
   },
   {
    "id": 4035687,
@@ -900,7 +918,7 @@
    "pos": 3,
    "injury": "ACTIVE",
    "proj": 6,
-   "owned": 36.3
+   "owned": 36.2
   },
   {
    "id": 4569587,
@@ -918,44 +936,7 @@
    "pos": 3,
    "injury": "INJURY_RESERVE",
    "proj": 0,
-   "owned": 36.3
-  },
-  {
-   "id": 4360761,
-   "name": "Michael Wilson",
-   "pro_team": 22,
-   "eligible": [
-    3,
-    4,
-    5,
-    23,
-    7,
-    20,
-    21
-   ],
-   "pos": 3,
-   "injury": "INJURY_RESERVE",
-   "proj": 0,
-   "owned": 36.1
-  },
-  {
-   "id": 4723820,
-   "name": "Omar Cooper Jr.",
-   "pro_team": 20,
-   "eligible": [
-    25,
-    3,
-    4,
-    5,
-    23,
-    7,
-    20,
-    21
-   ],
-   "pos": 3,
-   "injury": "OUT",
-   "proj": 0,
-   "owned": 36
+   "owned": 36.2
   },
   {
    "id": 3116164,
@@ -975,6 +956,43 @@
    "owned": 36
   },
   {
+   "id": 4360761,
+   "name": "Michael Wilson",
+   "pro_team": 22,
+   "eligible": [
+    3,
+    4,
+    5,
+    23,
+    7,
+    20,
+    21
+   ],
+   "pos": 3,
+   "injury": "INJURY_RESERVE",
+   "proj": 0,
+   "owned": 36
+  },
+  {
+   "id": 4723820,
+   "name": "Omar Cooper Jr.",
+   "pro_team": 20,
+   "eligible": [
+    25,
+    3,
+    4,
+    5,
+    23,
+    7,
+    20,
+    21
+   ],
+   "pos": 3,
+   "injury": "OUT",
+   "proj": 0,
+   "owned": 35.6
+  },
+  {
    "id": 4696044,
    "name": "Kaelon Black",
    "pro_team": 25,
@@ -990,25 +1008,7 @@
    "pos": 2,
    "injury": "ACTIVE",
    "proj": 6.5,
-   "owned": 35.8
-  },
-  {
-   "id": 4432773,
-   "name": "Brian Thomas Jr.",
-   "pro_team": 30,
-   "eligible": [
-    3,
-    4,
-    5,
-    23,
-    7,
-    20,
-    21
-   ],
-   "pos": 3,
-   "injury": "ACTIVE",
-   "proj": 11.7,
-   "owned": 35.5
+   "owned": 35.6
   },
   {
    "id": 4569559,
@@ -1043,7 +1043,7 @@
    "pos": 2,
    "injury": "ACTIVE",
    "proj": 9.6,
-   "owned": 35
+   "owned": 34.9
   },
   {
    "id": -16005,
@@ -1071,7 +1071,7 @@
    "pos": 16,
    "injury": null,
    "proj": 6.4,
-   "owned": 33
+   "owned": 32.9
   },
   {
    "id": -16017,
@@ -1084,8 +1084,8 @@
    ],
    "pos": 16,
    "injury": null,
-   "proj": 5.8,
-   "owned": 32.2
+   "proj": 5.9,
+   "owned": 32.3
   },
   {
    "id": 5081397,
@@ -1102,7 +1102,7 @@
    "pos": 2,
    "injury": "ACTIVE",
    "proj": 11.6,
-   "owned": 32.1
+   "owned": 32.2
   },
   {
    "id": 4249087,
@@ -1116,7 +1116,7 @@
    "pos": 5,
    "injury": "ACTIVE",
    "proj": 7.9,
-   "owned": 32.1
+   "owned": 32
   },
   {
    "id": 3124679,
@@ -1130,7 +1130,7 @@
    "pos": 5,
    "injury": "ACTIVE",
    "proj": 10.2,
-   "owned": 31.7
+   "owned": 31.8
   },
   {
    "id": 3929645,
@@ -1147,7 +1147,7 @@
    "pos": 4,
    "injury": "OUT",
    "proj": 0,
-   "owned": 31.6
+   "owned": 31.4
   },
   {
    "id": 4034949,
@@ -1213,7 +1213,7 @@
    "pos": 3,
    "injury": "ACTIVE",
    "proj": 8.5,
-   "owned": 30.1
+   "owned": 30
   },
   {
    "id": 17427,
@@ -1392,7 +1392,7 @@
      "pos": 1,
      "injury": "ACTIVE",
      "proj": 16.4,
-     "owned": 60.3,
+     "owned": 60.2,
      "slot": 20
     },
     {
@@ -1408,7 +1408,7 @@
      "pos": 1,
      "injury": "ACTIVE",
      "proj": 21.5,
-     "owned": 72.5,
+     "owned": 72.8,
      "slot": 0
     },
     {
@@ -1426,7 +1426,7 @@
      "pos": 2,
      "injury": "ACTIVE",
      "proj": 11.8,
-     "owned": 80.5,
+     "owned": 80.4,
      "slot": 23
     },
     {
@@ -1441,7 +1441,7 @@
      "pos": 16,
      "injury": null,
      "proj": 6.8,
-     "owned": 85.2,
+     "owned": 85.1,
      "slot": 16
     },
     {
@@ -1475,7 +1475,7 @@
      "pos": 3,
      "injury": "ACTIVE",
      "proj": 6,
-     "owned": 47.9,
+     "owned": 47.7,
      "slot": 20
     },
     {
@@ -1495,7 +1495,7 @@
      "pos": 3,
      "injury": "ACTIVE",
      "proj": 12.8,
-     "owned": 70.5,
+     "owned": 70.8,
      "slot": 23
     },
     {
@@ -1533,7 +1533,7 @@
      "pos": 3,
      "injury": "ACTIVE",
      "proj": 9.5,
-     "owned": 36.8,
+     "owned": 36.5,
      "slot": 20
     },
     {
@@ -1551,7 +1551,7 @@
      "pos": 4,
      "injury": "ACTIVE",
      "proj": 6.8,
-     "owned": 57.8,
+     "owned": 57.7,
      "slot": 20
     }
    ]
@@ -1573,7 +1573,7 @@
      "pos": 1,
      "injury": "ACTIVE",
      "proj": 25.9,
-     "owned": 96,
+     "owned": 96.1,
      "slot": 0
     },
     {
@@ -1662,7 +1662,7 @@
      ],
      "pos": 2,
      "injury": "ACTIVE",
-     "proj": 13,
+     "proj": 14.3,
      "owned": 91.9,
      "slot": 2
     },
@@ -1756,7 +1756,7 @@
      "pos": 3,
      "injury": "ACTIVE",
      "proj": 14.1,
-     "owned": 78.1,
+     "owned": 78.5,
      "slot": 4
     },
     {
@@ -1808,7 +1808,7 @@
      "pos": 1,
      "injury": "ACTIVE",
      "proj": 19.3,
-     "owned": 33.4,
+     "owned": 34,
      "slot": 20
     },
     {
@@ -1823,7 +1823,7 @@
      "pos": 5,
      "injury": "ACTIVE",
      "proj": 10.3,
-     "owned": 86.6,
+     "owned": 86.5,
      "slot": 17
     },
     {
@@ -1837,7 +1837,7 @@
      ],
      "pos": 16,
      "injury": null,
-     "proj": 7.7,
+     "proj": 7.6,
      "owned": 76.6,
      "slot": 16
     },
@@ -1856,7 +1856,7 @@
      ],
      "pos": 3,
      "injury": "ACTIVE",
-     "proj": 11.7,
+     "proj": 11.8,
      "owned": 85.5,
      "slot": 20
     },
@@ -1893,7 +1893,7 @@
      "pos": 2,
      "injury": "ACTIVE",
      "proj": 8.5,
-     "owned": 64.3,
+     "owned": 64.1,
      "slot": 21
     },
     {
@@ -1930,7 +1930,7 @@
      "pos": 1,
      "injury": "INJURY_RESERVE",
      "proj": 0,
-     "owned": 73.6,
+     "owned": 73.5,
      "slot": 20
     },
     {
@@ -2121,7 +2121,7 @@
       21
      ],
      "pos": 2,
-     "injury": "SUSPENSION",
+     "injury": "ACTIVE",
      "proj": 0,
      "owned": 53.4,
      "slot": 20
@@ -2142,7 +2142,7 @@
      "pos": 3,
      "injury": "INJURY_RESERVE",
      "proj": 0,
-     "owned": 38.1,
+     "owned": 38,
      "slot": 21
     },
     {
@@ -2176,7 +2176,7 @@
      "pos": 2,
      "injury": "OUT",
      "proj": 0,
-     "owned": 89.8,
+     "owned": 89.7,
      "slot": 20
     },
     {
@@ -2191,7 +2191,7 @@
      "pos": 16,
      "injury": null,
      "proj": 6.4,
-     "owned": 41.9,
+     "owned": 42,
      "slot": 20
     },
     {
@@ -2209,7 +2209,7 @@
      "pos": 2,
      "injury": "ACTIVE",
      "proj": 8.4,
-     "owned": 65.9,
+     "owned": 65.7,
      "slot": 20
     },
     {
@@ -2245,7 +2245,7 @@
      "pos": 1,
      "injury": "ACTIVE",
      "proj": 19,
-     "owned": 34.2,
+     "owned": 34.6,
      "slot": 0
     }
    ]
@@ -2327,7 +2327,7 @@
      "pos": 2,
      "injury": "ACTIVE",
      "proj": 8,
-     "owned": 73.8,
+     "owned": 73.6,
      "slot": 20
     },
     {
@@ -2506,7 +2506,7 @@
      "pos": 3,
      "injury": "ACTIVE",
      "proj": 9,
-     "owned": 74.4,
+     "owned": 74.2,
      "slot": 20
     },
     {
@@ -2574,7 +2574,7 @@
      "pos": 3,
      "injury": "ACTIVE",
      "proj": 11.5,
-     "owned": 57,
+     "owned": 57.2,
      "slot": 20
     },
     {
@@ -2611,7 +2611,7 @@
      "pos": 2,
      "injury": "ACTIVE",
      "proj": 16,
-     "owned": 39.2,
+     "owned": 43.4,
      "slot": 2
     }
    ]
@@ -2747,7 +2747,7 @@
      "pos": 3,
      "injury": "INJURY_RESERVE",
      "proj": 0,
-     "owned": 37.3,
+     "owned": 37.2,
      "slot": 21
     },
     {
@@ -2762,7 +2762,7 @@
      "pos": 5,
      "injury": "ACTIVE",
      "proj": 9.6,
-     "owned": 70.9,
+     "owned": 70.7,
      "slot": 17
     },
     {
@@ -2778,7 +2778,7 @@
      "pos": 1,
      "injury": "ACTIVE",
      "proj": 16.7,
-     "owned": 72,
+     "owned": 71.9,
      "slot": 20
     },
     {
@@ -2797,7 +2797,7 @@
      "pos": 3,
      "injury": "ACTIVE",
      "proj": 7.8,
-     "owned": 48.7,
+     "owned": 48.6,
      "slot": 20
     },
     {
@@ -2815,7 +2815,7 @@
      "pos": 2,
      "injury": "ACTIVE",
      "proj": 1.7,
-     "owned": 55.2,
+     "owned": 54.9,
      "slot": 20
     },
     {
@@ -2868,7 +2868,7 @@
      "pos": 1,
      "injury": "ACTIVE",
      "proj": 26.5,
-     "owned": 89.2,
+     "owned": 89.4,
      "slot": 0
     },
     {
@@ -2883,7 +2883,7 @@
      "pos": 16,
      "injury": null,
      "proj": 7.1,
-     "owned": 90.4,
+     "owned": 90.3,
      "slot": 16
     },
     {
@@ -2903,7 +2903,7 @@
      "pos": 3,
      "injury": "ACTIVE",
      "proj": 10.4,
-     "owned": 67.4,
+     "owned": 67.2,
      "slot": 20
     },
     {
@@ -2921,7 +2921,7 @@
      "pos": 4,
      "injury": "ACTIVE",
      "proj": 7.6,
-     "owned": 44.9,
+     "owned": 44.8,
      "slot": 20
     },
     {
@@ -2959,7 +2959,7 @@
      "pos": 3,
      "injury": "QUESTIONABLE",
      "proj": 0,
-     "owned": 75.2,
+     "owned": 74.8,
      "slot": 20
     },
     {
@@ -2975,7 +2975,7 @@
      "pos": 1,
      "injury": "ACTIVE",
      "proj": 23,
-     "owned": 47.6,
+     "owned": 48.6,
      "slot": 0
     }
    ]
@@ -3015,7 +3015,7 @@
      "pos": 1,
      "injury": "OUT",
      "proj": 0,
-     "owned": 72.1,
+     "owned": 71.9,
      "slot": 20
     },
     {
@@ -3104,7 +3104,7 @@
       21
      ],
      "pos": 3,
-     "injury": "QUESTIONABLE",
+     "injury": "ACTIVE",
      "proj": 13.4,
      "owned": 98,
      "slot": 20
@@ -3142,7 +3142,7 @@
      "pos": 4,
      "injury": "ACTIVE",
      "proj": 7.5,
-     "owned": 91.1,
+     "owned": 91,
      "slot": 6
     },
     {
@@ -3161,7 +3161,7 @@
      "pos": 3,
      "injury": "OUT",
      "proj": 0,
-     "owned": 97.2,
+     "owned": 97.1,
      "slot": 4
     },
     {
@@ -3212,7 +3212,7 @@
      "pos": 2,
      "injury": "ACTIVE",
      "proj": 10.4,
-     "owned": 82.1,
+     "owned": 82,
      "slot": 20
     },
     {
@@ -3227,7 +3227,7 @@
      "pos": 5,
      "injury": "ACTIVE",
      "proj": 9.8,
-     "owned": 88.1,
+     "owned": 88,
      "slot": 17
     },
     {
@@ -3246,7 +3246,7 @@
      "pos": 3,
      "injury": "ACTIVE",
      "proj": 10.1,
-     "owned": 82.9,
+     "owned": 82.8,
      "slot": 20
     },
     {
@@ -3264,7 +3264,7 @@
      "pos": 4,
      "injury": "ACTIVE",
      "proj": 7.1,
-     "owned": 45.4,
+     "owned": 45.3,
      "slot": 20
     },
     {
@@ -3280,7 +3280,7 @@
      "pos": 1,
      "injury": "OUT",
      "proj": 0,
-     "owned": 34.8,
+     "owned": 34.6,
      "slot": 20
     },
     {
@@ -3296,7 +3296,7 @@
      "pos": 1,
      "injury": "ACTIVE",
      "proj": 18.5,
-     "owned": 19.3,
+     "owned": 19.6,
      "slot": 0
     }
    ]
@@ -3356,7 +3356,7 @@
      ],
      "pos": 3,
      "injury": "ACTIVE",
-     "proj": 15.3,
+     "proj": 15.2,
      "owned": 99.2,
      "slot": 23
     },
@@ -3373,7 +3373,7 @@
      "pos": 1,
      "injury": "OUT",
      "proj": 0,
-     "owned": 98.2,
+     "owned": 98.1,
      "slot": 20
     },
     {
@@ -3392,7 +3392,7 @@
      "pos": 3,
      "injury": "ACTIVE",
      "proj": 10.3,
-     "owned": 90.4,
+     "owned": 90.3,
      "slot": 20
     },
     {
@@ -3569,7 +3569,7 @@
      "pos": 3,
      "injury": "ACTIVE",
      "proj": 8.8,
-     "owned": 48.9,
+     "owned": 48.7,
      "slot": 20
     },
     {
@@ -3615,7 +3615,7 @@
      "pos": 1,
      "injury": "ACTIVE",
      "proj": 16.8,
-     "owned": 19.7,
+     "owned": 19.8,
      "slot": 0
     }
    ]
@@ -4520,7 +4520,7 @@
       21
      ],
      "pts": 0,
-     "proj": 13.25
+     "proj": 13.26
     },
     {
      "name": "Christian Watson",
