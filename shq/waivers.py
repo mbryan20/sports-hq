@@ -281,6 +281,7 @@ def adds(starters, bench, free_agents, slots, *, dynasty=False, open_spots=0, fa
         if drop is None:
             open_spots -= 1
         best["weeks"] = len(weeks) if primary(fa) else None
+        best["dynasty"] = dynasty
         best["bid"] = (bid(best["gain"], budget, faab, stream=not primary(fa))
                        if faab is not None and budget else None)
         out.append(best)
@@ -308,10 +309,27 @@ def line(a):
             text += ": " + ", ".join(bits)
         if a.get("cuff"):   # rule 14: a handcuff drop always shows its trade-off
             text += ". " + cuff_text(a["cuff"], fa)
+        if a.get("dynasty"):   # rule 17 (issues #6, #8): a dynasty add/drop always shows the long-term trade-off
+            text += ". " + dynasty_text(fa, drop)
     if a["bid"]:
         lo, hi = a["bid"]
         text += f". Bid ${lo}" + (f"–{hi}" if hi != lo else "")
     return text
+
+
+def dynasty_text(fa, drop):
+    """Rule 17: the long-term side of a dynasty add/drop, from dynasty value (FantasyCalc's dynasty market value, which
+    already prices age and role; ours where its position passed its test). No contract data (no OTC feed). Michael, Nov 19: "no dynasty analysis or trade-off"."""
+    mine, theirs = dv(fa), (dv(drop) if drop else 0)
+    net = mine - theirs
+    who = f"{drop['name']} {theirs:,}" if drop else "an open spot"
+    if net >= 250:
+        verdict = "you gain long-term value too"
+    elif net > -250:
+        verdict = "about even long term, so this is for this season's points"
+    else:
+        verdict = "you give up long-term value for this season's points; skip it if you're building for next year"
+    return f"Dynasty: value {mine:,} vs {who} ({'+' if net >= 0 else ''}{net:,}): {verdict}"
 
 
 def _or(depth):
