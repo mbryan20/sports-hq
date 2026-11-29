@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T14:47:00Z",
+ "updated": "2026-11-29T14:57:00Z",
  "week": 12,
  "leagues": {
   "Kosmonauts": {
@@ -244,7 +244,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 8:47a",
+    "built": "Sun 8:57a",
     "skipped": []
    }
   },
@@ -743,7 +743,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 8:47a",
+    "built": "Sun 8:57a",
     "skipped": []
    }
   },
@@ -1040,7 +1040,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 8:47a",
+    "built": "Sun 8:57a",
     "skipped": [],
     "guillotine": {
      "week": 12,
@@ -1296,7 +1296,7 @@
    "opponent": "Country Roads",
    "opp_proj": null,
    "roster_synced": null,
-   "proj": 133.8,
+   "proj": 142.3,
    "starters": [
     {
      "slot": "OP",
@@ -1357,27 +1357,6 @@
      "flags": [],
      "exp": "RB5 this week, RB18 lately",
      "news": null
-    },
-    {
-     "slot": "WR",
-     "name": "Denzel Boston",
-     "team": "CLE",
-     "pos": "WR/FLEX",
-     "opp": "vs LV",
-     "kickoff": "2026-11-30T01:20:00Z",
-     "started": false,
-     "proj": 0.0,
-     "status": "Q",
-     "why": "ESPN: QUESTIONABLE",
-     "flags": [
-      "Q"
-     ],
-     "exp": "WR117 this week, WR21 lately",
-     "news": {
-      "note": "Boston (quadriceps) remains listed as questionable for Sunday's game against the Raiders but is considered a \"long shot\" to play, barring a surprise, Jeremy Fowler of ESPN.com reports.",
-      "at": "2026-11-29T14:07:00Z",
-      "url": "https://www.espn.com/nfl/player/_/id/4832800/denzel-boston"
-     }
     },
     {
      "slot": "WR",
@@ -1459,6 +1438,21 @@
      "flags": [],
      "exp": "WR28 this week, WR54 lately",
      "news": null
+    },
+    {
+     "slot": "WR",
+     "name": "Malik Washington",
+     "team": "MIA",
+     "pos": "WR/FLEX",
+     "opp": "vs NYJ",
+     "kickoff": "2026-11-29T18:00:00Z",
+     "started": false,
+     "proj": 8.5,
+     "status": null,
+     "why": "",
+     "flags": [],
+     "exp": "WR30 this week, WR39 lately",
+     "news": null
     }
    ],
    "bench": [
@@ -1491,27 +1485,6 @@
      "flags": [],
      "exp": "QB8 this week, QB20 lately",
      "news": null
-    },
-    {
-     "slot": "BN",
-     "name": "Parker Washington",
-     "team": "JAX",
-     "pos": "WR/FLEX",
-     "opp": "vs TEN",
-     "kickoff": "2026-11-29T18:00:00Z",
-     "started": false,
-     "proj": 0.0,
-     "status": "OUT",
-     "why": "ESPN: OUT",
-     "flags": [
-      "OUT"
-     ],
-     "exp": "not ranked to play this week, WR9 lately",
-     "news": {
-      "note": "Washington (shoulder) will be out for Sunday's game against the Titans and is considered week-to-week moving forward, Demetrius Harvey of the Florida Times-Union reports.",
-      "at": "2026-11-27T15:44:00Z",
-      "url": "https://www.espn.com/nfl/player/_/id/4432620/parker-washington"
-     }
     },
     {
      "slot": "BN",
@@ -1596,6 +1569,27 @@
     },
     {
      "slot": "BN",
+     "name": "Denzel Boston",
+     "team": "CLE",
+     "pos": "WR/FLEX",
+     "opp": "vs LV",
+     "kickoff": "2026-11-30T01:20:00Z",
+     "started": false,
+     "proj": 0.0,
+     "status": "Q",
+     "why": "ESPN: QUESTIONABLE",
+     "flags": [
+      "Q"
+     ],
+     "exp": "WR117 this week, WR21 lately",
+     "news": {
+      "note": "Boston (quadriceps) remains listed as questionable for Sunday's game against the Raiders but is considered a \"long shot\" to play, barring a surprise, Jeremy Fowler of ESPN.com reports.",
+      "at": "2026-11-29T14:07:00Z",
+      "url": "https://www.espn.com/nfl/player/_/id/4832800/denzel-boston"
+     }
+    },
+    {
+     "slot": "BN",
      "name": "Xavier Worthy",
      "team": "KC",
      "pos": "WR/FLEX",
@@ -1607,21 +1601,6 @@
      "why": "",
      "flags": [],
      "exp": "not ranked to play this week, WR41 lately",
-     "news": null
-    },
-    {
-     "slot": "BN",
-     "name": "Malik Washington",
-     "team": "MIA",
-     "pos": "WR/FLEX",
-     "opp": "vs NYJ",
-     "kickoff": "2026-11-29T18:00:00Z",
-     "started": false,
-     "proj": 8.5,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "exp": "WR30 this week, WR39 lately",
      "news": null
     },
     {
@@ -1638,22 +1617,37 @@
      "flags": [],
      "exp": "QB37 this week",
      "news": null
+    },
+    {
+     "slot": "BN",
+     "name": "Jauan Jennings",
+     "team": "MIN",
+     "pos": "WR/FLEX",
+     "opp": "vs ATL",
+     "kickoff": "2026-11-29T18:00:00Z",
+     "started": false,
+     "proj": 8.4,
+     "status": null,
+     "why": "",
+     "flags": [],
+     "exp": "WR41 this week, WR58 lately",
+     "news": null
     }
    ],
    "advice": {
-    "matchup": "133.8 projected vs Country Roads",
+    "matchup": "142.3 projected vs Country Roads",
     "draft": null,
     "danger": false,
     "fixes": [],
     "moves": [
-     "Start Malik Washington (8.5) over Denzel Boston (0.0) at WR, +8.5",
      "Start Fernando Mendoza (15.1) over Tyler Shough (13.7) at OP, +1.4"
     ],
     "adds": [
-     "No free agent improves your lineup, or beats a backup at his position, right now."
+     "Add Keenan Allen (WR, SF, 5.6/gm, value 962) for Jauan Jennings (WR, your WR8, 3.8/gm): better backup WR. Dynasty: value 962 vs Jauan Jennings 164 (+798): you gain long-term value too"
     ],
     "trades": {
      "lines": [
+      "Weak spot: WR (Malik Washington 9.8/gm, 7th of 10)",
       "Weak spot: TE (Dallas Goedert 10.1/gm, 9th of 10)",
       "Trade deadline: Dec 18."
      ],
@@ -1670,44 +1664,27 @@
        ],
        "give_value": 4409,
        "get_value": 4764,
-       "my_gain": 1.8,
+       "my_gain": 1.9,
        "their_gain": 0.9,
        "cut": true,
        "why": "Jaylen Waddle starts for you; Fernando Mendoza starts for them over Carson Beck (8.5/gm). By our values you gain about 578 more than the market says"
       },
       {
-       "team": "The MONSTARS",
-       "ours_gain": 261,
+       "team": "Deep in The Muff",
+       "ours_gain": -566,
        "give": [
-        "Makai Lemon (WR)",
-        "Dallas Goedert (TE)"
+        "Jayden Daniels (QB)"
        ],
        "get": [
-        "Bryce Young (QB)"
+        "Jonathan Taylor (RB)",
+        "Baker Mayfield (QB)"
        ],
-       "give_value": 3329,
-       "get_value": 3204,
-       "my_gain": 1.1,
-       "their_gain": 0.6,
-       "cut": false,
-       "why": "Bryce Young starts for you; Dallas Goedert starts for them over Jadarian Price (7.7/gm). By our values you gain about 261 more than the market says"
-      },
-      {
-       "team": "The MONSTARS",
-       "ours_gain": 256,
-       "give": [
-        "Denzel Boston (WR)",
-        "Chig Okonkwo (TE)"
-       ],
-       "get": [
-        "Harold Fannin Jr. (TE)"
-       ],
-       "give_value": 3495,
-       "get_value": 3557,
-       "my_gain": 0.6,
-       "their_gain": 1.5,
-       "cut": false,
-       "why": "Harold Fannin Jr. starts for you; Denzel Boston and Chig Okonkwo start for them over Jadarian Price (7.7/gm). By our values you gain about 256 more than the market says"
+       "give_value": 5692,
+       "get_value": 5752,
+       "my_gain": 0.7,
+       "their_gain": 0.8,
+       "cut": true,
+       "why": "Baker Mayfield and Jonathan Taylor start for you; Jayden Daniels starts for them over Caleb Williams (18.9/gm). By our values you give up about 566 more than the market says"
       }
      ],
      "basis": "FantasyCalc dynasty values; lineup gain in projected points per game"
@@ -1725,7 +1702,6 @@
      "basis": "Ours = FantasyCalc's value moved by signals that beat it on past seasons the model never saw; one call moves it 35% at most. Live now: in-season QB, in-season WR. Other positions show the market. Trade offers stay fair by the market, since that's what the other owner sees. Rookie picks: market values; early class reads haven't passed a test yet, so they're labels and picks aren't adjusted."
     },
     "notes": [
-     "Denzel Boston (WR) is Questionable, plays Sun 7:20p [ESPN, Nov 29 8:07a: Boston (quadriceps) remains listed as questionable for Sunday's game against the Raiders but is considered a \"long shot\" to play, barring a surprise, Jeremy\u2026]",
      "9 starters play today, first locks Sun 12:00p"
     ],
     "cats": null,
@@ -1751,30 +1727,29 @@
       "Jayden Daniels": "QB3 this week, QB6 lately",
       "Christian McCaffrey": "RB2 this week, RB3 lately",
       "Cam Skattebo": "RB5 this week, RB18 lately",
-      "Denzel Boston": "WR117 this week, WR21 lately",
       "Christian Watson": "WR115 this week, WR10 lately",
       "Ollie Gordon II": "RB14 this week, RB15 lately",
       "Chris Rodriguez Jr.": "RB10 this week, RB40 lately",
       "Chig Okonkwo": "TE7 this week, TE15 lately",
       "Xavier Hutchinson": "WR28 this week, WR54 lately",
+      "Malik Washington": "WR30 this week, WR39 lately",
       "Daniel Jones": "not ranked to play this week, QB24 lately",
       "Fernando Mendoza": "QB8 this week, QB20 lately",
-      "Parker Washington": "not ranked to play this week, WR9 lately",
       "Makai Lemon": "not ranked to play this week, WR34 lately",
       "Kenyon Sadiq": "TE25 this week, TE26 lately",
       "Dallas Goedert": "TE52 this week, TE12 lately",
       "Tre Tucker": "WR34 this week, WR38 lately",
       "Rico Dowdle": "not ranked to play this week, RB25 lately",
+      "Denzel Boston": "WR117 this week, WR21 lately",
       "Xavier Worthy": "not ranked to play this week, WR41 lately",
-      "Malik Washington": "WR30 this week, WR39 lately",
-      "Mason Rudolph": "QB37 this week"
+      "Mason Rudolph": "QB37 this week",
+      "Jauan Jennings": "WR41 this week, WR58 lately",
+      "Keenan Allen": "WR43 this week, WR36 lately"
      },
-     "disagree": [
-      "Free agent Mack Hollins (NE) is WR31 with the experts this week, ahead of your starter Denzel Boston (WR117); we project 8.3 vs 0.0."
-     ],
+     "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 8:47a",
+    "built": "Sun 8:57a",
     "skipped": []
    }
   },
@@ -2181,7 +2156,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 8:47a",
+    "built": "Sun 8:57a",
     "skipped": []
    }
   },
@@ -2538,7 +2513,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 8:47a",
+    "built": "Sun 8:57a",
     "skipped": []
    }
   },
@@ -3137,7 +3112,7 @@
        "fade_clause": ""
       },
       {
-       "text": "Jordan Poole (SG, NO), free agent, rostered 21% (+3.9% in 3 days): minutes 14 \u2192 27 in his last 3 games (Nov 21\u2013Nov 27) vs 17 before, played 11 of them, usage 19% \u2192 24%, since Dejounte Murray went out [ESPN Nov 13: Out, Murray (ankle) is out for Friday's game against Memphis.]. Fits FT% (losing). 1 game left this week, 2 next week (back-to-back Sun\u2013Mon).",
+       "text": "Jordan Poole (SG, NO), free agent, rostered 21% (+4.0% in 3 days): minutes 14 \u2192 27 in his last 3 games (Nov 21\u2013Nov 27) vs 17 before, played 11 of them, usage 19% \u2192 24%, since Dejounte Murray went out [ESPN Nov 13: Out, Murray (ankle) is out for Friday's game against Memphis.]. Fits FT% (losing). 1 game left this week, 2 next week (back-to-back Sun\u2013Mon).",
        "short": "Jordan Poole (NO, FA 21%): minutes 14 \u2192 27, usage 19% \u2192 24%; fits FT% (ESPN game logs through Nov 27)",
        "links": [
         [
@@ -3158,7 +3133,7 @@
        "fade_clause": ""
       },
       {
-       "text": "Kris Murray (PF, MEM), free agent, rostered 0% (+0.1% lately, ESPN's +/-): minutes 8 \u2192 31 in his last 3 games (Nov 23\u2013Nov 27) vs 17 before, played 13 of them, started 3 of 3 (0 of 17 before), since Cameron Boozer went out [ESPN Nov 23: Out, Boozer (ankle) will be re-evaluated in four weeks, Brett Siegel of ClutchPoints.com\u2026]. Fits BLK (losing). 1 game left this week, 3 next week (back-to-back Tue\u2013Wed).",
+       "text": "Kris Murray (PF, MEM), free agent, rostered 0% (+0.2% lately, ESPN's +/-): minutes 8 \u2192 31 in his last 3 games (Nov 23\u2013Nov 27) vs 17 before, played 13 of them, started 3 of 3 (0 of 17 before), since Cameron Boozer went out [ESPN Nov 23: Out, Boozer (ankle) will be re-evaluated in four weeks, Brett Siegel of ClutchPoints.com\u2026]. Fits BLK (losing). 1 game left this week, 3 next week (back-to-back Tue\u2013Wed).",
        "short": "Kris Murray (MEM, FA 0%): minutes 8 \u2192 31, now starting; fits BLK (ESPN game logs through Nov 27)",
        "links": [
         [
@@ -3365,7 +3340,7 @@
      "source": "3-Ball league sheet: picks updated 3/19/26, minors log through 8/20/26; read 2026-10-30"
     },
     "experts": null,
-    "built": "Sun 8:47a",
+    "built": "Sun 8:57a",
     "skipped": []
    },
    "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (8:45am CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
@@ -4082,7 +4057,7 @@
     },
     "assets": null,
     "experts": null,
-    "built": "Sun 8:47a",
+    "built": "Sun 8:57a",
     "skipped": []
    },
    "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (8:45am CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
