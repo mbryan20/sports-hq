@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T17:13:04Z",
+ "generated": "2026-11-29T08:55:25Z",
  "summary": {
   "ok": 17,
   "watch": 2,
@@ -38,8 +38,8 @@
    "section": "radar",
    "id": "radar.held",
    "label": "Radar free agents shown on the site whose bigger role held (next 3 team games)",
-   "value": 0.43,
-   "n": 14,
+   "value": 0.54,
+   "n": 13,
    "unit": "%",
    "baseline": 0.7,
    "baseline_set": "2026-11-10",
@@ -50,7 +50,7 @@
    "section": "radar",
    "id": "radar.edge",
    "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-   "value": -1.88,
+   "value": -2.2,
    "n": 70,
    "unit": "z",
    "baseline": 0.34,
@@ -4241,7 +4241,7 @@
     {
      "id": "wr.price_est_mae",
      "label": "Raw price estimate miss",
-     "value": 7.6,
+     "value": 7.5,
      "n": 252,
      "unit": "$",
      "baseline": 9.3,
@@ -4429,7 +4429,7 @@
      "n": 252,
      "cov50": 0.59,
      "cov80": 0.83,
-     "est_mae": 7.6,
+     "est_mae": 7.5,
      "by": {
       "pos DEF": {
        "n": 32,
@@ -4477,7 +4477,7 @@
        "n": 136,
        "cov50": 0.65,
        "cov80": 0.85,
-       "est_mae": 4.9
+       "est_mae": 4.8
       },
       "estimate $10+": {
        "n": 63,
@@ -6353,8 +6353,8 @@
     {
      "id": "radar.held",
      "label": "Radar free agents shown on the site whose bigger role held (next 3 team games)",
-     "value": 0.43,
-     "n": 14,
+     "value": 0.54,
+     "n": 13,
      "unit": "%",
      "baseline": 0.7,
      "baseline_set": "2026-11-10",
@@ -6364,7 +6364,7 @@
     {
      "id": "radar.held_all",
      "label": "Every flagged free agent whose bigger role held, shown or not",
-     "value": 0.54,
+     "value": 0.56,
      "n": 70,
      "unit": "%",
      "status": "info"
@@ -6372,7 +6372,7 @@
     {
      "id": "radar.edge",
      "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-     "value": -1.88,
+     "value": -2.2,
      "n": 70,
      "unit": "z",
      "baseline": 0.34,
@@ -6385,29 +6385,29 @@
    "details": {
     "mornings": 14,
     "wire_mornings": 11,
-    "wire_value": -1.5,
+    "wire_value": -1.16,
     "shown": {
-     "n": 14,
-     "held": 6,
-     "held_rate": 0.43,
-     "value": -3.52,
-     "edge_n": 14,
-     "edge": -2.03,
+     "n": 13,
+     "held": 7,
+     "held_rate": 0.54,
+     "value": -2.44,
+     "edge_n": 13,
+     "edge": -1.28,
      "added_later": 6
     },
     "flags": {
      "n": 70,
-     "held": 38,
-     "held_rate": 0.54,
+     "held": 39,
+     "held_rate": 0.56,
      "value": -3.37,
      "edge_n": 70,
-     "edge": -1.88,
+     "edge": -2.2,
      "added_later": 20
     },
-    "every_value": -5.81
+    "every_value": -5.91
    },
    "notes": [
-    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 11 mornings (state/nba_owned.json starts Nov 3); shown flags alone -2.03 (n=14)."
+    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 11 mornings (state/nba_owned.json starts Nov 3); shown flags alone -1.28 (n=13)."
    ]
   },
   {
