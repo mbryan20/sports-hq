@@ -60,7 +60,7 @@ class KeepSavedPick(unittest.TestCase):
     def test_kept_when_season_value_positive(self):
         kept, picks = self.run_keep(1.7)
         self.assertFalse(picks[0])
-        self.assertEqual(kept, {0: "Your pick kept: Kansas wins 49%, helps your finish"})
+        self.assertEqual(kept, {0: "Your pick kept: Kansas wins 49%, raises your chance of 1st"})
 
     def test_switch_stands_when_season_value_negative(self):
         kept, picks = self.run_keep(-0.5)
@@ -68,7 +68,7 @@ class KeepSavedPick(unittest.TestCase):
         self.assertEqual(kept, {})
 
     def test_switch_stands_when_gain_is_inside_sim_noise(self):
-        kept, picks = self.run_keep(0.3)
+        kept, picks = self.run_keep(0.03)   # under the 0.05-pt P(1st) noise floor
         self.assertTrue(picks[0])
         self.assertEqual(kept, {})
 
@@ -112,6 +112,25 @@ class FinishingPlace(unittest.TestCase):
         r = V.season_place(games, PLACE, n=20000)
         self.assertGreater(r["flips"][0]["hold"], r["hold"])       # take the herd's side
         self.assertLess(r["flips"][1]["hold"], r["hold"])          # never fade an 85% favorite
+
+    def test_switches_are_scored_by_chance_of_first_not_place(self):
+        # Nov 28, Michael: "Only 1st place in yahoo pool wins anything." A flip that protects a place but lowers
+        # P(1st) must score negative; one that raises P(1st) scores positive.
+        from pp import cards as C
+        orig = V.season_place
+        V.season_place = lambda g, p: {"place": 4.0, "hold": 0.8, "first": 0.02, "rank": 4, "drop_rule": True,
+                                       "flips": [{"place": 3.9, "hold": 0.9, "first": 0.01},
+                                                 {"place": 4.2, "hold": 0.7, "first": 0.03}]}
+        orig_prof = V.load_profile
+        V.load_profile = lambda: {"weeks": []}
+        try:
+            rows = [{"g": {}, "mk": {"home_spread": -1.5}, "sg": {"home": "A", "away": "B", "kick": ""}},
+                    {"g": {}, "mk": {"home_spread": -1.5}, "sg": {"home": "C", "away": "D", "kick": ""}}]
+            sv = C.season_flips(rows, [True, True], [True, True], [0.52, 0.52], [0.5, 0.5])
+        finally:
+            V.season_place, V.load_profile = orig, orig_prof
+        self.assertLess(sv[1][0], 0)       # protects a place, lowers P(1st): not a gain
+        self.assertGreater(sv[1][1], 0)    # raises P(1st): a gain
 
     def test_profile_carries_dropped_without_names(self):
         picks = {"1": {"g": "AAA,1.5,BBB", "p": {"Me": "F", "Rival": "D"}}}

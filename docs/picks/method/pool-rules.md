@@ -34,7 +34,7 @@
   ALL of that player's picks at that game's kickoff (commissioner email Nov 24).
 - **Yahoo:** season ends Dec 5 (week 14; its slate posts Mon Nov 30). Group settings: no spread, no confidence points,
   tiebreakers on, **drop 1 score** (each member's worst week doesn't count). A short conference-championship week will
-  likely be the dropped week for most members. No prize found (Gmail and the group page): finishing place only.
+  likely be the dropped week for most members. **Only 1st place wins anything** (Michael, Nov 28). Picks aim at his chance of 1st, never at holding a place.
 
 ## Guhy NFL survivor
 - Eliminated in Week 7 (NYJ). No further picks.

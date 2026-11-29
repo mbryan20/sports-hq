@@ -403,15 +403,16 @@ def season_flips(rows, picks, fav_home, p_true, pub_home):
         idx.append(i)
     if not games:
         return None
-    # Nov 27: scored by finishing place (no prize; P(1st) was ~0 and only noise), with each member's lean on top of
-    # the Yahoo-wide pick % and the drop-a-week rule. vals = hundredths of a place gained by flipping (+ = better).
+    # Nov 28, Michael: "Only 1st place in yahoo pool wins anything." So flips are scored by his chance of 1st
+    # (percentage points, + = better), never by finishing place. The Nov 27 switch to "protect your place" talked
+    # him off Colorado, Virginia and Oklahoma (all won). Keeps the member lean and drop-a-week rule from Nov 27.
     r = V.season_place(games, prof)
-    vals = [round((r["place"] - f["place"]) * 100, 2) for f in r["flips"]]
+    vals = [round((f["first"] - r["first"]) * 100, 2) for f in r["flips"]]
     return r, vals, None, games, meta, idx, prof
 
 
-MIN_GAIN = 1.0    # hundredths of a finishing place. Nov 27, week 13 real data: UCF's flip scored 3.08-3.23 across 5
-                  # seeds (noise ~0.15); my judgment: 1.0 keeps a wide margin over noise and model error
+MIN_GAIN = 0.05   # points of P(1st); smaller gains are inside the 20k-season sim's noise (~0.1 pt). Same floor as
+                  # before the Nov 27 place change.
 
 
 def keep_saved_picks(rows, picks, chosen, fav_home, p_true, pub_home, y):
@@ -440,13 +441,13 @@ def keep_saved_picks(rows, picks, chosen, fav_home, p_true, pub_home, y):
         picks[i] = not bool(picks[i])
         g = games[j]
         p_side = (1 - g["p_fav"]) if not g["my_dog"] else g["p_fav"]   # the flipped side's win chance
-        kept[i] = f"Your pick kept: {mine} wins {p_side * 100:.0f}%, helps your finish"
+        kept[i] = f"Your pick kept: {mine} wins {p_side * 100:.0f}%, raises your chance of 1st"
     return kept
 
 
 def season_adopt(rows, picks, chosen, fav_home, p_true, pub_home):
     """Take the other side where the season sim says it improves Michael's expected finish by MIN_GAIN or more
-    (Nov 27: protecting 4th, the card should go WITH a group herd on a coin flip, e.g. UCF at 74% Yahoo-wide).
+    (Nov 28: only 1st pays, so a flip is adopted only when it raises his chance of 1st).
     Flips picks in place; returns {row index: reason}. Adopts the best flip, then each next one only if the set
     still beats the best single flip (flips interact through the same finishing places)."""
     sv = season_flips(rows, picks, fav_home, p_true, pub_home)
@@ -455,23 +456,24 @@ def season_adopt(rows, picks, chosen, fav_home, p_true, pub_home):
     r, vals, _c, games, _meta, idx, _prof = sv
     cand = sorted((j for j in range(len(idx)) if vals[j] >= MIN_GAIN and idx[j] not in chosen), key=lambda j: -vals[j])
     out = {}
-    cur = r["place"]
+    cur = r["first"]
     for j in cand:
         i = idx[j]
         g = games[j]
         picks[i] = not bool(picks[i])
         if out:     # keep a further flip only if it improves on the card as flipped so far (checker, Nov 27)
             sv2 = season_flips(rows, picks, fav_home, p_true, pub_home)
-            if not sv2 or sv2[0]["place"] > cur - MIN_GAIN / 100:
+            if not sv2 or sv2[0]["first"] < cur + MIN_GAIN / 100:
                 picks[i] = not bool(picks[i])
                 continue
-            cur = sv2[0]["place"]
+            cur = sv2[0]["first"]
         else:
-            cur = r["place"] - vals[j] / 100
+            cur = r["first"] + vals[j] / 100
         side_pub = g["pub_dog"] if not g["my_dog"] else 1 - g["pub_dog"]
         sg = rows[i]["sg"]
         side = sg["home"] if picks[i] else sg["away"]
-        out[i] = short(f"Season: {side_pub * 100:.0f}% of Yahoo on {side}; matching protects your #{r['rank']}")
+        out[i] = short(f"Season: {side} raises your chance of 1st {r['first'] * 100:.1f}% to {cur * 100:.1f}% "
+                       f"({side_pub * 100:.0f}% of Yahoo on {side})")
     return out
 
 
@@ -490,18 +492,18 @@ def group_value(rows, picks, fav_home, p_true, pub_home, y):
            f"group: the group's own picks show only after each game locks)."]
     order = sorted(range(len(games)), key=lambda i: -vals[i])
     shown = [i for i in order if abs(vals[i]) >= MIN_GAIN][:5] or order[:3]
-    out.append(f"Taking the other side (open games), effect on finishing #{rk} or better:")
+    out.append("Taking the other side (open games), effect on your chance of 1st (only 1st pays):")
     for i in shown:
         (fav, dog), kick = meta[i]
         g = games[i]
         f = r["flips"][i]
         side, other = (fav, dog) if g["my_dog"] else (dog, fav)
-        out.append(f"{side} instead of {other} ({kick}): {r['hold'] * 100:.0f}% → {f['hold'] * 100:.0f}% "
+        out.append(f"{side} instead of {other} ({kick}): chance of 1st {r['first'] * 100:.1f}% → {f['first'] * 100:.1f}% "
                    f"(expected finish {r['place']:.2f} → {f['place']:.2f}); {side} wins "
                    f"{(g['p_fav'] if g['my_dog'] else 1 - g['p_fav']) * 100:.0f}%, "
                    f"{(1 - g['pub_dog'] if g['my_dog'] else g['pub_dog']) * 100:.0f}% of Yahoo players on {side}")
     if not any(v >= MIN_GAIN for v in vals):
-        out.append("No other side improves your finish: the card's picks are the best for the season.")
+        out.append("No other side raises your chance of 1st: the card's picks are the best for the season.")
     return out
 
 

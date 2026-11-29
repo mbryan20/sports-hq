@@ -82,7 +82,8 @@ def season_values(games, prof, weeks_left=WEEKS_LEFT, n=N, seed=7):
 
 
 # ---------------------------------------------------------------- finishing place (Nov 27)
-# The group has no prize (docs/picks/method/pool-rules.md), so what matters is Michael's finishing place, not P(1st)
+# Nov 28 correction (Michael): only 1st place wins anything. The card scores flips by "first" (P(1st)); "place"
+# and "hold" are shown for context only. Old Nov 27 note, now wrong: the group has no prize, so finishing place, not P(1st)
 # (about 0% when 9 back with a week and a half left). This version also models two facts season_values ignores:
 # - Yahoo's pick % is ALL Yahoo players (pickdistribution page and the group page's side panel, checked live Nov 27),
 #   never the group's split; the group's own picks show only after each game locks. It is still the best predictor
