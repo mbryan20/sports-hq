@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T18:27:01Z",
+ "updated": "2026-11-29T18:37:00Z",
  "week": 12,
  "leagues": {
   "Kosmonauts": {
@@ -244,7 +244,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 12:27p",
+    "built": "Sun 12:37p",
     "skipped": []
    }
   },
@@ -741,7 +741,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 12:27p",
+    "built": "Sun 12:37p",
     "skipped": []
    }
   },
@@ -991,7 +991,7 @@
     }
    ],
    "advice": {
-    "matchup": "Projected 5 of 7 this week, +45.7 pts vs the lowest other team, 2% chance of being cut \u2014 DANGER ZONE, check the War Room",
+    "matchup": "Projected 5 of 7 this week, +47.4 pts vs the lowest other team, 2% chance of being cut \u2014 DANGER ZONE, check the War Room",
     "draft": null,
     "danger": true,
     "fixes": [],
@@ -1037,17 +1037,17 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 12:27p",
+    "built": "Sun 12:37p",
     "skipped": [],
     "guillotine": {
      "week": 12,
      "sims": 5000,
      "n": 7,
      "rank": 5,
-     "gap": 45.7,
+     "gap": 47.4,
      "proj": 147.1,
-     "cut": 0.019,
-     "survive": 0.981,
+     "cut": 0.017,
+     "survive": 0.983,
      "faab": 10,
      "reserve": 5,
      "waivers": "Wed 2:15a",
@@ -1061,7 +1061,7 @@
       "bids": [],
       "freed": {
        "team": "CodyRust",
-       "cut": 0.918,
+       "cut": 0.928,
        "players": [
         {
          "name": "Christian McCaffrey",
@@ -1070,7 +1070,7 @@
          "team": "SF",
          "proj": 15.1,
          "gain": 1.1,
-         "cut_with": 0.017,
+         "cut_with": 0.014,
          "freed_from": "CodyRust",
          "price": 9,
          "max": 0,
@@ -1108,8 +1108,8 @@
      "teams": [
       {
        "name": "CodyRust",
-       "proj": 101.4,
-       "cut": 0.918,
+       "proj": 99.7,
+       "cut": 0.928,
        "faab": 0,
        "bold": 0.75,
        "me": false
@@ -1117,7 +1117,7 @@
       {
        "name": "robert8063",
        "proj": 133.9,
-       "cut": 0.046,
+       "cut": 0.04,
        "faab": 7,
        "bold": 0.74,
        "me": false
@@ -1125,7 +1125,7 @@
       {
        "name": "michaelbryan",
        "proj": 147.1,
-       "cut": 0.019,
+       "cut": 0.017,
        "faab": 10,
        "bold": 0.58,
        "me": true
@@ -1133,7 +1133,7 @@
       {
        "name": "JHED1979",
        "proj": 150.3,
-       "cut": 0.014,
+       "cut": 0.012,
        "faab": 1,
        "bold": 1.0,
        "me": false
@@ -1141,7 +1141,7 @@
       {
        "name": "GoodFellas (GoodFellas77)",
        "proj": 163.0,
-       "cut": 0.003,
+       "cut": 0.002,
        "faab": 15,
        "bold": 0.88,
        "me": false
@@ -1391,11 +1391,17 @@
      "kickoff": "2026-11-29T18:00:00Z",
      "started": true,
      "proj": 8.5,
-     "status": null,
-     "why": "",
-     "flags": [],
+     "status": "Q",
+     "why": "ESPN: QUESTIONABLE",
+     "flags": [
+      "Q"
+     ],
      "exp": "WR30 this week, WR39 lately",
-     "news": null
+     "news": {
+      "note": "Washington caught three of six targets for 30 yards in Sunday's 26-9 loss to the Bills. He rushed two times for 11 yards.",
+      "at": "2026-11-23T04:22:00Z",
+      "url": "https://www.espn.com/nfl/player/_/id/4569603/malik-washington"
+     }
     }
    ],
    "bench": [
@@ -1690,7 +1696,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 12:27p",
+    "built": "Sun 12:37p",
     "skipped": []
    }
   },
@@ -2097,7 +2103,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 12:27p",
+    "built": "Sun 12:37p",
     "skipped": []
    }
   },
@@ -2452,7 +2458,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 12:27p",
+    "built": "Sun 12:37p",
     "skipped": []
    }
   },
@@ -3258,7 +3264,7 @@
      "source": "3-Ball league sheet: picks updated 3/19/26, minors log through 8/20/26; read 2026-10-30"
     },
     "experts": null,
-    "built": "Sun 12:27p",
+    "built": "Sun 12:37p",
     "skipped": []
    },
    "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (12:15pm CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
@@ -3975,7 +3981,7 @@
     },
     "assets": null,
     "experts": null,
-    "built": "Sun 12:27p",
+    "built": "Sun 12:37p",
     "skipped": []
    },
    "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (12:15pm CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
