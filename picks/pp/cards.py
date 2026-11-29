@@ -810,8 +810,10 @@ def build_bto_slate(W, slate):
     wl = b.get("weeks_left") or P.weeks_left_for("bto", W.week)
     pot = 75 * b.get("players", 49)   # $75 buy-in each (pool-rules.md); how many paid is not confirmed, so all players
     ps = posted_size(W.week, "bto", b["balance"], (0.25, 0.35, 0.5, 0.65, 0.8, 1.0))
+    allow = all_in_ok("bto", W.week)
     best, table = P.bto_plan(b["balance"], b["field"], probs, b["mode"], wl, pot=pot,
-                             keep=(ps[1], ps[2]) if ps and ps[0] == len(probs) else None)
+                             keep=(ps[1], ps[2]) if ps and ps[0] == len(probs) else None, allow_all_in=allow)
+    safe_table = [r for r in table if not r.get("needs_yes")] or table
     rows = []
     for c, l, p, s in zip(pick, lp, probs, best["stakes"]):
         team = c["sg"]["home"] if c["home"] else c["sg"]["away"]
@@ -823,10 +825,41 @@ def build_bto_slate(W, slate):
     vs = saved_vs_card(cands, (b.get("saved") or {}).get("bets"), rows)
     return {"id": "bto", "title": "BTO Beat the Odds", "deadline": "Due Fri 8:00pm CT (games lock at kickoff)", "rows": rows,
             **({"saved_vs": vs} if vs else {}),
-            "notes": ([f"Your saved bet differs. {vs[0].upper() + vs[1:]}."] if vs else []) + [f"Sizing sim ({wl} week{'s' if wl > 1 else ''} left, ${pot:,} pot): {best['frac']*100:.0f}% of ${b['balance']:,}{'' if len(rows) == 1 else ', ' + best['split'] + ' split'}"
+            "notes": [BTO_GOAL] + ([f"Your saved bet differs. {vs[0].upper() + vs[1:]}."] if vs else []) + [f"Sizing sim ({wl} week{'s' if wl > 1 else ''} left, ${pot:,} pot): {best['frac']*100:.0f}% of ${b['balance']:,}{'' if len(rows) == 1 else ', ' + best['split'] + ' split'}"
                  f"{', then ' + best['later'] + ' in later weeks' if wl > 1 else ''} → "
-                 + sizing_note(best, table, lambda r: f"{r['frac']*100:.0f}% ({r['split']})", lambda r: (r["frac"], r["split"]))
-                 + f" P(top 12) {best['p_top12']*100:.0f}%, P(top 4) {best['p_top4']*100:.0f}%."] + alts}
+                 + sizing_note(best, safe_table, lambda r: f"{r['frac']*100:.0f}% ({r['split']})", lambda r: (r["frac"], r["split"]))
+                 + f" P(top 12) {best['p_top12']*100:.0f}%, P(top 4) {best['p_top4']*100:.0f}%."]
+                 + all_in_note(best, table, b["balance"], b["mode"], allow) + alts}
+
+
+# Every card shows its goal in one line (job-rules.md Every job rule 3e, Nov 28). Source: the live BTO rules page,
+# docs/picks/method/pool-rules.md.
+BTO_GOAL = "Goal: prize money. BTO pays the top 3 (4th gets the buy-in back) and the top-12 playoffs pay too (rules page)."
+
+
+def all_in_ok(pool, week):
+    """True only when Michael typed a yes to betting everything this week: data/all_in_ok.json {"bto": [14]}.
+    Claude adds the week number only after his typed yes in chat (job-rules.md Every job rule 3c)."""
+    try:
+        return int(week) in (json.loads((ROOT / "data/all_in_ok.json").read_text()).get(pool) or [])
+    except (OSError, ValueError, AttributeError, TypeError):
+        return False
+
+
+def all_in_note(best, table, balance, mode, allow):
+    """One line: all-in next to the card's size, so he can choose it himself (rule 3c: show a stake that keeps
+    him alive next to any bigger one). Empty when the card already bets 100% (forced or his yes)."""
+    if mode == "one":
+        return ["One Bet mode: the rules make you bet 100% on one game this week."]
+    if allow:
+        return [f"All-in this week: you said yes, so the card bets {best['frac']*100:.0f}%."]
+    ai = max((r for r in table if r.get("needs_yes")), key=lambda r: r.get("ev", 0), default=None)
+    if not ai or "ev" not in ai or "ev" not in best:
+        return []
+    every = " this week and every week after" if ai.get("later") == "all-in" else ""
+    return [f"Not all-in without your yes: betting all ${balance:,}{every} would be worth about ${ai['ev']:,.0f} in expected prize "
+            f"vs ${best['ev']:,.0f} at {best['frac']*100:.0f}%, with P(top 12) {ai['p_top12']*100:.0f}% vs {best['p_top12']*100:.0f}%; "
+            f"if every bet loses, your season ends. Tell Claude yes and the card switches, for this week only."]
 
 
 def saved_vs_card(cands, saved_bets, rows):

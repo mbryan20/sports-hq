@@ -242,25 +242,31 @@ def bto_split(total, n, weights):
     return [int(x) for x in s]
 
 
-def bto_plan(my_bal, field, cover_probs, mode, weeks_left=6, pot=None, keep=None):
+def bto_plan(my_bal, field, cover_probs, mode, weeks_left=6, pot=None, keep=None, allow_all_in=False):
     """cover_probs: per chosen bet after line points (Big Game included by caller).
     Chooses total fraction and split to maximize champion equity (top-4 bye vs 5-12 seeds). With pot (total
     buy-ins) it maximizes expected prize instead: regular-season places (bto_payouts) plus the playoff
-    share, trying both a cautious and an all-in policy for later weeks; keep=(frac, split) of the posted
-    card holds that size unless another is KEEP_MARGIN better."""
+    share; keep=(frac, split) of the posted card holds that size unless another is KEEP_MARGIN better.
+    No all-in (job-rules.md Every job rule 3c, Michael Nov 28): unless allow_all_in (his typed yes for this
+    week) or the rules force 100% (One Bet mode), the card never picks 100% and later weeks are simulated with
+    the cautious policy only. 100% rows stay in the table, marked needs_yes, so the card can show them beside
+    the pick."""
     n_b = len(cover_probs)
     min_frac = {"normal": 0.25, "three": 0.5, "one": 1.0}[mode]
+    gated = not allow_all_in and min_frac < 1.0
     fracs = [f for f in (0.25, 0.35, 0.5, 0.65, 0.8, 1.0) if f >= min_frac]
     order = np.argsort(-np.array(cover_probs))
     splits = {"equal": [1] * n_b, "lean": [2 if i == order[0] else 1 for i in range(n_b)]}
     pay = bto_payouts(pot) if pot else None
-    later_policies = ("cautious", "all-in") if pay and weeks_left > 1 else ("cautious",)
+    both = ("cautious", "all-in") if pay and weeks_left > 1 else ("cautious",)
+    later_policies = ("cautious",) if gated else both
     table = []
     for frac in fracs:
         for sname, wts in splits.items():
             stakes = bto_split(my_bal * frac, n_b, wts)
             best_row = None
-            for later in later_policies:
+            # a 100% row (never picked without his yes) also tries all-in later, so the card can show that path
+            for later in (both if gated and frac >= 1.0 else later_policies):
                 rng = np.random.default_rng(9)
                 def my_week(w, me, leader, rng, stakes=stakes, later=later):
                     if w == 0:
@@ -283,6 +289,8 @@ def bto_plan(my_bal, field, cover_probs, mode, weeks_left=6, pot=None, keep=None
                     row.update(ev=reg + float(po.mean()), later=later)
                 if best_row is None or row.get("ev", 0) > best_row.get("ev", 0):
                     best_row = row
+            best_row["needs_yes"] = gated and frac >= 1.0
             table.append(best_row)
-    best = max(table, key=lambda r: (r.get("ev", 0), r["champ"]))
-    return keep_or_best(table, best, keep, lambda r: (r["frac"], r["split"])), table
+    ok = [r for r in table if not r["needs_yes"]] or table
+    best = max(ok, key=lambda r: (r.get("ev", 0), r["champ"]))
+    return keep_or_best(ok, best, keep, lambda r: (r["frac"], r["split"])), table
