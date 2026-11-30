@@ -72,14 +72,60 @@ class Plans(unittest.TestCase):
         self.assertIs(P.cfp_opp_week_from({}), P.cfp_opp_week)
 
     def test_bto_plan_with_pot_and_keep(self):
-        best, table = P.bto_plan(9200, [12200, 11000, 10000, 9000, 8000], [0.55, 0.52, 0.6], "normal", 3, pot=3675)
+        # allow_all_in=True (his typed yes) keeps the old pure expected-prize choice
+        best, table = P.bto_plan(9200, [12200, 11000, 10000, 9000, 8000], [0.55, 0.52, 0.6], "normal", 3, pot=3675,
+                                 allow_all_in=True)
         self.assertTrue(all("ev" in r and r["later"] in ("cautious", "all-in") for r in table))
+        self.assertFalse(any(r["needs_yes"] for r in table))
         self.assertEqual(best["ev"], max(r["ev"] for r in table))
         worst = min(table, key=lambda r: r["ev"])
         kept, _ = P.bto_plan(9200, [12200, 11000, 10000, 9000, 8000], [0.55, 0.52, 0.6], "normal", 3, pot=3675,
-                             keep=(worst["frac"], worst["split"]))
+                             keep=(worst["frac"], worst["split"]), allow_all_in=True)
         expect = worst if worst["ev"] * 1.07 >= best["ev"] else best
         self.assertEqual((kept["frac"], kept["split"]), (expect["frac"], expect["split"]))
+
+    def test_bto_no_all_in_without_his_yes(self):
+        """Rule 3c (Nov 28): week 13 bet all $9,200, went 1-3. Without his yes the card never picks 100%, never
+        assumes all-in later, and never keeps a posted 100%; the 100% rows stay in the table for the side-by-side."""
+        args = (9200, [12200, 11000, 10000, 9000, 8000], [0.55, 0.52, 0.6], "normal", 3)
+        best, table = P.bto_plan(*args, pot=3675)
+        self.assertLess(best["frac"], 1.0)
+        self.assertTrue(all(r["later"] == "cautious" for r in table if not r["needs_yes"]))
+        self.assertTrue(all(r["needs_yes"] == (r["frac"] >= 1.0) for r in table))
+        self.assertTrue(any(r["needs_yes"] for r in table))
+        kept, _ = P.bto_plan(*args, pot=3675, keep=(1.0, "equal"))
+        self.assertLess(kept["frac"], 1.0)
+        # One Bet mode: the rules force 100%, so nothing is gated
+        best1, table1 = P.bto_plan(3680, [15800, 9000, 8000], [0.55], "one", 3, pot=3675)
+        self.assertEqual(best1["frac"], 1.0)
+        self.assertFalse(any(r["needs_yes"] for r in table1))
+
+    def test_all_in_note_and_flag_file(self):
+        t = [{"frac": 1.0, "split": "equal", "ev": 335.0, "p_top12": 0.52, "needs_yes": True},
+             {"frac": 0.5, "split": "equal", "ev": 120.0, "p_top12": 0.40, "needs_yes": False}]
+        n = C.all_in_note(t[1], t, 9200, "normal", False)
+        self.assertEqual(len(n), 1)
+        self.assertIn("Not all-in without your yes", n[0])
+        self.assertIn("$9,200", n[0])
+        self.assertIn("50%", n[0])
+        self.assertNotIn("every week after", n[0])
+        t[0]["later"] = "all-in"
+        self.assertIn("this week and every week after", C.all_in_note(t[1], t, 9200, "normal", False)[0])
+        self.assertIn("One Bet mode", C.all_in_note(t[0], t, 3680, "one", False)[0])
+        self.assertTrue(C.BTO_GOAL.startswith("Goal: "))
+        with tempfile.TemporaryDirectory() as d:
+            old = C.ROOT
+            C.ROOT = Path(d)
+            try:
+                self.assertFalse(C.all_in_ok("bto", 14))                  # no file: never all-in
+                (Path(d) / "data").mkdir()
+                (Path(d) / "data/all_in_ok.json").write_text(json.dumps({"bto": [14]}))
+                self.assertTrue(C.all_in_ok("bto", 14))
+                self.assertFalse(C.all_in_ok("bto", 15))                  # a yes is for one week only
+                (Path(d) / "data/all_in_ok.json").write_text("not json")
+                self.assertFalse(C.all_in_ok("bto", 14))
+            finally:
+                C.ROOT = old
 
 
 @unittest.skipUnless(HAVE_NP, "needs numpy")
