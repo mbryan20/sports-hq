@@ -1195,6 +1195,15 @@ def degraded_notes():
     return out
 
 
+# Pools whose season is over for Michael: no card, no push line (Sunday tidy row 2, his "apply tidy" Nov 30).
+SEASON_OVER = {"cfp": "your CFP balance hit 0 on Nov 28 and rebuys closed Nov 7"}
+
+
+def live_pools(pools):
+    """The --pools list minus SEASON_OVER (survivor keeps its one-line status card)."""
+    return [p for p in pools.split(",") if p and p not in SEASON_OVER]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", default="draft", choices=["draft", "final", "refresh"])
@@ -1211,7 +1220,7 @@ def main():
     W = Week(week)
     builders = {"yahoo": lambda: build_yahoo(W, slate), "bto": lambda: build_bto(W, slate),
                 "cfp": lambda: build_cfp(W, slate), "survivor": build_survivor}
-    cards = [builders[p]() for p in a.pools.split(",")]
+    cards = [builders[p]() for p in live_pools(a.pools)]
     hold_locked_cfp(cards, slate, week)
     cross_pool_notes(cards)
     now_ct = datetime.now(ZoneInfo("America/Chicago"))

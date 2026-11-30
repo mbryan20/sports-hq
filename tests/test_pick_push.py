@@ -102,6 +102,15 @@ class SavedVsCard(unittest.TestCase):
         self.assertEqual(lines, ["CHANGE: Yahoo: yours Wisconsin → card Iowa (edge; card 72%)"])
         self.assertEqual(push.yahoo_tossups(y, saved, g, SAT), ["Virginia Tech @ Virginia (Virginia; card Virginia Tech 58%)"])
 
+    def test_cfp_season_over_has_no_card(self):
+        from pp import cards as C
+        self.assertEqual(C.live_pools("yahoo,bto,cfp,survivor"), ["yahoo", "bto", "survivor"])
+
+    def test_compose_without_cfp_card(self):
+        c = [x for x in cards() if x["id"] != "cfp"]
+        alerts, body = push.compose(c, slate(), now=WED)
+        self.assertFalse(any("CFP" in l for l in alerts + body))
+
     def test_bar_is_60_percent(self):
         self.assertTrue(push.is_tossup({"model": 0.59, "market": None}))
         self.assertFalse(push.is_tossup({"model": 0.60, "market": None}))
