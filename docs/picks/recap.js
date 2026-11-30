@@ -122,7 +122,7 @@
     const net = d.net || 0;
     const wk = d.weeks && d.weeks.length ? `Graded weeks ${d.weeks[0]}-${d.weeks[1]}` : "";
     host.hidden = false;
-    host.innerHTML = `<summary><h2>Season recap</h2><span class="dl">${sgnMoney(net)} so far · tap to open</span></summary>
+    host.innerHTML = `<summary><h2>Season recap</h2><span class="dl">${sgnMoney(net)} so far · ${esc(order.length)} pools</span></summary>
       <div class="rc-head"><div class="rc-kicker">${d.year} pools season</div>
         <div class="rc-sent">${esc(d.headline.sentence)}</div>
         <div class="rc-net ${net < 0 ? "neg" : net > 0 ? "pos" : ""}">${sgnMoney(net)}</div>
