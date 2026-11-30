@@ -101,8 +101,41 @@ def compare_ats(card, saved):
     return "differ", f"CHANGE: {LABEL[card['id']]}: yours {yours} → card {ours} ({reason})"
 
 
+# Toss-up filter (Michael, Nov 28: "Why'd it tell me to switch a bunch of picks that turned out right?"; approved
+# Nov 30 via "apply tidy", plan "Pool Picks: stop pick flips"; job-rules.md rule 3b/3d). A Yahoo CHANGE needs the
+# card's win chance >= 60% AND >= 10 points better than his pick; under that his pick stands. Replay of weeks 9-12
+# Wed cards (System - ignore/picks-tossup-replay-2026-11-28): picks under 65% won 48%, so this bar is a floor.
+CHANGE_MIN = 0.60
+CHANGE_MARGIN = 0.10
+
+
+def card_chance(r):
+    """The card's win chance for its pick: model and market averaged (the straight-up blend), model alone if no market."""
+    m, k = r.get("model"), r.get("market")
+    if m is None:
+        return k
+    return m if k is None else (m + k) / 2
+
+
+def is_tossup(r):
+    p = card_chance(r)
+    return p is None or p < CHANGE_MIN or p - (1 - p) < CHANGE_MARGIN
+
+
+def yahoo_tossups(card, saved, slate_games, now):
+    """Games where the card differs from his saved pick but the edge is a toss-up: his pick stands, no CHANGE."""
+    picks = (saved or {}).get("picks") or {}
+    kicks = {f"{g['away']}@{g['home']}": g.get("kick") for g in slate_games}
+    return [f"{r['game']} ({picks[r['key']]}; card {r['pick_team']} {card_chance(r)*100:.0f}%)" if card_chance(r) is not None
+            else f"{r['game']} ({picks[r['key']]})"
+            for r in card["rows"] if picks.get(r["key"]) and norm(picks[r["key"]]) != norm(r["pick_team"])
+            and is_tossup(r) and not _kick_passed(kicks.get(r["key"]) or r.get("kick"), now)]
+
+
 def compare_yahoo(card, saved, slate_games, now):
-    """Per game and per tiebreaker. Returns (status, change_lines, unsaved_labels)."""
+    """Per game and per tiebreaker. Returns (status, change_lines, unsaved_labels). A pick difference on a toss-up
+    (is_tossup) is not a CHANGE: his pick is fine (yahoo_tossups lists them). A CHANGE that reverses the last
+    card's pick says so."""
     if not saved or saved.get("unread"):
         return "unread", [], []
     picks = saved.get("picks") or {}
@@ -114,8 +147,9 @@ def compare_yahoo(card, saved, slate_games, now):
         mine = picks.get(r["key"])
         if not mine:
             unsaved.append(r["game"])
-        elif norm(mine) != norm(r["pick_team"]):
-            lines.append(f"CHANGE: Yahoo: yours {mine} → card {r['pick_team']} ({r['why']})")
+        elif norm(mine) != norm(r["pick_team"]) and not is_tossup(r):
+            rev = f"; reverses the last card ({r['was']})" if r.get("changed") and r.get("was") else ""
+            lines.append(f"CHANGE: Yahoo: yours {mine} → card {r['pick_team']} ({r['why']}; card {card_chance(r)*100:.0f}%{rev})")
     tb1, most, fewest = yahoo_tb(card)
     saved_tb1 = {k.replace("@", " @ "): v for k, v in (saved.get("tb1") or {}).items()}
     for game, pick in tb1.items():
@@ -245,6 +279,10 @@ def compose(cards, slate, due=None, now=None, final_call=False):
                 c = {**c, "rows": [r for r in c["rows"] if not _kick_passed(kicks.get(r["game"].replace(" @ ", "@")), now)],
                      "n_all": len(c["rows"])}
             line = pool_line(c, status, unsaved, (slate.get(pid) or {}).get("games") or [], now)
+            if pid == "yahoo":
+                toss = yahoo_tossups(c, saved, (slate.get("yahoo") or {}).get("games") or [], now)
+                if toss:
+                    line += f" Toss-up, your pick is fine (card under {CHANGE_MIN*100:.0f}%): {'; '.join(toss)}."
             if status == "unread" and c["rows"]:
                 line += f" (saved picks not read: {(saved or {}).get('unread') or 'not read this run'})"
             body.append(line)

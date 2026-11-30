@@ -1012,7 +1012,7 @@ def old_card_html(meta):
 # to ask about it". Plain words for the shorthand, then Ask at work (GitHub, public) or at home (private claude.ai chat):
 # docs/lib/ask.js. Answers file under "Pool Picks" (shq/asks.py TOPICS).
 READ_HTML = """<details class="howto"><summary>How to read the CHANGE lines</summary><ul>
-<li><b>CHANGE: yours X → card Y</b>: the pick you saved on the pool site (X) differs from today's card (Y). Nothing changes until you change it on the pool site.</li>
+<li><b>CHANGE: yours X → card Y</b>: the pick you saved on the pool site (X) differs from today's card (Y). Yahoo shows a CHANGE only when the card gives Y at least 60%; a closer game is listed as a toss-up and your pick stands. Nothing changes until you change it on the pool site.</li>
 <li><b>Pool -13.5 vs market -16.5</b>: the pool fixed its line when it posted the games; the betting market's line today is in the second number. When the market moved past the pool's line, the pool is giving you free points (here 3).</li>
 <li><b>cover 59%</b>: the chance the pick wins at the pool's line, from the market line plus a small model adjustment. 50% is a coin flip; 55%+ is worth a pick.</li>
 <li><b>Market Oklahoma 56%</b>: the betting market's chance that team wins outright.</li>

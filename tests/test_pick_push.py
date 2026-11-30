@@ -88,9 +88,30 @@ class SavedVsCard(unittest.TestCase):
                  "tb1": {"Wisconsin@Iowa": "Iowa 20, Wisconsin 17"}, "tb2": {"most": "Notre Dame", "fewest": "Minnesota"}}
         st, lines, unsaved = push.compare_yahoo(cards()[2], saved, slate()["yahoo"]["games"], SAT)
         # Baylor@UCF kicked off Friday, so it can't be a change any more
-        self.assertEqual(lines, ["CHANGE: Yahoo: yours Wisconsin → card Iowa (edge)",
+        self.assertEqual(lines, ["CHANGE: Yahoo: yours Wisconsin → card Iowa (edge; card 63%)",
                                  "CHANGE: Yahoo TB1 Wisconsin @ Iowa: yours Iowa 20, Wisconsin 17 → card Wisconsin 13, Iowa 23"])
         self.assertEqual(unsaved, [])
+
+    def test_tossup_is_not_a_change(self):
+        # Nov 28: Virginia -> Virginia Tech at 58% was wrong; a card under 60% never overrides his pick
+        y = {"id": "yahoo", "rows": [row("Virginia Tech@Virginia", "Virginia Tech", team="Virginia Tech", model=0.60, market=0.56),
+                                     row("Wisconsin@Iowa", "Iowa", team="Iowa", model=0.75, market=0.70)]}
+        g = [{"away": "Virginia Tech", "home": "Virginia", "kick": "Sat 10/31 11:00 AM"}, {"away": "Wisconsin", "home": "Iowa", "kick": "Sat 10/31 11:00 AM"}]
+        saved = {"read": "x", "picks": {"Virginia Tech@Virginia": "Virginia", "Wisconsin@Iowa": "Wisconsin"}}
+        _, lines, _ = push.compare_yahoo(y, saved, g, SAT)
+        self.assertEqual(lines, ["CHANGE: Yahoo: yours Wisconsin → card Iowa (edge; card 72%)"])
+        self.assertEqual(push.yahoo_tossups(y, saved, g, SAT), ["Virginia Tech @ Virginia (Virginia; card Virginia Tech 58%)"])
+
+    def test_bar_is_60_percent(self):
+        self.assertTrue(push.is_tossup({"model": 0.59, "market": None}))
+        self.assertFalse(push.is_tossup({"model": 0.60, "market": None}))
+        self.assertTrue(push.is_tossup({"model": None, "market": None}))
+
+    def test_reversal_is_labeled(self):
+        y = {"id": "yahoo", "rows": [dict(row("Wisconsin@Iowa", "Iowa", team="Iowa", model=0.8, market=0.7), changed=True, was="Wisconsin")]}
+        saved = {"read": "x", "picks": {"Wisconsin@Iowa": "Wisconsin"}}
+        _, lines, _ = push.compare_yahoo(y, saved, [{"away": "Wisconsin", "home": "Iowa", "kick": "Sat 10/31 11:00 AM"}], SAT)
+        self.assertIn("reverses the last card (Wisconsin)", lines[0])
 
     def test_tb_scores_order_insensitive(self):
         saved = {"read": "x", "picks": {"Wisconsin@Iowa": "Iowa", "Illinois@Maryland": "Illinois"},
