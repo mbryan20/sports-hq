@@ -149,11 +149,16 @@ details.legend .k { font-weight: 700; display: inline-block; min-width: 58px; ma
     if (!names.includes(st.lg)) st.lg = names[0];
     return data.leagues[st.lg];
   }
+  // Who: "mfa" = your players plus free agents (Michael, Nov 20: "see my players plus available when looking at rankings")
+  const whoOK = p => st.who === "all" || (st.who === "fa" ? !p.own : st.who === "mine" ? p.own === "me"
+    : st.who === "mfa" ? (!p.own || p.own === "me") : p.own && p.own !== "me");
+  const WHO_OPTS = cur => [["all", "Everyone"], ["mfa", "Mine + available"], ["fa", "Available"], ["mine", "Mine"], ["taken", "Other teams"]]
+    .map(([v, l]) => `<option value="${v}"${cur === v ? " selected" : ""}>${l}</option>`).join("");
   function fit(L, p) { return st.cats.reduce((t, c) => t + (p.z[L.cats.indexOf(c)] ?? 0), 0); }
   function rows(L) {
     const q = st.q.trim().toLowerCase();
     return L.players.filter(p =>
-      (st.who === "all" || (st.who === "fa" ? !p.own : st.who === "mine" ? p.own === "me" : p.own && p.own !== "me")) &&
+      whoOK(p) &&
       (!st.pos || p.pos.split("/").includes(st.pos)) &&
       (!st.health || (st.health === "ok" ? !p.out : !!p.inj)) &&
       (!st.trend || (st.trend === "up" ? (p.dmin ?? 0) >= RISE : (p.dmin ?? 0) <= -RISE)) &&
@@ -314,10 +319,15 @@ details.legend .k { font-weight: 700; display: inline-block; min-width: 58px; ma
     const cats = `<table><tr><th></th>${L.cats.map(c => `<th>${esc(c)}</th>`).join("")}</tr>
       <tr><th>per game</th>${L.cats.map((c, i) => `<td>${statTxt(c, p.st[i])}</td>`).join("")}</tr>
       <tr><th>value (z)</th>${L.cats.map((c, i) => `<td class="${zc(p.z[i])}">${sgn(p.z[i])}</td>`).join("")}</tr></table>`;
+    // Michael, Nov 20: "I would love to be able to see a breakdown of why that is for each player"
+    const zs = L.cats.map((c, i) => [c, p.z[i]]).sort((a, b) => b[1] - a[1]);
+    const why = `<p class="why">How his Val is worked out: each category's value (z) = (his per-game number − the average of this league's top ${L.n} players) ÷ how spread out they are, so 0 = average. For FG% and FT% it's his extra makes over an average shooter on his attempts, so volume counts.
+      Val adds the ${L.cats.length} up: ${zs.map(([c, z]) => `${esc(c)} ${sgn(z)}`).join(" + ")} = <b>${sgn(p.v)}</b>.
+      ${p.v < 0 ? `He's below 0 because ${zs.filter(([, z]) => z < 0).length} of ${L.cats.length} categories are below this league's average (worst: ${zs.slice(-2).map(([c, z]) => `${esc(c)} ${sgn(z)}`).join(", ")}). Below 0 is normal for a rostered player: about half of the top ${L.n} are.` : `Best: ${zs.slice(0, 2).map(([c, z]) => `${esc(c)} ${sgn(z)}`).join(", ")}.`}</p>`;
     return `<b>${esc(p.name)}</b> · ${esc(p.pos)} ${esc(p.team)}${p.age ? ` · age ${Math.floor(p.age)}` : ""} · ${esc(owner)}${p.inj ? ` · <b class="bad">${esc(p.inj)}</b>` : ""}<br>
       ${p.gd ? `Today: ${esc(p.gd.t)}<br>` : ""}Value ${sgn(p.v)} per game (#${p.rk}, ${level(L, p)}) · this week ${sgn(p.wk)} (${p.g[0]} game${p.g[0] === 1 ? "" : "s"} left${p.out ? ", out" : ""}; ${p.g[1]} next week${p.b2b ? `, ${p.b2b} back-to-back${p.b2b > 1 ? "s" : ""}` : ""})<br>
       ${p.min} min${p.dmin != null ? ` (last 3 games ${sgn(p.dmin)} vs before)` : ""} · ${p.pct}% rostered on ESPN · from ${src}
-      ${cats}<a href="https://www.espn.com/nba/player/gamelog/_/id/${esc(p.id)}" target="_blank" rel="noopener">ESPN game log</a>`;
+      ${cats}${why}<a href="https://www.espn.com/nba/player/gamelog/_/id/${esc(p.id)}" target="_blank" rel="noopener">ESPN game log</a>`;
   }
   // ---------- trade checker: the same verdict as shq/nba_trade.py trade() ----------
   function tradeCalc(L, give, get) {
@@ -375,13 +385,41 @@ details.legend .k { font-weight: 700; display: inline-block; min-width: 58px; ma
   const EXP_BIG = { QB: 6, TE: 6, RB: 10, WR: 10 };
   const expCls = p => { if (!p.exp_wk || !p.proj_rk) return ""; const g = p.proj_rk - p.exp_wk, b = EXP_BIG[p.pos] || 10;
     return g >= b ? "pos" : -g >= b ? "neg" : ""; };
+  // football trade check (Michael, Nov 20: "ability to trade grade in the app between different teams"). FantasyCalc
+  // market value per side (dynasty: ours where our model is live); the bigger single piece gets a premium, as 2 decent
+  // players rarely equal 1 star. Same idea as the league page's Trade ideas (shq/trades.py).
+  const nflVal = (L, p) => L.dynasty && p.pv ? p.pv.o : (p.fc || 0);
+  function nflTray(L) {
+    const ids = Object.fromEntries(L.players.map(p => [p.id, p]));
+    const give = st.give.map(i => ids[i]).filter(Boolean), get = st.get.map(i => ids[i]).filter(Boolean);
+    const fmt = x => Math.round(x).toLocaleString("en-US");
+    const chip = p => `<span class="pk">${esc(p.name)} <span class="muted">${fmt(nflVal(L, p))}</span><button data-pick="${esc(p.id)}" aria-label="Remove">✕</button></span>`;
+    const side = (label, xs, hint) => `<div class="side"><b>${label}</b>${xs.length ? xs.map(chip).join("") : `<span class="muted">${hint}</span>`}</div>`;
+    let body = "";
+    if (give.length && get.length) {
+      const tot = xs => xs.reduce((a, p) => a + nflVal(L, p), 0), top = xs => Math.max(...xs.map(p => nflVal(L, p)));
+      // consolidation premium: 15% of the best piece goes to whichever side has it (judgment, not fitted)
+      const prem = 0.15 * (top(get) - top(give));
+      const diff = tot(get) - tot(give) + prem, base = Math.max(tot(get), tot(give)) || 1;
+      const verdict = Math.abs(diff) < 0.08 * base ? "close" : diff > 0 ? "accept" : "decline";
+      const word = { accept: "You win it", decline: "You lose it", close: "About even" }[verdict];
+      const ros = xs => xs.reduce((a, p) => a + (p.ros || 0), 0);
+      body = `<div class="vd ${verdict}">${word}: ${diff >= 0 ? "+" : ""}${fmt(diff)} value (${fmt(tot(give))} given, ${fmt(tot(get))} back)</div>
+        <div>Rest of season: ${ros(get) - ros(give) >= 0 ? "+" : ""}${(ros(get) - ros(give)).toFixed(1)} pts per game for the players swapped${get.length !== give.length ? ` (${Math.abs(get.length - give.length)} roster spot${Math.abs(get.length - give.length) > 1 ? "s" : ""} ${get.length > give.length ? "to open with a drop" : "freed for a pickup"})` : ""}.</div>
+        ${st.more ? `<p class="basis">Value = FantasyCalc's ${L.dynasty ? "dynasty" : "redraft"} trade value for this league's settings${L.dynasty ? ", replaced by ours where our model is live" : ""}. The side getting the best single player gets 15% of his value as a premium (two decent players rarely equal one star; my judgment, not fitted). Within 8% = about even. Ideas only: nothing is sent.</p>` : ""}`;
+    }
+    return `<div class="tray"><div class="in">
+      ${side("Give", give, "tap + on your players")}${side("Get", get, "tap + on theirs")}${body}
+      <div class="row2"><span class="muted">${give.length && get.length ? "" : "Pick at least one player on each side."}</span>
+        <span>${give.length && get.length ? `<button class="pill" data-tmore>${st.more ? "Less" : "Details"}</button> ` : ""}<button class="pill" data-tclear>Clear</button> <button class="pill" data-trade>Done</button></span></div></div></div>`;
+  }
   function renderNFL(L) {
-    document.body.classList.remove("trading");
+    document.body.classList.toggle("trading", st.trade);
     document.documentElement.style.setProperty("--top", (document.querySelector(".topbar")?.offsetHeight || 52) + "px");
     if (!NFL_SORT.includes(st.sort)) { st.sort = "ros"; st.dir = -1; }
     const pos = NFL_POS.includes(st.pos) ? st.pos : "", q = st.q.trim().toLowerCase();
     const all = L.players.filter(p =>
-      (st.who === "all" || (st.who === "fa" ? !p.own : st.who === "mine" ? p.own === "me" : p.own && p.own !== "me")) &&
+      whoOK(p) &&
       (!pos || p.pos === pos) && (!st.health || (st.health === "ok" ? !p.inj : !!p.inj)) &&
       (!q || p.name.toLowerCase().includes(q) || (p.team || "").toLowerCase() === q));
     const val = (p, k) => k === "pvg" ? (p.pv ? p.pv.e : null) : k === "name" ? p.name : k === "exp" ? (p.exp_wk ? -p.exp_wk : p.exp_lately ? -500 - p.exp_lately : null) : k === "ros" ? (p.ros ?? (p.pos === "K" || p.pos === "DEF" ? p.proj : null)) : p[k];
@@ -406,13 +444,14 @@ details.legend .k { font-weight: 700; display: inline-block; min-width: 58px; ma
     const rk = (p, k) => p[k + "_rk"] ? `${p.pos}${p[k + "_rk"]}` : "–";
     const filters = `<div class="filters">
       <input type="search" data-f="q" placeholder="Name or team (DAL)" value="${esc(st.q)}" aria-label="Search">
-      <select data-f="who" aria-label="Who">${opt("all", "Everyone", st.who)}${opt("fa", "Available", st.who)}${opt("mine", "Mine", st.who)}${opt("taken", "Other teams", st.who)}</select>
+      <select data-f="who" aria-label="Who">${WHO_OPTS(st.who)}</select>
       <select data-f="pos" aria-label="Position">${opt("", "All pos", pos)}${NFL_POS.map(x => opt(x, x, pos)).join("")}</select>
       <select data-f="health" aria-label="Health">${opt("", "Any health", st.health)}${opt("ok", "No injury tag", st.health)}${opt("inj", "Injury tag", st.health)}</select></div>`;
     const head = `<tr>${cols.map(hcell).join("")}</tr>`;
     const body = shown.map(p => {
       const sub = `${p.pos} · ${esc(p.team)}${p.opp ? " · " + esc(p.opp) : ""}${p.kick && p.opp !== "BYE" ? " " + esc(S.kick(p.kick)) : ""}${!wide && p.pv && Math.abs(p.pv.e) >= 5 ? ` · ours ${pvPct(p)}` : ""}`;
-      const tr = `<tr class="row${p.own === "me" ? " mine" : ""}" data-id="${esc(p.id)}"><td class="rk">${rk(p, "ros")}</td>
+      const inDeal = st.give.includes(p.id) || st.get.includes(p.id);
+      const tr = `<tr class="row${p.own === "me" ? " mine" : ""}" data-id="${esc(p.id)}"><td class="rk">${st.trade && p.own ? `<button class="tbtn" data-pick="${esc(p.id)}" aria-pressed="${inDeal}" aria-label="Add to the trade">${inDeal ? "✓" : "+"}</button>` : rk(p, "ros")}</td>
         <td class="who l"><div class="nm">${esc(p.name)}${ownTag(p)}${p.inj ? ` <span class="chip ${/OUT|IR|D/.test(p.inj) ? "bad" : "q"}">${esc(p.inj)}</span>` : ""}</div><div class="sb">${sub}</div></td>
         <td class="v">${n1(p.ros)}</td><td>${p.opp === "BYE" ? "bye" : n1(p.proj)}</td><td>${rk(p, "proj")}</td><td class="${expCls(p)}" title="${p.exp_range ? `range ${p.exp_range[0]}-${p.exp_range[1]}, ${p.exp_range[2]} experts` : ""}">${p.exp_wk ? p.pos + p.exp_wk : "–"}</td>${W(`<td>${p.exp_lately ? p.pos + p.exp_lately : "–"}</td>`)}
         ${W(`<td>${p.fc ? Number(p.fc).toLocaleString("en-US") : "–"}</td>${L.dynasty ? `<td>${pvCell(p)}</td>` : ""}<td class="l nx">${(p.next || []).map(x => x == null ? "bye" : n1(x)).join(" · ")}</td>`)}</tr>`;
@@ -423,7 +462,7 @@ details.legend .k { font-weight: 700; display: inline-block; min-width: 58px; ma
         ESPN experts: ${p.exp_wk ? `${p.pos}${p.exp_wk} this week${p.exp_range ? ` (their ranks ${p.exp_range[0]}-${p.exp_range[1]}, ${p.exp_range[2]} experts)` : ""}` : "this week's ranks not out"}${p.exp_lately ? ` · ${p.pos}${p.exp_lately} lately` : ""}</td></tr>` : "";
       return tr + more;
     }).join("");
-    main.innerHTML = `<div class="tabs">${tabsHTML()}</div>${filters}
+    main.innerHTML = `<div class="tabs">${tabsHTML()}<button class="trade" data-trade aria-pressed="${st.trade}">⇄ Trade check</button></div>${filters}
       <p class="intro"><b>ROS</b> = projected points per game for the next 4 weeks in your scoring; <b>Rk</b> = his rank at his position by it
         (RB12 = 12th-best running back). <b>Wk</b> = this week's projection. Higher points and lower ranks are better. Tap <span class="muted">ⓘ</span> by any column for what it means.
         Experts' rest-of-season ranks: <a href="${ROS_DOC}" target="_blank" rel="noopener">your private Doc</a>.</p>
@@ -432,7 +471,7 @@ details.legend .k { font-weight: 700; display: inline-block; min-width: 58px; ma
         <span>Built ${esc(S.kick(data.nflUpdated || data.updated))}</span></div>
       <table class="tbl"><thead>${head}</thead><tbody>${body || `<tr><td colspan="${ncol}" class="l muted">No player matches these filters.</td></tr>`}</tbody></table>
       ${all.length > shown.length ? `<button class="pill showmore" data-more>Show ${Math.min(150, all.length - shown.length)} more</button>` : ""}
-      <p class="basis">${esc(L.basis)} Ideas only: nothing is sent.</p>`;
+      <p class="basis">${esc(L.basis)} Ideas only: nothing is sent.</p>${st.trade ? nflTray(L) : ""}`;
     const sel = main.querySelector(`[data-f="q"]`);
     if (focusQ) { sel.focus(); sel.setSelectionRange(sel.value.length, sel.value.length); focusQ = false; }
   }
@@ -453,7 +492,7 @@ details.legend .k { font-weight: 700; display: inline-block; min-width: 58px; ma
     const opt = (v, t, cur) => `<option value="${v}"${String(cur) === String(v) ? " selected" : ""}>${t}</option>`;
     const filters = `<div class="filters">
       <input type="search" data-f="q" placeholder="Name or team (PHX)" value="${esc(st.q)}" aria-label="Search">
-      <select data-f="who" aria-label="Who">${opt("all", "Everyone", st.who)}${opt("fa", "Available", st.who)}${opt("mine", "Mine", st.who)}${opt("taken", "Other teams", st.who)}</select>
+      <select data-f="who" aria-label="Who">${WHO_OPTS(st.who)}</select>
       <select data-f="pos" aria-label="Position">${opt("", "All pos", st.pos)}${["PG", "SG", "SF", "PF", "C"].map(x => opt(x, x, st.pos)).join("")}</select>
       <select data-f="health" aria-label="Health">${opt("", "Any health", st.health)}${opt("ok", "Healthy", st.health)}${opt("inj", "Injured", st.health)}</select>
       <select data-f="trend" aria-label="Minutes">${opt("", "Any minutes", st.trend)}${opt("up", "Rising min", st.trend)}${opt("down", "Falling min", st.trend)}</select>
@@ -491,11 +530,19 @@ details.legend .k { font-weight: 700; display: inline-block; min-width: 58px; ma
       return tr + (st.open[p.id] ? `<tr class="more"><td colspan="${ncol}">${detail(L, p)}</td></tr>` : "");
     }).join("");
     const top = teamsIn(L);
+    // where your roster stands by Val: each team's 13 best healthy players (a full active lineup plus bench depth)
+    const byTeam = {};
+    L.players.forEach(p => { if (p.own && !p.out) (byTeam[p.own.trim()] ||= []).push(p.v); });
+    const core = Object.entries(byTeam).map(([k, v]) => [k, v.sort((a, b) => b - a).slice(0, 13).reduce((a, b) => a + b, 0)]).sort((a, b) => b[1] - a[1]);
+    const mineAt = core.findIndex(([k]) => k === "me");
+    const teamLine = mineAt >= 0 && (st.who === "mine" || st.who === "mfa") ? `<p class="intro team">Your 13 best healthy players add up to <b>${sgn(core[mineAt][1])}</b> Val,
+      ${mineAt + 1}${["st", "nd", "rd"][mineAt] || "th"} of ${core.length} teams (best ${sgn(core[0][1])}). Val is per game and this season only: it does not count
+      games played, which categories you choose to win, or past weeks, so it can disagree with the standings.</p>` : "";
     main.innerHTML = `<div class="tabs">${tabs}</div>${filters}
-      <p class="intro"><b>Val</b> = how much a player helps you per game across this league's ${L.cats.length} categories, compared with an average
-        rostered player (0). Higher is better: here a top-${top} player is about ${sgn(vAt(L, top))}; waiver level is about ${sgn(L.repl)}.
+      <p class="intro"><b>Val</b> = how much a player helps you per game across this league's ${L.cats.length} categories, compared with the average
+        of this league's top ${L.n} players (0), so about half of any normal roster is below 0. Higher is better: here a top-${top} player is about ${sgn(vAt(L, top))}; waiver level is about ${sgn(L.repl)}.
         Tap <span class="muted">ⓘ</span> by any column for what it means.</p>
-      ${legendHTML(LEGEND_NBA(L))}
+      ${teamLine}${legendHTML(LEGEND_NBA(L))}
       <div class="summary"><span>${all.length} player${all.length === 1 ? "" : "s"}${all.length > shown.length ? `, showing ${shown.length}` : ""}${st.cats.length ? ` who help ${esc(st.cats.join(" + "))} on balance (Fit)` : ""} · tap a row for his full line</span>
         <span>Values built ${esc(S.kick(data.updated))}</span></div>
       <table class="tbl"><thead>${head}</thead><tbody>${body || `<tr><td colspan="${ncol}" class="l muted">No player matches these filters.</td></tr>`}</tbody></table>
