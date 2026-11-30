@@ -184,6 +184,27 @@ def market_side_line(W, sg, g, side_home):
     return None if mk is None else (mk if side_home else -mk)
 
 
+COIN_FLIP = 2.5   # spread at or under this = coin flip: compare the books before picking a side
+
+
+def books_side(W, sg, g, side_home):
+    """{book: spread for the pool side} from CFBD's per-book lines (CFB only), or {}."""
+    if g is None:
+        return {}
+    bk = (W.lines.get(g["id"]) or {}).get("books") or {}
+    flip = norm(sg["home"]) != norm(g["homeTeam"])
+    return {k: (-v if flip else v) * (1 if side_home else -1) for k, v in bk.items()}
+
+
+def books_note(team, mkt_line, books):
+    """'Books split on UTSA (coin flip): DraftKings +1.5, Bovada -1.' when the market line is 2.5 or less and the
+    books differ; '' otherwise (Nov 28 logic audit 2: Tulsa@UTSA was a toss-up the books disagreed on)."""
+    if mkt_line is None or abs(mkt_line) > COIN_FLIP or len(books) < 2 or len(set(books.values())) < 2:
+        return ""
+    return (f"Books split on {team} (coin flip): " + ", ".join(f"{k} {v:+g}" for k, v in sorted(books.items()))
+            + ". Pick this side only if the edge holds at the worse number.")
+
+
 def gap_why(line, mkt, p, lp=0):
     """ATS fallback reason: the pool line vs the market, which is the edge when no news favors the side."""
     tail = f"cover {p*100:.0f}%" + (" after line points" if lp else "")
@@ -775,7 +796,7 @@ def build_bto_slate(W, slate):
             if sg["league"] == "CFB":
                 why = ats_why(S, sg["home"] if side_home else sg["away"]); src = src_link(g, why)
             cands.append({"sg": sg, "home": side_home, "margin": mm, "line": line, "p": p_cover(mm, line), "src": src, "why": why,
-                          "mkt_line": market_side_line(W, sg, g, side_home)})
+                          "mkt_line": market_side_line(W, sg, g, side_home), "books": books_side(W, sg, g, side_home)})
     if b["mode"] == "one":
         # One Bet: exactly 1 game, Big Game not required, all 4 line points on it. Rank each side by its
         # cover chance after the line points (Nov 11: the old loop always seeded the Big Game and only
@@ -825,7 +846,9 @@ def build_bto_slate(W, slate):
     vs = saved_vs_card(cands, (b.get("saved") or {}).get("bets"), rows)
     return {"id": "bto", "title": "BTO Beat the Odds", "deadline": "Due Fri 8:00pm CT (games lock at kickoff)", "rows": rows,
             **({"saved_vs": vs} if vs else {}),
-            "notes": [BTO_GOAL] + ([f"Your saved bet differs. {vs[0].upper() + vs[1:]}."] if vs else []) + [f"Sizing sim ({wl} week{'s' if wl > 1 else ''} left, ${pot:,} pot): {best['frac']*100:.0f}% of ${b['balance']:,}{'' if len(rows) == 1 else ', ' + best['split'] + ' split'}"
+            "notes": [BTO_GOAL] + [n for c in pick for n in [books_note(c["sg"]["home"] if c["home"] else c["sg"]["away"],
+                                                                         c["mkt_line"], c.get("books") or {})] if n]
+                     + ([f"Your saved bet differs. {vs[0].upper() + vs[1:]}."] if vs else []) + [f"Sizing sim ({wl} week{'s' if wl > 1 else ''} left, ${pot:,} pot): {best['frac']*100:.0f}% of ${b['balance']:,}{'' if len(rows) == 1 else ', ' + best['split'] + ' split'}"
                  f"{', then ' + best['later'] + ' in later weeks' if wl > 1 else ''} → "
                  + sizing_note(best, safe_table, lambda r: f"{r['frac']*100:.0f}% ({r['split']})", lambda r: (r["frac"], r["split"]))
                  + f" P(top 12) {best['p_top12']*100:.0f}%, P(top 4) {best['p_top4']*100:.0f}%."]

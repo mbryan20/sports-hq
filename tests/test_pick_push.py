@@ -277,3 +277,17 @@ class LockLabel(unittest.TestCase):
         card = {"id": "cfp", "rows": [row("USC@UCLA", "UCLA +7.5", "11,904")]}
         games = [{"away": "USC", "home": "UCLA", "kick": "Sat 11/28 (pool locks 11:00 AM CT)"}]
         self.assertEqual(push.lock_head(card, games, self.WED25), "locks Sat 11am")
+
+
+class BooksSplitTest(unittest.TestCase):
+    def test_coin_flip_with_books_apart_is_flagged(self):
+        from pp.cards import books_note
+        n = books_note("UTSA", -1.5, {"DraftKings": -1.5, "Bovada": 1.0})
+        self.assertIn("Books split on UTSA", n)
+        self.assertIn("Bovada +1", n)
+
+    def test_agreeing_books_or_big_spread_say_nothing(self):
+        from pp.cards import books_note
+        self.assertEqual(books_note("UTSA", -1.5, {"DraftKings": -1.5, "Bovada": -1.5}), "")
+        self.assertEqual(books_note("UTSA", -7.5, {"DraftKings": -7.5, "Bovada": -6.5}), "")
+        self.assertEqual(books_note("UTSA", None, {"DraftKings": -1, "Bovada": 1}), "")

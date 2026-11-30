@@ -47,6 +47,8 @@ def consensus(line_rec):
         "open_spread": statistics.median(opens) if opens else None,
         "total": statistics.median(totals) if totals else None,
         "p_home": p_home,
+        # each book's home spread, so the card can say "books split" on a coin-flip game (Nov 28 logic audit 2)
+        "books": {l.get("provider") or "?": l["spread"] for l in ls if l.get("spread") is not None},
     }
 
 

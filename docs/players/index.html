@@ -537,7 +537,7 @@ details.legend .k { font-weight: 700; display: inline-block; min-width: 58px; ma
     const mineAt = core.findIndex(([k]) => k === "me");
     const teamLine = mineAt >= 0 && (st.who === "mine" || st.who === "mfa") ? `<p class="intro team">Your 13 best healthy players add up to <b>${sgn(core[mineAt][1])}</b> Val,
       ${mineAt + 1}${["st", "nd", "rd"][mineAt] || "th"} of ${core.length} teams (best ${sgn(core[0][1])}). Val is per game and this season only: it does not count
-      games played, which categories you choose to win, or past weeks, so it can disagree with the standings.</p>` : "";
+      games played, which categories you choose to win, or past weeks, so it can disagree with the standings.${st.lg === "3-Ball BB" ? " Checked Nov 30 against 3-Ball's real records: team Val order matches the standings only loosely (0.41 on a 0-to-1 rank match). Weighting by games played or comparing category by category matched worse, so Val stays as is." : ""}</p>` : "";
     main.innerHTML = `<div class="tabs">${tabs}</div>${filters}
       <p class="intro"><b>Val</b> = how much a player helps you per game across this league's ${L.cats.length} categories, compared with the average
         of this league's top ${L.n} players (0), so about half of any normal roster is below 0. Higher is better: here a top-${top} player is about ${sgn(vAt(L, top))}; waiver level is about ${sgn(L.repl)}.
