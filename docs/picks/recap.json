@@ -1,0 +1,447 @@
+{
+ "year": 2026,
+ "weeks": [
+  8,
+  12
+ ],
+ "net": -100,
+ "net_unknown": [
+  "Yahoo Pick'em (Kosmos)"
+ ],
+ "headline": {
+  "sentence": "Yahoo 4th of 14 after week 12; BTO peaked at $9,200 after week 12, now $3,680 and still alive; CFP climbed to 23,808 pts then busted Nov 28.",
+  "money": "Net so far: -$100 (entries only; Yahoo Pick'em (Kosmos) entry fee not confirmed)"
+ },
+ "pools": {
+  "bto": {
+   "title": "BTO Beat the Odds",
+   "unit": "$",
+   "entry": 75,
+   "field": 49,
+   "ends": "Regular season runs through week 16 (Dec 19); top 12 make the playoffs.",
+   "series": [
+    [
+     7,
+     2820.0
+    ],
+    [
+     8,
+     2620.0
+    ],
+    [
+     9,
+     3320.0
+    ],
+    [
+     10,
+     3070.0
+    ],
+    [
+     11,
+     6140.0
+    ],
+    [
+     12,
+     9200.0
+    ],
+    [
+     13,
+     3680,
+     "Claude's grading of week 13 from final scores (Nov 30); BTO posts its own on Tue Dec 1"
+    ]
+   ],
+   "best": [
+    {
+     "week": 11,
+     "game": "MIN @ GB",
+     "pick": "MIN +8.5",
+     "won": true,
+     "margin": 28.5,
+     "amount": 3070.0
+    },
+    {
+     "week": 12,
+     "game": "MIN @ SF",
+     "pick": "SF -0.5",
+     "won": true,
+     "margin": 24.5,
+     "amount": 3060.0
+    },
+    {
+     "week": 12,
+     "game": "BAL @ CAR",
+     "pick": "CAR -0.5",
+     "won": true,
+     "margin": 1.5,
+     "amount": 1540.0
+    }
+   ],
+   "worst": [
+    {
+     "week": 12,
+     "game": "UCLA @ Michigan",
+     "pick": "UCLA -3",
+     "won": false,
+     "margin": -5.0,
+     "amount": -1540.0
+    },
+    {
+     "week": 9,
+     "game": "Northwestern @ Oregon",
+     "pick": "Northwestern +4.5",
+     "won": false,
+     "margin": -3.5,
+     "amount": -800.0
+    },
+    {
+     "week": 10,
+     "game": "Alabama @ LSU",
+     "pick": "LSU -3.5",
+     "won": false,
+     "margin": -21.5,
+     "amount": -800.0
+    }
+   ],
+   "graded_picks": 13,
+   "finish": {
+    "status": "Still alive.",
+    "rank": [
+     17,
+     50
+    ],
+    "rank_week": 12,
+    "standing": "$6,140, #17 of 50, Three Bet (through Week 11; Week 12 not yet scored on the site Nov 24); playoff line #12 $7,600; leader $13,200"
+   },
+   "money": {
+    "entry": 75,
+    "won": 0,
+    "net": -75
+   },
+   "card_vs_entry": {
+    "better": 2,
+    "same": 1,
+    "worse": 1,
+    "diff": 3590.0,
+    "weeks": [
+     {
+      "week": 9,
+      "card": "3-0",
+      "entered": "2-1",
+      "card_net": 2620.0,
+      "entered_net": 700.0,
+      "diff": 1920.0
+     },
+     {
+      "week": 10,
+      "card": "1-2",
+      "entered": "1-2",
+      "card_net": -1660.0,
+      "entered_net": -250.0,
+      "diff": -1410.0
+     },
+     {
+      "week": 11,
+      "card": "1-0",
+      "entered": "1-0",
+      "card_net": 3070.0,
+      "entered_net": 3070.0,
+      "diff": 0.0
+     },
+     {
+      "week": 12,
+      "card": "3-0",
+      "entered": "2-1",
+      "card_net": 6140.0,
+      "entered_net": 3060.0,
+      "diff": 3080.0
+     }
+    ]
+   }
+  },
+  "cfp": {
+   "title": "CFP points pool",
+   "unit": "pts",
+   "entry": 25,
+   "field": 121,
+   "ends": "Contest ends after week 14 (conference championships).",
+   "series": [
+    [
+     7,
+     5952.0
+    ],
+    [
+     8,
+     11904.0
+    ],
+    [
+     9,
+     11904.0
+    ],
+    [
+     10,
+     23808.0
+    ],
+    [
+     11,
+     23808.0
+    ],
+    [
+     12,
+     23808.0
+    ],
+    [
+     13,
+     0,
+     "the Nov 28 bust; week 13 is graded on Tue Dec 1"
+    ]
+   ],
+   "best": [
+    {
+     "week": 10,
+     "game": "Iowa @ Northwestern",
+     "pick": "Iowa +2.5",
+     "won": true,
+     "margin": 16.5,
+     "amount": 11904.0
+    },
+    {
+     "week": 11,
+     "game": "Ole Miss @ Oklahoma",
+     "pick": "Oklahoma +1.5",
+     "won": true,
+     "margin": 8.5,
+     "amount": 11904.0
+    },
+    {
+     "week": 12,
+     "game": "Oklahoma State @ Arizona State",
+     "pick": "Arizona State +3.5",
+     "won": true,
+     "margin": 0.5,
+     "amount": 11904.0
+    }
+   ],
+   "worst": [
+    {
+     "week": 11,
+     "game": "Oregon State @ Boise State",
+     "pick": "Boise State -13.5",
+     "won": false,
+     "margin": -8.5,
+     "amount": -11904.0
+    },
+    {
+     "week": 12,
+     "game": "UCLA @ Michigan",
+     "pick": "UCLA -3.5",
+     "won": false,
+     "margin": -5.5,
+     "amount": -11904.0
+    },
+    {
+     "week": 9,
+     "game": "Auburn @ Ole Miss",
+     "pick": "Auburn +13.5",
+     "won": false,
+     "margin": -16.5,
+     "amount": -5952.0
+    }
+   ],
+   "graded_picks": 8,
+   "finish": {
+    "status": "Out: balance hit 0 on Nov 28 (rebuys closed Nov 7).",
+    "rank": [
+     8,
+     95
+    ],
+    "rank_week": 12,
+    "standing": "23,808 pts (Week 12 1-1, net 0), #8 of 95 paid + 26 rebuys ($121 spot); #7 24,000, #9 22,000; leader 98,640"
+   },
+   "money": {
+    "entry": 25,
+    "won": 0,
+    "net": -25
+   },
+   "card_vs_entry": {
+    "better": 1,
+    "same": 3,
+    "worse": 0,
+    "diff": 23808.0,
+    "weeks": [
+     {
+      "week": 9,
+      "card": "1-1",
+      "entered": "1-1",
+      "card_net": 0.0,
+      "entered_net": 0.0,
+      "diff": 0.0
+     },
+     {
+      "week": 10,
+      "card": "1-0",
+      "entered": "1-0",
+      "card_net": 11904.0,
+      "entered_net": 11904.0,
+      "diff": 0.0
+     },
+     {
+      "week": 11,
+      "card": "1-1",
+      "entered": "1-1",
+      "card_net": 0.0,
+      "entered_net": 0.0,
+      "diff": 0.0
+     },
+     {
+      "week": 12,
+      "card": "2-0",
+      "entered": "1-1",
+      "card_net": 23808.0,
+      "entered_net": 0.0,
+      "diff": 23808.0
+     }
+    ]
+   }
+  },
+  "yahoo": {
+   "title": "Yahoo Pick'em (Kosmos)",
+   "unit": "pts",
+   "entry": null,
+   "field": 14,
+   "ends": "Season ends Dec 5 (week 14). Only 1st place wins anything.",
+   "series": [
+    [
+     7,
+     108.0
+    ],
+    [
+     8,
+     120.0
+    ],
+    [
+     9,
+     135.0
+    ],
+    [
+     10,
+     151.0
+    ],
+    [
+     11,
+     166.0
+    ],
+    [
+     12,
+     184.0
+    ]
+   ],
+   "best": [
+    {
+     "week": 11,
+     "game": "Kansas @ West Virginia",
+     "pick": "Kansas",
+     "won": true,
+     "margin": 23.0,
+     "chance": 0.437
+    },
+    {
+     "week": 10,
+     "game": "Fresno St. @ Utah St.",
+     "pick": "Utah St.",
+     "won": true,
+     "margin": 7.0,
+     "chance": 0.483
+    },
+    {
+     "week": 12,
+     "game": "LSU @ Tennessee",
+     "pick": "Tennessee",
+     "won": true,
+     "margin": 14.0,
+     "chance": 0.489
+    }
+   ],
+   "worst": [
+    {
+     "week": 11,
+     "game": "Georgia Tech @ Clemson",
+     "pick": "Clemson",
+     "won": false,
+     "margin": -14.0,
+     "chance": 0.837
+    },
+    {
+     "week": 10,
+     "game": "Michigan St. @ Michigan",
+     "pick": "Michigan",
+     "won": false,
+     "margin": -9.0,
+     "chance": 0.827
+    },
+    {
+     "week": 12,
+     "game": "Clemson @ Duke",
+     "pick": "Duke",
+     "won": false,
+     "margin": -10.0,
+     "chance": 0.817
+    }
+   ],
+   "graded_picks": 75,
+   "finish": {
+    "status": "Final week still to play.",
+    "rank": [
+     4,
+     14
+    ],
+    "rank_week": 12,
+    "standing": "184 pts (Week 12 18-7), 4th of 14 (tied with 5th at 184); leader 193, 3rd 189"
+   },
+   "money": {
+    "entry": null,
+    "won": 0,
+    "net": null
+   },
+   "card_vs_entry": {
+    "better": 2,
+    "same": 2,
+    "worse": 0,
+    "diff": 4.0,
+    "weeks": [
+     {
+      "week": 9,
+      "card": "18-7",
+      "entered": "15-10",
+      "card_net": 0.0,
+      "entered_net": 0.0,
+      "diff": 3
+     },
+     {
+      "week": 10,
+      "card": "16-9",
+      "entered": "16-9",
+      "card_net": 0.0,
+      "entered_net": 0.0,
+      "diff": 0
+     },
+     {
+      "week": 11,
+      "card": "15-10",
+      "entered": "15-10",
+      "card_net": 0.0,
+      "entered_net": 0.0,
+      "diff": 0
+     },
+     {
+      "week": 12,
+      "card": "19-6",
+      "entered": "18-7",
+      "card_net": 0.0,
+      "entered_net": 0.0,
+      "diff": 1
+     }
+    ]
+   }
+  }
+ }
+}

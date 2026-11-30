@@ -113,6 +113,12 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=1))
     print("\n".join(lines))
+    try:  # the Picks page's Season recap reads every postmortem; never blocks the grading
+        from . import recap
+        recap.write()
+        print("Season recap refreshed (docs/picks/recap.json).")
+    except Exception as ex:
+        print("season recap skipped:", repr(ex))
 
 
 if __name__ == "__main__":

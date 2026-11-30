@@ -1130,6 +1130,7 @@ ul.alerts{{color:var(--red);font-weight:600;margin:8px 0}}details.howto{{margin:
 <p class="meta">{html.escape(meta['week_label'])} · updated {html.escape(meta['generated'])}{(' · breakdowns ' + html.escape(meta['breakdowns'])) if meta.get('breakdowns') else ''}</p>
 {old_card_html(meta)}
 {checks_html(meta)}
+<details id="recap" hidden></details><script src="recap.js" defer></script>
 {READ_HTML}
 {''.join(body)}
 {GAPS_HTML}
