@@ -36,7 +36,9 @@ tolerance), weak (no better than the simple alternative, e.g. a coin toss, whate
 enough outcomes yet), info (no baseline by design), error.
 
     py -m shq.health            writes docs/data/health.json (and new baselines)
-    py -m shq.health --print    also prints a one-line-per-check summary"""
+    py -m shq.health --print    also prints a one-line-per-check summary
+    py -m shq.health --private-experts   laptop only: FantasyPros' weekly experts vs ESPN's (shq/fp_weekly.py), written
+                                to the private folder, never to docs/"""
 import collections
 import datetime as dt
 import json
@@ -1316,7 +1318,30 @@ def build(now=None, baselines=None, lg=None, estimate=node_estimates):
 
 
 
+# ---------- FantasyPros' weekly experts vs ESPN's (shq/fp_weekly.py), PRIVATE ----------
+def fp_experts_health(now=None, run=None):
+    """The private half of the start/sit check: FantasyPros' weekly ranks (consensus and the most accurate experts) vs
+    ESPN's experts and Sleeper on the same pairs (fp_weekly.compare). FantasyPros' data may only be kept privately, so
+    this never runs on GitHub Actions and never goes into docs/data/health.json: the laptop runs
+    `py -m shq.health --private-experts`, which writes fp_weekly.RESULT in the private folder. Returns the result or None."""
+    import os
+    from . import fp_weekly
+    if os.environ.get("GITHUB_ACTIONS"):
+        return None
+    return (run or fp_weekly.nightly)(now)
+
+
 def main(argv):
+    if "--private-experts" in argv:
+        res = fp_experts_health()
+        if res is None:
+            print("private experts check skipped (GitHub Actions: FantasyPros data stays on the laptop)")
+        else:
+            from . import fp_weekly
+            print("private experts check written to", fp_weekly.RESULT)
+            for line in fp_weekly.result_lines(res):
+                print(" ", line[1])
+        return
     baselines = load_json(BASELINES) or {}
     out, baselines = build(baselines=baselines)
     save_json(OUT, out)

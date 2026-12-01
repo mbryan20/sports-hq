@@ -14,7 +14,8 @@ Fewer than MIN_EXPERTS such experts at a position: the FantasyPros default conse
     py -m shq.ros merge <file.json>  adds why lines a research run wrote ({key: {why, tier, basis, source, news_date, dynasty}})
     py -m shq.ros doc-replace <read> then doc-finish <read>: refresh Michael's private Google Doc (DOC_ID). Each writes
                                      ros-doc-batch.json (update_doc arguments) from a saved read_doc of the Doc; doc-finish
-                                     also checks every line landed exactly (the text passes through update_doc as typed)
+                                     also checks every line landed exactly (the text passes through update_doc as typed).
+                                     The Doc opens with this week's expert ranks (shq/fp_weekly.py, saved by doc-replace)
 
 PRIVATE, never in docs/ (Nov 14, Michael chose "1: private Doc"): FantasyPros' terms allow a personal copy but forbid
 republishing, and docs/ is a public website and a public repo. So the ranks file lives outside the repo (SHQ_PRIVATE_DIR, else
@@ -206,9 +207,10 @@ def _num(rank):
 DOC_ID = "1vRM45a7tMhqsBKvDW2mcLenuzaj6au_FFPIo4MHP9og"     # Drive > Claude Home > For Michael > "Rest-of-season ranks (private)"
 
 
-def doc_lines(data):
-    """The private Google Doc as [(style, text)]: a title, a note, then per position the experts and one line per player."""
-    out = [("HEADING_1", "Rest-of-season ranks (private)"),
+def doc_lines(data, before=None):
+    """The private Google Doc as [(style, text)]: a title, a note, then per position the experts and one line per player.
+    `before`: lines put ahead of it (this week's expert ranks, shq/fp_weekly.py's doc_section)."""
+    out = [tuple(x) for x in before or []] + [("HEADING_1", "Rest-of-season ranks (private)"),
            ("NORMAL_TEXT", f"Updated {(data.get('ranks_updated') or data.get('updated') or '')[:10]}. Private: built from FantasyPros' public "
                            "pages for your own use (their terms forbid republishing), so it lives here and not on Sports HQ. Your rule 15: only "
                            f"experts who updated their rest-of-season ranks in the last {MAX_AGE_DAYS} days and rank in the top {MAX_ACC_RANK} "
@@ -249,10 +251,10 @@ def _read(read_doc):
     return body[-1]["endIndex"], c["revisionId"], paras
 
 
-def doc_replace(data, read_doc):
+def doc_replace(data, read_doc, before=None):
     """Step 1 of a refresh: update_doc arguments that replace the whole body with doc_lines as plain text (one guarded batch)."""
     end, rev, _ = _read(read_doc)
-    lines = doc_lines(data)
+    lines = doc_lines(data, before)
     text = "\n".join(t.replace("\n", " ") for _, t in lines)
     reqs = [{"deleteContentRange": {"range": {"startIndex": 1, "endIndex": end - 1}}}] if end > 2 else []
     reqs.append({"insertText": {"location": {"index": 1}, "text": text}})
@@ -263,11 +265,11 @@ def doc_replace(data, read_doc):
     return {"requests": reqs, "writeControl": {"requiredRevisionId": rev}}
 
 
-def doc_finish(data, read_doc):
+def doc_finish(data, read_doc, before=None):
     """Step 2, after re-reading: check every line landed exactly, and the update_doc arguments that set the headings
     (indexes taken from the real document, so they can't drift). {"ok": bool, "wrong": [line numbers], "batch": {...}}."""
     _, rev, paras = _read(read_doc)
-    want = [(s, t.replace("\n", " ")) for s, t in doc_lines(data)]
+    want = [(s, t.replace("\n", " ")) for s, t in doc_lines(data, before)]
     got = [p for p in paras if p[0] != ""] if len(paras) > len(want) else paras
     wrong = [i + 1 for i, (w, g) in enumerate(zip(want, got)) if w[1] != g[0]] + list(range(len(got) + 1, len(want) + 1))
     reqs = [{"updateParagraphStyle": {"range": {"startIndex": g[1], "endIndex": g[2]}, "paragraphStyle": {"namedStyleType": s},
@@ -299,12 +301,16 @@ if __name__ == "__main__":
     elif sys.argv[1:2] in (["doc-replace"], ["doc-finish"]) and len(sys.argv) > 2:
         # py -m shq.ros doc-replace <saved read_doc of DOC_ID>  -> ros-doc-batch.json: send it with update_doc
         # py -m shq.ros doc-finish <saved read_doc, re-read after that write> -> checks the text, ros-doc-batch.json = headings
+        # this week's expert ranks (shq/fp_weekly.py) go first; doc-replace saves them so doc-finish checks the same lines
+        from . import fp_weekly
         read, data = open(sys.argv[2], encoding="utf-8").read(), load_json(OUT, {"players": {}})
         if sys.argv[1] == "doc-replace":
-            DOC_BATCH.write_text(json.dumps(doc_replace(data, read), ensure_ascii=False), encoding="utf-8")
+            before = fp_weekly.doc_section()
+            _write(fp_weekly.DOC_SECTION, before)
+            DOC_BATCH.write_text(json.dumps(doc_replace(data, read, before), ensure_ascii=False), encoding="utf-8")
             print(DOC_BATCH)
         else:
-            r = doc_finish(data, read)
+            r = doc_finish(data, read, load_json(fp_weekly.DOC_SECTION, []))
             DOC_BATCH.write_text(json.dumps(r["batch"], ensure_ascii=False), encoding="utf-8")
             print("text OK" if r["ok"] else f"TEXT WRONG on lines {r['wrong'][:20]}: redo doc-replace", "|", DOC_BATCH)
     else:
