@@ -33,3 +33,12 @@ From `reviews/2026-11.md` (ranked there; nothing is built without Michael's OK):
 - Laptop tasks record their own ok/failed result for the footer, and end with "FAILED: <reason>" so a failed run doesn't show as "succeeded".
 - Hygiene pass: CRLF→LF (`picks/pp/grade.py`, `model.py`), untrack `picks/cache/cfbd/*.json`, daily-sync prompt reads the ntfy topic from the file, copy every laptop prompt into `ops/tasks/`, remove merged worktrees.
 - Reword the ROADMAP browser rule to "never the built-in browser for sign-in sites" (the 375px check needs its viewport emulation).
+
+From `reviews/2026-12.md` (ranked there; nothing is built without Michael's OK):
+- Finish the Yahoo switch (API live since Nov 25): update README/ROADMAP/status jobs, retire the laptop's Yahoo website scrape (keep as 403 fallback), start Kosmonauts trade ideas and score feed.
+- One 15-minute decision pass on IMPROVEMENTS.md (35 of 44 open items have no decision).
+- Pause the daily NBA radar push and label NBA swaps "experimental" while model health rates them weak (radar.edge −2.95 z, swap.gain −0.44 z).
+- Rewrite the injury rule to cover the NBA official report (Q-058 code already trusts it) together with the "likely out (unconfirmed)" decision (Tee Higgins, Dec 1).
+- Hermetic tests: no origin/main or live ESPN reads in test_push_dedupe / test_nba_one_answer; numpy in a dev requirements file; the cloud review unshallows before pulling.
+- Season-end housekeeping: pause Picks tasks and picks-backup crons after CFP wk 14 / BTO wk 16; bye fixes become "urgent" only on game day.
+- Two-way features: keep GitHub; when Ask use grows, try a private claude.ai artifact Ask (sample + screenshot + private db rows) on the phone, GitHub still at work.
