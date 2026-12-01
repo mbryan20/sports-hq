@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T19:37:00Z",
+ "updated": "2026-12-01T19:47:00Z",
  "week": 13,
  "leagues": {
   "Kosmonauts": {
@@ -13,7 +13,7 @@
    "opponent": "Brown Hornet",
    "opp_proj": null,
    "roster_synced": null,
-   "proj": 93.5,
+   "proj": 85.6,
    "starters": [
     {
      "slot": "QB",
@@ -53,7 +53,7 @@
      "opp": "vs GB",
      "kickoff": "2026-12-06T18:00:00Z",
      "started": false,
-     "proj": 17.4,
+     "proj": 9.5,
      "status": null,
      "why": "",
      "flags": [],
@@ -207,7 +207,7 @@
     }
    ],
    "advice": {
-    "matchup": "93.5 projected vs Brown Hornet",
+    "matchup": "85.6 projected vs Brown Hornet",
     "draft": null,
     "danger": false,
     "fixes": [],
@@ -245,12 +245,11 @@
       "Sam Darnold": "QB7 this week, QB19 lately"
      },
      "disagree": [
-      "Free agent Sam Darnold (SEA) is QB7 with the experts this week, ahead of your starter Matthew Stafford (QB22); we project 24.7 vs 15.3.",
-      "Experts would start Bhayshul Tuten (RB9) over your Travis Etienne Jr. (RB21) at RB; we keep Travis Etienne Jr.: 17.4 vs 13.3 projected."
+      "Free agent Sam Darnold (SEA) is QB7 with the experts this week, ahead of your starter Matthew Stafford (QB22); we project 24.7 vs 15.3."
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 1:37p",
+    "built": "Tue 1:47p",
     "skipped": []
    },
    "app": {
@@ -270,7 +269,7 @@
    "opponent": "Thank Goff!!",
    "opp_proj": 135.6,
    "roster_synced": null,
-   "proj": 56.9,
+   "proj": 51.5,
    "starters": [
     {
      "slot": "QB",
@@ -280,16 +279,16 @@
      "opp": "vs GB",
      "kickoff": "2026-12-06T18:00:00Z",
      "started": false,
-     "proj": 5.4,
-     "status": "Q",
-     "why": "ESPN: Doubtful, but ESPN's Doubtful is from last week: unconfirmed",
+     "proj": 2.9,
+     "status": "OUT",
+     "why": "ESPN: Out",
      "flags": [
-      "Q"
+      "OUT"
      ],
      "exp": "QB19 this week, QB10 lately",
      "news": {
-      "note": "Saints head coach Kellen Moore said Monday that Shough is still being evaluated after sustaining a right shoulder injury during Sunday's 19-9 loss to the Bengals, Matthew Paras of The New Orleans Times-Picayune reports. \"We should know in the next day or so,\" Moore said.",
-      "at": "2026-11-30T19:53:00Z",
+      "note": "Shough is viewed as out indefinitely after sustaining a significant AC joint injury to his throwing shoulder during Sunday's 19-9 loss to the Bengals, Tom Pelissero of Netflix reports.",
+      "at": "2026-12-01T19:06:00Z",
       "url": "https://www.espn.com/nfl/player/_/id/4360689/tyler-shough"
      }
     },
@@ -510,7 +509,7 @@
      "opp": "vs GB",
      "kickoff": "2026-12-06T18:00:00Z",
      "started": false,
-     "proj": 12.8,
+     "proj": 8.2,
      "status": null,
      "why": "",
      "flags": [],
@@ -695,7 +694,7 @@
     }
    ],
    "advice": {
-    "matchup": "56.9 vs 135.6 (Thank Goff!!): projected to lose by 78.7 \u00b7 Out of the playoff race: draft pick #2 now",
+    "matchup": "51.5 vs 135.6 (Thank Goff!!): projected to lose by 84.1 \u00b7 Out of the playoff race: draft pick #2 now",
     "draft": {
      "out": true,
      "eliminated": true,
@@ -709,6 +708,7 @@
     },
     "danger": false,
     "fixes": [
+     "Tyler Shough (QB) OUT (ESPN: Out) \u2192 no bench fit: add Mason Rudolph (PIT, 11.8 proj), drop Jaylen Wright (2.4 proj), and start him [ESPN, Dec 1 1:06p: Shough is viewed as out indefinitely after sustaining a significant AC joint injury to his throwing shoulder during Sunday's 19-9 loss to the Bengals, Tom\u2026]",
      "Garrett Wilson (WR) on BYE \u2192 start Stefon Diggs (13.8 proj) [ESPN, Nov 29 4:51p: Wilson caught four of five targets for 94 yards and lost a fumble in Sunday's 23-12 win over the Dolphins.]",
      "Jalen Nailor (WR) on BYE \u2192 start Tetairoa McMillan (13.3 proj) [ESPN, Nov 30 8:46p: Nailor played 39 of 55 offensive snaps (70.9 percent) but didn't show up in the box score otherwise during the Raiders' 16-13 win over the Browns on Sunday.]",
      "Kenyon Sadiq (TE) on BYE \u2192 start Evan Engram (5.6 proj) [ESPN, Nov 29 11:40p: Sadiq caught two passes for nine yards on two targets in Sunday's 23-12 win over the Dolphins.]"
@@ -741,8 +741,7 @@
     },
     "notes": [
      "Out of the playoff race (3-9, can't make the playoffs). Draft-pick mode: worst record picks first, fewer points breaks a tie. Normal lineups stay; small start/sit swaps and points-only pickups are left out (rule 17).",
-     "Draft pick if the season ended now: #2 of 12 (mattschadegg (3-9, 1227.8 pts) holds #1; TheParlay (3-9, 1385.3 pts) is #3)",
-     "Tyler Shough (QB): ESPN: Doubtful, but ESPN's Doubtful is from last week: unconfirmed. Check before benching [ESPN, Nov 30 1:53p: Saints head coach Kellen Moore said Monday that Shough is still being evaluated after sustaining a right shoulder injury during Sunday's 19-9 loss to the\u2026]"
+     "Draft pick if the season ended now: #2 of 12 (mattschadegg (3-9, 1227.8 pts) holds #1; TheParlay (3-9, 1385.3 pts) is #3)"
     ],
     "cats": null,
     "radar": null,
@@ -780,7 +779,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 1:37p",
+    "built": "Tue 1:47p",
     "skipped": []
    },
    "app": {
@@ -1045,7 +1044,7 @@
     }
    ],
    "advice": {
-    "matchup": "Projected 6 of 6 this week, -2.4 pts vs the lowest other team, 22% chance of being cut \u2014 DANGER ZONE, check the War Room",
+    "matchup": "Projected 4 of 6 this week, +4.9 pts vs the lowest other team, 19% chance of being cut \u2014 DANGER ZONE, check the War Room",
     "draft": null,
     "danger": true,
     "fixes": [],
@@ -1096,17 +1095,17 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 1:37p",
+    "built": "Tue 1:47p",
     "skipped": [],
     "guillotine": {
      "week": 13,
      "sims": 5000,
      "n": 6,
-     "rank": 6,
-     "gap": -2.4,
+     "rank": 4,
+     "gap": 4.9,
      "proj": 137.2,
-     "cut": 0.225,
-     "survive": 0.775,
+     "cut": 0.192,
+     "survive": 0.808,
      "faab": 10,
      "reserve": 5,
      "waivers": "Wed 2:15a",
@@ -1125,10 +1124,10 @@
         "team": "SF",
         "proj": 18.5,
         "gain": 7.5,
-        "cut_with": 0.166,
+        "cut_with": 0.137,
         "freed_from": null,
         "price": 14,
-        "max": 4,
+        "max": 3,
         "call": "priced out",
         "rivals": [
          {
@@ -1152,22 +1151,7 @@
         "team": "BUF",
         "proj": 8.7,
         "gain": 3.1,
-        "cut_with": 0.199,
-        "freed_from": null,
-        "price": 0,
-        "max": 0,
-        "call": "add free",
-        "free": true,
-        "rivals": []
-       },
-       {
-        "name": "Cincinnati Bengals",
-        "sid": "CIN",
-        "pos": "DEF",
-        "team": "CIN",
-        "proj": 8.4,
-        "gain": 2.8,
-        "cut_with": 0.203,
+        "cut_with": 0.169,
         "freed_from": null,
         "price": 0,
         "max": 0,
@@ -1182,7 +1166,22 @@
         "team": "GB",
         "proj": 8.4,
         "gain": 2.8,
-        "cut_with": 0.203,
+        "cut_with": 0.171,
+        "freed_from": null,
+        "price": 0,
+        "max": 0,
+        "call": "add free",
+        "free": true,
+        "rivals": []
+       },
+       {
+        "name": "Cincinnati Bengals",
+        "sid": "CIN",
+        "pos": "DEF",
+        "team": "CIN",
+        "proj": 8.4,
+        "gain": 2.8,
+        "cut_with": 0.171,
         "freed_from": null,
         "price": 0,
         "max": 0,
@@ -1197,7 +1196,7 @@
         "team": "PHI",
         "proj": 8.3,
         "gain": 2.7,
-        "cut_with": 0.203,
+        "cut_with": 0.171,
         "freed_from": null,
         "price": 0,
         "max": 0,
@@ -1207,18 +1206,18 @@
        }
       ],
       "freed": {
-       "team": "robert8063",
-       "cut": 0.204,
+       "team": "JHED1979",
+       "cut": 0.229,
        "players": [
         {
-         "name": "Jaxon Smith-Njigba",
-         "sid": "9488",
-         "pos": "WR",
-         "team": "SEA",
-         "proj": 24.0,
-         "gain": 13.0,
-         "cut_with": 0.13,
-         "freed_from": "robert8063",
+         "name": "Bijan Robinson",
+         "sid": "9509",
+         "pos": "RB",
+         "team": "ATL",
+         "proj": 19.3,
+         "gain": 8.3,
+         "cut_with": 0.133,
+         "freed_from": "JHED1979",
          "price": 14,
          "max": 4,
          "call": "priced out",
@@ -1232,53 +1231,61 @@
            "bid": 11
           },
           {
-           "name": "JHED1979",
-           "bid": 1
+           "name": "robert8063",
+           "bid": 5
           }
          ]
         },
         {
-         "name": "Matthew Golden",
-         "sid": "12501",
+         "name": "Bucky Irving",
+         "sid": "11584",
+         "pos": "RB",
+         "team": "TB",
+         "proj": 18.6,
+         "gain": 7.6,
+         "cut_with": 0.137,
+         "freed_from": "JHED1979",
+         "price": 14,
+         "max": 4,
+         "call": "priced out",
+         "rivals": [
+          {
+           "name": "GoodFellas (GoodFellas77)",
+           "bid": 13
+          },
+          {
+           "name": "Off with his head (damonhawk1)",
+           "bid": 11
+          },
+          {
+           "name": "robert8063",
+           "bid": 5
+          }
+         ]
+        },
+        {
+         "name": "Christian Watson",
+         "sid": "8167",
          "pos": "WR",
          "team": "GB",
-         "proj": 14.3,
-         "gain": 3.3,
-         "cut_with": 0.199,
-         "freed_from": "robert8063",
-         "price": 7,
+         "proj": 14.8,
+         "gain": 3.8,
+         "cut_with": 0.164,
+         "freed_from": "JHED1979",
+         "price": 8,
          "max": 2,
          "call": "priced out",
          "rivals": [
           {
            "name": "GoodFellas (GoodFellas77)",
-           "bid": 6
+           "bid": 7
           },
           {
            "name": "Off with his head (damonhawk1)",
-           "bid": 2
+           "bid": 3
           },
           {
-           "name": "JHED1979",
-           "bid": 1
-          }
-         ]
-        },
-        {
-         "name": "Bhayshul Tuten",
-         "sid": "12490",
-         "pos": "RB",
-         "team": "JAX",
-         "proj": 13.3,
-         "gain": 2.3,
-         "cut_with": 0.206,
-         "freed_from": "robert8063",
-         "price": 4,
-         "max": 1,
-         "call": "priced out",
-         "rivals": [
-          {
-           "name": "GoodFellas (GoodFellas77)",
+           "name": "robert8063",
            "bid": 3
           }
          ]
@@ -1308,9 +1315,25 @@
      },
      "teams": [
       {
+       "name": "JHED1979",
+       "proj": 132.3,
+       "cut": 0.229,
+       "faab": 1,
+       "bold": 1.0,
+       "me": false
+      },
+      {
+       "name": "GoodFellas (GoodFellas77)",
+       "proj": 134.4,
+       "cut": 0.226,
+       "faab": 15,
+       "bold": 0.88,
+       "me": false
+      },
+      {
        "name": "michaelbryan",
        "proj": 137.2,
-       "cut": 0.225,
+       "cut": 0.192,
        "faab": 10,
        "bold": 0.58,
        "me": true
@@ -1318,31 +1341,15 @@
       {
        "name": "robert8063",
        "proj": 139.6,
-       "cut": 0.204,
+       "cut": 0.167,
        "faab": 7,
        "bold": 0.74,
        "me": false
       },
       {
-       "name": "JHED1979",
-       "proj": 140.2,
-       "cut": 0.172,
-       "faab": 1,
-       "bold": 1.0,
-       "me": false
-      },
-      {
-       "name": "GoodFellas (GoodFellas77)",
-       "proj": 143.3,
-       "cut": 0.162,
-       "faab": 15,
-       "bold": 0.88,
-       "me": false
-      },
-      {
        "name": "Swegs4",
        "proj": 144.0,
-       "cut": 0.152,
+       "cut": 0.12,
        "faab": 0,
        "bold": 1.0,
        "me": false
@@ -1350,7 +1357,7 @@
       {
        "name": "Off with his head (damonhawk1)",
        "proj": 154.1,
-       "cut": 0.085,
+       "cut": 0.066,
        "faab": 27,
        "bold": 0.42,
        "me": false
@@ -1663,15 +1670,15 @@
      "kickoff": "2026-12-06T18:00:00Z",
      "started": false,
      "proj": 0.0,
-     "status": "Q",
-     "why": "ESPN: OUT, but ESPN's Doubtful is from last week: unconfirmed",
+     "status": "OUT",
+     "why": "ESPN: OUT",
      "flags": [
-      "Q"
+      "OUT"
      ],
      "exp": "QB19 this week, QB10 lately",
      "news": {
-      "note": "Saints head coach Kellen Moore said Monday that Shough is still being evaluated after sustaining a right shoulder injury during Sunday's 19-9 loss to the Bengals, Matthew Paras of The New Orleans Times-Picayune reports. \"We should know in the next day or so,\" Moore said.",
-      "at": "2026-11-30T19:53:00Z",
+      "note": "Shough is viewed as out indefinitely after sustaining a significant AC joint injury to his throwing shoulder during Sunday's 19-9 loss to the Bengals, Tom Pelissero of Netflix reports.",
+      "at": "2026-12-01T19:06:00Z",
       "url": "https://www.espn.com/nfl/player/_/id/4360689/tyler-shough"
      }
     },
@@ -2003,10 +2010,10 @@
     "matchup": "127.7 projected vs Country Roads",
     "draft": null,
     "danger": false,
-    "fixes": [],
-    "moves": [
-     "Start Mason Rudolph (13.6) over Tyler Shough (0.0) at OP, +13.6"
+    "fixes": [
+     "Tyler Shough (OP) OUT (ESPN: OUT) \u2192 start Mason Rudolph (13.6 proj) [ESPN, Dec 1 1:06p: Shough is viewed as out indefinitely after sustaining a significant AC joint injury to his throwing shoulder during Sunday's 19-9 loss to the Bengals, Tom\u2026]"
     ],
+    "moves": [],
     "adds": [
      "No free agent improves your lineup, or beats a backup at his position, right now."
     ],
@@ -2081,9 +2088,7 @@
      ],
      "basis": "Ours = FantasyCalc's value moved by signals that beat it on past seasons the model never saw; one call moves it 35% at most. Live now: in-season QB, in-season WR. Other positions show the market. Trade offers stay fair by the market, since that's what the other owner sees. Rookie picks: market values; early class reads haven't passed a test yet, so they're labels and picks aren't adjusted."
     },
-    "notes": [
-     "Tyler Shough (OP): ESPN: OUT, but ESPN's Doubtful is from last week: unconfirmed. Check before benching [ESPN, Nov 30 1:53p: Saints head coach Kellen Moore said Monday that Shough is still being evaluated after sustaining a right shoulder injury during Sunday's 19-9 loss to the\u2026]"
-    ],
+    "notes": [],
     "cats": null,
     "radar": null,
     "games": null,
@@ -2128,7 +2133,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 1:37p",
+    "built": "Tue 1:47p",
     "skipped": []
    },
    "app": {
@@ -2547,7 +2552,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 1:37p",
+    "built": "Tue 1:47p",
     "skipped": []
    },
    "app": {
@@ -2928,7 +2933,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 1:37p",
+    "built": "Tue 1:47p",
     "skipped": []
    },
    "app": {
@@ -3729,7 +3734,7 @@
      "source": "3-Ball league sheet: picks updated 3/19/26, minors log through 8/20/26; read 2026-10-30"
     },
     "experts": null,
-    "built": "Tue 1:37p",
+    "built": "Tue 1:47p",
     "skipped": []
    },
    "app": {
@@ -4480,7 +4485,7 @@
     },
     "assets": null,
     "experts": null,
-    "built": "Tue 1:37p",
+    "built": "Tue 1:47p",
     "skipped": []
    },
    "app": {
