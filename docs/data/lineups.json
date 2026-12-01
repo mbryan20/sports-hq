@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T10:43:24Z",
+ "updated": "2026-12-01T13:02:33Z",
  "week": 13,
  "leagues": {
   "Kosmonauts": {
@@ -13,7 +13,7 @@
    "opponent": "Brown Hornet",
    "opp_proj": null,
    "roster_synced": null,
-   "proj": 70.7,
+   "proj": 84.7,
    "starters": [
     {
      "slot": "QB",
@@ -32,21 +32,6 @@
     },
     {
      "slot": "RB",
-     "name": "Emmett Johnson",
-     "team": "KC",
-     "pos": "RB",
-     "opp": "@LAR",
-     "kickoff": "2026-12-04T01:15:00Z",
-     "started": false,
-     "proj": 5.6,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "exp": "RB43 this week, RB13 lately",
-     "news": null
-    },
-    {
-     "slot": "RB",
      "name": "Chase Brown",
      "team": "CIN",
      "pos": "RB",
@@ -61,20 +46,18 @@
      "news": null
     },
     {
-     "slot": "WR",
-     "name": "Zay Flowers",
-     "team": "BAL",
-     "pos": "WR",
-     "opp": null,
-     "kickoff": null,
+     "slot": "RB",
+     "name": "Travis Etienne Jr.",
+     "team": "NO",
+     "pos": "RB",
+     "opp": "vs GB",
+     "kickoff": "2026-12-06T18:00:00Z",
      "started": false,
-     "proj": 0,
+     "proj": 8.8,
      "status": null,
      "why": "",
-     "flags": [
-      "BYE"
-     ],
-     "exp": "not ranked to play this week, WR12 lately",
+     "flags": [],
+     "exp": "RB21 this week",
      "news": null
     },
     {
@@ -90,6 +73,21 @@
      "why": "",
      "flags": [],
      "exp": "WR4 this week",
+     "news": null
+    },
+    {
+     "slot": "WR",
+     "name": "Carnell Tate",
+     "team": "TEN",
+     "pos": "WR",
+     "opp": "vs WAS",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "started": false,
+     "proj": 10.8,
+     "status": null,
+     "why": "",
+     "flags": [],
+     "exp": "WR18 this week, WR15 lately",
      "news": null
     },
     {
@@ -139,6 +137,38 @@
    "bench": [
     {
      "slot": "BN",
+     "name": "Emmett Johnson",
+     "team": "KC",
+     "pos": "RB",
+     "opp": "@LAR",
+     "kickoff": "2026-12-04T01:15:00Z",
+     "started": false,
+     "proj": 5.6,
+     "status": null,
+     "why": "",
+     "flags": [],
+     "exp": "RB43 this week, RB13 lately",
+     "news": null
+    },
+    {
+     "slot": "BN",
+     "name": "Zay Flowers",
+     "team": "BAL",
+     "pos": "WR",
+     "opp": null,
+     "kickoff": null,
+     "started": false,
+     "proj": 0,
+     "status": null,
+     "why": "",
+     "flags": [
+      "BYE"
+     ],
+     "exp": "not ranked to play this week, WR12 lately",
+     "news": null
+    },
+    {
+     "slot": "BN",
      "name": "Bhayshul Tuten",
      "team": "JAX",
      "pos": "RB",
@@ -147,7 +177,7 @@
      "started": false,
      "proj": 13.6,
      "status": "Q",
-     "why": "Yahoo: O, but ESPN's Out is from last week: unconfirmed",
+     "why": "Sleeper: Out, but ESPN says Questionable: unconfirmed",
      "flags": [
       "Q"
      ],
@@ -174,50 +204,16 @@
      ],
      "exp": "not ranked to play this week, TE7 lately",
      "news": null
-    },
-    {
-     "slot": "BN",
-     "name": "Travis Etienne Jr.",
-     "team": "NO",
-     "pos": "RB",
-     "opp": "vs GB",
-     "kickoff": "2026-12-06T18:00:00Z",
-     "started": false,
-     "proj": 8.8,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "exp": "RB21 this week",
-     "news": null
-    },
-    {
-     "slot": "BN",
-     "name": "Carnell Tate",
-     "team": "TEN",
-     "pos": "WR",
-     "opp": "vs WAS",
-     "kickoff": "2026-12-06T18:00:00Z",
-     "started": false,
-     "proj": 10.8,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "exp": "WR18 this week, WR15 lately",
-     "news": null
     }
    ],
    "advice": {
-    "matchup": "70.7 projected vs Brown Hornet",
+    "matchup": "84.7 projected vs Brown Hornet",
     "draft": null,
     "danger": false,
-    "fixes": [
-     "Zay Flowers (WR) on BYE \u2192 start Carnell Tate (10.8 proj) [ESPN, Nov 29 6:42p: Flowers caught five of seven targets for 110 yards and a touchdown in Sunday's 26-23 overtime loss to Houston.]"
-    ],
-    "moves": [
-     "Start Travis Etienne Jr. (8.8) over Emmett Johnson (5.6) at RB, +3.2"
-    ],
+    "fixes": [],
+    "moves": [],
     "adds": [
-     "Add Sam Darnold (QB, SEA, 20.1/gm, value 310) for Travis Etienne Jr. (RB, your RB3, 9.1/gm): starts at QB over Matthew Stafford, lineup +1.7/gm, +10.1 pts over the next 4 weeks",
+     "Add Sam Darnold (QB, SEA, 20.1/gm, value 310) for Emmett Johnson (RB, your RB4, 6.1/gm): starts at QB over Matthew Stafford, lineup +1.7/gm, +13.1 pts over the next 4 weeks",
      "Add Buccaneers (DEF, TB, 7.9 proj this week), drop Browns (4.6 proj)"
     ],
     "trades": {
@@ -237,24 +233,23 @@
      "published": true,
      "names": {
       "Matthew Stafford": "QB24 this week, QB11 lately",
-      "Emmett Johnson": "RB43 this week, RB13 lately",
       "Chase Brown": "RB19 this week, RB13 lately",
-      "Zay Flowers": "not ranked to play this week, WR12 lately",
+      "Travis Etienne Jr.": "RB21 this week",
       "Amon-Ra St. Brown": "WR4 this week",
+      "Carnell Tate": "WR18 this week, WR15 lately",
       "Chig Okonkwo": "TE8 this week",
+      "Emmett Johnson": "RB43 this week, RB13 lately",
+      "Zay Flowers": "not ranked to play this week, WR12 lately",
       "Bhayshul Tuten": "RB9 this week, RB10 lately",
       "Tyler Warren": "not ranked to play this week, TE7 lately",
-      "Travis Etienne Jr.": "RB21 this week",
-      "Carnell Tate": "WR18 this week, WR15 lately",
       "Sam Darnold": "QB7 this week, QB19 lately"
      },
      "disagree": [
-      "Free agent Rhamondre Stevenson (NE) is RB15 with the experts this week, ahead of your starter Emmett Johnson (RB43); we project 11.6 vs 5.6.",
       "Free agent Sam Darnold (SEA) is QB7 with the experts this week, ahead of your starter Matthew Stafford (QB24); we project 25.7 vs 16.3."
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 4:43a",
+    "built": "Tue 7:02a",
     "skipped": []
    },
    "app": {
@@ -531,7 +526,7 @@
      "started": false,
      "proj": 14.6,
      "status": "Q",
-     "why": "Sleeper: Out, but ESPN's Out is from last week: unconfirmed",
+     "why": "Sleeper: Out, but ESPN says Questionable: unconfirmed",
      "flags": [
       "Q"
      ],
@@ -781,7 +776,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 4:43a",
+    "built": "Tue 7:02a",
     "skipped": []
    },
    "app": {
@@ -873,7 +868,7 @@
      "started": false,
      "proj": 13.3,
      "status": "Q",
-     "why": "Sleeper: Out, but ESPN's Out is from last week: unconfirmed",
+     "why": "Sleeper: Out, but ESPN says Questionable: unconfirmed",
      "flags": [
       "Q"
      ],
@@ -1054,9 +1049,9 @@
     ],
     "moves": [],
     "adds": [
-     "Add Christian McCaffrey (RB, SF, 18.4 proj) on waivers, drop Breece Hall (War Room v2: long shot, bid $2, +8 pts this week; claims run Wed 2:15a CT)",
-     "Add Nico Collins (WR, HOU, 13.1 proj) on waivers, drop Brenton Strange (War Room v2: coin flip, bid $0, +3.6 pts this week; claims run Wed 2:15a CT)",
-     "Add Derrick Henry (RB, BAL, 0 proj) on waivers, drop Braelon Allen (War Room v2: coin flip, bid $0; claims run Wed 2:15a CT)"
+     "Add Christian McCaffrey (RB, SF, 18.4 proj) on waivers, drop Brenton Strange (War Room v2: long shot, bid $2, +7.9 pts this week; claims run Wed 2:15a CT)",
+     "Add Derrick Henry (RB, BAL, 0 proj) on waivers, drop Braelon Allen (War Room v2: bid, bid $0; claims run Wed 2:15a CT)",
+     "Add Nico Collins (WR, HOU, 13 proj) on waivers, drop Breece Hall (War Room v2: long shot, bid $0, +3.5 pts this week; claims run Wed 2:15a CT)"
     ],
     "trades": {
      "lines": [
@@ -1066,7 +1061,7 @@
     },
     "values": null,
     "notes": [
-     "Tee Higgins (WR): Sleeper: Out, but ESPN's Out is from last week: unconfirmed. Check before benching [ESPN, Nov 30 2:13p: Coach Zac Taylor noted Monday that  Higgins (hamstring) isn't expected to practice Wednesday, Jay Morrison of SI.com reports.]",
+     "Tee Higgins (WR): Sleeper: Out, but ESPN says Questionable: unconfirmed. Check before benching [ESPN, Nov 30 2:13p: Coach Zac Taylor noted Monday that  Higgins (hamstring) isn't expected to practice Wednesday, Jay Morrison of SI.com reports.]",
      "FAAB left: $10"
     ],
     "cats": null,
@@ -1093,13 +1088,13 @@
       "Christian McCaffrey": "RB4 this week, RB2 lately",
       "Nico Collins": "WR15 this week, WR10 lately",
       "Derrick Henry": "not ranked to play this week, RB9 lately",
-      "Sam LaPorta": "TE6 this week, TE5 lately",
-      "Jordan Mason": "RB28 this week, RB26 lately"
+      "George Kittle": "TE2 this week",
+      "Sam LaPorta": "TE6 this week, TE5 lately"
      },
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 4:43a",
+    "built": "Tue 7:02a",
     "skipped": [],
     "guillotine": {
      "week": 13,
@@ -1116,7 +1111,7 @@
      "bid_source": {
       "name": "War Room v2",
       "url": "war-room-v2/",
-      "as_of": "Week 12 final (Sleeper still scoring); CodyRust cut in week 12 (projected, not yet confirmed); moves through Sun 11:11a CT",
+      "as_of": "Week 12 final; CodyRust cut in week 12 (confirmed); moves through Mon 11:56p CT",
       "spendable": 5
      },
      "model": {
@@ -1164,10 +1159,10 @@
         "rivals": []
        },
        {
-        "name": "Green Bay Packers",
-        "sid": "GB",
+        "name": "Cincinnati Bengals",
+        "sid": "CIN",
         "pos": "DEF",
-        "team": "GB",
+        "team": "CIN",
         "proj": 8.4,
         "gain": 3.1,
         "cut_with": 0.164,
@@ -1179,10 +1174,10 @@
         "rivals": []
        },
        {
-        "name": "Cincinnati Bengals",
-        "sid": "CIN",
+        "name": "Green Bay Packers",
+        "sid": "GB",
         "pos": "DEF",
-        "team": "CIN",
+        "team": "GB",
         "proj": 8.4,
         "gain": 3.1,
         "cut_with": 0.164,
@@ -1379,18 +1374,18 @@
        "pos": "RB",
        "team": "SF",
        "proj": 18.4,
-       "gain": 8,
+       "gain": 7.9,
        "gain_ros": 36.1,
        "call": "long shot",
        "bid": 2,
        "price": 2,
-       "max": 3,
+       "max": 4,
        "est_price": 6,
-       "drop": "Breece Hall",
+       "drop": "Brenton Strange",
        "why": "drop changed: a better claim uses the first choice; valued with your Derrick Henry claim in mind",
        "win_chance": 0.112,
        "free": false,
-       "source": "freed (projected)",
+       "source": "freed",
        "injury": null,
        "rivals": [
         {
@@ -1410,61 +1405,96 @@
        "v2": true
       },
       {
-       "name": "Nico Collins",
-       "pos": "WR",
-       "team": "HOU",
-       "proj": 13.1,
-       "gain": 3.6,
-       "gain_ros": 14.4,
-       "call": "coin flip",
-       "bid": 0,
-       "price": 0,
-       "max": 1,
-       "est_price": 1,
-       "drop": "Brenton Strange",
-       "why": null,
-       "win_chance": 0.349,
-       "free": false,
-       "source": "freed (projected)",
-       "injury": null,
-       "rivals": [
-        {
-         "name": "robert8063",
-         "bid": 2
-        },
-        {
-         "name": "Off with his head (damonhawk1)",
-         "bid": 5
-        },
-        {
-         "name": "GoodFellas (GoodFellas77)",
-         "bid": 3
-        }
-       ],
-       "sid": "7569",
-       "v2": true
-      },
-      {
        "name": "Derrick Henry",
        "pos": "RB",
        "team": "BAL",
        "proj": 0,
        "gain": 0,
        "gain_ros": 10.2,
-       "call": "coin flip",
+       "call": "bid",
+       "bid": 0,
+       "price": 0,
+       "max": 1,
+       "est_price": 0,
+       "drop": "Braelon Allen",
+       "why": "marginal (+1.4 lineup pts a week): $0 claim, your rule",
+       "win_chance": 0.6,
+       "free": false,
+       "source": "freed",
+       "injury": null,
+       "rivals": [
+        {
+         "name": "robert8063",
+         "bid": 0
+        },
+        {
+         "name": "GoodFellas (GoodFellas77)",
+         "bid": 0
+        },
+        {
+         "name": "Swegs4",
+         "bid": 0
+        }
+       ],
+       "sid": "3198",
+       "v2": true
+      },
+      {
+       "name": "Nico Collins",
+       "pos": "WR",
+       "team": "HOU",
+       "proj": 13,
+       "gain": 3.5,
+       "gain_ros": 14.3,
+       "call": "long shot",
        "bid": 0,
        "price": 0,
        "max": 1,
        "est_price": 1,
-       "drop": "Braelon Allen",
-       "why": "marginal (+1.4 lineup pts a week): $0 claim, your rule",
-       "win_chance": 0.324,
+       "drop": "Breece Hall",
+       "why": "drop changed: a better claim uses the first choice",
+       "win_chance": 0.198,
        "free": false,
-       "source": "freed (projected)",
+       "source": "freed",
        "injury": null,
        "rivals": [
         {
+         "name": "robert8063",
+         "bid": 1
+        },
+        {
          "name": "GoodFellas (GoodFellas77)",
+         "bid": 1
+        },
+        {
+         "name": "Swegs4",
+         "bid": 0
+        }
+       ],
+       "sid": "7569",
+       "v2": true
+      },
+      {
+       "name": "George Kittle",
+       "pos": "TE",
+       "team": "SF",
+       "proj": 11,
+       "gain": 2.1,
+       "gain_ros": 9.6,
+       "call": "backup",
+       "bid": 0,
+       "price": 0,
+       "max": 1,
+       "est_price": 1,
+       "drop": "Brenton Strange",
+       "why": "backup: runs only if you lose Christian McCaffrey (same drop)",
+       "win_chance": 0.192,
+       "free": false,
+       "source": "freed",
+       "injury": null,
+       "rivals": [
+        {
+         "name": "Off with his head (damonhawk1)",
          "bid": 2
         },
         {
@@ -1472,11 +1502,11 @@
          "bid": 1
         },
         {
-         "name": "Off with his head (damonhawk1)",
-         "bid": 2
+         "name": "GoodFellas (GoodFellas77)",
+         "bid": 1
         }
        ],
-       "sid": "3198",
+       "sid": "4217",
        "v2": true
       },
       {
@@ -1566,28 +1596,6 @@
        "rivals": [],
        "sid": "GB",
        "v2": true
-      },
-      {
-       "name": "Jordan Mason",
-       "pos": "RB",
-       "team": "MIN",
-       "proj": 10.8,
-       "gain": 1.3,
-       "gain_ros": 1.7,
-       "call": "add free",
-       "bid": 0,
-       "price": 0,
-       "max": 0,
-       "est_price": 0,
-       "drop": "Brenton Strange",
-       "why": "free agent",
-       "win_chance": null,
-       "free": true,
-       "source": "free agent",
-       "injury": null,
-       "rivals": [],
-       "sid": "8408",
-       "v2": true
       }
      ],
      "freed": null,
@@ -1627,7 +1635,7 @@
    "opponent": "Country Roads",
    "opp_proj": null,
    "roster_synced": null,
-   "proj": 117.6,
+   "proj": 128.5,
    "starters": [
     {
      "slot": "OP",
@@ -1699,6 +1707,27 @@
       "note": "Skattebo said he tweaked his right calf during Sunday's 34-30 win at Indianapolis, Ryan Dunleavy of the New York Post reports.",
       "at": "2026-11-29T23:24:00Z",
       "url": "https://www.espn.com/nfl/player/_/id/4696981/cam-skattebo"
+     }
+    },
+    {
+     "slot": "WR",
+     "name": "Denzel Boston",
+     "team": "CLE",
+     "pos": "WR/FLEX",
+     "opp": "vs CIN",
+     "kickoff": "2026-12-06T18:00:00Z",
+     "started": false,
+     "proj": 10.9,
+     "status": "Q",
+     "why": "ESPN: QUESTIONABLE",
+     "flags": [
+      "Q"
+     ],
+     "exp": "WR25 this week, WR21 lately",
+     "news": {
+      "note": "Boston (quadriceps) is inactive for Sunday's game against the Raiders.",
+      "at": "2026-11-29T23:58:29Z",
+      "url": "https://www.espn.com/nfl/player/_/id/4832800/denzel-boston"
      }
     },
     {
@@ -1779,29 +1808,8 @@
      "status": null,
      "why": "",
      "flags": [],
-     "exp": "WR64 this week, WR45 lately",
+     "exp": "WR65 this week, WR45 lately",
      "news": null
-    },
-    {
-     "slot": "WR",
-     "name": "Malik Washington",
-     "team": "MIA",
-     "pos": "WR/FLEX",
-     "opp": "@DEN",
-     "kickoff": "2026-12-06T21:05:00Z",
-     "started": false,
-     "proj": 0.0,
-     "status": "Q",
-     "why": "ESPN: OUT, but ESPN's Out is from last week: unconfirmed",
-     "flags": [
-      "Q"
-     ],
-     "exp": "not ranked to play this week, WR39 lately",
-     "news": {
-      "note": "Washington sustained a torn ACL during Sunday's loss to the Jets and is out for the season, according to Ian Rapoport of NFL Network reports.",
-      "at": "2026-11-30T17:13:00Z",
-      "url": "https://www.espn.com/nfl/player/_/id/4569603/malik-washington"
-     }
     }
    ],
    "bench": [
@@ -1924,27 +1932,6 @@
     },
     {
      "slot": "BN",
-     "name": "Denzel Boston",
-     "team": "CLE",
-     "pos": "WR/FLEX",
-     "opp": "vs CIN",
-     "kickoff": "2026-12-06T18:00:00Z",
-     "started": false,
-     "proj": 10.9,
-     "status": "Q",
-     "why": "ESPN: OUT, but ESPN's Out is from last week: unconfirmed",
-     "flags": [
-      "Q"
-     ],
-     "exp": "WR25 this week, WR21 lately",
-     "news": {
-      "note": "Boston (quadriceps) is inactive for Sunday's game against the Raiders.",
-      "at": "2026-11-29T23:58:29Z",
-      "url": "https://www.espn.com/nfl/player/_/id/4832800/denzel-boston"
-     }
-    },
-    {
-     "slot": "BN",
      "name": "Xavier Worthy",
      "team": "KC",
      "pos": "WR/FLEX",
@@ -1957,6 +1944,27 @@
      "flags": [],
      "exp": "WR72 this week, WR41 lately",
      "news": null
+    },
+    {
+     "slot": "BN",
+     "name": "Malik Washington",
+     "team": "MIA",
+     "pos": "WR/FLEX",
+     "opp": "@DEN",
+     "kickoff": "2026-12-06T21:05:00Z",
+     "started": false,
+     "proj": 0.0,
+     "status": "Q",
+     "why": "ESPN: OUT, but ESPN's Out is from last week: unconfirmed",
+     "flags": [
+      "Q"
+     ],
+     "exp": "not ranked to play this week, WR39 lately",
+     "news": {
+      "note": "Washington sustained a torn ACL during Sunday's loss to the Jets and is out for the season, according to Ian Rapoport of NFL Network reports.",
+      "at": "2026-11-30T17:13:00Z",
+      "url": "https://www.espn.com/nfl/player/_/id/4569603/malik-washington"
+     }
     },
     {
      "slot": "BN",
@@ -1990,15 +1998,15 @@
     }
    ],
    "advice": {
-    "matchup": "117.6 projected vs Country Roads",
+    "matchup": "128.5 projected vs Country Roads",
     "draft": null,
     "danger": false,
     "fixes": [
+     "Move Parker Washington out of IR: ESPN lists him Questionable, so ESPN blocks adds and drops until he's on your bench; do this before any add or drop [ESPN, Nov 27 9:44a: Washington (shoulder) will be out for Sunday's game against the Titans and is considered week-to-week moving forward, Demetrius Harvey of the Florida\u2026]",
      "Move Kenneth Walker III out of IR: ESPN lists him as active, so ESPN blocks adds and drops until he's on your bench; do this before any add or drop [ESPN, Nov 30 4:11p: Walker (groin) was listed as a full participant on Monday's practice report, Adam Schefter of ESPN reports.]"
     ],
     "moves": [
-     "Start Makai Lemon (7.9) over Malik Washington (0.0) at WR, +7.9",
-     "Start Rico Dowdle (7.8) over Chris Rodriguez Jr. (6.1) at FLEX, +1.7"
+     "Start Makai Lemon (7.9) over Chris Rodriguez Jr. (6.1) at FLEX, +1.8"
     ],
     "adds": [
      "Add Darren Waller (TE, CAR, 8.9/gm, value 945) for Jauan Jennings (WR, your WR8, 0.0/gm): fills in at TE in weeks 14, 15, +2 pts over the next 4 weeks. Dynasty: value 945 vs Jauan Jennings 173 (+772): you gain long-term value too"
@@ -2076,9 +2084,7 @@
      ],
      "basis": "Ours = FantasyCalc's value moved by signals that beat it on past seasons the model never saw; one call moves it 35% at most. Live now: in-season QB, in-season WR. Other positions show the market. Trade offers stay fair by the market, since that's what the other owner sees. Rookie picks: market values; early class reads haven't passed a test yet, so they're labels and picks aren't adjusted."
     },
-    "notes": [
-     "Malik Washington (WR): ESPN: OUT, but ESPN's Out is from last week: unconfirmed. Check before benching [ESPN, Nov 30 11:13a: Washington sustained a torn ACL during Sunday's loss to the Jets and is out for the season, according to Ian Rapoport of NFL Network reports.]"
-    ],
+    "notes": [],
     "cats": null,
     "radar": null,
     "games": null,
@@ -2102,12 +2108,12 @@
       "Jayden Daniels": "QB1 this week, QB6 lately",
       "Christian McCaffrey": "RB4 this week, RB2 lately",
       "Cam Skattebo": "RB24 this week, RB15 lately",
+      "Denzel Boston": "WR25 this week, WR21 lately",
       "Christian Watson": "WR13 this week, WR10 lately",
       "Ollie Gordon II": "RB20 this week, RB14 lately",
       "Chris Rodriguez Jr.": "RB41 this week, RB38 lately",
       "Chig Okonkwo": "TE8 this week",
-      "Xavier Hutchinson": "WR64 this week, WR45 lately",
-      "Malik Washington": "not ranked to play this week, WR39 lately",
+      "Xavier Hutchinson": "WR65 this week, WR45 lately",
       "Daniel Jones": "not ranked to play this week, QB24 lately",
       "Fernando Mendoza": "QB32 this week, QB19 lately",
       "Makai Lemon": "WR44 this week, WR34 lately",
@@ -2115,19 +2121,20 @@
       "Dallas Goedert": "TE24 this week, TE12 lately",
       "Tre Tucker": "not ranked to play this week, WR38 lately",
       "Rico Dowdle": "RB37 this week, RB25 lately",
-      "Denzel Boston": "WR25 this week, WR21 lately",
       "Xavier Worthy": "WR72 this week, WR41 lately",
+      "Malik Washington": "not ranked to play this week, WR39 lately",
       "Mason Rudolph": "QB22 this week",
       "Jauan Jennings": "WR91 this week, WR48 lately",
+      "Parker Washington": "not ranked to play this week, WR9 lately",
       "Kenneth Walker III": "RB5 this week, RB2 lately",
       "Darren Waller": "TE17 this week, TE13 lately"
      },
      "disagree": [
-      "Free agent Cooper Kupp (SEA) is WR45 with the experts this week, ahead of your starter Xavier Hutchinson (WR64); we project 8.1 vs 6.5."
+      "Free agent Cooper Kupp (SEA) is WR45 with the experts this week, ahead of your starter Xavier Hutchinson (WR65); we project 8.1 vs 6.5."
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 4:43a",
+    "built": "Tue 7:02a",
     "skipped": []
    },
    "app": {
@@ -2536,7 +2543,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 4:43a",
+    "built": "Tue 7:02a",
     "skipped": []
    },
    "app": {
@@ -2898,7 +2905,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 4:43a",
+    "built": "Tue 7:02a",
     "skipped": []
    },
    "app": {
@@ -3092,7 +3099,7 @@
      "started": false,
      "proj": 0.0,
      "status": "Q",
-     "why": "Questionable (left knee contusion / bone bruise) per NBA injury report, 4:30am",
+     "why": "Questionable (left knee contusion / bone bruise) per NBA injury report, 6:45am",
      "flags": [
       "Q"
      ],
@@ -3299,7 +3306,7 @@
     "trades": null,
     "values": null,
     "notes": [
-     "Brandin Podziemski (G) is questionable (left knee contusion / bone bruise) per NBA injury report, 4:30am, plays Tue 9:00p [ESPN, Nov 30 4:36p: Podziemski (knee) is questionable for Tuesday's game against the Jazz.]",
+     "Brandin Podziemski (G) is questionable (left knee contusion / bone bruise) per NBA injury report, 6:45am, plays Tue 9:00p [ESPN, Nov 30 4:36p: Podziemski (knee) is questionable for Tuesday's game against the Jazz.]",
      "7 of 10 starters play tonight"
     ],
     "cats": {
@@ -3485,7 +3492,7 @@
        "fade_clause": ""
       },
       {
-       "text": "Alex Caruso (SG, OKC), free agent, rostered 17% (+2.9% in 3 days): minutes 12 \u2192 25 in his last 3 games (Nov 25\u2013Nov 30) vs 17 before, played 11 of them, since Chet Holmgren went out [ESPN Oct 30: Out, Holmgren underwent a biological treatment Friday to address a small patellar tendon tear\u2026]. Fits STL (close), BLK (losing), FT% (close). 2 games left this week, 2 next week.",
+       "text": "Alex Caruso (SG, OKC), free agent, rostered 17% (+2.8% in 3 days): minutes 12 \u2192 25 in his last 3 games (Nov 25\u2013Nov 30) vs 17 before, played 11 of them, since Chet Holmgren went out [ESPN Oct 30: Out, Holmgren underwent a biological treatment Friday to address a small patellar tendon tear\u2026]. Fits STL (close), BLK (losing), FT% (close). 2 games left this week, 2 next week.",
        "short": "Alex Caruso (OKC, FA 17%): minutes 12 \u2192 25; fits STL, BLK (ESPN game logs through Nov 30)",
        "links": [
         [
@@ -3704,7 +3711,7 @@
      "source": "3-Ball league sheet: picks updated 3/19/26, minors log through 8/20/26; read 2026-10-30"
     },
     "experts": null,
-    "built": "Tue 4:43a",
+    "built": "Tue 7:02a",
     "skipped": []
    },
    "app": {
@@ -3712,7 +3719,7 @@
     "lineup": "https://fantasy.espn.com/basketball/team?leagueId=184031&teamId=7",
     "add": "https://fantasy.espn.com/basketball/players/add?leagueId=184031&teamId=7"
    },
-   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (4:30am CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
+   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (6:45am CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
   },
   "Ball is Life": {
    "name": "Ball is Life",
@@ -3737,7 +3744,7 @@
      "started": false,
      "proj": 0.0,
      "status": "Q",
-     "why": "Questionable (left posterior tibialis tightness) per NBA injury report, 4:30am",
+     "why": "Questionable (left posterior tibialis tightness) per NBA injury report, 6:45am",
      "flags": [
       "Q"
      ],
@@ -4022,7 +4029,7 @@
      "started": false,
      "proj": 0.0,
      "status": "Q",
-     "why": "Questionable (right ankle soreness) per NBA injury report, 4:30am",
+     "why": "Questionable (right ankle soreness) per NBA injury report, 6:45am",
      "flags": [
       "Q"
      ],
@@ -4055,7 +4062,7 @@
     "trades": null,
     "values": null,
     "notes": [
-     "Giannis Antetokounmpo (UT) is questionable (left posterior tibialis tightness) per NBA injury report, 4:30am, plays Tue 6:30p [ESPN, Nov 30 4:21p: Antetokounmpo (lower leg) is listed as questionable for Tuesday's game against Atlanta.]",
+     "Giannis Antetokounmpo (UT) is questionable (left posterior tibialis tightness) per NBA injury report, 6:45am, plays Tue 6:30p [ESPN, Nov 30 4:21p: Antetokounmpo (lower leg) is listed as questionable for Tuesday's game against Atlanta.]",
      "Austin Reaves (PG) no game today \u2192 start Dyson Daniels",
      "John Collins (PF) no game today \u2192 start Peyton Watson",
      "Day'Ron Sharpe (C) no game today \u2192 start Draymond Green",
@@ -4269,7 +4276,7 @@
        "fade_clause": ""
       },
       {
-       "text": "Aaron Nesmith (SF, IND), free agent, rostered 3% (+0.0% in 3 days): minutes 24 \u2192 30 in his last 3 games (Nov 22\u2013Nov 28) vs 16 before, played 14 of them, since Tyrese Haliburton went out [ESPN Nov 30: Out, Haliburton (hamstring) is probable for Tuesday's game against the Cavaliers.]. Fits FT% (losing). 2 games left this week, 3 next week (back-to-back Tue\u2013Wed).",
+       "text": "Aaron Nesmith (SF, IND), free agent, rostered 3% (+0.1% in 3 days): minutes 24 \u2192 30 in his last 3 games (Nov 22\u2013Nov 28) vs 16 before, played 14 of them, since Tyrese Haliburton went out [ESPN Nov 30: Out, Haliburton (hamstring) is probable for Tuesday's game against the Cavaliers.]. Fits FT% (losing). 2 games left this week, 3 next week (back-to-back Tue\u2013Wed).",
        "short": "Aaron Nesmith (IND, FA 3%): minutes 24 \u2192 30; fits FT% (ESPN game logs through Nov 28)",
        "links": [
         [
@@ -4475,7 +4482,7 @@
     },
     "assets": null,
     "experts": null,
-    "built": "Tue 4:43a",
+    "built": "Tue 7:02a",
     "skipped": []
    },
    "app": {
@@ -4483,7 +4490,7 @@
     "lineup": "https://fantasy.espn.com/basketball/team?leagueId=190278&teamId=5",
     "add": "https://fantasy.espn.com/basketball/players/add?leagueId=190278&teamId=5"
    },
-   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (4:30am CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
+   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (6:45am CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
   }
  }
 }
