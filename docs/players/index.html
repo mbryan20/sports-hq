@@ -82,6 +82,8 @@ tr.more td { background: var(--card2); white-space: normal; text-align: left; pa
 .tray .pk button { border: none; background: none; color: var(--muted); padding: 0 0 0 4px; }
 .tray .vd { font-weight: 800; font-size: 14px; margin: 4px 0 2px; } .vd.accept { color: var(--good); } .vd.decline { color: var(--bad); } .vd.close { color: var(--warn); }
 .tray .scroll { overflow-x: auto; }
+.dynhow p { margin: 6px 0; } .dynhow table td, .dynhow table th { padding: 1px 8px 1px 0; text-align: right; font-size: 12px; } .dynhow th.l { text-align: left; }
+.dwl { display: flex; align-items: center; gap: 8px; margin: 6px 0 2px; font-size: 12.5px; } .dwl input { flex: 1; max-width: 320px; }
 .tray table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 4px 0; }
 .tray td, .tray th { padding: 1px 7px 1px 0; text-align: right; font-size: 12px; } .tray th { color: var(--muted); font-size: 11px; }
 .tray .row2 { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
@@ -131,8 +133,8 @@ details.legend .k { font-weight: 700; display: inline-block; min-width: 58px; ma
   const KEY = "players-state";
   let data = null, st = load();
   function load() {
-    try { return { who: "all", pos: "", health: "", trend: "", g0: 0, g1: 0, cats: [], q: "", sort: "v", dir: -1, lg: "", trade: false, give: [], get: [], more: false, ...JSON.parse(S.get(KEY) || "{}"), open: {}, limit: 150 }; }
-    catch { return { who: "all", pos: "", health: "", trend: "", g0: 0, g1: 0, cats: [], q: "", sort: "v", dir: -1, lg: "", trade: false, give: [], get: [], more: false, open: {}, limit: 150 }; }
+    try { return { who: "all", pos: "", health: "", trend: "", g0: 0, g1: 0, cats: [], q: "", sort: "v", dir: -1, lg: "", trade: false, give: [], get: [], more: false, dw: 50, ...JSON.parse(S.get(KEY) || "{}"), open: {}, limit: 150 }; }
+    catch { return { who: "all", pos: "", health: "", trend: "", g0: 0, g1: 0, cats: [], q: "", sort: "v", dir: -1, lg: "", trade: false, give: [], get: [], more: false, dw: 50, open: {}, limit: 150 }; }
   }
   const save = () => { const { open, limit, ...keep } = st; S.set(KEY, JSON.stringify(keep)); };
   const sgn = (x, d = 1) => x == null ? "" : (x > 0 ? "+" : "") + Number(x).toFixed(d);
@@ -327,7 +329,47 @@ details.legend .k { font-weight: 700; display: inline-block; min-width: 58px; ma
     return `<b>${esc(p.name)}</b> · ${esc(p.pos)} ${esc(p.team)}${p.age ? ` · age ${Math.floor(p.age)}` : ""} · ${esc(owner)}${p.inj ? ` · <b class="bad">${esc(p.inj)}</b>` : ""}<br>
       ${p.gd ? `Today: ${esc(p.gd.t)}<br>` : ""}Value ${sgn(p.v)} per game (#${p.rk}, ${level(L, p)}) · this week ${sgn(p.wk)} (${p.g[0]} game${p.g[0] === 1 ? "" : "s"} left${p.out ? ", out" : ""}; ${p.g[1]} next week${p.b2b ? `, ${p.b2b} back-to-back${p.b2b > 1 ? "s" : ""}` : ""})<br>
       ${p.min} min${p.dmin != null ? ` (last 3 games ${sgn(p.dmin)} vs before)` : ""} · ${p.pct}% rostered on ESPN · from ${src}
-      ${cats}${why}<a href="https://www.espn.com/nba/player/gamelog/_/id/${esc(p.id)}" target="_blank" rel="noopener">ESPN game log</a>`;
+      ${cats}${why}${p.why && L.trade?.dynmodel ? `<p class="why">Dynasty value ${sgn(dynOf(L, p))} (see How dynasty value is built). ${esc(p.why)}</p>` : ""}<a href="https://www.espn.com/nba/player/gamelog/_/id/${esc(p.id)}" target="_blank" rel="noopener">ESPN game log</a>`;
+  }
+  // ---------- dynasty value: shq/nba_dyn.py's fitted value, re-weighted by the "Win now / Build for later" slider ----------
+  // weights on [value above waiver level now, next season, the one after, the third]; the middle (50) is shq/nba_dyn.py's
+  // W_NOW and W, so at 50 this is players.json "dyn" exactly
+  const DW_NOW = [0.7, 0.2, 0.1, 0], DW_MID = [0.25, 0.35, 0.25, 0.15], DW_LATER = [0, 0.3, 0.35, 0.35];
+  function dynWeights(x) {
+    const t = Math.min(Math.max(x, 0), 100) / 50, [a, b, u] = t <= 1 ? [DW_NOW, DW_MID, t] : [DW_MID, DW_LATER, t - 1];
+    return a.map((w, i) => w + (b[i] - w) * u);
+  }
+  function dynOf(L, p) {
+    if (!L.trade?.dynmodel || !p.dh) return p.dyn || 0;
+    const w = dynWeights(st.dw ?? 50);
+    return w[0] * (p.above || 0) + p.dh.reduce((a, e, i) => a + w[i + 1] * e, 0);
+  }
+  function dynHowHTML(L) {
+    const m = L.trade?.dynmodel;
+    if (!m) return "";
+    const T = m.test?.all || {}, N30 = m.test?.nov30 || {}, n2 = x => x == null ? "–" : Number(x).toFixed(2);
+    const row = (lab, a, b) => `<tr><th class="l">${lab}</th><td>${n2(a?.rho)}</td><td>${n2(a?.mae)}</td><td>${n2(b?.rho)}</td></tr>`;
+    const e = T.espn, d3 = T.dyn3 || {};
+    const drv = (m.drivers || []).slice(0, 5).map(([k, v]) => `${esc(k)} ${v}%`).join(" · ");
+    const w = dynWeights(st.dw ?? 50).map(x => Math.round(x * 100));
+    return `<details class="legend dynhow"${st.dynhow ? " open" : ""}><summary><b>How dynasty value is built</b> <span class="muted">(fitted on past seasons, tested on seasons it never saw)</span></summary>
+      <p>Dynasty value = part of his value above waiver level <b>now</b>, plus his expected value above waiver level in each of the <b>next 3 seasons</b>
+        times the chance he plays that season. Those come from a fit on real past seasons using this season's Val so far
+        (it counts more as the season goes on), last season's Val, age, minutes and games played. ${esc(m.fit || "")}</p>
+      <label class="dwl">Win now <input type="range" min="0" max="100" step="5" value="${st.dw ?? 50}" data-dw aria-label="Win now or build for later"> Build for later</label>
+      <div class="muted">Weights: value now ${w[0]}% · next season ${w[1]}% · the one after ${w[2]}% · the third ${w[3]}%. The Trade check uses them; the middle is the default.</div>
+      <p><b>What drives it</b> (share of the next-season fit): ${drv || "–"}. Tap a player's row for his own biggest pushes.</p>
+      <p><b>The test</b>: how well each predicts next season's Val on seasons the fit never saw (rank match: 1 = perfect order; error: Val per game, lower is better).</p>
+      <div class="scroll"><table><tr><th></th><th>rank match</th><th>error</th><th>read Nov 30</th></tr>
+        ${row("This model", T.model, N30.model)}${row("Old age curve", T.curve, N30.curve)}${row("Same as this season", T.same, N30.same)}</table></div>
+      ${e ? `<div class="muted">ESPN's preseason rank order, on the ${e.n} player-reads it ranked: rank match ${n2(e.rho)}; this model ${n2(e.model_rho)} and the age curve ${n2(e.curve_rho)} on the same players. ESPN ranks in October, after the summer's moves; the model only knows the season before.</div>` : ""}
+      ${d3.n ? `<div class="muted">Value above waiver level over the next three seasons (${d3.n} player-reads): rank match ${n2(d3.model)} for this model, ${n2(d3.curve)} for the age curve, ${n2(d3.same)} for "same as this season".</div>` : ""}
+      <p><b>Where it could be wrong</b>: long injuries (a torn Achilles isn't in these numbers until he misses games); trades and role changes (a new team or a
+        starter's injury moves minutes overnight); rookies and players with few games (thin numbers, so the fit leans on age and the average); a rare leap
+        (a third-year jump to stardom) is under-called by a straight-line fit, so the best young stars rank lower than the old age curve had them;
+        players 37 and up are rare in the past seasons, so their fade is a guess; ESPN's preseason ranks predicted next season better still
+        (they know the summer's trades, injuries and minutes plans); Val is per game, so a player who sits often still looks fine; and
+        college prospects aren't in it: a player counts once he plays NBA games.</p></details>`;
   }
   // ---------- trade checker: the same verdict as shq/nba_trade.py trade() ----------
   function tradeCalc(L, give, get) {
@@ -337,7 +379,7 @@ details.legend .k { font-weight: 700; display: inline-block; min-width: 58px; ma
     const cats = L.cats.map((c, i) => sum(get.filter(p => p.above > 0), p => p.z[i]) - sum(give.filter(p => p.above > 0), p => p.z[i]));
     const w = t.weights?.length ? t.weights : cats.map(() => 1);
     const fit = now + cats.reduce((a, c, i) => a + (w[i] - 1) * c, 0);
-    const dyn = t.dynasty ? sum(get, p => p.dyn || 0) - sum(give, p => p.dyn || 0) : null;
+    const dyn = t.dynasty ? sum(get, p => dynOf(L, p)) - sum(give, p => dynOf(L, p)) : null;
     const score = dyn ?? fit;
     return { now, fit, dyn, cats, verdict: Math.abs(score) < 0.5 ? "close" : score > 0 ? "accept" : "decline" };
   }
@@ -345,7 +387,7 @@ details.legend .k { font-weight: 700; display: inline-block; min-width: 58px; ma
     const ids = Object.fromEntries(L.players.map(p => [p.id, p]));
     const give = st.give.map(i => ids[i]).filter(Boolean), get = st.get.map(i => ids[i]).filter(Boolean);
     const dynasty = !!L.trade?.dynasty;
-    const chip = p => `<span class="pk">${esc(p.name)} <span class="muted">${sgn(dynasty ? p.dyn : p.above)}</span><button data-pick="${esc(p.id)}" aria-label="Remove">✕</button></span>`;
+    const chip = p => `<span class="pk">${esc(p.name)} <span class="muted">${sgn(dynasty ? dynOf(L, p) : p.above)}</span><button data-pick="${esc(p.id)}" aria-label="Remove">✕</button></span>`;
     const side = (label, xs, hint) => `<div class="side"><b>${label}</b>${xs.length ? xs.map(chip).join("") : `<span class="muted">${hint}</span>`}</div>`;
     let body = "";
     if (give.length && get.length) {
@@ -360,7 +402,8 @@ details.legend .k { font-weight: 700; display: inline-block; min-width: 58px; ma
         <tr><th>change</th>${r.cats.map(c => `<td class="${zc(c)}">${sgn(c)}</td>`).join("")}</tr>
         <tr><th>your rank</th>${rk.map(x => `<td>${x}</td>`).join("")}</tr></table></div>`;
       const spotTxt = spots ? `; ${Math.abs(spots)} roster spot${Math.abs(spots) > 1 ? "s" : ""} ${spots > 0 ? "to open (drop your worst, about 0)" : "freed for a waiver pickup (about 0)"}` : "";
-      const dynTxt = dynasty ? " Dynasty: value on a rough age curve (under 24 grows, 29 and up fades) plus a prospect bonus under 23; not fitted to data." : "";
+      const dynTxt = !dynasty ? "" : L.trade?.dynmodel ? " Dynasty: value now plus the next 3 seasons from a fit on past seasons (this season, last season, age, minutes, games); see How dynasty value is built."
+        : " Dynasty: value on a rough age curve (under 24 grows, 29 and up fades) plus a prospect bonus under 23; not fitted to data.";
       body = `<div class="vd ${r.verdict}">${esc(head)}</div>
         <div>${up.length ? "Helps " + up.join(", ") : "Helps no category much"}${down.length ? " · hurts " + down.join(", ") : ""}</div>
         ${st.more ? table + `<p class="basis">Value per game above a waiver-level player (one below that would be dropped anyway, so he counts 0)${spotTxt}. Fit weighs your weakest categories more and ones you already win less.${dynTxt} Ideas only: nothing is sent.</p>` : ""}`;
@@ -548,7 +591,7 @@ details.legend .k { font-weight: 700; display: inline-block; min-width: 58px; ma
       <table class="tbl"><thead>${head}</thead><tbody>${body || `<tr><td colspan="${ncol}" class="l muted">No player matches these filters.</td></tr>`}</tbody></table>
       ${all.length > shown.length ? `<button class="pill showmore" data-more>Show ${Math.min(150, all.length - shown.length)} more</button>` : ""}
       <p class="basis">${esc(L.basis)} Cells are shaded by value: green helps, red hurts. Ratio categories (FG%, FT%) count attempts too.
-        Ideas only: nothing is sent to ESPN.</p>${st.trade ? trayHTML(L) : ""}`;
+        Ideas only: nothing is sent to ESPN.</p>${L.trade?.dynasty ? dynHowHTML(L) : ""}${st.trade ? trayHTML(L) : ""}`;
     const sel = main.querySelector(`[data-f="q"]`);
     if (focusQ) { sel.focus(); sel.setSelectionRange(sel.value.length, sel.value.length); focusQ = false; }
   }
@@ -584,7 +627,9 @@ details.legend .k { font-weight: 700; display: inline-block; min-width: 58px; ma
     if (!f || f === "q") return;
     st[f] = /^g\d$/.test(f) ? +e.target.value : e.target.value; st.limit = 150; save(); render();
   });
-  main.addEventListener("toggle", e => { if (e.target.matches?.("details.legend")) { st.legend = e.target.open; save(); } }, true);
+  main.addEventListener("change", e => { if (e.target.matches?.("[data-dw]")) { st.dw = +e.target.value; save(); render(); } });
+  main.addEventListener("toggle", e => { if (e.target.matches?.("details.dynhow")) { st.dynhow = e.target.open; save(); }
+    else if (e.target.matches?.("details.legend")) { st.legend = e.target.open; save(); } }, true);
   main.addEventListener("input", e => { if (e.target.dataset.f === "q") { st.q = e.target.value; focusQ = true; save(); render(); } });
   addEventListener("hashchange", () => data && render());
   matchMedia("(max-width: 760px)").addEventListener("change", () => data && render());

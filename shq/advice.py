@@ -11,7 +11,7 @@
     notes    informational lines (questionable today, games tonight, FAAB left, data age)"""
 import traceback
 
-from . import categories, decisions, digest, draft_race, dynasty, experts, nba_games, nba_lineup, nba_swaps, nba_trade, nba_values, nfl_players, pv_calls, radar, trades, values, waivers
+from . import categories, decisions, digest, draft_race, dynasty, experts, nba_dyn, nba_games, nba_lineup, nba_swaps, nba_trade, nba_values, nfl_players, pv_calls, radar, trades, values, waivers
 from .common import ct_label
 from .status import OUTISH
 from .swap import fa_adds, start_sit
@@ -175,6 +175,11 @@ def player_values(league):
     except Exception:
         traceback.print_exc()
         league.values = None
+    if league.values and getattr(league, "dynasty", False):
+        try:
+            nba_dyn.annotate(league.values)      # the fitted dynasty value replaces the age curve once it has shipped
+        except Exception:
+            traceback.print_exc()
     ids = nba_values.by_id(league.values)
     for p in league.starters + league.bench + getattr(league, "ir_blocked", []) + list(league.free_agents):
         p["cv"] = nba_values.label(ids.get(str(p.get("key"))))   # "cv": football's "val" is a FantasyCalc number
