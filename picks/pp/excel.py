@@ -149,6 +149,11 @@ def build(data, path):
         blend = (f"1/(1+EXP(-({w}*LN(Games!$D$2:$D${n}/(1-Games!$D$2:$D${n}))+{1 - w}*"
                  f"LN(Games!$E$2:$E${n}/(1-Games!$E$2:$E${n})))))")
         m.append([w, f'=SUMPRODUCT(--((({blend})>=0.5)=(Games!$C$2:$C${n}=Games!$I$2:$I${n})))', n - 1])
+    top, bot = m.max_row - 10, m.max_row
+    m.append([])
+    m.append([f'="Best minus worst weight: "&(MAX(B{top}:B{bot})-MIN(B{top}:B{bot}))&" games out of {n - 1}. '
+              f'A gap that small is luck, not proof one mix is better: treat it as a tie."'])
+    m.cell(m.max_row, 1).font = bold
     for row in m.iter_rows(min_row=3, max_row=3):
         for c in row:
             c.font, c.fill = bold, head
