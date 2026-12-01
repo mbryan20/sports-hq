@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T20:37:00Z",
+ "updated": "2026-12-01T20:47:00Z",
  "week": 13,
  "leagues": {
   "Kosmonauts": {
@@ -249,7 +249,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 2:37p",
+    "built": "Tue 2:47p",
     "skipped": []
    },
    "app": {
@@ -779,7 +779,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 2:37p",
+    "built": "Tue 2:47p",
     "skipped": []
    },
    "app": {
@@ -1095,7 +1095,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 2:37p",
+    "built": "Tue 2:47p",
     "skipped": [],
     "guillotine": {
      "week": 13,
@@ -1632,7 +1632,7 @@
    "opponent": "Country Roads",
    "opp_proj": null,
    "roster_synced": null,
-   "proj": 127.7,
+   "proj": 141.3,
    "starters": [
     {
      "slot": "WR",
@@ -1648,27 +1648,6 @@
      "flags": [],
      "exp": "WR43 this week, WR34 lately",
      "news": null
-    },
-    {
-     "slot": "OP",
-     "name": "Tyler Shough",
-     "team": "NO",
-     "pos": "QB/OP",
-     "opp": "vs GB",
-     "kickoff": "2026-12-06T18:00:00Z",
-     "started": false,
-     "proj": 0.0,
-     "status": "OUT",
-     "why": "ESPN: OUT",
-     "flags": [
-      "OUT"
-     ],
-     "exp": "QB19 this week, QB10 lately",
-     "news": {
-      "note": "Shough sustained a separated right shoulder in Sunday's 19-9 loss to the Bengals and is facing a projected recovery timeline of roughly six weeks, Adam Schefter of ESPN reports.",
-      "at": "2026-12-01T19:45:00Z",
-      "url": "https://www.espn.com/nfl/player/_/id/4360689/tyler-shough"
-     }
     },
     {
      "slot": "QB",
@@ -1806,6 +1785,21 @@
      "why": "",
      "flags": [],
      "exp": "TE8 this week",
+     "news": null
+    },
+    {
+     "slot": "OP",
+     "name": "Mason Rudolph",
+     "team": "PIT",
+     "pos": "QB/OP",
+     "opp": "vs HOU",
+     "kickoff": "2026-12-07T01:20:00Z",
+     "started": false,
+     "proj": 13.6,
+     "status": null,
+     "why": "",
+     "flags": [],
+     "exp": "QB23 this week",
      "news": null
     }
    ],
@@ -1977,30 +1971,13 @@
      "flags": [],
      "exp": "WR63 this week, WR45 lately",
      "news": null
-    },
-    {
-     "slot": "BN",
-     "name": "Mason Rudolph",
-     "team": "PIT",
-     "pos": "QB/OP",
-     "opp": "vs HOU",
-     "kickoff": "2026-12-07T01:20:00Z",
-     "started": false,
-     "proj": 13.6,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "exp": "QB23 this week",
-     "news": null
     }
    ],
    "advice": {
-    "matchup": "127.7 projected vs Country Roads",
+    "matchup": "141.3 projected vs Country Roads",
     "draft": null,
     "danger": false,
-    "fixes": [
-     "Tyler Shough (OP) OUT (ESPN: OUT) \u2192 start Mason Rudolph (13.6 proj) [ESPN, Dec 1 1:45p: Shough sustained a separated right shoulder in Sunday's 19-9 loss to the Bengals and is facing a projected recovery timeline of roughly six weeks, Adam\u2026]"
-    ],
+    "fixes": [],
     "moves": [],
     "adds": [
      "No free agent improves your lineup, or beats a backup at his position, right now."
@@ -2012,44 +1989,28 @@
      ],
      "offers": [
       {
-       "team": "Nabers think im sellin dope",
-       "ours_gain": 2021,
+       "team": "Fighting Turkeys",
+       "ours_gain": 648,
        "give": [
-        "Jayden Daniels (QB)",
         "Fernando Mendoza (QB)"
        ],
        "get": [
-        "Josh Allen (QB)"
-       ],
-       "give_value": 8802,
-       "get_value": 9407,
-       "my_gain": 2.6,
-       "their_gain": 1.4,
-       "cut": false,
-       "why": "Josh Allen starts for you; Jayden Daniels and Fernando Mendoza start for them over Jacoby Brissett (11.4/gm). By our values you gain about 2,021 more than the market says"
-      },
-      {
-       "team": "Fighting Turkeys",
-       "ours_gain": 202,
-       "give": [
-        "Tyler Shough (QB)"
-       ],
-       "get": [
+        "Matthew Stafford (QB)",
         "Chase Brown (RB)"
        ],
-       "give_value": 3032,
-       "get_value": 2802,
-       "my_gain": 2.9,
-       "their_gain": 0.9,
-       "cut": false,
-       "why": "Chase Brown starts for you; Tyler Shough starts for them over Anthony Richardson Sr. (14.3/gm). By our values you gain about 202 more than the market says"
+       "give_value": 4281,
+       "get_value": 4436,
+       "my_gain": 1.4,
+       "their_gain": 1.3,
+       "cut": true,
+       "why": "Chase Brown and Matthew Stafford start for you; Fernando Mendoza starts for them over Anthony Richardson Sr. (14.3/gm). By our values you gain about 648 more than the market says"
       },
       {
        "team": "Kevin Love Sosa",
        "ours_gain": 84,
        "give": [
-        "Rico Dowdle (RB)",
-        "Mason Rudolph (QB)"
+        "Mason Rudolph (QB)",
+        "Rico Dowdle (RB)"
        ],
        "get": [
         "Jaylen Waddle (WR)"
@@ -2060,6 +2021,22 @@
        "their_gain": 0.5,
        "cut": false,
        "why": "Jaylen Waddle starts for you; Rico Dowdle starts for them over Rachaad White (5.0/gm)"
+      },
+      {
+       "team": "Kevin Love Sosa",
+       "ours_gain": -20,
+       "give": [
+        "Ollie Gordon II (RB)"
+       ],
+       "get": [
+        "Mike Evans (WR)"
+       ],
+       "give_value": 1867,
+       "get_value": 2030,
+       "my_gain": 1.2,
+       "their_gain": 2.2,
+       "cut": false,
+       "why": "Mike Evans starts for you; Ollie Gordon II starts for them over Rachaad White (5.0/gm)"
       }
      ],
      "basis": "FantasyCalc dynasty values; lineup gain in projected points per game"
@@ -2097,7 +2074,6 @@
      "published": true,
      "names": {
       "Makai Lemon": "WR43 this week, WR34 lately",
-      "Tyler Shough": "QB19 this week, QB10 lately",
       "Jayden Daniels": "QB1 this week, QB6 lately",
       "Kenneth Walker III": "RB5 this week, RB2 lately",
       "Christian McCaffrey": "RB4 this week, RB2 lately",
@@ -2106,6 +2082,7 @@
       "Christian Watson": "WR13 this week, WR10 lately",
       "Ollie Gordon II": "RB20 this week, RB14 lately",
       "Chig Okonkwo": "TE8 this week",
+      "Mason Rudolph": "QB23 this week",
       "Daniel Jones": "not ranked to play this week, QB24 lately",
       "Fernando Mendoza": "QB32 this week, QB19 lately",
       "Parker Washington": "not ranked to play this week, WR9 lately",
@@ -2115,13 +2092,12 @@
       "Rico Dowdle": "RB37 this week, RB25 lately",
       "Xavier Worthy": "WR73 this week, WR41 lately",
       "Chris Rodriguez Jr.": "RB43 this week, RB38 lately",
-      "Xavier Hutchinson": "WR63 this week, WR45 lately",
-      "Mason Rudolph": "QB23 this week"
+      "Xavier Hutchinson": "WR63 this week, WR45 lately"
      },
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 2:37p",
+    "built": "Tue 2:47p",
     "skipped": []
    },
    "app": {
@@ -2540,7 +2516,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 2:37p",
+    "built": "Tue 2:47p",
     "skipped": []
    },
    "app": {
@@ -2921,7 +2897,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 2:37p",
+    "built": "Tue 2:47p",
     "skipped": []
    },
    "app": {
@@ -3722,7 +3698,7 @@
      "source": "3-Ball league sheet: picks updated 3/19/26, minors log through 8/20/26; read 2026-10-30"
     },
     "experts": null,
-    "built": "Tue 2:37p",
+    "built": "Tue 2:47p",
     "skipped": []
    },
    "app": {
@@ -4473,7 +4449,7 @@
     },
     "assets": null,
     "experts": null,
-    "built": "Tue 2:37p",
+    "built": "Tue 2:47p",
     "skipped": []
    },
    "app": {
