@@ -129,6 +129,10 @@ ul.tips.muted li { color: var(--muted); font-size: 13.5px; }
 button.clr { margin-left: 8px; border: 1px solid color-mix(in srgb, var(--muted) 55%, var(--line)); background: var(--chip-bg); color: var(--muted); border-radius: 99px;
   font: inherit; font-size: 12px; font-weight: 600; padding: 2px 10px; min-height: 28px; vertical-align: middle; cursor: pointer; }
 button.clr:hover, button.clr:focus-visible { color: var(--fg, inherit); background: var(--chip-bg); }
+/* one-tap link to the app screen (backburner 4c): same chip as Clear/Skip, in the accent color so it reads as the action */
+a.clr.app { margin-left: 8px; display: inline-flex; align-items: center; border: 1px solid var(--accent, currentColor); color: var(--accent, inherit);
+  background: var(--chip-bg); border-radius: 99px; font-size: 12px; font-weight: 700; padding: 2px 10px; min-height: 28px; vertical-align: middle; text-decoration: none; white-space: nowrap; }
+a.clr.app:hover, a.clr.app:focus-visible { filter: brightness(1.1); }
 .kpi.tappable { cursor: pointer; }
 .kpi.tappable:hover, .kpi.tappable:focus-visible { outline: 2px solid var(--line); }
 .skc { display: inline-flex; gap: 4px; flex-wrap: wrap; }

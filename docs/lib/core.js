@@ -67,6 +67,8 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden) go(); });
     setInterval(go, 5 * 60 * 1000);
     document.addEventListener("click", e => { if (e.target.closest("[data-reload]")) go(); });
+    // "Add in ESPN" links: copy the player's name as the app opens (paste it in the app's search box)
+    document.addEventListener("click", e => { const c = e.target.closest("a[data-copy]"); if (c) navigator.clipboard?.writeText(c.dataset.copy).catch(() => {}); });
     go();
     if ("serviceWorker" in navigator) navigator.serviceWorker.register(S.url("sw.js")).catch(() => {});
   };
@@ -273,7 +275,19 @@
   const li = t => `<li>${esc(t)}${expTag(t, expOn)}</li>`;
   // Skip / Comment on one suggested item (opens the site's pre-filled feedback issue; Feedback #5)
   const skipBtns = (league, t) => `<span class="skc"><button class="clr" data-skipitem="${esc(league)}" data-text="${esc(t)}" aria-label="Skip this suggestion">Skip</button><button class="clr" data-cmtitem="${esc(league)}" data-text="${esc(t)}" aria-label="Comment on this suggestion">Comment</button></span>`;
-  const ula = (items, league, cls = "") => items?.length ? `<ul class="tips ${cls}">${items.map(t => `<li>${esc(t)}${expTag(t, expOn)}${skipBtns(league, t)}</li>`).join("")}</ul>` : "";
+  // One-tap link to the exact app screen (shq/applinks.py, backburner 4c): "Add ..." lines open the app's free-agent
+  // screen and copy the player's name (ESPN's add link can't pick the player); lineup lines open his team screen.
+  const appOf = league => S.data?.lineups?.leagues?.[league]?.app || null;
+  const appBtn = (league, t) => {
+    const ap = appOf(league);
+    if (!ap) return "";
+    const add = String(t).match(/^(?:Optional: |Maybe: )?Add ([^(]+?) \(/);
+    if (add && ap.add) return `<a class="clr app" href="${esc(ap.add)}" target="_blank" rel="noopener" data-copy="${esc(add[1].trim())}" title="Opens ${esc(ap.app)}'s free agents and copies the name: paste it in the search box">Add in ${esc(ap.app)} &#8599;</a>`;
+    if (/^(?:No |Nothing|Leave )/.test(String(t))) return "";
+    return ap.lineup ? `<a class="clr app" href="${esc(ap.lineup)}" target="_blank" rel="noopener" title="Opens your team in ${esc(ap.app)}">Open in ${esc(ap.app)} &#8599;</a>` : "";
+  };
+  S.appBtn = appBtn;
+  const ula = (items, league, cls = "") => items?.length ? `<ul class="tips ${cls}">${items.map(t => `<li>${esc(t)}${expTag(t, expOn)}${appBtn(league, t)}${skipBtns(league, t)}</li>`).join("")}</ul>` : "";
   S.fixesHTML = function (d = S.data) {
     const fixes = S.feed(d).filter(i => i.kind === "fix");
     if (!fixes.length) return `<h2>Fixes</h2><p class="note">Nothing to fix right now.</p>`;
@@ -281,7 +295,7 @@
     fixes.forEach(i => by.set(i.league, [...(by.get(i.league) || []), i.text]));
     return `<h2>Fixes <span class="count">${fixes.length}</span></h2><p class="meta">What needs attention now. Clear a line once it's handled, Skip it, or Comment.</p>`
       + [...by].map(([lg, items]) => `<div class="fixgrp"><h3>${esc(lg)} <button class="clr" data-open-league="${esc(lg)}">Open league</button></h3><ul class="tips fix">${items.map(t =>
-        `<li>${esc(t)}<button class="clr" data-clearfix="${esc(lg)}" data-text="${esc(t)}" aria-label="Clear this line">Clear</button>${skipBtns(lg, t)}</li>`).join("")}</ul></div>`).join("");
+        `<li>${esc(t)}${appBtn(lg, t)}<button class="clr" data-clearfix="${esc(lg)}" data-text="${esc(t)}" aria-label="Clear this line">Clear</button>${skipBtns(lg, t)}</li>`).join("")}</ul></div>`).join("");
   };
   const sec = (title, body, { open = true, cls = "", count = "" } = {}) => body ? `<details class="sec ${cls}"${open ? " open" : ""}>
     <summary><span>${title}</span>${count !== "" ? `<span class="count">${count}</span>` : ""}</summary>${body}</details>` : "";
@@ -356,6 +370,7 @@
     if (!L) return `<p class="note">No data yet.</p>`;
     const lg = L.lg, a = L.a;
     const fb = (S.PLAYERS_SPORTS.includes(lg.sport) ? `<a class="pill" href="${esc(S.url("players/"))}#${S.slug(name)}">Players</a> ` : "")
+      + (lg.app?.lineup ? `<a class="pill" href="${esc(lg.app.lineup)}" target="_blank" rel="noopener">Open in ${esc(lg.app.app)} &#8599;</a> ` : "")
       + S.fbButtons(`${name} detail`);
     if (lg.pending) return `<div class="detail"><div class="dhead"><h2>${esc(name)}</h2>${fb}</div><p class="note">${esc(lg.message)}<br>This fills in automatically.</p></div>`;
     const src = lg.roster_synced ? `roster read ${kick(lg.roster_synced)}` : lg.snapshot ? `ESPN read ${kick(lg.snapshot)}` : "";
@@ -367,7 +382,7 @@
     const goneHTML = gone.length ? `<details class="cleared"><summary>${gone.length} cleared</summary><ul class="tips muted">${gone.map(v =>
       `<li>${esc(v.text)} <span class="sub-wrap">${v.synced ? "cleared everywhere" : "cleared on this device"} until ${esc(new Date(v.until).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: TZ }))}</span>`
       + (v.synced ? "" : ` <button class="clr" data-unclear="${esc(name)}" data-key="${esc(v.key)}">Undo</button>`) + `</li>`).join("")}</ul></details>` : "";
-    const fixes = (L.fixes.length ? `<ul class="tips fix">${L.fixes.map(t => `<li>${esc(t)}${expTag(t, expOn)}${clr(t)}${skipBtns(name, t)}</li>`).join("")}</ul>`
+    const fixes = (L.fixes.length ? `<ul class="tips fix">${L.fixes.map(t => `<li>${esc(t)}${expTag(t, expOn)}${appBtn(name, t)}${clr(t)}${skipBtns(name, t)}</li>`).join("")}</ul>`
       : `<ul class="tips"><li class="ok">Lineup is set, nothing to fix.</li></ul>`) + goneHTML;
     const todo = sec("Fix now", fixes, { cls: L.fixes.length ? "hot" : "", count: L.fixes.length || "" })
       + sec("Try a move · Ask Claude", `<div class="mv-host" data-mv="${esc(name)}"></div>`, { cls: "trymove" })

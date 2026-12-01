@@ -6,6 +6,7 @@ from . import espn, espn_fantasy as ef, experts, nba_status, sleeper, values
 from .common import iso, parse_iso
 from .config import TZ, SEASON, SLEEPER_TEAM_NAME, SLEEPER_USERNAME, YAHOO_LEAGUE_NAME, YAHOO_SCORING
 from .status import OUTISH, confirm, worst
+from .applinks import links as app_links
 from .yahoo import Yahoo
 
 
@@ -504,6 +505,8 @@ def view(league, advice=None):
             if not (p.get("empty") or p["bye"] or p["status"] in OUTISH | {"D"})), 1),
         "starters": [row(p) for p in league.starters], "bench": [row(p) for p in league.bench],
         "advice": advice,
+        # one-tap links to the exact app screen (shq/applinks.py, backburner 4c)
+        **({"app": app_links(league)} if app_links(league) else {}),
         # NBA: where today's statuses come from (shq/nba_status.py credits the NBA injury report and Sleeper)
         **({"status_basis": league.gd.credit()} if getattr(league, "gd", None) is not None else {}),
     }
