@@ -305,6 +305,12 @@ if __name__ == "__main__":
         from . import fp_weekly
         read, data = open(sys.argv[2], encoding="utf-8").read(), load_json(OUT, {"players": {}})
         if sys.argv[1] == "doc-replace":
+            # snapshot this week's expert ranks and re-run the comparison first, so the Doc never shows a stale week;
+            # the weekday football guard runs doc-replace Mon/Tue/Thu/Sat (no separate nightly job needed)
+            try:
+                fp_weekly.nightly()
+            except Exception as ex:
+                print("expert ranks snapshot skipped:", repr(ex))
             before = fp_weekly.doc_section()
             _write(fp_weekly.DOC_SECTION, before)
             DOC_BATCH.write_text(json.dumps(doc_replace(data, read, before), ensure_ascii=False), encoding="utf-8")
