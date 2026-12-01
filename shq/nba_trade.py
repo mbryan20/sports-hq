@@ -6,7 +6,8 @@
   rank in each category; the page weights my weakest categories most.
 - Dynasty (3-Ball): an age curve. Value above waiver level times AGE_MULT (young players grow, players past 29 fade)
   plus a prospect bonus for players under PROSPECT_AGE, so a 20-year-old below waiver level still has trade value.
-  A rough curve, not fitted to data; the page says so.
+  A rough curve, not fitted to data; the page says so. Since Nov 30, 2026 shq/nba_dyn.py's fitted value replaces "dyn"
+  for every player with a known age (it beat this curve on unseen seasons); the curve stays as the fallback.
 
 trade() is the same verdict the page computes in JavaScript, kept here so it is tested."""
 from .nba_swaps import dead
