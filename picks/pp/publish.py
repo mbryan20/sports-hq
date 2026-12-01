@@ -114,6 +114,49 @@ def wait_pages(sha, timeout=600):
     return False
 
 
+# BTO leaderboard snapshot (postmortem step 5b; Dec 1 fix plan item 5.1). Private: rival names never go in the repo,
+# so the file lives on Drive. The postmortem refuses to publish until the graded week is in it.
+SNAPSHOT = Path(r"G:\My Drive\Claude Home\System - ignore\pool-opponents\bto_leaderboard_2026.json")
+
+
+def snapshot_has(week, path=None):
+    """True if the snapshot file holds `week` (any of: a dict keyed by the week, 'wNN' or 'week NN', or a list of rows
+    with week == NN); False if it's missing or lacks it; None if Drive isn't reachable (can't tell)."""
+    path = path or SNAPSHOT
+    if not path.parent.exists():
+        return None
+    try:
+        d = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    keys = {str(week), f"w{week}", f"w{week:02d}", f"week {week}", f"week{week}", f"2026-w{week:02d}"}
+    def rows_have(rows):
+        return any(isinstance(r, dict) and str(r.get("week")) in {str(week), f"{week:02d}"} and
+                   (r.get("players") or r.get("rows") or r.get("leaderboard") or r.get("name")) for r in rows)
+    if isinstance(d, dict):
+        if any(str(k).lower() in keys and v for k, v in d.items()):
+            return True
+        for v in d.values():
+            if isinstance(v, dict) and any(str(k).lower() in keys and x for k, x in v.items()):
+                return True
+            if isinstance(v, list) and rows_have(v):
+                return True
+        return False
+    return rows_have(d) if isinstance(d, list) else False
+
+
+def snapshot_check(stage, week):
+    """-> (ok, message). Postmortem: a missing week blocks the publish. Draft (Wednesday catch-up): a warning."""
+    has = snapshot_has(week)
+    if has is None:
+        return True, f"BTO leaderboard snapshot: Drive not reachable, week {week} not checked"
+    if has:
+        return True, f"BTO leaderboard snapshot: week {week} saved"
+    msg = (f"BTO leaderboard snapshot for week {week} is MISSING from {SNAPSHOT}. Do RUNBOOK postmortem step 5b now "
+           f"(read-only BTO /player/leaderboard: every player's name and balance, append week {week}), then publish again.")
+    return stage != "postmortem", msg
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", required=True)
@@ -122,7 +165,20 @@ def main():
     ap.add_argument("--no-push-notify", action="store_true")
     ap.add_argument("--due", help="pools in the push, e.g. bto,yahoo (default: by weekday, see pp.push.DUE)")
     ap.add_argument("--changes-only", action="store_true", help="push only what changed since the last card + CHANGE lines")
+    ap.add_argument("--week", type=int, help="graded week for the snapshot check (default: current_week() - 1)")
     a = ap.parse_args()
+    if a.stage in ("postmortem", "draft"):
+        try:
+            from .cards import current_week
+            wk = a.week or current_week() - 1
+        except Exception as ex:  # schedule not readable: don't block the publish on the check itself
+            wk = a.week
+            print(f"snapshot check: week unknown ({ex!r})")
+        if wk:
+            ok, note = snapshot_check(a.stage, wk)
+            print(("" if ok else "STOP: ") + note)
+            if not ok:
+                raise SystemExit(2)
     sh("git", "add", "-A", "--", ".", "../docs/picks")  # only Pool Picks files
     if sh("git", "status", "--porcelain"):
         sh("git", "commit", "-m", f"Pool picks: {a.stage} ({time.strftime('%Y-%m-%d %H:%M')})")

@@ -165,6 +165,7 @@ Grade last week. Last week = the CFBD week whose games just finished, which is `
    - `.private/` is gitignored: member names and their picks are the group's private data and never go in the repo.
 5. Also check whether this week's BTO, CFP and Yahoo slates are posted. If they are, write them into the next slate file so Wednesday's draft is ready.
 6. `py -m pp.publish --stage postmortem --title "Pool Picks postmortem posted" --msg "Week NN graded: <one-line summary>. Tap for history."`
+   Publish first checks the private BTO leaderboard snapshot (G:\My Drive\Claude Home\System - ignore\pool-opponents\bto_leaderboard_2026.json, scheduled job step 5b). If week NN is missing it prints "STOP: ..." and exits 2 without publishing: read BTO /player/leaderboard (read-only), append every player's name and balance for week NN (`{"weeks": {"NN": [{"name", "balance"}...]}}`, never overwrite earlier weeks), then run publish again. Rival names never go in the repo.
 
 ### Wednesday catch-up
 At the start of every Wed 9pm draft run, check whether `data/postmortem/2026-wNN.json` exists for last week. If it doesn't (the Tuesday run was missed), run the whole postmortem above first, including its publish and push, and then do the draft.

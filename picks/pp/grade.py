@@ -119,6 +119,11 @@ def main():
         print("Season recap refreshed (docs/picks/recap.json).")
     except Exception as ex:
         print("season recap skipped:", repr(ex))
+    try:  # Michael's Excel copy of the picks model (Drive "For Michael"); never blocks the grading
+        from . import excel
+        print("Picks model workbook refreshed:", excel.write())
+    except Exception as ex:
+        print("picks model workbook skipped:", repr(ex))
 
 
 if __name__ == "__main__":
