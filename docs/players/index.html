@@ -349,26 +349,34 @@ details.legend .k { font-weight: 700; display: inline-block; min-width: 58px; ma
     if (!m) return "";
     const T = m.test?.all || {}, N30 = m.test?.nov30 || {}, n2 = x => x == null ? "–" : Number(x).toFixed(2);
     const row = (lab, a, b) => `<tr><th class="l">${lab}</th><td>${n2(a?.rho)}</td><td>${n2(a?.mae)}</td><td>${n2(b?.rho)}</td></tr>`;
-    const e = T.espn, d3 = T.dyn3 || {};
-    const drv = (m.drivers || []).slice(0, 5).map(([k, v]) => `${esc(k)} ${v}%`).join(" · ");
+    const d3 = T.dyn3 || {};
+    // ESPN blend (shq/nba_dyn.py blend()): scored on 2022-23 to 2024-25 readings with ESPN's rank for the season being read
+    const E = m.espn?.ship ? m.espn : null, EL = E?.test?.live || {}, ET = E?.test?.target?.all || {};
+    const drv = ((E && E.drivers) || m.drivers || []).slice(0, 6).map(([k, v]) => `${esc(k)} ${v}%`).join(" · ");
     const w = dynWeights(st.dw ?? 50).map(x => Math.round(x * 100));
     return `<details class="legend dynhow"${st.dynhow ? " open" : ""}><summary><b>How dynasty value is built</b> <span class="muted">(fitted on past seasons, tested on seasons it never saw)</span></summary>
       <p>Dynasty value = part of his value above waiver level <b>now</b>, plus his expected value above waiver level in each of the <b>next 3 seasons</b>
         times the chance he plays that season. Those come from a fit on real past seasons using this season's Val so far
-        (it counts more as the season goes on), last season's Val, age, minutes and games played. ${esc(m.fit || "")}</p>
+        (it counts more as the season goes on), last season's Val, age, minutes and games played${E ? `, plus ESPN's preseason rank for this season:
+        the Val that rank usually gives next season gets ${Math.round(E.w * 100)}% of the weight (past seasons chose it); players ESPN doesn't rank get the model alone` : ""}. ${esc(m.fit || "")}</p>
       <label class="dwl">Win now <input type="range" min="0" max="100" step="5" value="${st.dw ?? 50}" data-dw aria-label="Win now or build for later"> Build for later</label>
       <div class="muted">Weights: value now ${w[0]}% · next season ${w[1]}% · the one after ${w[2]}% · the third ${w[3]}%. The Trade check uses them; the middle is the default.</div>
       <p><b>What drives it</b> (share of the next-season fit): ${drv || "–"}. Tap a player's row for his own biggest pushes.</p>
       <p><b>The test</b>: how well each predicts next season's Val on seasons the fit never saw (rank match: 1 = perfect order; error: Val per game, lower is better).</p>
       <div class="scroll"><table><tr><th></th><th>rank match</th><th>error</th><th>read Nov 30</th></tr>
         ${row("This model", T.model, N30.model)}${row("Old age curve", T.curve, N30.curve)}${row("Same as this season", T.same, N30.same)}</table></div>
-      ${e ? `<div class="muted">ESPN's preseason rank order, on the ${e.n} player-reads it ranked: rank match ${n2(e.rho)}; this model ${n2(e.model_rho)} and the age curve ${n2(e.curve_rho)} on the same players. ESPN ranks in October, after the summer's moves; the model only knows the season before.</div>` : ""}
+      ${E ? `<p><b>With ESPN's rank</b> (${EL.n} readings from 2022-23 to 2024-25 that ESPN ranked; each season scored with a blend fitted on the other two):</p>
+      <div class="scroll"><table><tr><th></th><th>rank match</th><th>error</th><th>read Nov 30</th></tr>
+        ${row("Model + ESPN (used)", EL.all?.blend, EL.nov30?.blend)}${row("Model alone", EL.all?.model, EL.nov30?.model)}${row("ESPN's rank alone", EL.all?.espn, EL.nov30?.espn)}${row("Old age curve", EL.all?.curve, EL.nov30?.curve)}</table></div>
+      <div class="muted">Adding ESPN helps only a little (it mostly knows what the model already knows). ESPN's ranks for the <i>coming</i> season do much better
+        (rank match ${n2(ET.espn?.rho)} alone, ${n2(ET.blend?.rho)} blended) but they only exist once ESPN publishes them in the fall; the 0.90 seen before was that number.</div>` : ""}
       ${d3.n ? `<div class="muted">Value above waiver level over the next three seasons (${d3.n} player-reads): rank match ${n2(d3.model)} for this model, ${n2(d3.curve)} for the age curve, ${n2(d3.same)} for "same as this season".</div>` : ""}
       <p><b>Where it could be wrong</b>: long injuries (a torn Achilles isn't in these numbers until he misses games); trades and role changes (a new team or a
         starter's injury moves minutes overnight); rookies and players with few games (thin numbers, so the fit leans on age and the average); a rare leap
         (a third-year jump to stardom) is under-called by a straight-line fit, so the best young stars rank lower than the old age curve had them;
-        players 37 and up are rare in the past seasons, so their fade is a guess; ESPN's preseason ranks predicted next season better still
-        (they know the summer's trades, injuries and minutes plans); Val is per game, so a player who sits often still looks fine; and
+        players 37 and up are rare in the past seasons, so their fade is a guess; ESPN's rank is fixed before the season (this season's ranks
+        still track last season, not this one), so an early-season breakout isn't in it; ESPN keeps past ranks only from 2022-23 on (three seasons usable so far), and its stored
+        ranks aren't always untouched preseason ones (2022-23's look updated early that season, 2025-26's later), so its weight rests on little data; Val is per game, so a player who sits often still looks fine; and
         college prospects aren't in it: a player counts once he plays NBA games.</p></details>`;
   }
   // ---------- trade checker: the same verdict as shq/nba_trade.py trade() ----------

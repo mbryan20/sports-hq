@@ -188,18 +188,57 @@ def season_share(gp_max, games=SEASON_GAMES):
     return min(max(gp_max / games, 0.0), 1.0)
 
 
-def predict(m, f):
-    """{"mu": [Val per horizon], "p": [chance he plays], "e": [expected value above waiver level]} for one player's
-    feature dict, at waiver level m["repl"] (or the caller's)."""
+def iso_fit(xs, ys):
+    """Monotone (never rising) fit of y on rank x, by pooling adjacent violators: [[rank, value]] knots at each pooled
+    block's mean rank."""
+    pts = sorted(zip(xs, ys))
+    blocks = []                                   # [sum x, sum y, n]
+    for x, y in pts:
+        blocks.append([x, y, 1])
+        while len(blocks) > 1 and blocks[-2][1] / blocks[-2][2] < blocks[-1][1] / blocks[-1][2]:
+            b = blocks.pop()
+            for i in range(3):
+                blocks[-1][i] += b[i]
+    return [[round(sx / n, 2), round(sy / n, 4)] for sx, sy, n in blocks]
+
+
+def iso_eval(knots, x):
+    """The monotone fit at rank x: straight lines between knots, flat past the ends."""
+    if x <= knots[0][0]:
+        return knots[0][1]
+    for (x0, y0), (x1, y1) in zip(knots, knots[1:]):
+        if x <= x1:
+            return y0 + (y1 - y0) * (x - x0) / ((x1 - x0) or 1)
+    return knots[-1][1]
+
+
+def blend_weight(mp, ev, ys):
+    """The least-squares w in y = (1 - w) x model + w x ESPN, kept within 0..1."""
+    num = sum((y - a) * (b - a) for a, b, y in zip(mp, ev, ys))
+    den = sum((b - a) ** 2 for a, b in zip(mp, ev))
+    return min(max(num / den, 0.0), 1.0) if den else 0.0
+
+
+def predict(m, f, rank=None):
+    """{"mu": [Val per horizon], "p": [chance he plays], "x": inputs, "espn": (rank, Val his rank usually gives, shift)
+    or None} for one player's feature dict. With ESPN's rank and a shipped blend, next season's Val becomes
+    (1 - w) x the model's + w x the Val that rank usually produces next season; the same shift moves the later seasons,
+    so the model's age path is kept."""
     xs = [f[k] for k in m["features"]]
     sx = [f[k] for k in m["surv_features"]]
     mu = [linear(m["val"][str(h)], xs) for h in H]
     p = [prob(m["surv"][str(h)], sx) if m["surv"].get(str(h)) else 1.0 for h in H]
-    return {"mu": mu, "p": p, "x": xs}
+    bl, esp = m.get("espn_blend") or {}, None
+    if rank and bl.get("ship") and bl.get("iso"):
+        ev = iso_eval(bl["iso"], rank)
+        shift = bl["w"] * (ev - mu[0])
+        mu = [x + shift for x in mu]
+        esp = (rank, ev, shift)
+    return {"mu": mu, "p": p, "x": xs, "espn": esp}
 
 
-def dyn_value(m, f, above_now, repl, w_now=W_NOW, w=W):
-    pr = predict(m, f)
+def dyn_value(m, f, above_now, repl, w_now=W_NOW, w=W, rank=None):
+    pr = predict(m, f, rank)
     e = [p * above_expect(mu, m["sigma"][str(h)], repl) for h, mu, p in zip(H, pr["mu"], pr["p"])]
     return w_now * above_now + sum(a * b for a, b in zip(w, e)), e, pr
 
@@ -219,7 +258,43 @@ def why_text(m, f, pr, age):
     parts = [f"{lab} {'+' if v >= 0 else ''}{v:.1f}" for lab, v in drivers(m, f)]
     mu = " → ".join(f"{x:+.1f}" for x in pr["mu"])
     play = round(100 * pr["p"][0])
-    return f"Next 3 seasons' Val {mu}; plays next season {play}%. Biggest pushes vs an average player: {', '.join(parts)}."
+    esp = ""
+    if pr.get("espn"):
+        rk, ev, shift = pr["espn"]
+        esp = (f" ESPN's preseason rank #{rk} usually means {ev:+.1f} next season, which moves the model's line "
+               f"{'+' if shift >= 0 else ''}{shift:.1f}.")
+    return (f"Next 3 seasons' Val {mu}; plays next season {play}%. Biggest pushes vs an average player: "
+            f"{', '.join(parts)}.{esp}")
+
+
+RANK_FILE, RANK_MAX_AGE = CACHE / "nba_espn_ranks.json", 24 * 3600
+
+
+def fetch_ranks():
+    """{espn id: ESPN's ROTO draft rank} for this season, from the public 3-Ball league feed (the same order as ESPN's
+    league-defaults list, checked Nov 30, 2026); cached a day; {} when ESPN can't be read."""
+    from . import espn_fantasy as ef
+    from .radar import SOURCE
+    hit = load_json(RANK_FILE)
+    if hit and time.time() - hit["t"] < RANK_MAX_AGE and hit.get("season") == SOURCE["season"]:
+        return hit["ranks"]
+    filt = {"players": {"limit": 400, "sortDraftRanks": {"sortPriority": 100, "sortAsc": True, "value": "ROTO"}}}
+    try:
+        raw = get_json(ef._url("nba", SOURCE["season"], SOURCE["league_id"]), {"view": "kona_player_info"},
+                       headers={"X-Fantasy-Filter": json.dumps(filt)})
+    except Exception:
+        traceback.print_exc()
+        return (hit or {}).get("ranks") or {}
+    out = {}
+    for e in raw.get("players") or []:
+        p = e.get("player") or {}
+        rk = ((p.get("draftRanksByRankType") or {}).get("ROTO") or {}).get("rank")
+        if rk and p.get("id"):
+            out[str(p["id"])] = int(rk)
+    if out:
+        CACHE.mkdir(exist_ok=True)
+        save_json(RANK_FILE, {"t": time.time(), "season": SOURCE["season"], "ranks": out})
+    return out or (hit or {}).get("ranks") or {}
 
 
 PREV_FILE, PREV_MAX_AGE = CACHE / "nba_prev_season.json", 7 * 24 * 3600     # last season doesn't change
@@ -266,16 +341,19 @@ def prev_values(prev, n):
     return {pid: (v, prev[pid]["gp"]) for pid, (v, _) in vals.items()}
 
 
-def annotate(block, prev=None, m=None):
+def annotate(block, prev=None, m=None, ranks=None):
     """Put "dyn", "dh" (expected value above waiver level, next 3 seasons) and "why" on each player in a 3-Ball values
-    block, when the shipped model exists. prev: fetch_prev()'s shape (read here when None). Returns True when it did
-    (the age curve's numbers stay otherwise)."""
+    block, when the shipped model exists. prev: fetch_prev()'s shape, ranks: fetch_ranks()'s (each read here when
+    None). A player ESPN doesn't rank gets the model alone. Returns True when it did (the age curve's numbers stay
+    otherwise)."""
     m = m or model()
     if not m or not m.get("ship") or not block:
         return False
     from .nba_swaps import dead
     n = block.get("n") or N
     prev = prev_values(fetch_prev() if prev is None else prev, n)
+    if ranks is None:
+        ranks = fetch_ranks() if (m.get("espn_blend") or {}).get("ship") else {}
     gp_max = max([p.get("gp") or 0 for p in block["players"]] + [1])
     s = season_share(gp_max)
     prev_max = max([g for _, g in prev.values()] + [1])
@@ -289,12 +367,14 @@ def annotate(block, prev=None, m=None):
         vp, gpp = prev.get(p["id"], (None, 0))
         f = feats(p["v"], s, vp, (p.get("gp") or 0) / gp_max, gpp / prev_max, p.get("min") or 0.0, math.floor(p["age"]),
                   m.get("spec", "A"))
-        d, e, pr = dyn_value(m, f, max(p["v"] - repl, 0.0), repl)
+        d, e, pr = dyn_value(m, f, max(p["v"] - repl, 0.0), repl, rank=ranks.get(p["id"]))
         p["dyn"], p["dh"] = round(d, 2), [round(x, 2) for x in e]
         p["why"] = why_text(m, f, pr, p["age"])
     t = block.setdefault("trade", {})
+    bl = m.get("espn_blend") or {}
     t["dynmodel"] = {"w_now": W_NOW, "w": list(W), "test": m.get("test"), "drivers": m.get("top_drivers"),
-                     "fit": m.get("fit_note")}
+                     "fit": m.get("fit_note"),
+                     **({"espn": {k: bl.get(k) for k in ("ship", "w", "test", "drivers", "note")}} if bl else {})}
     return True
 
 
@@ -351,7 +431,8 @@ def build_rows(spec="A"):
                     played = bool(nxt and nxt["gp"] >= PLAYED and pid in fv[y])
                     tg[h] = {"y": y, "played": played, "val": fv[y][pid] if played else None, "repl": frepl[y]}
                 rows.append({"t": t, "snap": snap, "id": pid, "name": d["name"], "age": d["age"], "v0": vals[pid],
-                             "repl": repl, "f": f, "tg": tg, "espn": espn.get(t + 1, {}).get(dd.norm_name(d["name"]))})
+                             "repl": repl, "f": f, "tg": tg, "espn": espn.get(t + 1, {}).get(dd.norm_name(d["name"])),
+                             "espn_t": espn.get(t, {}).get(dd.norm_name(d["name"]))})
     return rows
 
 
@@ -464,6 +545,95 @@ def r3(x):
     return x
 
 
+BLEND_SEASONS = (2023, 2024, 2025)   # seasons ESPN keeps ranks for whose next season is known (2022-23 to 2024-25)
+
+
+def blend_eval(m, rows, key="espn_t", by="t", seasons=BLEND_SEASONS):
+    """Leave-one-season-out test of blending ESPN's rank into the model's next-season Val.
+
+    key "espn_t": ESPN's rank for the season being read (what is known on that day; the live use).
+    key "espn": ESPN's rank for the target season itself (only known once ESPN publishes next season's ranks).
+    For each held-out season: the monotone rank -> next-season Val fit and the blend weight come from the other
+    seasons only; the model is the one fitted on seasons through 2021-22, so every scored reading is unseen.
+    Scores: rank match and error on the held-out readings, for the blend, the model alone, ESPN's rank alone (as the
+    Val its rank usually gives) and the age curve, all on the same readings."""
+    season_of = (lambda r: r["t"]) if by == "t" else (lambda r: r["tg"][1]["y"])
+    rs = [r for r in rows if 1 in r["tg"] and r["tg"][1]["played"] and r.get(key) and season_of(r) in seasons]
+    mp = {id(r): predict(m, r["f"])["mu"][0] for r in rs}
+    pred, alone, ws, per = {}, {}, [], {}
+    for s in seasons:
+        tr = [r for r in rs if season_of(r) != s]
+        te = [r for r in rs if season_of(r) == s]
+        if not tr or not te:
+            continue
+        iso = iso_fit([r[key] for r in tr], [r["tg"][1]["val"] for r in tr])
+        w = blend_weight([mp[id(r)] for r in tr], [iso_eval(iso, r[key]) for r in tr], [r["tg"][1]["val"] for r in tr])
+        ws.append(w)
+        for r in te:
+            ev = iso_eval(iso, r[key])
+            alone[id(r)], pred[id(r)] = ev, (1 - w) * mp[id(r)] + w * ev
+        yt = [r["tg"][1]["val"] for r in te]
+        per[str(s)] = {"n": len(te), "w": w, "blend": spearman([pred[id(r)] for r in te], yt),
+                       "model": spearman([mp[id(r)] for r in te], yt), "espn": spearman([-r[key] for r in te], yt)}
+    sc = [r for r in rs if id(r) in pred]
+
+    def score(get, snaps=("nov30", "jan31", "full")):
+        sub = [r for r in sc if r["snap"] in snaps]
+        y = [r["tg"][1]["val"] for r in sub]
+        p = [get(r) for r in sub]
+        return {"rho": spearman(p, y), "mae": mae(p, y)}
+    out = {"n": len(sc), "w_folds": ws, "w": sum(ws) / len(ws) if ws else 0.0, "per_season": per}
+    for snaps, name in ((("nov30", "jan31", "full"), "all"), (("nov30",), "nov30")):
+        out[name] = {"blend": score(lambda r: pred[id(r)], snaps), "model": score(lambda r: mp[id(r)], snaps),
+                     "espn": {**score(lambda r: alone[id(r)], snaps), "rho": score(lambda r: -r[key], snaps)["rho"]},
+                     "curve": {"rho": score(curve, snaps)["rho"]}, "same": score(lambda r: r["v0"], snaps)}
+    return out
+
+
+def blend_drivers(m, rows, w, iso, key="espn_t"):
+    """top_drivers() with ESPN's rank as one more driver, over the readings ESPN ranks: the model's pushes count
+    (1 - w), ESPN's push is w x (the Val his rank usually gives - the average)."""
+    rs = [r for r in rows if r.get(key) and r["t"] in BLEND_SEASONS]
+    vm = m["val"]["1"]
+    evs = [iso_eval(iso, r[key]) for r in rs]
+    mean_ev = sum(evs) / len(evs)
+    pushes = {}
+    for r, ev in zip(rs, evs):
+        g = {}
+        for name, b, mu in zip(m["features"], vm["b"], vm["mu"]):
+            lab = LABELS.get(name, name)
+            g[lab] = g.get(lab, 0.0) + (1 - w) * b * (r["f"][name] - mu)
+        g["ESPN's rank"] = w * (ev - mean_ev)
+        for lab, v in g.items():
+            pushes.setdefault(lab, []).append(v)
+    size = {}
+    for lab, vs in pushes.items():
+        mean = sum(vs) / len(vs)
+        size[lab] = (sum((v - mean) ** 2 for v in vs) / len(vs)) ** 0.5
+    tot = sum(size.values()) or 1
+    return [[k, round(100 * v / tot)] for k, v in sorted(size.items(), key=lambda kv: -kv[1])]
+
+
+def blend(m_test, final, rows):
+    """Test the ESPN blend and, when it earns it, attach it to the shipped model ("espn_blend")."""
+    live = blend_eval(m_test, rows)                                       # ESPN's rank for the season being read
+    target = blend_eval(m_test, rows, key="espn", by="target", seasons=TEST)  # ESPN's rank for the target season
+    a = live["all"]
+    beats_espn = a["blend"]["rho"] > a["espn"]["rho"] and a["blend"]["mae"] < a["espn"]["mae"]
+    beats_model = a["blend"]["rho"] > a["model"]["rho"] and a["blend"]["mae"] < a["model"]["mae"]
+    ship = beats_espn or beats_model
+    rs = [r for r in rows if 1 in r["tg"] and r["tg"][1]["played"] and r.get("espn_t") and r["t"] in BLEND_SEASONS]
+    iso = iso_fit([r["espn_t"] for r in rs], [r["tg"][1]["val"] for r in rs])
+    note = ("beats ESPN's rank alone and the model alone" if beats_espn else
+            "beats the model alone but not ESPN's rank alone" if beats_model else "beats neither: not used")
+    print("ESPN blend (live):", note, json.dumps(r3({k: live[k] for k in ("w", "all", "nov30")})))
+    print("ESPN blend (target-season rank):", json.dumps(r3({k: target[k] for k in ("w", "all")})))
+    final["espn_blend"] = {"ship": ship, "w": round(live["w"], 3), "iso": iso, "note": note,
+                           "test": r3({"live": live, "target": target}),
+                           "drivers": blend_drivers(final, rows, live["w"], iso) if ship else None}
+    return final
+
+
 def main():
     specs = {}
     rows_by = {}
@@ -487,6 +657,7 @@ def main():
     for part in ("val", "surv"):
         for h, mm in final[part].items():
             final[part][h] = {k: (round(v, 6) if isinstance(v, float) else [round(x, 6) for x in v]) for k, v in mm.items()}
+    blend(m, final, rows)
     MODEL.write_text(json.dumps(final, indent=1) + "\n", encoding="utf-8")
     print("ship" if beats else "NOT shipped: the age curve stays", "->", MODEL.name)
 

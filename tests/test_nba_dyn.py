@@ -113,6 +113,48 @@ class Wiring(unittest.TestCase):
         self.assertEqual(nba_dyn.prev_values(lines, 10), {})       # too few players for that scale
 
 
+class EspnBlend(unittest.TestCase):
+    def test_monotone_fit(self):
+        knots = nba_dyn.iso_fit([1, 2, 3, 4, 5, 6], [10, 6, 8, 4, 5, 1])
+        vals = [v for _, v in knots]
+        self.assertEqual(vals, sorted(vals, reverse=True))               # never rises with rank
+        self.assertEqual(knots[0], [1, 10])
+        self.assertAlmostEqual(nba_dyn.iso_eval(knots, 2.5), 7.0)         # 2 and 3 pooled at 7
+        self.assertEqual(nba_dyn.iso_eval(knots, 0), 10)                  # flat past the ends
+        self.assertEqual(nba_dyn.iso_eval(knots, 99), 1)
+
+    def test_blend_weight(self):
+        self.assertAlmostEqual(nba_dyn.blend_weight([0, 0], [2, 4], [1, 2]), 0.5)
+        self.assertEqual(nba_dyn.blend_weight([0, 0], [2, 4], [-1, -2]), 0.0)   # kept within 0..1
+        self.assertEqual(nba_dyn.blend_weight([1, 1], [1, 1], [3, 3]), 0.0)     # no spread: no weight
+
+    def blended(self, ship=True):
+        m = toy_model()
+        m["espn_blend"] = {"ship": ship, "w": 0.5, "iso": [[1, 10.0], [100, -4.0]], "test": {}, "drivers": [["ESPN's rank", 10]]}
+        return m
+
+    def test_rank_moves_every_season_by_the_same_shift(self):
+        f = nba_dyn.feats(2.0, 0.25, 1.0, 0.9, 0.9, 30.0, 27)
+        plain = nba_dyn.predict(toy_model(), f)
+        with_rank = nba_dyn.predict(self.blended(), f, rank=1)
+        shift = 0.5 * (10.0 - plain["mu"][0])
+        self.assertEqual(with_rank["espn"][0], 1)
+        for a, b in zip(plain["mu"], with_rank["mu"]):
+            self.assertAlmostEqual(b, a + shift)
+        self.assertEqual(nba_dyn.predict(self.blended(), f)["mu"], plain["mu"])                 # unranked: model alone
+        self.assertEqual(nba_dyn.predict(self.blended(ship=False), f, rank=1)["mu"], plain["mu"])  # not shipped: ignored
+
+    def test_annotate_uses_ranks_and_falls_back(self):
+        b1, b2 = block(), block()
+        nba_dyn.annotate(b1, prev={}, m=toy_model(), ranks={})
+        nba_dyn.annotate(b2, prev={}, m=self.blended(), ranks={"1": 1})
+        p1, p2 = ({p["id"]: p for p in b["players"]} for b in (b1, b2))
+        self.assertGreater(p2["1"]["dyn"], p1["1"]["dyn"])                 # ESPN's #1 lifts him
+        self.assertIn("ESPN's preseason rank #1", p2["1"]["why"])
+        self.assertEqual(p2["3"]["dyn"], p1["3"]["dyn"])                   # not ranked: model alone
+        self.assertTrue(b2["trade"]["dynmodel"]["espn"]["ship"])
+
+
 class Page(unittest.TestCase):
     def test_page_weights_middle_match_python(self):
         mid = re.search(r"DW_MID = \[([^\]]+)\]", PAGE).group(1)
@@ -141,7 +183,18 @@ class ShippedModel(unittest.TestCase):
         if m["ship"]:                                             # shipped only when it beat the age curve unseen
             self.assertGreater(t["model"]["rho"], t["curve"]["rho"])
             self.assertLess(t["model"]["mae"], t["curve"]["mae"])
+        bl = m.get("espn_blend")
+        if bl and bl["ship"]:                                     # shipped only when it beat ESPN alone or the model alone
+            a = bl["test"]["live"]["all"]
+            self.assertTrue(a["blend"]["rho"] > a["espn"]["rho"] or a["blend"]["rho"] > a["model"]["rho"])
+            self.assertTrue(0 <= bl["w"] <= 1)
+            vals = [v for _, v in bl["iso"]]
+            self.assertEqual(vals, sorted(vals, reverse=True))
         json.dumps(m)
+
+    def test_page_shows_the_blend(self):
+        self.assertIn("Model + ESPN (used)", PAGE)
+        self.assertIn("ESPN's rank alone", PAGE)
 
 
 if __name__ == "__main__":
