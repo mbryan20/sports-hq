@@ -25,6 +25,12 @@ each other (average of the two ranks) and inside 1.5x the usual starters, both p
 ranked the higher scorer first? Same pairs for every source (Sleeper's projection, ESPN's experts, each FantasyPros
 version), so the numbers compare directly (method: experts.pairs_accuracy).
 
+Result, Nov 30 (weeks 4-11, 12,471 pairs): ESPN's experts 55.1%, Sleeper 56.4%, FantasyPros ECR 56.8% (better than ESPN
+in 6 of 8 weeks), top-2026-accuracy 56.8% (look-ahead), top-2025-accuracy 56.8% (7 of 8 weeks). FantasyPros beats ESPN by
+~1.7 points; filtering to the most accurate experts adds nothing over ECR so far. Against Sleeper it is only +0.4 (5 of 8
+weeks), so lineup calls stay on Sleeper's projections; FantasyPros replaces ESPN as the expert view in the private Doc,
+which also lists bench players these ranks put well ahead of a starter (lineup_flags).
+
 PRIVATE (Michael's rule; FantasyPros' terms allow a personal copy and forbid republishing): snapshots and results live in
 private_dir()/fp_weekly (never docs/, never the repo); Michael sees them in his private Google Doc (ros.DOC_ID; the
 "This week's expert ranks" section is added by doc_lines below). Nothing here is written to docs/.
@@ -258,16 +264,21 @@ def compare(snaps=None, fetch=get_json, sleeper_db=None, last=None, now=None, li
 SHOW = {"QB": 24, "RB": 36, "WR": 48, "TE": 18}
 
 
-def doc_lines(snap, result=None, espn_ranks=None):
-    """[(style, text)]: this week's ranks, FantasyPros' best version next to ESPN's, then the test result.
-    espn_ranks: {(name key, pos): ESPN experts' position rank} for the same week (optional)."""
+def doc_lines(snap, result=None, espn_ranks=None, lineups=None):
+    """[(style, text)]: this week's ranks, FantasyPros' best version next to ESPN's, then the test result, then (only
+    when the test says FantasyPros beats ESPN) where these ranks disagree with his lineups.
+    espn_ranks: {(name key, pos): ESPN experts' position rank} for the same week (optional); lineups: docs/data/lineups.json."""
     if not snap:
         return []
     v = ((result or {}).get("verdict") or {}).get("best") or "acc"
     out = [("HEADING_1", f"This week's expert ranks (week {snap['week']}, private)"),
-           ("NORMAL_TEXT", f"{LABEL[v]}, half-PPR, next to ESPN's experts and FantasyPros' consensus. Read "
+           ("NORMAL_TEXT", f"{LABEL[v]}, half-PPR, next to ESPN's experts" + ("" if v == "ecr" else " and FantasyPros' consensus") + ". Read "
                            f"{snap.get('taken', '')[:10]} from FantasyPros' public pages, for your own use only.")]
     out += result_lines(result)
+    if ((result or {}).get("verdict") or {}).get("beats_espn"):
+        flags = lineup_flags(snap, lineups, v)
+        out += [("HEADING_2", "Your lineups vs these ranks")]
+        out += [("NORMAL_TEXT", f) for f in flags] or [("NORMAL_TEXT", "No big disagreements with your lineups this week.")]
     for pos in POSITIONS:
         ps = (snap.get("positions") or {}).get(pos)
         if not ps:
@@ -287,11 +298,39 @@ def doc_lines(snap, result=None, espn_ranks=None):
     return out
 
 
+def lineup_flags(snap, lineups, version="ecr"):
+    """His football leagues this week: a bench player these ranks put well ahead of a starter at his position (gap
+    experts.BIG, or the starter unranked), neither game started. ["Kosmonauts: bench Bob Smith (WR12) over starter ..."]."""
+    from .experts import BIG
+    if not snap or not lineups or int(lineups.get("week") or 0) != int(snap.get("week") or -1):
+        return []
+    rk = {}
+    for pos, ps in (snap.get("positions") or {}).items():
+        for n, _t, r in versions(ps)[version][0]:
+            rk[(name_key(n), pos)] = r
+    out = []
+    for name, lg in (lineups.get("leagues") or {}).items():
+        if lg.get("sport") != "nfl":
+            continue
+
+        def ranked(group):
+            return [(p, rk.get((name_key(p.get("name")), p.get("pos")))) for p in lg.get(group) or []
+                    if p.get("pos") in BIG and not p.get("started") and p.get("status") not in ("O", "IR", "OUT", "SUSP")]
+        starters = ranked("starters")
+        for b, rb in sorted(((p, r) for p, r in ranked("bench") if r), key=lambda x: x[1]):
+            worse = [(st, rs) for st, rs in starters if st.get("pos") == b["pos"] and (rs is None or rs - rb >= BIG[b["pos"]])]
+            if worse:
+                st, rs = max(worse, key=lambda x: x[1] or 999)
+                out.append(f"{name}: bench {b['name']} ({b['pos']}{rb}) over starter {st['name']} "
+                           f"({st['pos'] + str(rs) if rs else 'unranked'})")
+    return out
+
+
 def result_lines(result):
     if not result or not result.get("n"):
         return [("NORMAL_TEXT", "Test vs ESPN's experts: waiting for played weeks.")]
     vd = result.get("verdict") or {}
-    ws = sorted(result["weeks"])
+    ws = sorted(int(w) for w in result["weeks"])
     parts = [f"ESPN's experts {result['espn']:.1%}", f"Sleeper projections {result['sleeper']:.1%}"]
     for v in VERSIONS:
         if v in result:
@@ -300,7 +339,14 @@ def result_lines(result):
             parts.append(f"{LABEL[v]} {result[v]:.1%}, better than ESPN in {x.get('wins')} of {x.get('weeks')} weeks{flag}")
     head = (f"Test vs ESPN's experts (weeks {ws[0]}-{ws[-1]}, {result['n']:,} pairs of players ranked within 12 spots, both "
             f"played, half-PPR; share where the higher scorer was ranked first): " + "; ".join(parts) + ".")
-    tail = ("FantasyPros beats ESPN clearly, so these ranks are the expert view for lineup calls." if vd.get("beats_espn") else
+    vs_sl = ""
+    if vd.get("best") in result:
+        b = vd["best"]
+        sw = sum(1 for x in result["weeks"].values() if x[b] > x["sleeper"])
+        vs_sl = (f" Against Sleeper's projections (what lineup calls use) it is {result[b] - result['sleeper']:+.1%}, better in "
+                 f"{sw} of {len(result['weeks'])} weeks, so the calls stay on Sleeper; a bench player these ranks put well ahead "
+                 "of a starter is listed below.")
+    tail = ("FantasyPros beats ESPN's experts clearly, so it replaces them as the expert view here." + vs_sl if vd.get("beats_espn") else
             f"Not a clear win over ESPN yet (needs +{WIN_EDGE:.0%} on {WIN_MIN_PAIRS:,}+ pairs and better in {WIN_SHARE:.0%} of "
             "weeks), so lineup calls don't use these ranks; the nightly check keeps testing every new week.")
     return [("NORMAL_TEXT", head), ("NORMAL_TEXT", tail)]
@@ -323,14 +369,16 @@ def espn_ranks_for(week, fetch=get_json):
 DOC_SECTION = DIR / "doc-section.json"
 
 
-def doc_section(d=None, fetch=get_json):
+def doc_section(d=None, fetch=get_json, lineups=None):
     """The lines for the private Doc (ros.py's doc-replace puts them first): the newest stored week, ESPN's ranks for
     that week, the last compare result."""
+    from .common import DATA
     snaps = stored(d)
     if not snaps:
         return []
     snap = snaps[max(snaps)]
-    return [list(x) for x in doc_lines(snap, load_json(Path(d or DIR) / RESULT.name), espn_ranks_for(snap["week"], fetch))]
+    return [list(x) for x in doc_lines(snap, load_json(Path(d or DIR) / RESULT.name), espn_ranks_for(snap["week"], fetch),
+                                       load_json(lineups or DATA / "lineups.json"))]
 
 
 def live_ok(now):

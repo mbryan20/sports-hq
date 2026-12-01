@@ -221,6 +221,23 @@ class Private(unittest.TestCase):
         self.assertIn("don't use these ranks", text)
         self.assertEqual(fw.doc_lines(None), [])
 
+    def test_lineup_flags_only_when_it_beats_espn(self):
+        snap = {"week": 12, "positions": {"WR": {"ecr": [[f"Wr {c}", "DAL", i + 1] for i, c in enumerate("ABCDEFGHIJKLMNOPQRST")],
+                                                 "experts": [], "ranks": {}}}}
+        p = lambda n, **k: {"name": n, "pos": "WR", "slot": "WR", "started": False, "status": None} | k
+        lineups = {"week": 12, "leagues": {
+            "Lg": {"sport": "nfl", "starters": [p("Wr B"), p("Wr P"), p("Wr Zed")], "bench": [p("Wr C"), p("Wr D", status="O")]},
+            "Done": {"sport": "nfl", "starters": [p("Wr T", started=True)], "bench": [p("Wr A")]},
+            "Hoops": {"sport": "nba", "starters": [p("Wr T")], "bench": [p("Wr A")]}}}
+        self.assertEqual(fw.lineup_flags(snap, lineups), ["Lg: bench Wr C (WR3) over starter Wr Zed (unranked)"])
+        self.assertEqual(fw.lineup_flags(snap, lineups | {"week": 11}), [])
+        res = {"n": 5000, "espn": 0.55, "sleeper": 0.564, "ecr": 0.568, "weeks": {w: {"espn": 0.55, "ecr": 0.568, "sleeper": 0.56} for w in range(4, 12)}}
+        res["verdict"] = fw.verdict(res)
+        text = "\n".join(t for _, t in fw.doc_lines(snap, res, None, lineups))
+        self.assertIn("replaces them as the expert view", text)
+        self.assertIn("better in 8 of 8 weeks, so the calls stay on Sleeper", text)
+        self.assertIn("Lg: bench Wr C (WR3) over starter Wr Zed (unranked)", text)
+
     def test_weekly_section_opens_the_private_doc(self):
         from shq import ros
         got = ros.doc_lines({"players": {}}, [["HEADING_1", "This week"], ["NORMAL_TEXT", "x"]])

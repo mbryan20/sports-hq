@@ -6,6 +6,8 @@ or posting anything from the site; Sports HQ is a public repo and a public site.
 "non-production use" only; personal use is the $8.99/mo Premium key or a HOF membership's personal key). So we use the
 closest free consensus we can read: ESPN's own experts' weekly PPR ranks, from the same public ESPN fantasy API the
 3-Ball leagues already use (no sign-in, generic User-Agent, nothing personal in the request).
+FantasyPros' weekly ranks are kept PRIVATELY by shq/fp_weekly.py (Nov 30): on weeks 4-11 they picked the higher scorer
+56.8% of the time vs ESPN's experts' 55.1%, so the private Doc uses them; this public file stays on ESPN.
 
 What it gives, per player (QB/RB/WR/TE; ESPN doesn't rank kickers or defenses in this feed):
   wk      consensus position rank this week: players ordered by their average rank across ESPN's experts (each
