@@ -1,8 +1,8 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-12-01",
  "note": "Anonymous field-level numbers; names stay in the private Drive folder.",
  "cfp": {
-  "players_profiled": 31,
+  "players_profiled": 33,
   "weeks": [
    2,
    3,
@@ -14,67 +14,68 @@
    9,
    10,
    11,
-   12
+   12,
+   13
   ],
   "wager_share_quantiles": {
    "p10": 0.5,
-   "p50": 0.775,
+   "p50": 0.833,
    "p90": 1.0
   },
-  "bets_per_week_mean": 4.85,
+  "bets_per_week_mean": 4.78,
   "dog_rate_by_spread": [
    [
     0,
     7,
-    0.45
+    0.445
    ],
    [
     7,
     14,
-    0.348
+    0.35
    ],
    [
     14,
     99,
-    0.366
+    0.349
    ]
   ],
   "labels": {
    "risk-averse": 7,
-   "balanced": 12,
-   "risky": 12
+   "balanced": 10,
+   "risky": 16
   },
   "fair_test": {
    "wager_share_mae": {
-    "model": 0.101,
-    "baseline_min": 0.27,
-    "n": 228
+    "model": 0.106,
+    "baseline_min": 0.291,
+    "n": 264
    },
    "side_brier": {
-    "model": 0.236,
-    "baseline_fav": 0.372,
-    "n": 3077
+    "model": 0.235,
+    "baseline_fav": 0.371,
+    "n": 3190
    }
   }
  },
  "yahoo": {
-  "members_profiled": 12,
+  "members_profiled": 13,
   "fair_test": {
    "pick_brier": {
-    "model": 0.1105,
-    "baseline_fav": 0.1363,
-    "n": 3257
+    "model": 0.1088,
+    "baseline_fav": 0.1345,
+    "n": 3472
    },
    "group_dog_count_mae": {
-    "model": 1.647,
-    "baseline_fav": 1.48,
-    "games": 300,
+    "model": 1.587,
+    "baseline_fav": 1.437,
+    "games": 325,
     "verdict": "model loses: not used alone"
    }
   },
   "herding": {
-   "herd_games": 30,
-   "close_non_herd_games": 141,
+   "herd_games": 31,
+   "close_non_herd_games": 151,
    "herd": {
     "open_fav_was_dog": [
      4,
@@ -127,16 +128,16 @@
      94
     ]
    },
-   "herd_spread_mean": 2.77,
+   "herd_spread_mean": 2.76,
    "matched": [
     296,
-    300
+    325
    ],
    "pub_effect": {
-    "group_dog_share_when_yahoo_majority_on_dog": 0.567,
-    "games_hi": 11,
-    "group_dog_share_otherwise": 0.062,
-    "games_lo": 89
+    "group_dog_share_when_yahoo_majority_on_dog": 0.592,
+    "games_hi": 12,
+    "group_dog_share_otherwise": 0.065,
+    "games_lo": 113
    }
   },
   "fair_test_with_public_share": {
@@ -147,17 +148,17 @@
     "12",
     "13"
    ],
-   "games": 100,
+   "games": 125,
    "unmatched_games": 0,
    "pick_brier": {
-    "blend": 0.076,
-    "member": 0.0953,
-    "baseline_fav": 0.1174
+    "blend": 0.0738,
+    "member": 0.0931,
+    "baseline_fav": 0.1155
    },
    "group_dog_count_mae": {
-    "blend": 0.95,
-    "member": 1.305,
-    "baseline_fav": 1.17
+    "blend": 0.864,
+    "member": 1.216,
+    "baseline_fav": 1.12
    }
   }
  }

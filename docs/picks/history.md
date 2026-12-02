@@ -145,3 +145,24 @@ Entries were read read-only from all three sites in Michael's Chrome; all were s
 - Bad decision that won: Friday's CFP card (Ohio State -3.5, a "one-point edge") would have lost outright; the card's 2-0 came from its fourth different pair of the week, picked on a 2-point cover gain. Most of the card's 23,808-point margin is the result, not the edge.
 - Card vs entries: for the first time in three weeks Michael didn't act on the CHANGE alerts (Thursday BTO, Saturday CFP, Yahoo UNC all week). The expected cost was small (about 3 points of cover on one BTO bet and 2 on one CFP bet), the outcome cost large ($3,080 and 23,808 pts, which would have been 3rd in CFP). Nothing here was his own read beyond the Wednesday draft, so no repeatable value added or lost; Yahoo UNC sided with the group, as in weeks 8-10.
 - Lesson: when the card flips a pick on a 1-2 point cover gain, it's close to a coin flip, and four flips in four runs make the alerts easy to tune out. Proposal (planned, not built): keep a posted pick unless the new one is clearly better, and have each CHANGE line say whether it's a must-switch or a marginal one.
+
+## Week 13 (CFBD 13, Nov 26-29) — graded Tue Dec 1, 2026
+Entries were read read-only from all three sites in Michael's Chrome; all were signed in. Cards graded are the last posted before each pool locked (BTO and CFP Saturday refresh, Yahoo Saturday refresh). His entries matched the final cards in every pool, so there are no differences to grade. CFP history shows teams and wagers but not lines; the card's lines are assumed.
+
+**Records (card vs entered)**
+- BTO: card 1-3, net -$5,520; entered the same. UCLA +6.5 ★ ($1,840) lost 10-45 to USC; PHI@DAL Dallas -8.5 ($1,840) lost 38-39; BUF -0.5 (LP 2, $1,840) won 13-10 over KC; DEN -0.5 (LP 2, $3,680) lost 5-27 at PIT.
+- CFP: card 0-2, net -23,808; entered the same, 11,904 each. Mississippi State +19.5 lost 17-41; UCLA +7.5 lost 10-45. Both were his whole balance, so he is out.
+- Yahoo: card 18-7; entered 18-7, all 25 picks the same. Misses: Colorado over UCF (47-28), Clemson over South Carolina (21-17), Virginia over Virginia Tech (37-13), Oklahoma over Missouri (34-31), Cal over Pittsburgh (41-17), Washington over Oregon (33-27), Auburn over Alabama (30-23). TB1: Michigan 10-Ohio St. 27 (actual 0-45), USC 27-UCLA 20 (actual 45-10). TB2: most Georgia (right, 63), fewest Michigan (scored 0; Georgia Tech also 0).
+
+**Standings**
+- BTO: $3,680, #25 of 50 (read Dec 1; Week 13 scored). Playoff line (#12) $7,900; leader $15,800. About $4,200 short of the line.
+- CFP: 0 pts, out. 95 paid + 26 rebuys; leader 149,280. Pool is over.
+- Yahoo: 202 pts, 4th of 14 (4th last week too, at 184). Leaders 211 (two tied), 3rd 207, 5th 200. Only 1st pays: 9 behind with Week 14 to play (short slate, ends Dec 5).
+
+**Differences (judged on pre-kickoff information)**
+- None in the final entries. For context, Wednesday's card had flipped Virginia to Virginia Tech and UCF to Colorado; Friday reversed UCF; the final card (and his entry) had Virginia Tech, UCF and Missouri. His earlier Colorado, Virginia and Oklahoma all won, so the three card flips cost 3 Yahoo points (18 instead of 21). Pre-kickoff they were near coin flips (Virginia Tech was a 3.0-point Yahoo favorite, Colorado 2.5, Missouri 2.0), so the flips were not supported by a real edge.
+
+**Process vs outcome**
+- Bad decision that lost: the CFP card staked 100% of the balance (23,808) on two long-shot covers (+19.5 and +7.5). Each was close to 50/50 at best, so about a one-in-four chance of ruin on a coin flip; both lost and ended the pool. Sizing was the error, not the picks. Ruled out going forward by the Nov 28 no-all-in rule.
+- Card vs entries: Michael followed the card everywhere (nothing of his own to grade). The one place his own earlier picks beat the card was Yahoo, where the card's flips on toss-ups cost 3 points. Following the card is repeatable but not free: a flip on a near coin flip loses about as often as it wins and also cost him the pick that kept him closest to 1st.
+- Lesson: no change. The Nov 28 rules (no switch on a toss-up unless 60%+ and 10+ points better; no all-in; challenged bets get resized) already cover both problems.

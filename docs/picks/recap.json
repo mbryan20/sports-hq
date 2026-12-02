@@ -2,14 +2,14 @@
  "year": 2026,
  "weeks": [
   8,
-  12
+  13
  ],
  "net": -100,
  "net_unknown": [
   "Yahoo Pick'em (Kosmos)"
  ],
  "headline": {
-  "sentence": "Yahoo 4th of 14 after week 12; BTO peaked at $9,200 after week 12, now $3,680 and still alive; CFP climbed to 23,808 pts then busted Nov 28.",
+  "sentence": "Yahoo 4th of 14 after week 13; BTO peaked at $9,200 after week 12, now $3,680 and still alive; CFP climbed to 23,808 pts then busted Nov 28.",
   "money": "Net so far: -$100 (entries only; Yahoo Pick'em (Kosmos) entry fee not confirmed)"
  },
  "pools": {
@@ -46,8 +46,7 @@
     ],
     [
      13,
-     3680,
-     "Claude's grading of week 13 from final scores (Nov 30); BTO posts its own on Tue Dec 1"
+     3680.0
     ]
    ],
    "best": [
@@ -68,49 +67,49 @@
      "amount": 3060.0
     },
     {
-     "week": 12,
-     "game": "BAL @ CAR",
-     "pick": "CAR -0.5",
+     "week": 13,
+     "game": "KC @ BUF",
+     "pick": "BUF -0.5 (LP 2)",
      "won": true,
-     "margin": 1.5,
-     "amount": 1540.0
+     "margin": 2.5,
+     "amount": 1840.0
     }
    ],
    "worst": [
     {
-     "week": 12,
-     "game": "UCLA @ Michigan",
-     "pick": "UCLA -3",
+     "week": 13,
+     "game": "DEN @ PIT",
+     "pick": "DEN -0.5 (LP 2)",
      "won": false,
-     "margin": -5.0,
-     "amount": -1540.0
+     "margin": -22.5,
+     "amount": -3680.0
     },
     {
-     "week": 9,
-     "game": "Northwestern @ Oregon",
-     "pick": "Northwestern +4.5",
+     "week": 13,
+     "game": "USC @ UCLA",
+     "pick": "UCLA +6.5",
      "won": false,
-     "margin": -3.5,
-     "amount": -800.0
+     "margin": -28.5,
+     "amount": -1840.0
     },
     {
-     "week": 10,
-     "game": "Alabama @ LSU",
-     "pick": "LSU -3.5",
+     "week": 13,
+     "game": "PHI @ DAL",
+     "pick": "DAL -8.5",
      "won": false,
-     "margin": -21.5,
-     "amount": -800.0
+     "margin": -9.5,
+     "amount": -1840.0
     }
    ],
-   "graded_picks": 13,
+   "graded_picks": 17,
    "finish": {
     "status": "Still alive.",
     "rank": [
-     17,
+     25,
      50
     ],
-    "rank_week": 12,
-    "standing": "$6,140, #17 of 50, Three Bet (through Week 11; Week 12 not yet scored on the site Nov 24); playoff line #12 $7,600; leader $13,200"
+    "rank_week": 13,
+    "standing": "$3,680, #25 of 50 (Week 13 1-3, net -$5,520); playoff line #12 $7,900; leader $15,800"
    },
    "money": {
     "entry": 75,
@@ -119,7 +118,7 @@
    },
    "card_vs_entry": {
     "better": 2,
-    "same": 1,
+    "same": 2,
     "worse": 1,
     "diff": 3590.0,
     "weeks": [
@@ -154,6 +153,14 @@
       "card_net": 6140.0,
       "entered_net": 3060.0,
       "diff": 3080.0
+     },
+     {
+      "week": 13,
+      "card": "1-3",
+      "entered": "1-3",
+      "card_net": -5520.0,
+      "entered_net": -5520.0,
+      "diff": 0.0
      }
     ]
    }
@@ -191,8 +198,7 @@
     ],
     [
      13,
-     0,
-     "the Nov 28 bust; week 13 is graded on Tue Dec 1"
+     0.0
     ]
    ],
    "best": [
@@ -239,15 +245,15 @@
      "amount": -11904.0
     },
     {
-     "week": 9,
-     "game": "Auburn @ Ole Miss",
-     "pick": "Auburn +13.5",
+     "week": 13,
+     "game": "Mississippi State @ Ole Miss",
+     "pick": "Mississippi State +19.5",
      "won": false,
-     "margin": -16.5,
-     "amount": -5952.0
+     "margin": -4.5,
+     "amount": -11904.0
     }
    ],
-   "graded_picks": 8,
+   "graded_picks": 10,
    "finish": {
     "status": "Out: balance hit 0 on Nov 28 (rebuys closed Nov 7).",
     "rank": [
@@ -264,7 +270,7 @@
    },
    "card_vs_entry": {
     "better": 1,
-    "same": 3,
+    "same": 4,
     "worse": 0,
     "diff": 23808.0,
     "weeks": [
@@ -299,6 +305,14 @@
       "card_net": 23808.0,
       "entered_net": 0.0,
       "diff": 23808.0
+     },
+     {
+      "week": 13,
+      "card": "0-2",
+      "entered": "0-2",
+      "card_net": -23808.0,
+      "entered_net": -23808.0,
+      "diff": 0.0
      }
     ]
    }
@@ -333,6 +347,10 @@
     [
      12,
      184.0
+    ],
+    [
+     13,
+     202.0
     ]
    ],
    "best": [
@@ -371,31 +389,31 @@
      "chance": 0.837
     },
     {
+     "week": 13,
+     "game": "Auburn @ Alabama",
+     "pick": "Alabama",
+     "won": false,
+     "margin": -7.0,
+     "chance": 0.832
+    },
+    {
      "week": 10,
      "game": "Michigan St. @ Michigan",
      "pick": "Michigan",
      "won": false,
      "margin": -9.0,
      "chance": 0.827
-    },
-    {
-     "week": 12,
-     "game": "Clemson @ Duke",
-     "pick": "Duke",
-     "won": false,
-     "margin": -10.0,
-     "chance": 0.817
     }
    ],
-   "graded_picks": 75,
+   "graded_picks": 100,
    "finish": {
     "status": "Final week still to play.",
     "rank": [
      4,
      14
     ],
-    "rank_week": 12,
-    "standing": "184 pts (Week 12 18-7), 4th of 14 (tied with 5th at 184); leader 193, 3rd 189"
+    "rank_week": 13,
+    "standing": "202 pts (Week 13 18-7), 4th of 14; leaders 211 (two tied), 3rd 207"
    },
    "money": {
     "entry": null,
@@ -404,7 +422,7 @@
    },
    "card_vs_entry": {
     "better": 2,
-    "same": 2,
+    "same": 3,
     "worse": 0,
     "diff": 4.0,
     "weeks": [
@@ -439,6 +457,14 @@
       "card_net": 0.0,
       "entered_net": 0.0,
       "diff": 1
+     },
+     {
+      "week": 13,
+      "card": "18-7",
+      "entered": "18-7",
+      "card_net": 0.0,
+      "entered_net": 0.0,
+      "diff": 0
      }
     ]
    }
