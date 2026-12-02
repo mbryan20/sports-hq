@@ -1,5 +1,7 @@
-"""Laptop side of the private ESPN leagues.
+﻿"""Laptop side of the private ESPN leagues.
 
+    py -m shq.save_espn --direct       read them with a plain program and Michael's ESPN sign-in (.private/espn_cookies.json,
+                                       saved by ops/espn-signin.ps1), then save as below; no browser (Ground-up g08)
     py -m shq.save_espn --js           print the JavaScript to run in a signed-in fantasy.espn.com tab
     py -m shq.save_espn <file.json>    validate what it returned, save state/espn/*.json, commit + push
     py -m shq.save_espn --parts FULL_SHA SHA0 SHA1 ...
@@ -97,9 +99,34 @@ def join_parts(full_sha, chunk_shas, folder=ROOT / ".cache"):
     return out
 
 
+COOKIES = ROOT / ".private" / "espn_cookies.json"   # {"espn_s2": "...", "SWID": "{...}"}; laptop only, never committed
+
+
+def direct(cookie_file=COOKIES, out=ROOT / ".cache" / "espn_snapshot.json"):
+    """Ground-up g08 (Michael's Yes, Dec 1): read the private leagues with a plain program instead of Claude in
+    Chrome. Writes the same snapshot list the JavaScript returns, so main() validates and saves it unchanged."""
+    from .espn_fantasy import fetch_private
+    try:
+        c = json.loads(cookie_file.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        sys.exit(f"Problems: no ESPN sign-in file at {cookie_file} (Michael runs ops/espn-signin.ps1 once)")
+    cookies = {"espn_s2": c["espn_s2"], "SWID": c["SWID"]}
+    snaps = []
+    for cfg in ESPN_PRIVATE:
+        try:
+            snaps.append(fetch_private(cfg, cookies))
+        except Exception as e:   # one league failing never blocks the others; validate() reports it
+            snaps.append({"sport": cfg["sport"], "league_id": cfg["league_id"], "error": f"{type(e).__name__}: {e}"[:200]})
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(snaps), encoding="utf-8")
+    return out
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["--js"]:
         print(js())
+    elif sys.argv[1:] == ["--direct"]:
+        main(direct())
     elif sys.argv[1:2] == ["--parts"]:
         try:
             path = join_parts(sys.argv[2], sys.argv[3:])

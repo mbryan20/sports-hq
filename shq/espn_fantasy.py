@@ -175,13 +175,32 @@ def compact(raw, sport, team_id, free_agents=None):
     }
 
 
-def fetch_public(sport, season, league_id, team_id):
+def fetch_public(sport, season, league_id, team_id, cookies=None):
+    """Read a league straight from ESPN. Private leagues need Michael's ESPN sign-in cookies (espn_s2, SWID)."""
     url = _url(sport, season, league_id)
-    raw = get_json(url, [("view", v) for v in VIEWS])
+    kw = {"cookies": cookies} if cookies else {}
+    raw = get_json(url, [("view", v) for v in VIEWS], **kw)
     filt = {"players": {**FA_FILTER["players"], "limit": FA_POOL if sport == "nba" else 50}}   # football: as the laptop snapshot
     fas = get_json(url, {"view": "kona_player_info", "scoringPeriodId": raw["scoringPeriodId"]},
-                   headers={"X-Fantasy-Filter": json.dumps(filt)}).get("players", [])
+                   headers={"X-Fantasy-Filter": json.dumps(filt)}, **kw).get("players", [])
     return compact(raw, sport, team_id, fas)
+
+
+def fetch_private(cfg, cookies):
+    """A private league read by a plain program (no browser): the same snapshot LAPTOP_SNAPSHOT_JS builds,
+    including this week's and last week's NFL box scores."""
+    sport, team_id = cfg["sport"], cfg["team_id"]
+    snap = fetch_public(sport, cfg["season"], cfg["league_id"], team_id, cookies)
+    if sport == "nfl":
+        url, P = _url(sport, cfg["season"], cfg["league_id"]), snap["scoring_period"]
+        snap["box"] = {}
+        for p in (P - 1, P):
+            if p >= 1:
+                b = box(get_json(url, [("view", "mMatchupScore"), ("view", "mBoxscore"), ("scoringPeriodId", p)],
+                                 cookies=cookies), team_id, p)
+                if b:
+                    snap["box"][str(p)] = b   # string keys, as the saved JSON has them
+    return snap
 
 
 def load_snapshot(sport, league_id):
