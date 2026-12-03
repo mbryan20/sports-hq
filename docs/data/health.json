@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T08:55:24Z",
+ "generated": "2026-12-03T08:55:37Z",
  "summary": {
   "ok": 16,
   "watch": 5,
@@ -61,7 +61,7 @@
    "section": "radar",
    "id": "radar.edge",
    "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-   "value": -2.82,
+   "value": -3.21,
    "n": 70,
    "unit": "z",
    "baseline": 0.34,
@@ -194,7 +194,7 @@
       "2": {
        "sleeper": 0.6038,
        "experts": 0.5802,
-       "blend": 0.6002,
+       "blend": 0.5997,
        "n": 1801
       },
       "3": {
@@ -5782,7 +5782,7 @@
        "n": 130,
        "cov50": 0.71,
        "cov80": 0.88,
-       "est_mae": 4.4
+       "est_mae": 4.3
       },
       "estimate $10+": {
        "n": 64,
@@ -7956,7 +7956,7 @@
     {
      "id": "radar.held",
      "label": "Radar free agents shown on the site whose bigger role held (next 3 team games)",
-     "value": 0.8,
+     "value": 0.87,
      "n": 15,
      "unit": "%",
      "baseline": 0.7,
@@ -7967,7 +7967,7 @@
     {
      "id": "radar.held_all",
      "label": "Every flagged free agent whose bigger role held, shown or not",
-     "value": 0.66,
+     "value": 0.65,
      "n": 71,
      "unit": "%",
      "status": "info"
@@ -7975,7 +7975,7 @@
     {
      "id": "radar.edge",
      "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-     "value": -2.82,
+     "value": -3.21,
      "n": 70,
      "unit": "z",
      "baseline": 0.34,
@@ -7987,30 +7987,30 @@
    ],
    "details": {
     "mornings": 14,
-    "wire_mornings": 10,
-    "wire_value": -0.94,
+    "wire_mornings": 11,
+    "wire_value": -0.58,
     "shown": {
      "n": 15,
-     "held": 12,
-     "held_rate": 0.8,
-     "value": -2.5,
+     "held": 13,
+     "held_rate": 0.87,
+     "value": -2.25,
      "edge_n": 15,
-     "edge": -1.56,
-     "added_later": 5
+     "edge": -1.67,
+     "added_later": 6
     },
     "flags": {
      "n": 71,
-     "held": 47,
-     "held_rate": 0.66,
-     "value": -3.76,
+     "held": 46,
+     "held_rate": 0.65,
+     "value": -3.79,
      "edge_n": 70,
-     "edge": -2.82,
-     "added_later": 17
+     "edge": -3.21,
+     "added_later": 18
     },
-    "every_value": -5.96
+    "every_value": -5.79
    },
    "notes": [
-    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 10 mornings (state/nba_owned.json starts Nov 3); shown flags alone -1.56 (n=15)."
+    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 11 mornings (state/nba_owned.json starts Nov 3); shown flags alone -1.67 (n=15)."
    ]
   },
   {
@@ -11235,7 +11235,7 @@
       "hit": false
      }
     ],
-    "pending": 8,
+    "pending": 12,
     "lost": 0,
     "done": [
      "3-Ball BB|2026-11-06",
@@ -11470,7 +11470,7 @@
        }
       }
      },
-     "pending": 8,
+     "pending": 12,
      "lost": 0,
      "unmatched": []
     }
@@ -11482,7 +11482,7 @@
     "Week ending 2026-11-15: 13 swaps, gain -0.78/g, add ahead in 7; 28 streamer pairs, edge -0.33/g.",
     "Week ending 2026-11-22: 0 swaps, gain n/a/g, add ahead in 0; 26 streamer pairs, edge +0.77/g.",
     "Week ending 2026-11-29: 0 swaps, gain n/a/g, add ahead in 0; 24 streamer pairs, edge -0.53/g.",
-    "Waiting for their week to finish: 8 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
+    "Waiting for their week to finish: 12 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
     "How: what the basketball tabs showed at the first data commit from 8am CT, judged over the rest of that fantasy week on ESPN's game logs, in the league's categories weighted by that morning's need, above a waiver-level player (the \"+N this week\" units); a missed game adds 0. A swap or pair shown on several mornings of a week counts once."
    ]
   },
@@ -11705,7 +11705,7 @@
     "ready": [
      "shrunk"
     ],
-    "mornings": 52,
+    "mornings": 54,
     "first": "2026-11-06",
     "match": 1.0,
     "match_swaps": 0.16
@@ -11719,7 +11719,7 @@
     "Week ending 2026-11-15: site swaps +1.21/g (n=20, miss 10.23), streamers +1.13/g; DARKO minutes swaps +4.09/g (n=27, miss 12.11), streamers +1.99/g; shrunk swaps +1.39/g (n=15, miss 12.04), streamers +0.90/g.",
     "Week ending 2026-11-22: site swaps -1.36/g (n=21, miss 15.2), streamers +0.51/g; DARKO minutes swaps -1.42/g (n=24, miss 13.81), streamers -2.34/g; shrunk swaps +3.79/g (n=22, miss 11.2), streamers +0.53/g.",
     "Week ending 2026-11-29: site swaps +3.00/g (n=21, miss 5.58), streamers +1.90/g; DARKO minutes swaps +2.15/g (n=22, miss 8.44), streamers +1.43/g; shrunk swaps +2.05/g (n=18, miss 5.9), streamers +2.22/g.",
-    "Same mornings for all three: 52 league mornings with a DARKO reading since 2026-11-06 (state/nba_darko.json: DARKO's Time Machine as of each morning, backfilled before Nov 12, then read once a day from 7am CT; kept for my rostered players, those named by that morning's advice, and the 10 best free agents per league). The replay of the site's own values reproduces 100% of the streamers and 16% of the swaps shown.",
+    "Same mornings for all three: 54 league mornings with a DARKO reading since 2026-11-06 (state/nba_darko.json: DARKO's Time Machine as of each morning, backfilled before Nov 12, then read once a day from 7am CT; kept for my rostered players, those named by that morning's advice, and the 10 best free agents per league). The replay of the site's own values reproduces 100% of the streamers and 16% of the swaps shown.",
     "How: each morning's picks replayed under each source with the site's rules, judged like the swaps above (league units, need-weighted, above a waiver-level player). DARKO minutes = each line rescaled to DARKO's projected minutes (darko.app; only our minutes factor is kept); shrunk = a season average pulled toward ESPN's season projection by games played (tonight's projection, not that morning's)."
    ]
   },
