@@ -42,6 +42,10 @@ class Pushes(unittest.TestCase):
                         mock.patch.object(notify, "push", fake_push),
                         mock.patch.object(notify.session, "post", side_effect=AssertionError("network push")),
                         mock.patch.object(notify, "origin_state", side_effect=AssertionError("origin read")),
+                        # the scenarios are dated Nov 2026; notify keeps keys 21 days from the REAL clock, so
+                        # without this they all expired on Dec 1 and the suite failed on the calendar alone
+                        mock.patch.object(notify, "now_utc",
+                                          return_value=dt.datetime(2026, 11, 12, 12, tzinfo=dt.timezone.utc)),
                         mock.patch.object(pushes, "DATA", self.tmp / "data"),
                         mock.patch.object(pushes, "WRAPUPS", self.tmp / "wrapups.json"),
                         mock.patch.dict(os.environ, {"DRY_RUN": "1", "NTFY_TOPIC": "", "GITHUB_ACTIONS": ""})]
