@@ -125,7 +125,7 @@ def trade_block(league):
     if getattr(league, "sport", "nfl") != "nfl":
         return None
     if getattr(league, "platform", None) == "yahoo":
-        return {"lines": ["Trade ideas need every team's roster: waiting on Yahoo API access."], "offers": []}
+        return {"lines": ["No trade ideas for this league: Sports HQ doesn't read the other teams' Yahoo rosters."], "offers": []}
     if not getattr(league, "others", None) or not valued(league):
         return None
     if "_trades" not in league.__dict__:
