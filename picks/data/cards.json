@@ -1,30 +1,61 @@
 {
  "meta": {
-  "stage": "draft",
-  "stage_label": "DRAFT",
+  "stage": "refresh",
+  "stage_label": "BTO FINAL",
   "week_label": "Week 14 (CFBD 14)",
   "week": 14,
-  "generated": "Wed Dec 02, 09:17 PM CT",
-  "generated_iso": "2026-12-03T03:17:22.846509+00:00",
+  "generated": "Thu Dec 03, 08:15 PM CT",
+  "generated_iso": "2026-12-04T02:15:39.193954+00:00",
   "calibration": [
    "This season, your Yahoo games (weeks 10-13, 99 graded): market favorite won 68%, stats pick 68%; when they disagreed (8): market right 4, stats 4; close games (40-60%, 24): market 13, stats 13.",
    "Preseason test, all college games wks 1-8 (run Oct 31, 444 games): picks rated 60-70% hit 65%, 70-80% hit 70%, 80-90% hit 83%, 90%+ hit 86%; winners picked: stats 70%, market favorite 75%.",
-   "Market lines: ESPN DraftKings Wed 09:17 PM CT for 10 games; CFBD consensus for the rest."
+   "Market lines: ESPN DraftKings Thu 08:15 PM CT for 10 games; CFBD consensus for the rest."
   ],
   "alerts": [
-   "Differs from your decision on Nov 28: never stake 100% of the BTO balance without your typed yes \u2192 BTO card bets all $3,680 on JAX +7.5, because BTO put you in One Bet mode after week 13: the site requires exactly 1 bet of 100%, so no smaller stake exists (a missed week gets Monkey picks); the game is your call"
+   "CHANGE: BTO: nothing saved yet \u2192 card New Mexico -2.5 (LP 4) $3,680. Due Fri 8:00pm CT (games lock at kickoff)",
+   "CHANGE: Yahoo: nothing saved yet: 10 picks and 4 tiebreaker entries. Games lock 5 min before kickoff; first lock Fri 4:55pm CT",
+   "Differs from your decision on Nov 28: never stake 100% of the BTO balance without your typed yes \u2192 BTO card bets all $3,680 on New Mexico -2.5, because BTO has you in One Bet mode: the site requires exactly 1 bet of 100%, so no smaller stake exists (a missed week gets Monkey picks); the game is your call"
   ],
-  "breakdowns": "Wed 09:19 PM CT",
+  "breakdowns": "Thu 08:19 PM CT",
   "checked": {
-   "text": "Checked: BTO One Bet rules (1 bet, 100% = $3,680, $10 multiple, 4 LP, JAX +3.5+4 = +7.5, game unlocked); Yahoo 10 of 10 straight-up picks, both TB1 scores match their picks, TB2 teams on this week's slate; lock times match the sites; the Nov 28 100% rule has its Differs line; no hedging; Yahoo % left out where the site showed impossible splits; not fixed: push's 'not saved yet ... +8' counts tiebreakers",
-   "stage": "draft",
-   "at": "Wed 09:19 PM CT",
+   "text": "Checked: BTO One Bet rules (1 bet, 100% = $3,680, 4 LP, -6.5 to -2.5, game open); Yahoo 10 of 10 straight-up, TB1 scores match picks, TB2 teams on the slate; lock times; decisions and saved picks; no hedging",
+   "stage": "refresh",
+   "at": "Thu 08:19 PM CT",
    "auto_passed": 13,
    "auto_total": 13,
    "auto_fails": []
   }
  },
  "cards": [
+  {
+   "id": "bto",
+   "title": "BTO Beat the Odds",
+   "deadline": "Due Fri 8:00pm CT (games lock at kickoff)",
+   "rows": [
+    {
+     "game": "North Dakota State @ New Mexico",
+     "pick": "New Mexico -2.5 (LP 4)",
+     "model": 0.7117,
+     "market": 0.5,
+     "wager": "$3,680",
+     "why": "Pool -6.5 vs market -9.5; cover 71% after line points",
+     "source": "https://www.espn.com/college-football/game/_/gameId/401874049",
+     "key": "North Dakota State@New Mexico",
+     "pick_team": "New Mexico",
+     "changed": true,
+     "was": "not on last card; dropped JAX +7.5 (LP 4)",
+     "bd": "bd-401874049"
+    }
+   ],
+   "notes": [
+    "Goal: prize money. BTO pays the top 3 (4th gets the buy-in back) and the top-12 playoffs pay too (rules page).",
+    "Sizing sim (3 weeks left, $3,675 pot): 100% of $3,680, then all-in in later weeks \u2192 expected prize $163. P(top 12) 28%, P(top 4) 15%.",
+    "One Bet mode: the rules make you bet 100% on one game this week.",
+    "Also worth a look: North Texas +11.5 (LP 4), cover 70%",
+    "Also worth a look: NE +13.5 (LP 4), cover 67%"
+   ],
+   "status": "Switched from JAX +7.5: New Mexico opened -7.5 and is now -9.5 (DraftKings), but the pool still has -6.5. With line points New Mexico covers 71%, JAX 65%. Nothing is placed until you save it on the BTO site."
+  },
   {
    "id": "yahoo",
    "title": "Yahoo pick'em (Kosmos, 14)",
@@ -34,10 +65,10 @@
      "game": "Jacksonville St. @ Liberty",
      "kick": "Fri 12/04 05:00 PM",
      "pick": "Liberty",
-     "model": 0.8119,
-     "market": 0.8118668596237336,
+     "model": 0.799,
+     "market": 0.7999999999999999,
      "wager": "",
-     "why": "Stats 81% agrees with market",
+     "why": "Stats 80% agrees with market",
      "source": "https://www.espn.com/college-football/game/_/gameId/401869535",
      "key": "Jacksonville St.@Liberty",
      "pick_team": "Liberty",
@@ -48,10 +79,10 @@
      "game": "Louisiana Tech @ Georgia Southern",
      "kick": "Fri 12/04 06:00 PM",
      "pick": "Georgia Southern",
-     "model": 0.5884,
+     "model": 0.5966,
      "market": 0.593369754159424,
      "wager": "",
-     "why": "Stats 59% agrees with market",
+     "why": "Stats 60% agrees with market",
      "source": "https://www.espn.com/college-football/game/_/gameId/401869546",
      "key": "Louisiana Tech@Georgia Southern",
      "pick_team": "Georgia Southern",
@@ -62,10 +93,10 @@
      "game": "Texas Tech @ Utah",
      "kick": "Fri 12/04 07:00 PM",
      "pick": "Utah",
-     "model": 0.6278,
+     "model": 0.6148,
      "market": 0.551441114716549,
      "wager": "TB1 28-34",
-     "why": "Stats 63% agrees with market",
+     "why": "Stats 61% agrees with market",
      "source": "https://www.espn.com/college-football/game/_/gameId/401869533",
      "key": "Texas Tech@Utah",
      "pick_team": "Utah",
@@ -76,7 +107,7 @@
      "game": "SDSU @ Boise St.",
      "kick": "Fri 12/04 07:00 PM",
      "pick": "Boise St.",
-     "model": 0.8556,
+     "model": 0.8585,
      "market": 0.8524590163934427,
      "wager": "",
      "why": "Stats 86% agrees with market",
@@ -90,11 +121,11 @@
      "game": "N. Dak. St. @ New Mexico",
      "kick": "Fri 12/04 08:00 PM",
      "pick": "New Mexico",
-     "model": 0.8182,
-     "market": 0.7095435684647302,
+     "model": 0.8311,
+     "market": 0.7477827050997783,
      "wager": "",
-     "why": "Stats 82%, stronger than market 71%",
-     "source": "https://www.espn.com/college-football/game/_/gameId/401874049",
+     "why": "North Dakota State: QB Nathan Hayes (oblique) questionable",
+     "source": "https://www.abqjournal.com/sports/everything-to-know-about-new-mexicos-rematch-against-ndsu-in-mountain-west-championship/3173602",
      "key": "N. Dak. St.@New Mexico",
      "pick_team": "New Mexico",
      "changed": false,
@@ -104,10 +135,10 @@
      "game": "Wake Forest @ Miami (FL)",
      "kick": "Sat 12/05 11:00 AM",
      "pick": "Miami (FL)",
-     "model": 0.5093,
+     "model": 0.5309,
      "market": 0.593369754159424,
      "wager": "",
-     "why": "Stats 51% vs market 59%; favorite kept",
+     "why": "Stats 53% agrees with market",
      "source": "https://www.espn.com/college-football/game/_/gameId/401858318",
      "key": "Wake Forest@Miami (FL)",
      "pick_team": "Miami (FL)",
@@ -118,7 +149,7 @@
      "game": "Toledo @ Buffalo",
      "kick": "Sat 12/05 11:00 AM",
      "pick": "Toledo",
-     "model": 0.7422,
+     "model": 0.7369,
      "market": 0.7135512302607419,
      "wager": "",
      "why": "Stats 74% agrees with market",
@@ -132,7 +163,7 @@
      "game": "Texas @ Georgia",
      "kick": "Sat 12/05 03:00 PM",
      "pick": "Georgia",
-     "model": 0.7087,
+     "model": 0.7141,
      "market": 0.7440690150970525,
      "wager": "",
      "why": "Stats 71% agrees with market",
@@ -146,10 +177,10 @@
      "game": "UCLA @ Indiana",
      "kick": "Sat 12/05 07:00 PM",
      "pick": "Indiana",
-     "model": 0.7129,
+     "model": 0.7263,
      "market": 0.8316498316498315,
      "wager": "TB1 15-24",
-     "why": "Stats 71% vs market 83%; favorite kept",
+     "why": "Stats 73% vs market 83%; favorite kept",
      "source": "https://www.espn.com/college-football/game/_/gameId/401869534",
      "key": "UCLA@Indiana",
      "pick_team": "Indiana",
@@ -160,11 +191,11 @@
      "game": "North Texas @ UTSA",
      "kick": "Sat 12/05 07:00 PM",
      "pick": "UTSA",
-     "model": 0.481,
-     "market": 0.6957699520733487,
+     "model": 0.5048,
+     "market": 0.644729178800233,
      "wager": "",
-     "why": "Stats 48% vs market 70%; favorite kept",
-     "source": "https://www.espn.com/college-football/game/_/gameId/401869532",
+     "why": "North Texas: QB Tayven Jackson (collarbone) practicing, not yet medically cleared",
+     "source": "https://www.dallasnews.com/sports/unt-mean-green/article/tayven-jackson-james-tyre-american-championship-22556839.php",
      "key": "North Texas@UTSA",
      "pick_team": "UTSA",
      "changed": false,
@@ -175,50 +206,24 @@
     "TB1 Texas Tech @ Utah: <b>Texas Tech 28, Utah 34</b> (alt Texas Tech 27, Utah 34)",
     "TB1 UCLA @ Indiana: <b>UCLA 15, Indiana 24</b> (alt UCLA 15, Indiana 26)",
     "TB2 most points: <b>Boise St.</b> (17%), alt Utah (11%)",
-    "TB2 fewest points: <b>N. Dak. St.</b> (22%), alt UCLA (15%)",
+    "TB2 fewest points: <b>N. Dak. St.</b> (23%), alt UCLA (16%)",
     "TB2 locks Fri, Dec 4 4:55 pm CST"
    ],
    "notes": [
-    "Underdogs: 0. Weekly sim (10k, before season picks; no weekly prize, for reference only): chance to top the group this week 16.2% vs 16.2% all favorites; 0 dogs passed the 4-pt / 2-signal rule.",
+    "Underdogs: 0. Weekly sim (10k, before season picks; no weekly prize, for reference only): chance to top the group this week 18.6% vs 18.6% all favorites; 0 dogs passed the 4-pt / 2-signal rule.",
     "Group: you 202 pts, rank 4, leader 211.",
     "Upset watch (favorites our stats doubt or disagree with; your call):",
-    "North Texas over UTSA (Sat 12/05 07:00 PM): our stats give North Texas 52%; betting odds 30%; Yahoo pick % not read (site showed an impossible split); line moved 1 toward dog; rebuilt roster: North Texas returned 2% of last year&#x27;s production; last season is 20% of its rating (3 games&#x27; worth vs 12 played), at 51% strength. Counting it less tested worse (Nov 27)",
-    "Wake Forest over Miami (FL) (Sat 12/05 11:00 AM): our stats give Wake Forest 49%; betting odds 41%; 34% of Yahoo players on Wake Forest; Wake Forest: RB1 Ty Clark (leading rusher) out for season (<a href=\"https://www.wbtv.com/2026/11/24/no-8-wake-forest-loses-running-back-ty-clark-season-ending-injury/?outputType=amp\">wbtv.com, Nov 24</a>)",
-    "UCLA over Indiana (Sat 12/05 07:00 PM): our stats give UCLA 29%; betting odds 17%; 6% of Yahoo players on UCLA",
+    "North Texas over UTSA (Sat 12/05 07:00 PM): our stats give North Texas 50%; betting odds 36%; 62% of Yahoo players on North Texas; line moved 3 toward dog; rebuilt roster: North Texas returned 2% of last year&#x27;s production; last season is 20% of its rating (3 games&#x27; worth vs 12 played), at 51% strength. Counting it less tested worse (Nov 27); North Texas: QB Tayven Jackson (collarbone) practicing, not yet medically cleared (<a href=\"https://www.dallasnews.com/sports/unt-mean-green/article/tayven-jackson-james-tyre-american-championship-22556839.php\">dallasnews.com, Dec 2</a>)",
+    "Wake Forest over Miami (FL) (Sat 12/05 11:00 AM): our stats give Wake Forest 47%; betting odds 41%; 28% of Yahoo players on Wake Forest; Wake Forest: RB1 Ty Clark out; safety Rushaun Tongue doubtful (<a href=\"https://sports.yahoo.com/college-football/articles/first-acc-availability-report-miami-024849805.html\">sports.yahoo.com, Dec 2</a>); Miami: WR Malachi Toney probable after missing four games (<a href=\"https://sports.yahoo.com/college-football/articles/first-acc-availability-report-miami-024849805.html\">sports.yahoo.com, Dec 2</a>)",
+    "UCLA over Indiana (Sat 12/05 07:00 PM): our stats give UCLA 27%; betting odds 17%; 8% of Yahoo players on UCLA; UCLA: QB Ty Dieffenbach playing through a hip injury (<a href=\"https://medicinehatnews.com/sports/national-sports/2026/12/01/no-10-indiana-and-no-15-ucla-are-relying-on-quarterbacks-fighting-through-late-season-injuries/\">medicinehatnews.com, Dec 1</a>); Indiana: QB Josh Hoover playing through a shoulder injury (<a href=\"https://medicinehatnews.com/sports/national-sports/2026/12/01/no-10-indiana-and-no-15-ucla-are-relying-on-quarterbacks-fighting-through-late-season-injuries/\">medicinehatnews.com, Dec 1</a>)",
     "Season outlook (you're #4, 9 back): expected finish 4.03; 97% to finish #4 or better; 0.0% to win. Simulated with the drop-a-week rule, each member's own habits over 13 weeks and Yahoo's pick % (all Yahoo players, not your group: the group's own picks show only after each game locks).",
     "Taking the other side (open games), effect on your chance of 1st (only 1st pays):",
-    "Jacksonville St. instead of Liberty (Fri 12/04 05:00 PM): chance of 1st 0.0% \u2192 0.0% (expected finish 4.03 \u2192 4.04); Jacksonville St. wins 19%, 25% of Yahoo players on Jacksonville St.",
-    "Louisiana Tech instead of Georgia Southern (Fri 12/04 06:00 PM): chance of 1st 0.0% \u2192 0.0% (expected finish 4.03 \u2192 4.04); Louisiana Tech wins 41%, 9% of Yahoo players on Louisiana Tech",
-    "Texas Tech instead of Utah (Fri 12/04 07:00 PM): chance of 1st 0.0% \u2192 0.0% (expected finish 4.03 \u2192 4.04); Texas Tech wins 41%, 15% of Yahoo players on Texas Tech",
-    "No other side raises your chance of 1st: the card's picks are the best for the season."
-   ]
-  },
-  {
-   "id": "bto",
-   "title": "BTO Beat the Odds",
-   "deadline": "Due Fri 8:00pm CT (games lock at kickoff)",
-   "rows": [
-    {
-     "game": "JAX @ CHI",
-     "pick": "JAX +7.5 (LP 4)",
-     "model": 0.6696,
-     "market": 0.5,
-     "wager": "$3,680",
-     "why": "Bears TE Loveland doubtful; CB Gordon, S Hicks questionable",
-     "source": "https://www.si.com/betting/jaguars-vs-bears-prediction-odds-spread-injuries-trends-for-nfl-week-13-2026",
-     "key": "JAX@CHI",
-     "pick_team": "JAX",
-     "changed": false,
-     "bd": "bd-nfl-JAX-CHI"
-    }
+    "Jacksonville St. instead of Liberty (Fri 12/04 05:00 PM): chance of 1st 0.0% \u2192 0.0% (expected finish 4.03 \u2192 4.04); Jacksonville St. wins 20%, 10% of Yahoo players on Jacksonville St.",
+    "Louisiana Tech instead of Georgia Southern (Fri 12/04 06:00 PM): chance of 1st 0.0% \u2192 0.0% (expected finish 4.03 \u2192 4.04); Louisiana Tech wins 41%, 11% of Yahoo players on Louisiana Tech",
+    "Texas Tech instead of Utah (Fri 12/04 07:00 PM): chance of 1st 0.0% \u2192 0.0% (expected finish 4.03 \u2192 4.04); Texas Tech wins 42%, 14% of Yahoo players on Texas Tech",
+    "1st place is out of reach in the sim (0.0%) whichever side you take, so no switch helps."
    ],
-   "notes": [
-    "Goal: prize money. BTO pays the top 3 (4th gets the buy-in back) and the top-12 playoffs pay too (rules page).",
-    "Sizing sim (3 weeks left, $3,675 pot): 100% of $3,680, then all-in in later weeks \u2192 expected prize $154. P(top 12) 27%, P(top 4) 14%.",
-    "One Bet mode: the rules make you bet 100% on one game this week.",
-    "Also worth a look: CLE +11.5 (LP 4), cover 67%",
-    "Also worth a look: SF -1.5 (LP 4), cover 65%"
-   ]
+   "status": "No changes since Wed Dec 02, 09:17 PM."
   },
   {
    "id": "survivor",
@@ -279,7 +284,7 @@
       9
      ],
      "proe": [
-      5.6231,
+      5.624,
       2
      ],
      "cpoe": [
@@ -434,7 +439,7 @@
      ],
      "o_havoc": [
       0.139,
-      43
+      44
      ],
      "d_havoc": [
       0.157,
@@ -532,15 +537,15 @@
      ],
      "o_havoc": [
       0.122,
-      14
+      16
      ],
      "d_havoc": [
       0.183,
-      27
+      28
      ],
      "sp": [
       19.7,
-      14
+      15
      ],
      "talent": [
       633.35,
@@ -638,7 +643,7 @@
      ],
      "o_havoc": [
       0.165,
-      101
+      102
      ],
      "d_havoc": [
       0.221,
@@ -736,7 +741,7 @@
      ],
      "o_havoc": [
       0.142,
-      47
+      48
      ],
      "d_havoc": [
       0.206,
@@ -752,7 +757,7 @@
      ],
      "pace": [
       62.5833,
-      45
+      46
      ],
      "runrate": [
       0.4183,
@@ -760,7 +765,7 @@
      ]
     }
    },
-   "stats_home_margin": 3.8
+   "stats_home_margin": 3.5
   },
   "bd-401869533": {
    "source": "CFBD game advanced stats, opponent-adjusted; SP+ and talent via CFBD",
@@ -842,11 +847,11 @@
      ],
      "o_havoc": [
       0.174,
-      111
+      112
      ],
      "d_havoc": [
       0.169,
-      44
+      43
      ],
      "sp": [
       22.1,
@@ -940,11 +945,11 @@
      ],
      "o_havoc": [
       0.156,
-      83
+      81
      ],
      "d_havoc": [
       0.168,
-      48
+      46
      ],
      "sp": [
       24.4,
@@ -956,7 +961,7 @@
      ],
      "pace": [
       57.1667,
-      116
+      115
      ],
      "runrate": [
       0.5171,
@@ -964,7 +969,7 @@
      ]
     }
    },
-   "stats_home_margin": 5.1
+   "stats_home_margin": 4.9
   },
   "bd-401869542": {
    "source": "CFBD game advanced stats, opponent-adjusted; SP+ and talent via CFBD",
@@ -1046,7 +1051,7 @@
      ],
      "o_havoc": [
       0.157,
-      86
+      87
      ],
      "d_havoc": [
       0.12,
@@ -1062,7 +1067,7 @@
      ],
      "pace": [
       58.0,
-      106
+      107
      ],
      "runrate": [
       0.5487,
@@ -1250,7 +1255,7 @@
      ],
      "o_havoc": [
       0.147,
-      56
+      58
      ],
      "d_havoc": [
       0.199,
@@ -1266,7 +1271,7 @@
      ],
      "pace": [
       61.0,
-      69
+      70
      ],
      "runrate": [
       0.582,
@@ -1348,7 +1353,7 @@
      ],
      "o_havoc": [
       0.137,
-      40
+      38
      ],
      "d_havoc": [
       0.242,
@@ -1372,7 +1377,7 @@
      ]
     }
    },
-   "stats_home_margin": 14.4
+   "stats_home_margin": 15.2
   },
   "bd-401858318": {
    "source": "CFBD game advanced stats, opponent-adjusted; SP+ and talent via CFBD",
@@ -1556,7 +1561,7 @@
      ],
      "d_havoc": [
       0.148,
-      87
+      88
      ],
      "sp": [
       26.4,
@@ -1576,7 +1581,7 @@
      ]
     }
    },
-   "stats_home_margin": 0.5
+   "stats_home_margin": 1.0
   },
   "bd-401869536": {
    "source": "CFBD game advanced stats, opponent-adjusted; SP+ and talent via CFBD",
@@ -1658,7 +1663,7 @@
      ],
      "o_havoc": [
       0.133,
-      31
+      30
      ],
      "d_havoc": [
       0.195,
@@ -1756,7 +1761,7 @@
      ],
      "o_havoc": [
       0.155,
-      79
+      80
      ],
      "d_havoc": [
       0.16,
@@ -1866,7 +1871,7 @@
      ],
      "d_havoc": [
       0.187,
-      20
+      22
      ],
      "sp": [
       25.3,
@@ -1984,7 +1989,7 @@
      ]
     }
    },
-   "stats_home_margin": 9.0
+   "stats_home_margin": 8.7
   },
   "bd-401869534": {
    "source": "CFBD game advanced stats, opponent-adjusted; SP+ and talent via CFBD",
@@ -2066,7 +2071,7 @@
      ],
      "o_havoc": [
       0.16,
-      91
+      92
      ],
      "d_havoc": [
       0.196,
@@ -2164,7 +2169,7 @@
      ],
      "o_havoc": [
       0.133,
-      30
+      31
      ],
      "d_havoc": [
       0.188,
@@ -2188,7 +2193,7 @@
      ]
     }
    },
-   "stats_home_margin": 8.7
+   "stats_home_margin": 9.2
   },
   "bd-401869532": {
    "source": "CFBD game advanced stats, opponent-adjusted; SP+ and talent via CFBD",
@@ -2278,7 +2283,7 @@
      ],
      "sp": [
       2.0,
-      67
+      66
      ],
      "talent": [
       602.08,
@@ -2286,7 +2291,7 @@
      ],
      "pace": [
       65.5833,
-      21
+      20
      ],
      "runrate": [
       0.5215,
@@ -2392,7 +2397,7 @@
      ]
     }
    },
-   "stats_home_margin": -0.8
+   "stats_home_margin": 0.2
   },
   "bd-nfl-JAX-CHI": {
    "source": "nflverse play-by-play",
@@ -3007,7 +3012,7 @@
       14
      ],
      "cpoe": [
-      5.4974,
+      5.4287,
       2
      ],
      "to_pg": [

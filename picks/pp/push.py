@@ -241,7 +241,7 @@ def pool_line(card, status, unsaved=(), games=None, now=None):
     if most:
         parts.append(f"TB2 most {most}, fewest {fewest}")
     if unsaved:
-        parts.append(f"not saved yet: {', '.join(unsaved[:6])}" + (f" +{len(unsaved) - 6}" if len(unsaved) > 6 else ""))
+        parts.append(f"not saved yet: {', '.join(unsaved[:6])}" + (f" +{len(unsaved) - 6} more, tiebreakers included" if len(unsaved) > 6 else ""))
     return f"{head}: " + "; ".join(parts)
 
 
@@ -267,12 +267,20 @@ def compose(cards, slate, due=None, now=None, final_call=False):
             status, ch, unsaved = compare_yahoo(c, saved, (slate.get("yahoo") or {}).get("games") or [], now)
             alerts += ch
             if unsaved and final_call and pid in due:
-                alerts.append(f"CHANGE: Yahoo: not saved yet: {', '.join(unsaved[:8])}")
+                # Dec 3: with nothing saved, the first 8 labels hid two games and TB2, which locks first
+                n_tb = sum(u.startswith("TB") for u in unsaved)
+                what = (f"nothing saved yet: {len(unsaved) - n_tb} picks and {n_tb} tiebreaker entries"
+                        if not (saved.get("picks") or saved.get("tb1") or saved.get("tb2")) else
+                        "not saved yet: " + ", ".join(unsaved[:8]) + (f" +{len(unsaved) - 8} more" if len(unsaved) > 8 else ""))
+                alerts.append(f"CHANGE: Yahoo: {what}" + (f". {c['deadline']}" if c.get("deadline") else ""))
         else:
             status, ch = compare_ats(c, saved)
             unsaved = []
             if ch and not ats_locked(pid, now):
                 alerts.append(ch + early_lock(c, saved, (slate.get(pid) or {}).get("games") or [], now))
+            elif status == "empty" and final_call and pid in due and not ats_locked(pid, now):
+                alerts.append(f"CHANGE: {LABEL[pid]}: nothing saved yet → card "
+                              + "; ".join(f"{r['pick']} {r['wager']}" for r in c["rows"]) + f". {c.get('deadline') or ''}")
         if pid in due:
             if pid == "yahoo":  # finished/under-way games are not close calls he can act on
                 kicks = {f"{g['away']}@{g['home']}": g.get("kick") for g in (slate.get("yahoo") or {}).get("games") or []}
