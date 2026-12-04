@@ -57,6 +57,19 @@ class EspnSnapshot(unittest.TestCase):
         self.assertEqual(run.injury_watch(lg, NOW), ["suggested Out Guard -> Bench Guard"])
         self.assertIn("start Bench Guard", notify.sent[-1]["message"])
 
+    def test_the_leagues_own_trade_deadline_beats_espns(self):
+        # 3-Ball football (rule 23): trades closed Nov 25; ESPN's settings say Dec 18 and the page still offered trades
+        from shq.config import LEAGUES
+        cfg = {"name": "Test BB", "sport": "nba", "league_id": 1, "team_id": 5, "private": True}
+        ctx = Ctx()
+        ctx.now = dt.datetime(2026, 12, 4, 17, 0, tzinfo=dt.timezone.utc)
+        import shq.espn_fantasy as ef
+        ef.load_snapshot = lambda sport, lid: {**SNAP, "trade_deadline": "2026-12-18T17:00:00Z"}
+        self.assertTrue(EspnLeague(ctx, cfg).trades_open)
+        fb = next(lg for lg in LEAGUES if lg["name"] == "3-Ball FB")
+        lg = EspnLeague(ctx, {**cfg, "trade_deadline": fb["trade_deadline"]})
+        self.assertEqual((lg.trades_open, lg.trade_deadline), (False, "Nov 25"))
+
 
 if __name__ == "__main__":
     unittest.main()

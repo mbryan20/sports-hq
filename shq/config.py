@@ -41,7 +41,9 @@ LEAGUES = [
     {"name": "Domo Arigato", "sport": "nfl", "platform": "sleeper", "dynasty": True,
      "draft_order": "worst_record_fewest_points"},   # rule 17: draft-pick mode once out of the race (shq/draft_race.py)
     {"name": "Guillotine", "sport": "nfl", "platform": "sleeper", "league_id": "1385516543386845184", "format": "guillotine"},
-    {"name": "3-Ball FB", "sport": "nfl", "platform": "espn", "league_id": 1829431, "team_id": 10, "season": 2026, "dynasty": True, "assets": True},
+    {"name": "3-Ball FB", "sport": "nfl", "platform": "espn", "league_id": 1829431, "team_id": 10, "season": 2026, "dynasty": True, "assets": True,
+     # the day before the league's playoffs, not ESPN's stored Dec 18 (fantasy-rules.md rule 23); new date each season
+     "trade_deadline": "2026-11-26T05:59:00Z"},
     {"name": "Stempak", "sport": "nfl", "platform": "espn", "league_id": 1912619648, "team_id": 8, "season": 2026, "private": True},
     {"name": "Bro-vid19", "sport": "nfl", "platform": "espn", "league_id": 84829230, "team_id": 9, "season": 2026, "private": True},
     {"name": "3-Ball BB", "sport": "nba", "platform": "espn", "league_id": 184031, "team_id": 7, "season": 2027, "dynasty": True, "assets": True},

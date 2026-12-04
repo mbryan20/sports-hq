@@ -391,7 +391,7 @@ class EspnLeague:
                               - len([p for p in roster if p["slot"] != bench[1]]))
         self.others = [{"name": t["name"], "players": [self._player(p, "BN") for p in t["roster"]]}
                        for t in data.get("teams") or []]
-        deadline = data.get("trade_deadline")
+        deadline = cfg.get("trade_deadline") or data.get("trade_deadline")
         self.trades_open = not deadline or ctx.now < parse_iso(deadline)
         self.trade_deadline = ct_date(parse_iso(deadline)) if deadline else None
         faab = data.get("faab") or {}
