@@ -172,4 +172,20 @@ Why: QB news touched 12 of 30 of our weeks 9-11 losses. Script: `picks/backtest/
 
 Script: `picks/backtest/coach_change_test.py`. First game under the new coach: covered 10 of 25 (1999-2014), then 12 of 18 (2015-2026). Games 2 to 4: 59.4%, then 46.5%. **Dead end: the direction flips between periods and the samples are small.** Not sent to a challenger, because there is no rule to defend.
 
-Next: the same QB question for college (needs starter names by game), then the late-news question (needs the line at the time a card was made).
+## Pass 5 (Dec 4 2026): the same question for college teams missing their usual quarterback
+
+Script: `picks/backtest/cfb_qb_out_test.py` (CFBD box scores and lines, FBS vs FBS, 2021-2026). "Usual" = led the team in passes in 75%+ of its 4+ earlier games; "out" = threw none that day.
+
+| Usual quarterback out | Games | Average vs line | Covered |
+|---|---|---|---|
+| 2021-2023 | 247 | -1.16 (±1.90) | 45.5% |
+| 2024-2026 | 280 | -1.22 (±1.61) | 46.4% |
+| Still favored, all years | 181 | | 41% (75-106) |
+
+- Challenger (Opus, fresh, told to break it): WEAKENED. The numbers reproduce. Betting against these teams won 54.0% (range 49.7 to 58.3), and against the favorites 58.6% (51.3 to 65.5); both ranges dip below the 52.4% break-even. The "still favored" cut was not part of the rule fixed beforehand, and 2026 losses prompted the question, so 2026 isn't a clean check.
+- **What it supports:** caution in spread pools (BTO, CFP) about a favorite missing its usual quarterback, most of all the first game he misses. Not a proven bet.
+- **Yahoo (picking winners): change nothing.** Favorites without their quarterback won 67.4% of 178 games; the odds said 68.5%.
+- "Out" is read after the game, so this can't show the news was public. Where it probably was public, betting against the favorite won 57.8% (range 48.1 to 67.0).
+- Week 14 cards (read Dec 4, 12:58am CT; injury research dated Dec 1 to 3): no pick backs a team missing its quarterback.
+
+Next: the late-news question (needs the line at the time a card was made). Re-run the two quarterback scripts after the 2027 season starts; only new games count.
