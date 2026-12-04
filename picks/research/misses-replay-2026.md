@@ -214,3 +214,12 @@ Scripts: `picks/backtest/qb_news_timing.py` (our own hourly player snapshots sin
 - **What it did find: the stale-line alert stayed quiet.** It sends once per game and once a day, and Thursday's small-gap alert had used that game's one. Over weeks 10-14, a rule for late 3-point swings would have added 7 alerts in 170 pool games. Built on branch `backburner/second-line-alert`, not merged: phone alerts need Michael's OK.
 - The every-game log (live since Dec 4) now saves the market chance for every NFL game, so this can be re-run with real numbers.
 - No challenger run: there is no betting rule here to defend.
+
+## Pass 8 (Dec 4 2026): is the card right about what BTO's 4 line points are worth?
+
+Script: `picks/backtest/line_points_test.py` (closing spreads, so the gain comes from the points alone; tested on 2,278 college games from 2024-2026 and 1,538 NFL games from 2021-2026). The bar was fixed beforehand.
+
+- **Yes, close enough: no card change.** All 4 points on a fair line covered about 61% of college sides and 65% of NFL sides. The card says about 61% and 62%.
+- Refitting the key numbers (3, 7, 10...) on older seasons barely lowered the error (college 0.23333 to 0.23328, NFL 0.22633 to 0.22613). It did not pick better: the best single bet of random 16-game slates covered 69.3% with the card's numbers and 65.4% with the refit, over 40 weeks (error bar 12 points either way, so no real difference). It failed the bar.
+- Seen after the fact, so a lead and not a rule: college favorites of 3 or less got the least from the points (55.5% of 348 sides, card said 60.9%).
+- No challenger run: nothing is being proposed. Dead end for the refit.
