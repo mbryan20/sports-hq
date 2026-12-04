@@ -233,3 +233,20 @@ Script: `picks/backtest/bowl_line_move_test.py` (214 bowl and playoff games, 202
 - BTO's own line matched the opener in only 4 of 48 college games this year, and about 64% of a big move was already in it. That leaves about **54%** in bowl weeks (history 59%, range 51-68%).
 - **What it supports:** keep the stale-line alert on in bowl weeks. No bigger bets, no special bowl rule, no card change.
 - Not checked: BTO's past bowl lines, and moves that come after Friday's lock.
+
+## Pass 10 (Dec 4 2026): does a team whose head coach left or was fired before its bowl do worse than the line expects?
+
+Script: `picks/backtest/bowl_coach_left_test.py` (70 teams, 2013-2025, each with a source, in `bowl_coach_left_2013-2025.csv`). The bar was fixed beforehand: 60+ games, betting against these teams wins more than 52.4% in both halves, and the low end of the range is above 52.4% too.
+
+| Team lost its head coach | Games | Covered | Betting against it (range) |
+|---|---|---|---|
+| Closing line, 2013-2020 | 28 | 50.0% | 50.0% (33-67%) |
+| Closing line, 2021-2025 | 31 | 41.9% | 58.1% (41-74%) |
+| Closing line, all | 59 | 45.8% | 54.2% (42-66%) |
+| Opening line, 2021-2025 (no earlier openers) | 32 | 31.2% | 68.8% (51-82%) |
+
+- **Dead end as a betting rule.** It missed the bar on every count: one game short, no edge in the first half, and a range that includes a coin flip.
+- Left for a better job: covered 18 of 45 at the close. Fired: 8 of 13. Both ranges include a coin flip.
+- The opener looks better because the line then moved 1.8 points against these teams on average. That is the same thing pass 9 found, and BTO's line is rarely the opener. Not checked: whether each coach's news came before or after the opener.
+- Easy to break: adding back the 6 teams left out (a death, a medical leave, changes that began during the season) drops betting against them to 50.8%. Six games where both teams lost their coach were skipped.
+- **What it supports:** no card change. Don't fade a team just because its coach left; the stale-line alert already covers a line that moves. No challenger run: nothing is being proposed.
