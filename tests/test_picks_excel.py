@@ -45,6 +45,16 @@ class PicksExcel(unittest.TestCase):
         self.assertIn("Settings!$B$3", wb["Games"]["F2"].value)
         self.assertEqual(wb["Settings"]["B3"].value, 0.5)
 
+    @unittest.skipIf(openpyxl is None, "openpyxl missing")
+    def test_all_games_tab(self):
+        g = [{"league": lg, "week": "14", "kick": "2026-12-05T17:00Z", "away": "A", "home": "B", "model": 0.6, "market": 0.4,
+              "home_won": won} for lg, won in (("cfb", True), ("nfl", False))]
+        wb = openpyxl.load_workbook(excel.build(excel.rows(self.root), self.root / "out.xlsx", g))
+        s = wb["All games"]
+        self.assertEqual([c.value for c in s[6]][:4], ["League", "Date", "Week", "Game"])
+        self.assertEqual((s["A7"].value, s["H7"].value, s["A8"].value, s["H8"].value), ("College", "B", "NFL", "A"))
+        self.assertEqual((s["A3"].value, s["B3"].value), ("College", "=COUNTIF(A7:A8,A3)"))
+
 
 if __name__ == "__main__":
     unittest.main()

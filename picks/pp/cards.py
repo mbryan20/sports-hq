@@ -1291,6 +1291,12 @@ def main():
     cards.sort(key=lambda c: not any(r.get("changed") for r in c["rows"]))
     from . import season_check
     season_check.log_rows(cards, week, YEAR)
+    try:  # the every-game log (pp.game_log) runs in GitHub without a CFBD key: leave it our fresh ratings
+        if not os.environ.get("BACKUP"):
+            from . import game_log
+            game_log.save_cfb_ratings(YEAR, week)
+    except Exception as ex:
+        print("college ratings not saved for the game log:", ex)
     calib = accuracy_lines()
     srcs = sorted({W.lines[g["id"]]["src"] for g in W.games if (W.lines.get(g["id"]) or {}).get("src")})
     calib.append(f"Market lines: {srcs[-1]} for {sum(1 for g in W.games if (W.lines.get(g['id']) or {}).get('src'))} games; CFBD consensus for the rest."

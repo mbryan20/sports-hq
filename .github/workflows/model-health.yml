@@ -62,12 +62,17 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Re-test every model
         run: python -m shq.health --print
+      # NFL ratings for the every-game log (picks/pp/game_log.py): numpy only here, so the 10-minute run stays light
+      - name: NFL ratings for the game log
+        continue-on-error: true
+        run: pip install -q numpy==2.5.4 && cd picks && python -m pp.game_log --ratings nfl
       - name: Commit (merge, never rebase)
         run: |
           git config user.name "sports-hq-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data/health.json state/health_baselines.json state/pv_status.json
           [ -d state/pv_calls ] && git add state/pv_calls
+          git add picks/cache/ratings_nfl.json
           git commit -q -m "Model health: $(date -u +%FT%TZ)" || { echo "nothing changed"; exit 0; }
           for i in 1 2 3 4 5; do git pull -q --no-rebase --no-edit && git push -q && exit 0; sleep 5; done
           exit 1

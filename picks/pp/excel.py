@@ -5,6 +5,7 @@ One workbook, rebuilt after every Tuesday grading (pp.grade calls write()), save
   Settings  the levers: how much the card trusts our model vs the betting market, and the Yahoo CHANGE bar.
   Games     every graded Yahoo game: our model's chance, the market's chance, the blend (live Excel formula from
             Settings), the pick that blend makes, who won, whether that pick was right, and Michael's own pick.
+  All games every FBS and NFL game logged since Dec 4 (pp.game_log), pool or not: both chances, who won, who was right.
   Summary   right picks per week at the Settings weight vs model-only, market-only and his own picks, plus a
             table of every weight from 0 to 1 so he can see which mix would have done best.
 Data: data/model_log/2026-wNN.json (model + market chance per game, logged when the card was built) and
@@ -56,7 +57,32 @@ def rows(root=ROOT):
     return out
 
 
-def build(data, path):
+def all_games(wb, games):
+    """The 'All games' tab: totals on top, one row per finished game (its own tab, so the Yahoo tabs stay as they are)."""
+    from openpyxl.styles import Font, PatternFill
+    s = wb.create_sheet("All games")
+    n = len(games) + 6
+    s["A1"] = "Every college and NFL game, pool or not (stats-only model vs the betting market)"
+    s["A1"].font = Font(bold=True, size=14)
+    s.append(["", "Games", "Model right", "Market right"])
+    for lg in ("College", "NFL"):
+        r = s.max_row + 1
+        s.append([lg, f'=COUNTIF(A7:A{n},A{r})', f'=SUMIF(A7:A{n},A{r},I7:I{n})', f'=SUMIF(A7:A{n},A{r},J7:J{n})'])
+    s.append([])
+    s.append(["League", "Date", "Week", "Game", "Home team", "Our model: home wins", "Market: home wins", "Winner", "Model right?", "Market right?"])
+    for c in (*s[2], *s[6]):
+        c.font, c.fill = Font(bold=True), PatternFill("solid", fgColor="DDE7F5")
+    for i, g in enumerate(games, start=7):
+        s.append(["NFL" if g["league"] == "nfl" else "College", g["kick"][:10], g["week"], f'{g["away"]} @ {g["home"]}', g["home"],
+                  g["model"], g["market"], g["home"] if g["home_won"] else g["away"],
+                  f"=IF((F{i}>=0.5)=(H{i}=E{i}),1,0)", f"=IF((G{i}>=0.5)=(H{i}=E{i}),1,0)"])
+        s[f"F{i}"].number_format = s[f"G{i}"].number_format = "0%"
+    for c, w in zip("ABCDEFGHIJ", (10, 12, 9, 38, 22, 14, 14, 22, 12, 12)):
+        s.column_dimensions[c].width = w
+    s.freeze_panes = "A7"
+
+
+def build(data, path, games=()):
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill, Alignment
     from openpyxl.formatting.rule import FormulaRule
@@ -162,6 +188,8 @@ def build(data, path):
         m.column_dimensions[chr(64 + i)].width = w
     for c in g[1]:
         c.font, c.fill = bold, head
+    if games:
+        all_games(wb, games)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(path)
@@ -174,7 +202,8 @@ def write(path=OUT, root=ROOT):
         return None
     if not Path(path).parent.exists():
         return None
-    return build(data, path)
+    from . import game_log
+    return build(data, path, game_log.graded())
 
 
 if __name__ == "__main__":
