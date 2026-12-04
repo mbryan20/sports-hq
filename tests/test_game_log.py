@@ -134,9 +134,21 @@ class GameLog(unittest.TestCase):
         self.assertTrue(G.due(NOW, self.log))
         self.scan()
         self.assertFalse(G.due(NOW + timedelta(minutes=30), self.log))   # kickoff 17:00, still 90 min away
-        self.assertTrue(G.due(NOW + timedelta(minutes=85), self.log))    # 35 min before kickoff
+        self.assertTrue(G.due(NOW + timedelta(minutes=62), self.log))    # 58 min before kickoff: an hourly run's last chance
         self.assertFalse(G.due(NOW + timedelta(minutes=10), self.log))
         self.assertTrue(G.due(NOW + timedelta(hours=3), self.log))
+
+    def test_title_game_is_read_when_espn_shows_no_week(self):
+        self.cfb = []
+        self.scan(datetime(2027, 1, 20, tzinfo=timezone.utc))
+        self.assertIn(("cfb", 3, 1), self.asked)
+
+    def test_a_stopped_scan_is_not_retried_every_pass(self):
+        def get(*a):
+            raise KeyboardInterrupt
+        with self.assertRaises(KeyboardInterrupt):
+            G.scan(NOW, self.log, get, {"cfb": CFB, "nfl": NFL})
+        self.assertFalse(G.due(NOW + timedelta(minutes=10), self.log))
 
     def test_tie_and_missing_chance_do_not_count(self):
         self.scan()

@@ -27,10 +27,12 @@ YEAR = 2026
 CT = ZoneInfo("America/Chicago")  # cards show "CT"
 
 
-def current_week():
-    now = datetime.now(timezone.utc)
-    up = [g["week"] for g in M.games(YEAR) if datetime.fromisoformat(g["startDate"].replace("Z", "+00:00")) > now - timedelta(hours=12)]
-    return min(up)
+def current_week(now=None):
+    """The week of the next college game. After Army-Navy there is none, but BTO plays on (NFL only): keep counting."""
+    now = now or datetime.now(timezone.utc)
+    at = [(datetime.fromisoformat(g["startDate"].replace("Z", "+00:00")) + timedelta(hours=12), g["week"]) for g in M.games(YEAR)]
+    up = [w for t, w in at if t > now]
+    return min(up) if up else max(w for _, w in at) + 1 + (now - max(t for t, _ in at)).days // 7
 
 
 def logit(p):
@@ -67,7 +69,8 @@ class Week:
         self.by_pair = {(norm(g["awayTeam"]), norm(g["homeTeam"])): g for g in self.games}
         # CFBD lines (cached up to 6h, keeps the opener) with ESPN's current line on top
         # (no CFBD key/budget: a saved copy of any age, else ESPN's scoreboard; market.NOTE says which)
-        self.lines = overlay(lines(YEAR, week, max_age_h=6, games=self.games), week, YEAR, self.games)
+        # NFL-only weeks (after Army-Navy) have no college lines to read
+        self.lines = overlay(lines(YEAR, week, max_age_h=6, games=self.games), week, YEAR, self.games) if self.games else {}
         self.research, self.notes, self.researched_at = load_research(week)
         self.rng = np.random.default_rng(2026 * 100 + week)
         self._sims = {}

@@ -123,7 +123,7 @@ jobs:
             # Pool Picks stale-line scan: Wed-Sat every 2h (30 min before CFP's Sat lock); never fails the run
             (cd picks && python -m pp.lines --if-due) || echo "pick line scan failed"
             # Every-game log: model and market chance for every FBS and NFL game, then the result; never fails the run
-            (cd picks && python -m pp.game_log --if-due) || echo "game log scan failed"
+            (cd picks && timeout 60 python -m pp.game_log --if-due) || echo "game log scan failed"
             bash .github/commit_data.sh || failed=1
             export FORCE_WEEKLY=0 FORCE_DIGEST=0 FORCE_WRAPUP=0 TEST_PUSH=0
             [ "${others:-0}" -gt 0 ] && break

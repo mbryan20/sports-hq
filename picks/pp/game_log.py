@@ -4,7 +4,7 @@ Michael, Dec 1: the Yahoo pool can end "as long as we keep modeling games for ou
 data/model_log only holds Yahoo card games and stops Dec 5; this log doesn't depend on any pool card and runs through the
 bowls and the NFL playoffs.
 
-  scan     run.yml, every 3 hours and within 40 min of a kickoff: ESPN's public scoreboards only (requests, no numpy, no
+  scan     run.yml, every 3 hours and within 65 min of a kickoff (runs can be an hour apart): ESPN's public scoreboards only (requests, no numpy, no
            CFBD). Until kickoff the row follows the line, so it ends on the last line seen before the game; then the final
            score is added. Writes state/game_log/<season>-<cfb|nfl>-<w14|post1>.json, one row per game.
   ratings  the model half, computed elsewhere and saved as our own fitted numbers (never raw CFBD data, whose terms bar
@@ -14,7 +14,7 @@ bowls and the NFL playoffs.
 The model chance is stats only: no injury research, no weather, no spread input.
 Usage: py -m pp.game_log [--if-due] | --ratings cfb|nfl | --summary
 """
-import argparse, json
+import argparse, json, os
 from datetime import datetime, timedelta, timezone
 from math import erf, sqrt
 from pathlib import Path
@@ -26,7 +26,7 @@ LOG = ROOT.parent / "state" / "game_log"                  # run.yml's commit_dat
 RATINGS = {"cfb": ROOT / "cache" / "ratings_cfb.json", "nfl": ROOT / "cache" / "ratings_nfl.json"}
 SD = {"nfl": 13.5}                                        # as in pp.nfl; college comes from the fitted points model
 EVERY_H = 3
-KICK_MIN = 40                                             # within this many minutes of a kickoff, the line is re-read
+KICK_MIN = 65                                             # within this many minutes of a kickoff, the line is re-read
 KICK_EVERY_MIN = 15
 PRO_BOWL = (3, 4)                                         # ESPN: NFL postseason week 4
 
@@ -45,7 +45,9 @@ def _read(p):
 def _write(p, d):
     p = Path(p)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(d, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    tmp = p.with_suffix(".part")  # run.yml may stop a slow scan: never leave half a file
+    tmp.write_text(json.dumps(d, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    os.replace(tmp, p)
 
 
 # ---- ratings (numpy, only where the card or the nightly run computes them) ----
@@ -216,6 +218,7 @@ def scan(now=None, log=LOG, get=fetch, ratings=None):
     """Update every league's current week, any week with games still to grade, and the bowls from championship week on.
     One league failing never stops the other. Returns {file name: games logged}."""
     now, log, done = now or _now(), Path(log), {}
+    _write(log / "last_scan.json", {"at": now.isoformat(timespec="seconds")})  # first, so a stopped scan isn't retried every pass
     for lg in ("cfb", "nfl"):
         R = ratings[lg] if ratings is not None else _read(RATINGS[lg])
         try:
@@ -224,8 +227,9 @@ def scan(now=None, log=LOG, get=fetch, ratings=None):
             print(f"{lg}: ESPN's current week unavailable ({type(ex).__name__})")
             continue  # a slow ESPN must not hold up the injury watch this runs beside
         weeks = open_weeks(lg, now, log) | ({cur} if cur else set())
-        if cur and lg == "cfb" and (cur[1] == 3 or cur[2] >= 14):  # bowls start while Army-Navy week is still on
-            weeks |= {(cur[0], 2, 15), (cur[0], 3, 1)}
+        if lg == "cfb" and now.month in (12, 1):  # bowls overlap Army-Navy week, and ESPN shows no week before the final
+            y = now.year - (now.month == 1)
+            weeks |= {(y, 2, 15), (y, 3, 1)} if now.month == 12 else {(y, 3, 1)}
         for wk in sorted(weeks):
             if lg == "nfl" and wk[1:] == PRO_BOWL:
                 continue
@@ -251,7 +255,6 @@ def scan(now=None, log=LOG, get=fetch, ratings=None):
                 done[f.stem] = len(d["games"])
                 if json.dumps(d, sort_keys=True) != before:
                     _write(f, d)
-    _write(log / "last_scan.json", {"at": now.isoformat(timespec="seconds")})
     return done
 
 

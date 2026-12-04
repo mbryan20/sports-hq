@@ -65,6 +65,7 @@ jobs:
       # NFL ratings for the every-game log (picks/pp/game_log.py): numpy only here, so the 10-minute run stays light
       - name: NFL ratings for the game log
         continue-on-error: true
+        timeout-minutes: 5
         run: pip install -q numpy==2.5.4 && cd picks && python -m pp.game_log --ratings nfl
       - name: Commit (merge, never rebase)
         run: |
