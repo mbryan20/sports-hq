@@ -223,3 +223,13 @@ Script: `picks/backtest/line_points_test.py` (closing spreads, so the gain comes
 - Refitting the key numbers (3, 7, 10...) on older seasons barely lowered the error (college 0.23333 to 0.23328, NFL 0.22633 to 0.22613). It did not pick better: the best single bet of random 16-game slates covered 69.3% with the card's numbers and 65.4% with the refit, over 40 weeks (error bar 12 points either way, so no real difference). It failed the bar.
 - Seen after the fact, so a lead and not a rule: college favorites of 3 or less got the least from the points (55.5% of 348 sides, card said 60.9%).
 - No challenger run: nothing is being proposed. Dead end for the refit.
+
+## Pass 9 (Dec 4 2026): is an old pool line worth more in bowl games, where players skip and lines move more?
+
+Script: `picks/backtest/bowl_line_move_test.py` (214 bowl and playoff games, 2021-2025; 126 moved 1.5+ points).
+
+- At the opening number the side the market moved toward covered 67% (82-40). The bar set beforehand needed two separate halves; there are no bowl openers before 2021, so it could not be met.
+- Challenger (Opus, fresh, told to break it): WEAKENED. Bowl lines simply move further, and the extra points alone give about 60%; regular-season games with moves that size also covered 60%.
+- BTO's own line matched the opener in only 4 of 48 college games this year, and about 64% of a big move was already in it. That leaves about **54%** in bowl weeks (history 59%, range 51-68%).
+- **What it supports:** keep the stale-line alert on in bowl weeks. No bigger bets, no special bowl rule, no card change.
+- Not checked: BTO's past bowl lines, and moves that come after Friday's lock.
