@@ -141,6 +141,12 @@ class Yahoo:
     def roster(self, tk, week):
         return [parse_player(p) for p in self.get(f"team/{tk}/roster;week={week}").iter("player")]
 
+    def league_rosters(self, lk, week):
+        """[{"key", "name", "players"}] for every team in the league, in one call."""
+        return [{"key": t.findtext("team_key"), "name": (t.findtext("name") or "").strip(),
+                 "players": [parse_player(p) for p in t.iter("player")]}
+                for t in self.get(f"league/{lk}/teams/roster;week={week}").iter("team")]
+
     def opponent(self, tk, week):
         for m in self.get(f"team/{tk}/matchups;weeks={week}").iter("matchup"):
             for t in m.iter("team"):

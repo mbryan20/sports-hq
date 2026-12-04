@@ -13,6 +13,7 @@ Written to docs/data/players_nfl.json (docs/players/ shows it next to the basket
 import math
 
 from . import values
+from .status import DEAD, norm
 
 POS = ("QB", "RB", "WR", "TE", "K", "DEF")
 ALIAS = {"D/ST": "DEF", "DST": "DEF", "PK": "K"}
@@ -35,6 +36,18 @@ def _owners(league):
     seen = {p["id"] for p, _ in out}
     out += [(p, None) for p in league.free_agents if p["id"] not in seen]
     return out
+
+
+def injury_tag(p, valued):
+    """The tag shown. ESPN's injury list drops players who have been out for weeks, and status.confirm then shows them
+    as Q so no lineup call rests on one source (Dec 4: Puka Nacua and Jalen Hurts, both on IR, read "Q"). When ESPN has no
+    word on him and he is projected for nothing this week or in the weeks ahead, the page shows the platform's own tag.
+    Display only: the lineup code keeps the cautious one."""
+    why = p.get("why") or ""
+    if not (p.get("conflict") and valued and "not on ESPN's injury report" in why) or p.get("ppg") or p.get("proj"):
+        return p.get("status")
+    raw = norm(why.split(", but ")[0].split(": ", 1)[-1])
+    return raw if raw in DEAD else p.get("status")
 
 
 def rank(rows, key):
@@ -69,7 +82,7 @@ def build(league):
              "proj": round(proj, 1), "ros": ppg, "fc": p.get("val") if valued else None,
              "next": [x for _, x in p.get("wk") or []] if valued else [],
              "opp": "BYE" if p.get("bye") else p.get("opp"), "kick": p["kickoff"].isoformat() if p.get("kickoff") else None,
-             "inj": p.get("status")}
+             "inj": injury_tag(p, valued and pos in values.SKILL)}
         pv = p.get("pv") if valued else None   # ours vs the market (shq/pv_model.py), dynasty leagues only
         if pv and (pv.get("live") or pv.get("trial")):   # failed or paused positions show the market only
             r["pv"] = {"o": pv["ours"], "e": round(100 * (math.exp(pv["edge"]) - 1)), "why": pv["why"], "rec": pv["record"],
@@ -83,7 +96,7 @@ def build(league):
     rows += fas[:FA_KEEP]
     rank(rows, "ros")
     rank(rows, "proj")
-    src = {"espn": "ESPN", "sleeper": "Sleeper", "yahoo": "Sleeper (Yahoo's own isn't readable yet)"}.get(getattr(league, "platform", ""), "the platform's")
+    src = {"espn": "ESPN", "sleeper": "Sleeper", "yahoo": "Sleeper"}.get(getattr(league, "platform", ""), "the platform's")
     fc = getattr(league, "fc_settings", None) or {}
     partial = not getattr(league, "others", None)
     return {
@@ -102,6 +115,6 @@ def build(league):
                  "was out or on a bye skipped); "
                  "green/red = they rank him 10+ spots (QB/TE 6+) better/worse than our this-week rank. "
                  "Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. "
-                 + (" Other teams' rosters aren't readable here yet (Yahoo API pending), so ranks are among your roster and "
+                 + (" The other teams' rosters couldn't be read this time, so ranks are among your roster and "
                     "the free agents only." if partial else ""),
     }

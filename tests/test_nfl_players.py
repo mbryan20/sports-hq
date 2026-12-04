@@ -62,7 +62,21 @@ class FootballPlayers(unittest.TestCase):
     def test_partial_when_other_rosters_are_unknown(self):
         b = nfl_players.build(self.league(others=False))
         self.assertTrue(b["partial"])
-        self.assertIn("Yahoo API pending", b["basis"])
+        self.assertIn("couldn't be read this time", b["basis"])
+
+    def test_long_ir_shows_as_ir_not_questionable(self):
+        # Dec 4: ESPN's list had dropped Puka Nacua (IR), so status.confirm showed Q
+        lg = self.league()
+        gone = pl("6", "On IR", "WR", 0.0, 0.0, status="Q")
+        gone.update(conflict=True, why="Sleeper: IR, but not on ESPN's injury report: unconfirmed")
+        back = pl("7", "Coming Back", "WR", 9.5, 8.2, status="Q")                       # projected to play: stays Q
+        back.update(conflict=True, why=gone["why"])
+        espn_q = pl("8", "ESPN Says Q", "WR", 0.0, 0.0, status="Q")                     # ESPN has a word on him: stays Q
+        espn_q.update(conflict=True, why="Sleeper: Out, but ESPN says Questionable: unconfirmed")
+        lg.others[0]["players"] += [gone, back, espn_q]
+        by = {p["name"]: p["inj"] for p in nfl_players.build(lg)["players"]}
+        self.assertEqual((by["On IR"], by["Coming Back"], by["ESPN Says Q"]), ("IR", "Q", "Q"))
+        self.assertEqual(gone["status"], "Q")                                          # the lineup code's tag is untouched
 
     def test_not_for_basketball(self):
         lg = self.league()

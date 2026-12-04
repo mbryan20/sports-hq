@@ -1,6 +1,7 @@
 """Build a uniform view of each league and wire up its platform-specific actions."""
 import datetime as dt
 import re
+import traceback
 
 from . import espn, espn_fantasy as ef, experts, nba_status, sleeper, values
 from .common import iso, parse_iso
@@ -252,6 +253,17 @@ class YahooLeague:
         self.load_roster()
         self.opponent, self.opp_proj = self.y.opponent(self.tk, ctx.week), None
         self._fa_cache = {}
+        self.others = self.load_others()
+
+    def load_others(self):
+        """The other teams' players, for the Players page's owners and ranks. Best-effort: [] leaves the lineup advice
+        as it is and the page ranking my roster and the free agents only."""
+        try:
+            return [{"name": t["name"] or t["key"], "players": [self._player(p, "BN") for p in t["players"]]}
+                    for t in self.y.league_rosters(self.lk, self.week) if t["key"] != self.tk and t["players"]]
+        except Exception:
+            traceback.print_exc()
+            return []
 
     def _player(self, yp, slot):
         pid = self.ctx.yahoo_to_sleeper.get(str(yp["yahoo_id"]))
