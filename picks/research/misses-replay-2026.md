@@ -204,3 +204,13 @@ Scripts: `picks/backtest/line_move_test.py` (college openers as the stand-in for
 - Not shown: news the market has not priced yet, pools without spreads (Yahoo), and the NFL (5 decided games).
 
 Next: test news the market has not priced yet (needs injury reports with times, then the line before and after). Re-run the two quarterback scripts after the 2027 season starts; only new games count.
+
+## Pass 7 (Dec 4 2026): after a starting quarterback's status changes, how long until the line moves?
+
+Scripts: `picks/backtest/qb_news_timing.py` (our own hourly player snapshots since Nov 6, against the saved hourly lines) and `picks/backtest/second_alert_replay.py`.
+
+- **Not answerable yet.** The snapshots hold 7 times a starting NFL quarterback was ruled out or doubtful (weeks 10-13), but lines were saved only for the 8 or so NFL games a week on the pool cards. One of the 7 overlaps.
+- That one: Brock Purdy, Fri Nov 27. Our snapshot had him out at 4:27pm CT. The market went from SF -2.5 (4:07pm) to SF +1.5 (6:07pm). BTO still had SF -3 and closed at 8pm. San Francisco won by 3, so Seattle +3 pushed: no money either way, and one game proves nothing.
+- **What it did find: the stale-line alert stayed quiet.** It sends once per game and once a day, and Thursday's small-gap alert had used that game's one. Over weeks 10-14, a rule for late 3-point swings would have added 7 alerts in 170 pool games. Built on branch `backburner/second-line-alert`, not merged: phone alerts need Michael's OK.
+- The every-game log (live since Dec 4) now saves the market chance for every NFL game, so this can be re-run with real numbers.
+- No challenger run: there is no betting rule here to defend.
