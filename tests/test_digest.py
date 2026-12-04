@@ -161,6 +161,50 @@ class FreeAgentFix(unittest.TestCase):
         self.assertNotIn("Better", notify.sent[-1]["message"])
 
 
+class SlideFix(unittest.TestCase):
+    """Dec 4, Domo Arigato: Tyler Shough (QB) Out with no bench QB read "no bench fit: add Kedon Slovis (12.9), drop
+    Jaylen Wright" while Caleb Williams sat in SUPER_FLEX and could slide to QB, with a bench RB starting in his place."""
+    SLOTS = ["QB", "RB", "WR", "SUPER_FLEX"]
+    league = FreeAgentFix.league
+    fix = FreeAgentFix.fix
+
+    def team(self, sub=13.9, fa=12.9):
+        return self.league([p("Tyler Shough", "QB", ["QB"], status="OUT", proj=0), p("Kaelon Black", "RB", ["RB"], proj=5.0),
+                            p("Caleb Williams", "SUPER_FLEX", ["QB"], proj=17.2)],
+                           [p("Zach Charbonnet", "BN", ["RB"], proj=14.5), p("Rhamondre Stevenson", "BN", ["RB"], proj=sub)],
+                           [p("Kedon Slovis", "FA", ["QB"], proj=fa)])
+
+    def test_a_starter_slides_over_instead_of_an_add(self):
+        lg = self.team()
+        self.assertEqual(self.fix(lg), ["Tyler Shough (QB) OUT → move Caleb Williams to QB and start Rhamondre "
+                                        "Stevenson (13.9 proj) at SUPER_FLEX"])
+        # the bench player the page already moves in at RB is never named twice
+        self.assertEqual(advice.build(lg, NOW)["moves"], ["Start Zach Charbonnet (14.5) over Kaelon Black (5.0) at RB, +9.5"])
+
+    def test_a_much_better_free_agent_still_wins(self):
+        self.assertIn("add Kedon Slovis", self.fix(self.team(sub=6.0, fa=12.9))[0])
+
+    def test_no_slide_into_a_locked_or_illegal_slot(self):
+        lg = self.team()
+        lg.starters[2]["started"] = True                               # Caleb's game has started: he can't move
+        self.assertIn("add Kedon Slovis", self.fix(lg)[0])
+        lg = self.team()
+        lg.starters[2].update(positions=["WR"])                        # a WR in SUPER_FLEX can't play QB
+        self.assertIn("add Kedon Slovis", self.fix(lg)[0])
+
+    def test_injury_watch_push_names_the_slide(self):
+        from shq import notify, run
+        notify.sent.clear()
+        run.push_once = lambda key, title, msg, **kw: notify.push(title, msg)
+        lg = self.team()
+        for q in lg.starters + lg.bench + lg.free_agents:
+            q["kickoff"] = NOW + dt.timedelta(hours=1)
+        lg.key, lg.week, lg.can_write = "t", 13, False
+        self.assertEqual(run.injury_watch(lg, NOW), ["no bench for Tyler Shough"])
+        self.assertIn("Move Caleb Williams to QB and start Rhamondre Stevenson (13.9 proj) at SUPER_FLEX",
+                      notify.sent[-1]["message"])
+
+
 class PassThreeFixes(unittest.TestCase):
     """Nov 10 pass-3 review: the Q mark sits inside the team bracket; a weak bench fill-in gives way to a free agent
     projecting double; a guillotine fix follows War Room v2 (free adds only, v2's drop, never a claim's drop)."""

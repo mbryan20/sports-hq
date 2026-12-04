@@ -10,7 +10,7 @@ from . import cleared, decisions, radar, waivers
 from .common import ct_label
 from .config import DIGEST_HOUR, DIGEST_PUSH_UNTIL, TZ
 from .status import OUTISH, espn_word
-from .swap import eligible, fa_over_bench, playable, q_tag, slot_fa, strength, strength_text
+from .swap import MIN_FILL, eligible, fa_over_bench, playable, q_tag, slide_fix, slot_fa, strength, strength_text
 
 DEAD = OUTISH | {"D"}
 DANGER_CUT = 0.20   # guillotine elimination chance that counts as urgent
@@ -114,6 +114,11 @@ def _fix(league, starter, used, now, spots):
         return "no healthy bench fit", False
     v2 = v2_calls(league)
     fa = slot_fa(starter["slot"], fix_pool(league, v2), now, skip=used)
+    slide = None if pick and pick["proj"] >= MIN_FILL else slide_fix(starter, league.starters, league.bench, now, used)
+    if slide and not fa_over_bench(slide[1], fa):   # no direct fit, but a starter can slide over (never an add for it)
+        mover, sub = slide
+        used.update((mover["id"], sub["id"]))
+        return f"move {mover['name']} to {starter['slot']} and start {sub['name']} ({strength_text(sub)}) at {mover['slot']}", True
     if not fa_over_bench(pick, fa):
         if pick:
             used.add(pick["id"])

@@ -17,7 +17,7 @@ from .leagues import (Context, EspnLeague, LeagueOver, SavedYahooLeague, Sleeper
                       YahooLeague, view)
 from .notify import push, push_once
 from .status import OUTISH
-from .swap import MIN_FILL, fa_over_bench, plan_injury_swaps, q_tag, slot_fa, strength_text
+from .swap import MIN_FILL, fa_over_bench, plan_injury_swaps, q_tag, slide_fix, slot_fa, strength_text
 from .yahoo import YahooPending, YahooWriteDenied
 
 
@@ -163,6 +163,10 @@ def injury_watch(league, now):
                 tip = f"Best FA: {fa['name']} ({fa['team']}, {strength_text(fa)}) — add/drop manually."
             else:
                 tip = "No playable FA found."
+            slide = None if nba else slide_fix(out, league.starters, league.bench, now)
+            if slide and not fa_over_bench(slide[1], fa):   # a starter can slide over: no add needed
+                tip = (f"Move {slide[0]['name']} to {slot} and start {slide[1]['name']} ({strength_text(slide[1])}) "
+                       f"at {slide[0]['slot']}.")
             bench = (f"your best bench fit, {weak['name']}, projects {strength_text(weak)}" if weak
                      else f"no healthy bench player fits {slot}")
             push_once(key + ":fa", f"{league.name}: no healthy bench {slot}",

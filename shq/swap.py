@@ -128,6 +128,22 @@ def start_sit(starters, bench, limit=3, min_gain=1.0):
     return out
 
 
+def slide_fix(dead, starters, bench, now, used=()):
+    """(starter to move, bench player to start in his old slot) when no bench player fits `dead`'s slot but another
+    starter does, or None. Dec 4, Domo Arigato: Tyler Shough (QB) Out, no bench QB, but Caleb Williams in SUPER_FLEX
+    can move to QB and a bench RB starts in SUPER_FLEX; the page said "no bench fit" and named a free agent.
+    Leaves alone the bench players and slots the page's own start/sit moves already use."""
+    planned = start_sit(starters, bench)
+    taken = set(used) | {b["id"] for _, b, _ in planned}
+    leaving = {s["id"] for s, _, _ in planned}
+    movers = [m for m in starters if m is not dead and m["id"] not in used and m["id"] not in leaving
+              and m["slot"] != dead["slot"] and playable(m, now) and eligible(dead["slot"], m["positions"])]
+    pairs = [(m, b) for m in movers for b in bench
+             if b["id"] not in taken and playable(b, now) and eligible(m["slot"], b["positions"])]
+    best = max(pairs, key=lambda t: strength(t[1]), default=None)
+    return best if best and strength(best[1]) >= MIN_FILL else None
+
+
 def _skill_pos(p):
     return next((x for x in p.get("positions") or [] if x in ("QB", "RB", "WR", "TE")), None)
 
