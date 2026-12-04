@@ -1,5 +1,5 @@
 {
- "captured": "2026-12-04T13:35:43Z",
+ "captured": "2026-12-04T22:34:50Z",
  "players": [
   {
    "slot": "QB",
@@ -83,7 +83,7 @@
    "eligible": [
     "RB"
    ],
-   "status": "Questionable"
+   "status": "Out"
   },
   {
    "slot": "BN",
@@ -119,7 +119,7 @@
    "eligible": [
     "WR"
    ],
-   "status": "Questionable"
+   "status": null
   },
   {
    "slot": "K",
@@ -245,18 +245,6 @@
   },
   {
    "slot": "FA",
-   "name": "J.J. McCarthy",
-   "yahoo_id": "40905",
-   "key": null,
-   "team": "NYG",
-   "pos": "QB",
-   "eligible": [
-    "QB"
-   ],
-   "status": null
-  },
-  {
-   "slot": "FA",
    "name": "Fernando Mendoza",
    "yahoo_id": "42623",
    "key": null,
@@ -301,7 +289,7 @@
    "eligible": [
     "QB"
    ],
-   "status": null
+   "status": "Questionable"
   },
   {
    "slot": "FA",
@@ -321,6 +309,18 @@
    "yahoo_id": "41810",
    "key": null,
    "team": "NYG",
+   "pos": "QB",
+   "eligible": [
+    "QB"
+   ],
+   "status": "IR"
+  },
+  {
+   "slot": "FA",
+   "name": "Deshaun Watson",
+   "yahoo_id": "30125",
+   "key": null,
+   "team": "CLE",
    "pos": "QB",
    "eligible": [
     "QB"
@@ -389,18 +389,6 @@
   },
   {
    "slot": "FA",
-   "name": "J.K. Dobbins",
-   "yahoo_id": "32725",
-   "key": null,
-   "team": "DEN",
-   "pos": "RB",
-   "eligible": [
-    "RB"
-   ],
-   "status": "Inactive"
-  },
-  {
-   "slot": "FA",
    "name": "Kaelon Black",
    "yahoo_id": "42712",
    "key": null,
@@ -410,6 +398,18 @@
     "RB"
    ],
    "status": null
+  },
+  {
+   "slot": "FA",
+   "name": "J.K. Dobbins",
+   "yahoo_id": "32725",
+   "key": null,
+   "team": "DEN",
+   "pos": "RB",
+   "eligible": [
+    "RB"
+   ],
+   "status": "Inactive"
   },
   {
    "slot": "FA",
@@ -449,10 +449,10 @@
   },
   {
    "slot": "FA",
-   "name": "Jonathon Brooks",
-   "yahoo_id": "40926",
+   "name": "Justice Hill",
+   "yahoo_id": "31945",
    "key": null,
-   "team": "CAR",
+   "team": "BAL",
    "pos": "RB",
    "eligible": [
     "RB"
@@ -461,10 +461,10 @@
   },
   {
    "slot": "FA",
-   "name": "Justice Hill",
-   "yahoo_id": "31945",
+   "name": "Jonathon Brooks",
+   "yahoo_id": "40926",
    "key": null,
-   "team": "BAL",
+   "team": "CAR",
    "pos": "RB",
    "eligible": [
     "RB"
@@ -485,22 +485,22 @@
   },
   {
    "slot": "FA",
-   "name": "Austin Ekeler",
-   "yahoo_id": "30423",
+   "name": "Devin Singletary",
+   "yahoo_id": "31906",
    "key": null,
-   "team": "WAS",
+   "team": "NYG",
    "pos": "RB",
    "eligible": [
     "RB"
    ],
-   "status": "Questionable"
+   "status": null
   },
   {
    "slot": "FA",
-   "name": "MarShawn Lloyd",
-   "yahoo_id": "40971",
+   "name": "Austin Ekeler",
+   "yahoo_id": "30423",
    "key": null,
-   "team": "GB",
+   "team": "WAS",
    "pos": "RB",
    "eligible": [
     "RB"
@@ -569,6 +569,18 @@
   },
   {
    "slot": "FA",
+   "name": "Josh Cameron",
+   "yahoo_id": "42813",
+   "key": null,
+   "team": "JAX",
+   "pos": "WR",
+   "eligible": [
+    "WR"
+   ],
+   "status": null
+  },
+  {
+   "slot": "FA",
    "name": "Caleb Douglas",
    "yahoo_id": "42697",
    "key": null,
@@ -585,18 +597,6 @@
    "yahoo_id": "40114",
    "key": null,
    "team": "LV",
-   "pos": "WR",
-   "eligible": [
-    "WR"
-   ],
-   "status": null
-  },
-  {
-   "slot": "FA",
-   "name": "Josh Cameron",
-   "yahoo_id": "42813",
-   "key": null,
-   "team": "JAX",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -641,8 +641,8 @@
   },
   {
    "slot": "FA",
-   "name": "Marvin Harrison Jr.",
-   "yahoo_id": "40893",
+   "name": "Tank Dell",
+   "yahoo_id": "40097",
    "key": null,
    "team": "HOU",
    "pos": "WR",
@@ -653,15 +653,15 @@
   },
   {
    "slot": "FA",
-   "name": "Tank Dell",
-   "yahoo_id": "40097",
+   "name": "Marvin Harrison Jr.",
+   "yahoo_id": "40893",
    "key": null,
    "team": "HOU",
    "pos": "WR",
    "eligible": [
     "WR"
    ],
-   "status": null
+   "status": "Questionable"
   },
   {
    "slot": "FA",
@@ -709,7 +709,19 @@
    "eligible": [
     "TE"
    ],
-   "status": "Doubtful"
+   "status": "Out"
+  },
+  {
+   "slot": "FA",
+   "name": "Brenton Strange",
+   "yahoo_id": "40078",
+   "key": null,
+   "team": "JAX",
+   "pos": "TE",
+   "eligible": [
+    "TE"
+   ],
+   "status": "Out"
   },
   {
    "slot": "FA",
@@ -745,7 +757,7 @@
    "eligible": [
     "TE"
    ],
-   "status": "Questionable"
+   "status": null
   },
   {
    "slot": "FA",
@@ -793,7 +805,7 @@
    "eligible": [
     "TE"
    ],
-   "status": "Questionable"
+   "status": null
   },
   {
    "slot": "FA",
@@ -829,7 +841,7 @@
    "eligible": [
     "TE"
    ],
-   "status": "Questionable"
+   "status": null
   },
   {
    "slot": "FA",
@@ -849,18 +861,6 @@
    "yahoo_id": "34062",
    "key": null,
    "team": "TB",
-   "pos": "TE",
-   "eligible": [
-    "TE"
-   ],
-   "status": null
-  },
-  {
-   "slot": "FA",
-   "name": "Darnell Washington",
-   "yahoo_id": "40094",
-   "key": null,
-   "team": "PIT",
    "pos": "TE",
    "eligible": [
     "TE"
@@ -1145,10 +1145,10 @@
   },
   {
    "slot": "FA",
-   "name": "Chargers",
-   "yahoo_id": "100024",
+   "name": "Cowboys",
+   "yahoo_id": "100006",
    "key": null,
-   "team": "LAC",
+   "team": "DAL",
    "pos": "DEF",
    "eligible": [
     "DEF"
@@ -1157,10 +1157,10 @@
   },
   {
    "slot": "FA",
-   "name": "Cowboys",
-   "yahoo_id": "100006",
+   "name": "Chargers",
+   "yahoo_id": "100024",
    "key": null,
-   "team": "DAL",
+   "team": "LAC",
    "pos": "DEF",
    "eligible": [
     "DEF"
@@ -1228,5 +1228,5 @@
    "status": null
   }
  ],
- "fa_captured": "2026-12-04T13:35:43Z"
+ "fa_captured": "2026-12-04T22:34:50Z"
 }
