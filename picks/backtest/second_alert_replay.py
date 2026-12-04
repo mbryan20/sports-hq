@@ -1,6 +1,6 @@
 """Misses replay, pass 7b: how often did a pool line go badly stale AFTER its one alert had been sent?
 
-pp.lines alerts once per game per week and once a day. On Fri Nov 27 2026 Brock Purdy was ruled out about two hours before
+pp.lines alerts once per game per week and once a day. On Fri Nov 27 2026 Brock Purdy was ruled out about 3.5 hours before
 BTO closed; the market went from SF -2.5 to SF +1.5 while BTO still had SF -3, and nothing was sent because a small-gap
 alert for that game had gone out on Thursday. This replays every recorded pool line with the rule on branch backburner/second-line-alert: within 24 hours of the pool closing,
 alert when the market has moved SWING points since the game's alert, or when a game never alerted is SWING points off.
