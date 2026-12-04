@@ -41,7 +41,7 @@ The page is https://mbryan20.github.io/sports-hq/picks/ and is built from `../do
      the research file and the breakdown, not in the card's one-line reason.
    - NFL games: put `adj_home_pts` (net research adjustment to the home margin) and `why: [{reason, source}]` on the BTO slate entry.
    - Later runs in the same week must re-verify earlier items: carry an item forward only after you re-confirm it this run.
-4. **Build:** `py -m pp.cards --stage <draft|final|refresh>`. bto_final uses `--stage final --pools bto,yahoo`.
+4. **Build:** `py -m pp.cards --stage <draft|final|refresh>`. bto_final uses `--stage final --pools bto,yahoo,cfp,survivor` (every pool, so no card drops off the page; pools whose season is over are skipped, and a card with a bet already under way stays as posted).
    - The build pulls ESPN's current line (DraftKings, 15-min cache) on top of CFBD's consensus, so ATS cards center on the market at build time; the card's Model check names the line source and time. On the Sat refresh a pick that moved to a different game is flagged red too.
    - Stale lines: `py -m pp.lines --no-push` prints today's pool-vs-market gaps (the cloud scan in run.yml pushes them Wed–Sat).
    - Breakdowns: every game on the page gets a tap-to-open panel, built automatically by the same command. NFL panels use nflverse play-by-play (downloaded at most once per 20h into `cache/nflverse/`, ~7-19 MB per season, gitignored); if the download fails they fall back to scores. NFL BTO picks center on the market + research (`pp/nfl.py` MODEL_W = 0, from `py -m pp.backtest --nfl`). `py -m pp.cards --render-only` redraws them around the posted `data/cards.json` without changing any pick.

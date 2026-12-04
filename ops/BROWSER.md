@@ -36,3 +36,10 @@ The Claude app's built-in browser (`mcp__Claude_Browser__*`) loses sign-ins when
 - Read-only: never submit, save, bid, add, drop, trade or set lineups. Never type a password or press a sign-in
   button. Never print cookies or tokens.
 - Close every tab you opened (`tabs_close_mcp`) before finishing.
+
+## More than one Chrome can be connected (found Nov 17, updated Dec 3)
+`list_connected_browsers` can show two browsers: one is the home laptop's Chrome, where Michael is signed in to Sleeper, Yahoo
+and ESPN; the other is another computer, where Sleeper is signed out. Pick the one with `onThisComputer: true` using
+`select_browser`, not by its name: the names can change (Nov 17: the laptop was "Browser 2"; Dec 3: the only one connected was
+"Browser 1", with no onThisComputer value, and BTO was signed in as Michael). If only one is listed, use it. A "token invalid"
+or login redirect from the wrong browser doesn't mean he's signed out.

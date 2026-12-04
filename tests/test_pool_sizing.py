@@ -186,14 +186,39 @@ class CardHelpers(unittest.TestCase):
                 (Path(d) / "data/cards.json").write_text(json.dumps({"meta": {"week": 13}, "cards": [posted]}))
                 slate = {"cfp": {"games": [{"away": "A", "home": "B", "kick": "Fri 11/27 11:00 AM CT"}]}}
                 fresh = [{"id": "cfp", "rows": [{"key": "X@Y", "pick": "X -14.5"}]}, {"id": "yahoo", "rows": []}]
-                C.hold_locked_cfp(fresh, slate, 13, datetime(2026, 11, 27, 10, 0, tzinfo=CT))
+                C.hold_locked(fresh, slate, 13, datetime(2026, 11, 27, 10, 0, tzinfo=CT))
                 self.assertEqual(fresh[0]["rows"][0]["key"], "X@Y")                  # not locked yet: new card
-                C.hold_locked_cfp(fresh, slate, 13, datetime(2026, 11, 27, 21, 0, tzinfo=CT))
+                C.hold_locked(fresh, slate, 13, datetime(2026, 11, 27, 21, 0, tzinfo=CT))
                 self.assertEqual(fresh[0]["rows"][0]["pick"], "A +3")                # locked: posted card kept
                 self.assertNotIn("changed", fresh[0]["rows"][0])
                 self.assertTrue(fresh[0]["status"].startswith("Locked"))
                 self.assertEqual(fresh[0]["notes"], ["n"])                          # cross-pool note not doubled
                 self.assertEqual(fresh[1]["id"], "yahoo")
+            finally:
+                C.ROOT = old
+
+    def test_bto_card_is_held_once_a_saved_bet_kicked_off(self):
+        with tempfile.TemporaryDirectory() as d:
+            old = C.ROOT
+            C.ROOT = Path(d)
+            try:
+                self._published(d, "bto", {"A@B": {"wager": "$600"}})
+                posted = {"id": "bto", "rows": [{"key": "A@B", "pick": "A +3", "pick_team": "A"}], "notes": []}
+                (Path(d) / "data/cards.json").write_text(json.dumps({"meta": {"week": 13}, "cards": [posted]}))
+                games = [{"away": "A", "home": "B", "kick": "Thu 11/26 7:15 PM CT"},
+                         {"away": "X", "home": "Y", "kick": "Sat 11/28 11:00 AM CT"}]
+                at8 = datetime(2026, 11, 26, 20, 0, tzinfo=CT)
+
+                def built(saved, now=at8):
+                    fresh = [{"id": "bto", "rows": [{"key": "X@Y", "pick": "X -1"}]}]
+                    C.hold_locked(fresh, {"bto": {"games": games, "saved": saved}}, 13, now)
+                    return fresh[0]["rows"][0]["key"]
+                bet = {"bets": [{"key": "A@B", "pick": "A +3", "wager": 600}]}
+                self.assertEqual(built(bet), "A@B")                                     # his bet is under way: keep the card
+                self.assertEqual(built(bet, at8.replace(hour=18)), "X@Y")               # not started: fresh card
+                self.assertEqual(built({"read": "x", "bets": []}), "X@Y")               # nothing saved: the game is gone, re-pick
+                self.assertEqual(built({"bets": [{"key": "X@Y"}]}), "X@Y")              # only a Saturday bet saved
+                self.assertEqual(built({"unread": "signed out"}), "A@B")                # unknown: assume the posted card is in
             finally:
                 C.ROOT = old
 

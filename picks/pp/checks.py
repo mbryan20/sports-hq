@@ -53,6 +53,8 @@ def check_bto(card, slate, now):
     out.append(("BTO wagers in $10 multiples", all(s % 10 == 0 and s > 0 for s in stakes), str(stakes)))
     out.append(("BTO largest bet at most 2x smallest", max(stakes) <= 2 * min(stakes), str(stakes)))
     out.append((f"BTO line points {sum(lp):g} of 4, in 0.5 steps", sum(lp) <= 4 and all((x * 2) % 1 == 0 for x in lp), ""))
+    sv = b.get("saved") or {}
+    his = {x.get("key") for x in sv.get("bets") or []}   # a bet he already has on a started game stays on the card
     bad_line, locked = [], []
     for r, l in zip(rows, lp):
         sg = games.get(r["key"])
@@ -63,7 +65,7 @@ def check_bto(card, slate, now):
         if line is None or abs(line - (_side_line(sg, r["pick_team"]) + l)) > 1e-6:
             bad_line.append(r["pick"])
         k = _kick_dt(sg.get("kick"))
-        if sg.get("locked") or (k and k <= now):
+        if (sg.get("locked") or (k and k <= now)) and r["key"] not in his and not sv.get("unread"):
             locked.append(r["game"])
     out.append(("BTO lines = pool line + line points", not bad_line, ", ".join(bad_line)))
     out.append(("BTO no pick on a locked game", not locked, ", ".join(locked)))

@@ -251,6 +251,17 @@ def ats_locked(pid, now):
     return pid == "bto" and (now.weekday() in (5, 6) or (now.weekday() == 4 and now.hour >= 20))
 
 
+def bto_stuck(card, saved, games, now):
+    """True when his BTO bets and the card differ on a game that already started: the package can't be matched any more,
+    so the difference isn't a CHANGE he can act on."""
+    if card["id"] != "bto":
+        return False
+    gone = {f"{g['away']}@{g['home']}" for g in games if g.get("locked") or _kick_passed(g.get("kick"), now)}
+    mine = {b["key"]: (*parse_pick(b["pick"]), money(b["wager"])) for b in (saved or {}).get("bets") or []}
+    ours = {r["key"]: (*parse_pick(r["pick"]), money(r["wager"])) for r in card["rows"]}
+    return any(mine.get(k) != ours.get(k) for k in gone)
+
+
 def compose(cards, slate, due=None, now=None, final_call=False):
     """-> (alerts, lines). alerts = CHANGE / Differs lines (also shown at the top of the page).
     final_call: the last run before a lock (Thu, Fri, Sat), where anything unsaved is itself a CHANGE."""
@@ -276,7 +287,7 @@ def compose(cards, slate, due=None, now=None, final_call=False):
         else:
             status, ch = compare_ats(c, saved)
             unsaved = []
-            if ch and not ats_locked(pid, now):
+            if ch and not ats_locked(pid, now) and not bto_stuck(c, saved, (slate.get(pid) or {}).get("games") or [], now):
                 alerts.append(ch + early_lock(c, saved, (slate.get(pid) or {}).get("games") or [], now))
             elif status == "empty" and final_call and pid in due and not ats_locked(pid, now):
                 alerts.append(f"CHANGE: {LABEL[pid]}: nothing saved yet → card "

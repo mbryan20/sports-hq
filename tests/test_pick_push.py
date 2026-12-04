@@ -193,6 +193,21 @@ class AutoChecks(unittest.TestCase):
         self.assertFalse(r["No 'if X then Y' hedging in picks or reasons"]["ok"])
 
 
+class BtoBetUnderWay(unittest.TestCase):
+    """Dec 3: a BTO difference on a game that already started can't be fixed, so it isn't a CHANGE."""
+    THU = datetime(2026, 11, 5, 20, 0, tzinfo=CT)
+    GAMES = [{"away": "JAX", "home": "BAL", "kick": "Thu 11/5 7:15 PM CT"}, {"away": "GB", "home": "NE", "kick": "Sun 11/8 12:00 PM CT"}]
+
+    def alerts(self, jax, ne):
+        card = {"id": "bto", "rows": [row("JAX@BAL", "BAL +5.5", "$600"), row("GB@NE", "NE -2.5", "$600")]}
+        saved = {"bets": [{"key": "JAX@BAL", "pick": jax, "wager": 600}, {"key": "GB@NE", "pick": ne, "wager": 600}]}
+        return push.compose([card], {"bto": {"games": self.GAMES, "saved": saved}}, due=("bto",), now=self.THU)[0]
+
+    def test_only_fixable_differences_are_a_change(self):
+        self.assertEqual(self.alerts("JAX -5.5", "NE -2.5"), [])
+        self.assertEqual(len(self.alerts("BAL +5.5", "GB +2.5")), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
 

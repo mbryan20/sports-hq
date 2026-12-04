@@ -662,25 +662,50 @@ def cfp_locked(c, week, now=None):
     return any(k and k <= now for k in kicks)
 
 
-def hold_locked_cfp(cards, slate, week, now=None):
+def bto_bet_started(b, week, now=None):
+    """True once a game Michael has a saved BTO bet on has kicked off (each BTO game locks at its own kickoff). When his
+    saved bets couldn't be read, the posted card's games stand in for them; read and empty means nothing is locked in."""
+    now = now or datetime.now(ZoneInfo("America/Chicago"))
+    saved = b.get("saved") or {}
+    if saved and not saved.get("unread"):
+        keys = {x["key"] for x in saved.get("bets") or [] if x.get("key")}
+    else:
+        try:
+            keys = set(json.loads((ROOT / f"data/published/{YEAR}-w{week:02d}-bto.json").read_text()))
+        except (OSError, ValueError):
+            return False
+    return any(g.get("locked") or ((k := _kick_dt(g.get("kick"))) and k <= now)
+               for g in b.get("games") or [] if f"{g['away']}@{g['home']}" in keys)
+
+
+def hold_locked(cards, slate, week, now=None):
     """Nov 27: once this week's CFP picks are locked (cfp_locked), a later run keeps the posted CFP card instead of
-    re-picking on fresh lines; nothing can change on the site, so a new pick would only be a false CHANGE."""
+    re-picking on fresh lines; nothing can change on the site, so a new pick would only be a false CHANGE.
+    Dec 3: the same for BTO once one of his saved bets has kicked off. The builder skips started games, so the Thu 8pm
+    run would otherwise drop that bet and spread his whole balance over the other games."""
     c = slate.get("cfp") or {}
-    if not c.get("games") or not cfp_locked(c, week, now):
-        return
+    if c.get("games") and cfp_locked(c, week, now):
+        _hold_posted(cards, "cfp", week, "Locked: picks as posted (nothing can change on the site).")
+    b = slate.get("bto") or {}
+    if b.get("games") and bto_bet_started(b, week, now):
+        _hold_posted(cards, "bto", week, "One of your bets has kicked off, so the card stays as posted.")
+
+
+def _hold_posted(cards, pid, week, status):
+    """Swap the fresh card for the one already on the page this week (no-op when none is posted)."""
     try:
         old = json.loads((ROOT / "data/cards.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return
     if (old.get("meta") or {}).get("week") != week:
         return
-    prev = next((x for x in old.get("cards") or [] if x.get("id") == "cfp" and x.get("rows")), None)
+    prev = next((x for x in old.get("cards") or [] if x.get("id") == pid and x.get("rows")), None)
     for i, card in enumerate(cards):
-        if card["id"] == "cfp" and prev:
+        if card["id"] == pid and prev:
             rows = [{k: v for k, v in r.items() if k not in ("changed", "was")} for r in prev["rows"]]
             notes = [n for n in prev.get("notes") or [] if "Different questions: who wins vs who covers." not in n]
             cards[i] = {**prev, "rows": rows, "notes": notes,   # cross_pool_notes adds those notes back once
-                        "status": "Locked: picks as posted (nothing can change on the site)."}
+                        "status": status}
 
 
 def cross_pool_notes(cards):
@@ -1245,7 +1270,7 @@ def main():
     builders = {"yahoo": lambda: build_yahoo(W, slate), "bto": lambda: build_bto(W, slate),
                 "cfp": lambda: build_cfp(W, slate), "survivor": build_survivor}
     cards = [builders[p]() for p in live_pools(a.pools)]
-    hold_locked_cfp(cards, slate, week)
+    hold_locked(cards, slate, week)
     cross_pool_notes(cards)
     now_ct = datetime.now(ZoneInfo("America/Chicago"))
     for c in cards:  # Nov 25: a Thu/Fri pick moves the real lock earlier than the usual Fri 8pm / Sat 11am

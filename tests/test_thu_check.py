@@ -48,6 +48,16 @@ class ThuCheck(unittest.TestCase):
         self.assertIn("GB @ NE: yours NE -2.5 $830 → card no bet", lines)
         self.assertIn("Edit in BTO before Thu 7:15pm CT", lines[-1])
 
+    def test_games_already_started_are_not_listed(self):
+        slate = {"bto": {"games": [{"away": "CHI", "home": "DET", "kick": "Thu 11/5 12:00 PM CT"}] + SLATE["bto"]["games"]}}
+        gone = thu_check.started(slate, THU_4PM)
+        self.assertEqual(gone, {"CHI@DET"})
+        games = thu_check.thursday_games(slate, THU_4PM)
+        noon = {"key": "CHI@DET", "pick": "DET -3", "wager": 500}
+        self.assertIsNone(thu_check.message({"bets": SAME["bets"] + [noon]}, CARD, games, 10, gone))   # only that game differs
+        _, body = thu_check.message({"bets": [noon]}, CARD, games, 10, gone)
+        self.assertNotIn("CHI", body)
+
     def test_unreadable_saved_bets_still_warn_before_the_lock(self):
         title, body = thu_check.message({"unread": "signed out"}, CARD, thu_check.thursday_games(SLATE, THU_4PM), 10)
         self.assertIn("before Thu 7:15pm CT", title)

@@ -45,12 +45,21 @@ def _bet(pick, wager):
     return f"{pick} {fmt_wager('bto', wager)}"
 
 
-def diff(saved, card):
+def started(slate, now):
+    """Keys of BTO games that kicked off or are marked locked: nothing on them can be changed any more."""
+    return {f"{g['away']}@{g['home']}" for g in (slate.get("bto") or {}).get("games") or []
+            if g.get("locked") or ((k := _kick_dt(g.get("kick"))) and k <= now)}
+
+
+def diff(saved, card, skip=()):
     """['GB@NE: yours NE -2.5 $830 → card NE -2.5 $1,660', ...]; [] when they match. The bets are one package, so every
-    game that differs is listed, Thursday's first by the caller."""
+    game that differs is listed, Thursday's first by the caller. skip: games that already started (Thanksgiving's noon
+    game was listed at 4pm as if he could still fix it)."""
     mine = {b["key"]: b for b in (saved or {}).get("bets") or []}
     lines = []
     for key in list(card) + [k for k in mine if k not in card]:
+        if key in skip:
+            continue
         c, m = card.get(key), mine.get(key)
         if c and m and parse_pick(c["pick"]) == parse_pick(m["pick"]) and money(c["wager"]) == money(m["wager"]):
             continue
@@ -60,7 +69,7 @@ def diff(saved, card):
     return lines
 
 
-def message(saved, card, games, week):
+def message(saved, card, games, week, skip=()):
     """(title, body) to push, or None when nothing needs doing."""
     if not games or not card:
         return None
@@ -70,7 +79,7 @@ def message(saved, card, games, week):
         return (f"BTO: check your saved bets before {lock}",
                 f"Couldn't read your saved BTO bets ({saved['unread']}). {key.replace('@', ' @ ')} locks {lock}; "
                 f"the card is on the Picks page.")
-    lines = diff(saved, card)
+    lines = diff(saved, card, skip)
     if not lines:
         return None
     thu = {k for _, k in games}
@@ -99,7 +108,7 @@ def main(argv=None):
         print(f"Week {week}: Thursday BTO game(s): " + ", ".join(f"{k} ({t:%a %I:%M %p} CT)" for t, k in games))
         return 0
     saved = json.loads(open(a.saved, encoding="utf-8").read()) if a.saved else (slate.get("bto") or {}).get("saved")
-    msg = message(saved, card, games, week)
+    msg = message(saved, card, games, week, started(slate, now))
     if not msg:
         print("No push: " + ("no Thursday BTO game" if not games else "no published BTO card" if not card
                              else "your saved BTO bets match the card"))
