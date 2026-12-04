@@ -153,3 +153,23 @@ Totals over 48 losses (a game can carry several tags; from the two tag tables ab
 - Pass 2: done Dec 3 (above). 2023-2025 college backtest not on file; weeks 1-8 used instead.
 - Pass 3: QB-news rule: re-rate an offense on the expected starter's own games, and treat "questionable after a game-ending injury" as never priced (lead from the Dec 2 USC-UCLA replay).
 - Every conclusion goes to a separate fresh challenger before it counts (challenger prompt v3).
+
+## Pass 3 (Dec 4 2026): does a team starting a different quarterback do worse than the line expects? (NFL)
+
+Why: QB news touched 12 of 30 of our weeks 9-11 losses. Script: `picks/backtest/qb_change_test.py` (cached nflverse games, closing spread; rule and the two periods fixed before results were read).
+
+| Team is starting someone other than its regular QB | Games | Average vs line | Covered |
+|---|---|---|---|
+| 2006-2019 | 970 | -0.91 (±0.83) | 47.9% |
+| 2020-2026 | 585 | -0.49 (±1.01) | 50.8% |
+
+- **Result: don't add a "bet against the backup" spread rule.** Betting against them won 52.1%, then 49.2%; break-even is 52.4%.
+- Challenger (Opus, fresh, told to break it): WEAKENED. The rule stays out: 30 more variants, none beat 52.4% in both periods. But "the line already includes the news" was too strong.
+- **Lead, not a bet:** when a team is missing a clear starter (75%+ of at least 4 earlier starts), it fell 1.84 points short of the line in 2006-2019 (471 games) and 1.43 short since 2020 (300 games). Betting the opponent's moneyline returned +9.8%, then +7.0%; the second could be zero (range -2.8% to +17.0%). It was found by searching, so past games can't prove it. The definition is frozen in the script and only games after Dec 4 2026 count. Judge it at 60+ new games.
+- Not shown: college games (no starter names on disk) and news that breaks after a card is made.
+
+## Pass 4 (Dec 4 2026): does a team that changed coaches mid-season beat or miss the line? (NFL)
+
+Script: `picks/backtest/coach_change_test.py`. First game under the new coach: covered 10 of 25 (1999-2014), then 12 of 18 (2015-2026). Games 2 to 4: 59.4%, then 46.5%. **Dead end: the direction flips between periods and the samples are small.** Not sent to a challenger, because there is no rule to defend.
+
+Next: the same QB question for college (needs starter names by game), then the late-news question (needs the line at the time a card was made).
