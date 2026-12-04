@@ -188,4 +188,19 @@ Script: `picks/backtest/cfb_qb_out_test.py` (CFBD box scores and lines, FBS vs F
 - "Out" is read after the game, so this can't show the news was public. Where it probably was public, betting against the favorite won 57.8% (range 48.1 to 67.0).
 - Week 14 cards (read Dec 4, 12:58am CT; injury research dated Dec 1 to 3): no pick backs a team missing its quarterback.
 
-Next: the late-news question (needs the line at the time a card was made). Re-run the two quarterback scripts after the 2027 season starts; only new games count.
+## Pass 6 (Dec 4 2026): when the market moves after a pool posts its line, is the moved side worth taking?
+
+Scripts: `picks/backtest/line_move_test.py` (college openers as the stand-in for the pool's line, 2021-2026) and `picks/backtest/pool_line_gap_check.py` (the pools' real lines, weeks 9-14 of 2026). The 1.5-point bar was fixed beforehand: it is the live stale-line alert's bar.
+
+| Line moved 1.5+ points | At the old number | At the new number |
+|---|---|---|
+| 2021-2023 (769 games) | 57.1% | 51.1% |
+| 2024-2026 (992 games) | 57.2% | 50.6% |
+| The pools' own lines, 2026 (26 games) | 10-15, 1 push | - |
+
+- Challenger (Opus, fresh, told to break it): WEAKENED, core held. Fair size is **55-57%**, and it comes from the extra points, not from the direction of the move. BTO and CFP are scored at even money in our code, so break-even is 50%.
+- **The pools' own lines lean the other way (10-15).** If the true rate were 57%, a record that bad has about a 7% chance: too few games to overturn the history, too many to call it confirmed. The pools also post closer to the close, so there are about a third as many chances as the openers suggest.
+- **What it supports:** keep the stale-line alert as it is. Judge it again at 60+ real pool games. No card change.
+- Not shown: news the market has not priced yet, pools without spreads (Yahoo), and the NFL (5 decided games).
+
+Next: test news the market has not priced yet (needs injury reports with times, then the line before and after). Re-run the two quarterback scripts after the 2027 season starts; only new games count.
