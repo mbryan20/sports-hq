@@ -301,7 +301,9 @@ def compose(cards, slate, due=None, now=None, final_call=False):
             if pid == "yahoo":
                 toss = yahoo_tossups(c, saved, (slate.get("yahoo") or {}).get("games") or [], now)
                 if toss:
-                    line += f" Toss-up, your pick is fine (card under {CHANGE_MIN*100:.0f}%): {'; '.join(toss)}."
+                    line += f"{'' if line.endswith('.') else '.'} Toss-up, your pick is fine (card under {CHANGE_MIN*100:.0f}%): {'; '.join(toss)}."
+            if c.get("push_note"):  # hand-written line for this pool (Dec 4: 1st out of reach, nothing to change)
+                line += f"{'' if line.endswith('.') else '.'} {c['push_note']}"
             if status == "unread" and c["rows"]:
                 line += f" (saved picks not read: {(saved or {}).get('unread') or 'not read this run'})"
             body.append(line)
@@ -374,6 +376,11 @@ def message(cards, slate, stage_label, due=None, now=None, final_call=False, pre
     then"): only what changed since the last card plus the CHANGE / Differs lines, no per-pool summary."""
     alerts, body = compose(cards, slate, due, now, final_call)
     since = since_lines(cards, prev)
+    # Dec 4: a card TB1 that only took on the score he already saved is not a change to report
+    mine = tuple(f"→ {v}" for v in (((slate.get("yahoo") or {}).get("saved") or {}).get("tb1") or {}).values())
+    if mine and any(l.startswith("Yahoo: TB1") and l.endswith(mine) for l in since):
+        since = [l for l in since if not (l.startswith("Yahoo: TB1") and l.endswith(mine))]
+        since += ["no pick, line or wager changed."] if len(since) == 1 else []
     moved = [f"{r['pick']} (was {r['was']})" for c in cards for r in c["rows"] if r.get("changed")]
     n = sum(a.startswith("CHANGE") for a in alerts)
     title = f"Pool Picks {stage_label}: {n} change{'s' if n != 1 else ''} to your saved picks" if n else f"Pool Picks {stage_label} posted"
