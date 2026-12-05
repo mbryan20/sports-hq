@@ -250,3 +250,16 @@ Script: `picks/backtest/bowl_coach_left_test.py` (70 teams, 2013-2025, each with
 - The opener looks better because the line then moved 1.8 points against these teams on average. That is the same thing pass 9 found, and BTO's line is rarely the opener. Not checked: whether each coach's news came before or after the opener.
 - Easy to break: adding back the 6 teams left out (a death, a medical leave, changes that began during the season) drops betting against them to 50.8%. Six games where both teams lost their coach were skipped.
 - **What it supports:** no card change. Don't fade a team just because its coach left; the stale-line alert already covers a line that moves. No challenger run: nothing is being proposed.
+
+## Pass 11 (Dec 4 2026): in a winner-take-all Yahoo group, is picking every favorite better than mixing in underdogs?
+
+Files: `backtest/yahoo_group_replay.py` (the group's real picks, weeks 1-13; laptop only, no names) and `backtest/yahoo_dog_plan_sim.py` (simulated seasons).
+Method: grade every member's saved picks against ESPN finals (all 325 games matched; 11 of 12 totals equal the group's standings, one is off by 2). Then keep everyone's real picks and replay only the games, at fair odds, 20,000-40,000 times.
+
+- **Yes. All favorites gives roughly a 45-60% chance of 1st, against about 26% for the picks he really made.** The first run said 63%; the independent checker cut it: 55% with closing moneylines, 56% with 2021-2025 results (3,723 games), 43% with this season's upset rate. Favorites stayed ahead in every version it ran.
+- **What really happened:** all favorites would have scored 207. He has 202; the leaders have 211. So it would not have led this year: underdogs under 7 points won more than usual.
+- **Underdogs getting 3 to 7 points are what cost him.** Three a week cuts the chance to 11-22%. One toss-up underdog a week (spread under 3) costs little, 0-8 points of chance.
+- **When behind:** add toss-up underdogs once he is about 1 point back for every week left. (The first wording said 2; the checker broke that number.) With one week left and 2 points back it is 4% with favorites and 8% with underdogs.
+- **If one rival also plays every favorite, his chance drops to about 32%** (his real picks: 12%).
+- Not checked: Yahoo's line at the moment members picked, Yahoo's season tie rule (ties were split), other seasons of this group.
+- **What it supports:** for next season and any straight-up bowl pool, the card starts from the favorite in every game. It joins the waiting plan "stop nudging the Yahoo card off the market". No card change now: the Yahoo season ends Dec 5.
