@@ -233,6 +233,17 @@ class BidRules(unittest.TestCase):
         self.assertEqual(self.run_js(D, "[winChance(0, 10), winChance(1, 10), winChance(11, 10), winChance(41, 10)]"), [0.25, 0.25, 0.625, 1])
         self.assertEqual(self.run_js(D, "[priceFor(.5, 10), priceFor(.8, 10)]"), [11, 31])
 
+    def test_goal_odds_count_second_place(self):
+        # rule 30 (Dec 1): play for the top 2. Four teams, three cuts (weeks 9-11): A always wins, B always lasts to the
+        # final two, C and D go first. B's goal odds = 0 + 0.5 x 1; a move is judged on them, not on 1st alone.
+        D = {"me": 1, "week": 9, "last_week": 11, "teams": {"1": {"n": "me", "faab": 0, "roster": []}}, "P": {}, "hist": [],
+             "dead": {}, "cut": None, "ladder": {"lo": [], "hi": []}}
+        projs = "{A: {9: 2000, 10: 2000, 11: 2000}, B: {9: 1000, 10: 1000, 11: 1000}, C: {9: 0, 10: 0, 11: 0}, D: {9: 0, 10: 0, 11: 0}}"
+        got = self.run_js(D, f"const o = simulate({projs}, 400); [o.A.pWin, o.A.pTop2, o.B.pWin, o.B.pTop2, o.B.pGoal, o.C.pTop2]")
+        self.assertEqual(got, [1, 1, 0, 1, 0.5, 0])
+        D["rules"] = {"second_place_weight": 0}                     # 0 = back to judging on 1st only
+        self.assertEqual(self.run_js(D, f"simulate({projs}, 400).B.pGoal"), 0)
+
     # ---- Nov 10 review fixes (Q-038 to Q-041) ----
     @staticmethod
     def league(ladder, roster=(), players=None):

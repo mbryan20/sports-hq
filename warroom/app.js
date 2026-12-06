@@ -8,16 +8,17 @@ const EXPLAIN = {
   faab: 'FAAB left: your waiver budget in dollars. The highest bid wins a claim; on a tie the better waiver spot wins, and you are last.',
   cut: 'Cut risk this week: the chance your score is the lowest this week, so you get cut. Under 10% is comfortable; 25% or more is danger (then your $5 reserve may be spent on a claim that keeps you alive: your rule 13).',
   weeks: 'Expected weeks left: on average, how many more weekly cuts you survive, out of the weeks left, across thousands of simulated seasons.',
-  win: 'Win odds: the share of simulated seasons where you are the last team standing. Moves are judged on this today; your rule 30 says top 2 matters, and 2nd place isn't counted yet.',
+  win: 'Win odds: the share of simulated seasons where you are the last team standing. Shown for reference; moves are judged on goal odds (1st plus half credit for 2nd, your rule 30).',
+  top2: 'Top-2 odds: the share of simulated seasons where you are one of the last two teams standing (your rule 30: play for the top 2).',
   player: 'Player, position, NFL team and injury tag (Out, Questionable, IR). Tap a name for his card: points every week so far, projections for every week left, rest-of-season rank and why.',
   source: 'Freed = dropped by this week\'s cut team and on waivers: you need a bid. Free agent = add him now for $0.',
   bye: 'His bye week still to come (he scores 0 that week). "passed" = he already had it.',
   g1: 'Week gain: how many more points your starting lineup projects THIS week with him in and the drop out. Counts the small chance a starting RB misses the game. 0 = he would not start this week.',
   season: 'Season gain: the same lineup gain added up over every week left. Bigger = more help over the rest of the season.',
-  dwin: '+Win odds: how many percentage points this move adds to your chance of winning the league (simulated). Under +0.3% is too small to tell from noise.',
+  dwin: '+Goal odds: how many percentage points this move adds to your chance of 1st, plus half your chance of 2nd (your rule 30: play for the top 2; simulated). Under +0.3% is too small to tell from noise.',
   drop: 'Drop: who the model cuts to make room (rosters are full): the player whose loss costs the fewest points. Never a likely starter, and never a handcuff unless the add clearly wins (rule 14). "used 3×" = three moves pick the same drop; you can only drop him once, so only one of those moves can happen.',
   rivals: 'Likely rival bids: the rivals who would want him and the bid each would likely make, from their budgets and past bids. Ties go to them: you are last in waiver order.',
-  value: 'Value: what he is worth to you in FAAB dollars (win odds added × dollars per point of win odds). Bidding above this is overpaying.',
+  value: 'Value: what he is worth to you in FAAB dollars (goal odds added × dollars per point of goal odds). Bidding above this is overpaying.',
   bidopts: 'Bid options: each line is a bid, its chance to win, and its average payoff = chance × (value − bid). ★ = the bid with the best payoff, which is often below the likely price: the aim is to spend wisely, not win every claim.',
   call: 'Call: Bid = 50%+ to win. Coin flip = 25–50%. Long shot = 10–25% (expect to lose). Backup = only runs if a claim above it with the same drop loses. Add free = $0 now. Skip = not worth it. Priced out = the likely price is above his value to you.',
   slot: 'Slot: where he plays in your best lineup this week. BN = bench. FLEX takes an RB, WR or TE.',
@@ -96,7 +97,7 @@ function riskPill(p) { return p >= .25 ? `<span class="pill p-bad">${pct(p)}</sp
 const VIEW = (() => { const v = { pos: '', show: 'all', sort: 'dwin' }; try { Object.assign(v, JSON.parse(localStorage.getItem('wr2-view') || '{}')); } catch (e) {} return v; })();
 const saveView = () => { try { localStorage.setItem('wr2-view', JSON.stringify(VIEW)); } catch (e) {} };
 const SORTS = {
-  dwin: ['Win odds added', r => r.dWin], bid: ['Your bid', r => r.bid || 0], price: ['Likely price', r => r.freed ? r.price : -1],
+  dwin: ['Goal odds added', r => r.dWin], bid: ['Your bid', r => r.bid || 0], price: ['Likely price', r => r.freed ? r.price : -1],
   chance: ['Win chance', r => isBid(r) ? r.chance : -1], value: ['Value to you', r => r.freed ? r.value : -1],
   season: ['Season gain', r => r.gR], name: ['Name', r => D.P[r.s].n],
 };
@@ -108,7 +109,7 @@ function renderBids() {
   BIDROWS = rows.filter(r => r.added || r.dW !== undefined); MONEY = money;
   let top = null;
   for (const r of BIDROWS) if (r.freed && isBid(r) && (!top || r.ev > top.ev)) top = r;
-  $('budgetline').textContent = money.dpp ? `Value rate: $${fmt(money.dpp)} per point of win odds${S.dpp > 0 ? '' : ' (auto)'}. Bids total $${money.used} of the $${money.spend} you can spend.` : 'No players on waivers right now: free adds only.';
+  $('budgetline').textContent = money.dpp ? `Value rate: $${fmt(money.dpp)} per point of goal odds${S.dpp > 0 ? '' : ' (auto)'}. Bids total $${money.used} of the $${money.spend} you can spend.` : 'No players on waivers right now: free adds only.';
   drawBids();
   return top;
 }
@@ -161,10 +162,10 @@ function drawBids() {
       + `<td class="n">${r.dWin >= 0 ? '+' : ''}${fmt(r.dWin * 100, 1)}%</td><td class="sub">${drop(r)}</td><td class="wrap">${rivals(r)}</td>`
       + `<td class="n">${r.freed ? '$' + r.value : '—'}</td><td class="opts">${opts(r)}</td><td>${pill(r.call)}${why(r)}</td><td>${btn(r)}</td></tr>`;
     // phone (usability fix P2, Nov 17): one line per player (call, bid, drop); tap opens the rest in place
-    const brief = (r.freed && isBid(r) ? `Bid $${r.bid} (${pct(r.chance)} to win)` : `${r.dWin >= 0 ? '+' : ''}${fmt(r.dWin * 100, 1)}% win odds`)
+    const brief = (r.freed && isBid(r) ? `Bid $${r.bid} (${pct(r.chance)} to win)` : `${r.dWin >= 0 ? '+' : ''}${fmt(r.dWin * 100, 1)}% goal odds`)
       + (r.drop ? ` · drop ${D.P[r.drop] ? D.P[r.drop].n : r.drop}` : '');
     cards += `<details class="card"><summary><div class="top"><div>${tag(p)}<div class="sub brief">${esc(brief)}</div></div>${pill(r.call)}</div></summary>`
-      + `<div class="sub">${r.freed ? 'On waivers' : 'Free agent'} · bye ${bye(p)}</div><div class="facts"><span><b>${r.dWin >= 0 ? '+' : ''}${fmt(r.dWin * 100, 1)}%</b> win odds ${qx('dwin')}</span>${r.freed ? `<span><b>$${r.value}</b> value</span>` : ''}<span>+${fmt(r.g1)} wk ${W0} · +${fmt(r.gR, 0)} season</span></div>`
+      + `<div class="sub">${r.freed ? 'On waivers' : 'Free agent'} · bye ${bye(p)}</div><div class="facts"><span><b>${r.dWin >= 0 ? '+' : ''}${fmt(r.dWin * 100, 1)}%</b> goal odds ${qx('dwin')}</span>${r.freed ? `<span><b>$${r.value}</b> value</span>` : ''}<span>+${fmt(r.g1)} wk ${W0} · +${fmt(r.gR, 0)} season</span></div>`
       + (r.freed && isBid(r) ? `<div class="bidline">Bid <b>$${r.bid}</b> (${pct(r.chance)} to win)</div>` : '')
       + `<div class="sub">Drop ${qx('drop')}: ${drop(r)}</div>`
       + (r.freed ? `<div class="opts">${opts(r)}</div><div class="sub">Rivals: ${rivals(r)}</div>` : '')
@@ -321,7 +322,7 @@ function renderHeader(top) {
   $('cutname').textContent = CUT ? tname(CUT) + ({ projected: ', projected, not yet confirmed', 'on waivers': `; on waivers until ${D.waivers}`,
     cleared: '; they already cleared waivers and are plain free agents now, so nothing is on waivers until the next cut' }[D.cut.freed_status] || '') : 'none yet';
   document.querySelectorAll('.wk').forEach(e => e.textContent = W0); document.querySelectorAll('.pw').forEach(e => e.textContent = D.cut ? D.cut.week : W0 - 1); document.querySelectorAll('.lw').forEach(e => e.textContent = LAST);
-  $('kpis').innerHTML = [['FAAB left', '$' + me.faab, 'faab'], ['Wk ' + W0 + ' cut risk', pct(s.pCut[W0]), 'cut'], ['Exp. weeks left', fmt(s.expWeeks, 1), 'weeks'], ['Win odds', pct(s.pWin), 'win']]
+  $('kpis').innerHTML = [['FAAB left', '$' + me.faab, 'faab'], ['Wk ' + W0 + ' cut risk', pct(s.pCut[W0]), 'cut'], ['Exp. weeks left', fmt(s.expWeeks, 1), 'weeks'], ['Win odds', pct(s.pWin), 'win'], ['Top-2 odds', pct(s.pTop2), 'top2']]
     .map(([a, b, k]) => `<button type="button" class="kpi" data-x="${k}" aria-label="${a}: ${b}. What is this?"><b>${b}</b><span>${a} ?</span></button>`).join('');
   const order = ALIVE.slice().sort((a, b) => BASE.sim[b].pCut[W0] - BASE.sim[a].pCut[W0]).slice(0, 3);
   let t = `<p><b>Week ${W0} cut watch:</b> ${order.map(x => `${esc(tname(x))}${x === ME ? ' (you)' : ''} ${pct(BASE.sim[x].pCut[W0])}`).join(' · ')}.</p>`;

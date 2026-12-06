@@ -23,7 +23,7 @@ const SD_MEASURED = (D.sd && D.sd.measured) || 23, SD_GROWTH = (D.sd && D.sd.gro
 // Reserve (rule 13, Nov 12): kept while he's likely to survive; when his cut risk this week reaches
 // release_reserve_at_cut_risk, a claim that lowers that risk by release_min_survival_gain or more may spend it.
 const RULES = Object.assign({ reserve: 5, release_reserve_at_cut_risk: 0.25, release_min_survival_gain: 0.02,
-  league_winners: [], big_bid_share: 0.25, big_bid_min: 3, marginal_pts_per_week: 2 }, D.rules || {});
+  league_winners: [], big_bid_share: 0.25, big_bid_min: 3, marginal_pts_per_week: 2, second_place_weight: 0.5 }, D.rules || {});
 const S = { sd: SD_MEASURED, aggr: 1, reserve: RULES.reserve, dpp: 0, sims: 6000, adds: new Set() };   // dpp 0 = auto
 const tname = t => (D.teams[t] ? D.teams[t].n : (D.dead[t] || ('R'+t)));
 const pname = s => D.P[s] ? D.P[s].n : s;
@@ -202,23 +202,27 @@ function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 
 function simulate(projs, n) {
   const R = rng(20261027), teams = Object.keys(projs);
   const cut = {}; teams.forEach(t => cut[t] = Object.fromEntries(WEEKS.map(w => [w, 0])));
-  const win = Object.fromEntries(teams.map(t => [t, 0]));
+  const win = Object.fromEntries(teams.map(t => [t, 0])), top2 = Object.fromEntries(teams.map(t => [t, 0]));
   const gauss = () => { let u = 0, v = 0; while (!u) u = R(); v = R(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
   for (let i = 0; i < n; i++) {
-    let alive = teams.slice();
+    let alive = teams.slice(), final2 = alive.length === 2;
     for (const w of WEEKS) {
       if (alive.length < 2) break;
       let lo = null, lv = 1e9; const sd = swing(w);
       for (const t of alive) { const x = projs[t][w] + sd * gauss(); if (x < lv) { lv = x; lo = t; } }
       cut[lo][w]++; alive = alive.filter(t => t !== lo);
+      if (alive.length === 2 && !final2) { final2 = true; alive.forEach(t => top2[t]++); }
     }
     if (alive.length === 1) win[alive[0]]++;
+    if (teams.length === 2) teams.forEach(t => top2[t]++);
   }
   const out = {};
   for (const t of teams) {
     let surv = 1, exp = 0; const pAlive = {}, pCut = {};
     for (const w of WEEKS) { pAlive[w] = surv; pCut[w] = cut[t][w] / n; surv -= pCut[w]; exp += pAlive[w] - pCut[w]; }
-    out[t] = { pCut, pAlive, expWeeks: exp, pWin: win[t] / n };
+    // rule 30 (Dec 1): play for the top 2. pGoal = chance of 1st + second_place_weight x chance of 2nd; every move is judged on it
+    const pWin = win[t] / n, pTop2 = Math.max(top2[t] / n, pWin);
+    out[t] = { pCut, pAlive, expWeeks: exp, pWin, pTop2, pGoal: pWin + RULES.second_place_weight * (pTop2 - pWin) };
   }
   return out;
 }
@@ -386,7 +390,7 @@ function rankFreed(rows) {
 // extra expected weeks and win odds from adding r.s and dropping r.drop
 function gains(r) {
   const sm = simulate(Object.assign({}, BASE.projs, { [ME]: teamProj(ME, [r.s], r.drop) }), Math.max(500, Math.round(S.sims / 2)))[ME];
-  r.dW = sm.expWeeks - BASE.quick.expWeeks; r.dWin = sm.pWin - BASE.quick.pWin;
+  r.dW = sm.expWeeks - BASE.quick.expWeeks; r.dWin = sm.pGoal - BASE.quick.pGoal;   // "dWin" = change in goal odds (rule 30), kept by name for the page and export
   r.dCut = BASE.quick.pCut[W0] - sm.pCut[W0];      // how much this add lowers his chance of being cut this week
 }
 // rule 13: is his cut risk this week high enough that the reserve may go on a claim that keeps him alive?
@@ -399,7 +403,7 @@ function gainsOnTop(r, prior) {
   const n = Math.max(500, Math.round(S.sims / 2)), ps = prior.map(x => x.s), pd = prior.map(x => x.drop);
   const base = simulate(Object.assign({}, BASE.projs, { [ME]: teamProj(ME, ps, pd) }), n)[ME];
   const sm = simulate(Object.assign({}, BASE.projs, { [ME]: teamProj(ME, ps.concat([r.s]), pd.concat([r.drop])) }), n)[ME];
-  return { dW: sm.expWeeks - base.expWeeks, dWin: sm.pWin - base.pWin };
+  return { dW: sm.expWeeks - base.expWeeks, dWin: sm.pGoal - base.pGoal };
 }
 
 // $ per point of win odds at which your FAAB runs out: line up this week's freed players by win odds per $
@@ -556,7 +560,7 @@ function whyLine(r) {
     const starts = WEEKS.filter(w => startsFor(ME, r.s, r.drop, w)).length;
     bits.push(starts ? `starts for you ${starts} of the next ${WEEKS.length} weeks` : 'bench depth (starts no week as rosters stand)');
   }
-  if (r.dWin) bits.push(`${r.dWin >= 0 ? '+' : ''}${(r.dWin * 100).toFixed(1)} pts of title odds`);
+  if (r.dWin) bits.push(`${r.dWin >= 0 ? '+' : ''}${(r.dWin * 100).toFixed(1)} pts of goal odds (1st + half of 2nd)`);
   if (r.freed && isBid(r) && rivalModel(r)) {
     const can = rivalOdds(r).filter(x => x.faab >= r.bid && x.claim >= 0.05).slice(0, 2);
     bits.push(can.length ? `can be outbid by ${can.map(x => `${tname(x.t)} ($${x.faab}, ${Math.round(x.claim * 100)}% to claim)`).join(', ')}` : 'no rival likely to outbid this');
@@ -617,14 +621,14 @@ function exportBids() {
     budget: { spendable: money.spend, recommended_bids_total: money.used, dollars_per_win_point: money.dpp ? r1(money.dpp) : null,
               reserve_released: !!money.released, my_cut_risk: r3(myCutRisk()) },
     settings: { projections: 'Sleeper weekly', score_sd: S.sd, score_sd_measured_from: D.sd ? D.sd.n : null, sd_growth_per_week: SD_GROWTH,
-                rival_aggression: S.aggr, value: 'win odds (winner takes all)', sims: S.sims,
+                rival_aggression: S.aggr, value: 'goal odds: P(1st) + second_place_weight x P(2nd) (rule 30)', second_place_weight: RULES.second_place_weight, sims: S.sims,
                 price_ladder_claims: D.ladder ? D.ladder.lo.length + D.ladder.hi.length : 0,
                 price_model: D.rival_model ? `rival by rival (fitted on ${D.rival_model.n} rival-player chances)` : 'ladder' },
-    me: { cut_risk_next_week: r3(sim[ME].pCut[W0]), expected_weeks_left: r1(sim[ME].expWeeks), win_odds: r3(sim[ME].pWin),
+    me: { cut_risk_next_week: r3(sim[ME].pCut[W0]), expected_weeks_left: r1(sim[ME].expWeeks), win_odds: r3(sim[ME].pWin), top2_odds: r3(sim[ME].pTop2), goal_odds: r3(sim[ME].pGoal),
           projected_next_week: r1(BASE.projs[ME][W0]) },
     cut_risks: ALIVE.slice().sort((a, b) => sim[b].pCut[W0] - sim[a].pCut[W0]).map(t => ({
       team: tname(t), me: t === ME, faab: D.teams[t].faab, boldest_bid_pct: MAXPCT[t], projected_next_week: r1(BASE.projs[t][W0]),
-      cut_risk_next_week: r3(sim[t].pCut[W0]), expected_weeks_left: r1(sim[t].expWeeks), win_odds: r3(sim[t].pWin) })),
+      cut_risk_next_week: r3(sim[t].pCut[W0]), expected_weeks_left: r1(sim[t].expWeeks), win_odds: r3(sim[t].pWin), top2_odds: r3(sim[t].pTop2) })),
     freed_players: freedPlayers().map(player),
     my_roster: (() => { const L = lineup(roster(ME), W0), on = new Set(L.st.map(x => x.s));
       return L.st.filter(x => x.s).map(x => ({ slot: x.slot, ...player(x.s), proj_next_week: r1(x.v) }))
@@ -682,7 +686,7 @@ function tryMove(adds, drops) {
   const weeks = WEEKS.map(w => ({ w, d: Math.round((after[w] - now[w]) * 10) / 10 }));
   const sm = simulate(Object.assign({}, BASE.projs, { [ME]: after }), n)[ME];
   const out = { week: W0, last: LAST, adds: [], drops: [], weeks, g1: weeks[0] ? weeks[0].d : 0, gR: weeks.reduce((a, x) => a + x.d, 0),
-    dWin: sm.pWin - base.pWin, dW: sm.expWeeks - base.expWeeks, winNow: base.pWin, winWith: sm.pWin,
+    dWin: sm.pGoal - base.pGoal, dW: sm.expWeeks - base.expWeeks, winNow: base.pGoal, winWith: sm.pGoal, top2Now: base.pTop2, top2With: sm.pTop2,
     cutNow: base.pCut[W0], cutWith: sm.pCut[W0], waivers: D.waivers, open: !!D.cut && D.cut.freed_status === 'on waivers' };
   const info = s => { const p = D.P[s]; return { id: s, name: p.n, pos: p.p, team: p.t, inj: p.inj || '', ir: p.st === 'RES',
     bye: (p.bye || []).filter(w => w >= W0 && w <= LAST), out: outNow(s), proj: Math.round(proj(s, W0) * 10) / 10, avg: p.a }; };
@@ -696,7 +700,7 @@ function tryMove(adds, drops) {
       if (RATE === null) RATE = S.dpp > 0 ? S.dpp : (dollarsPerPoint(candidates()) || 0);
       const solo = simulate(Object.assign({}, BASE.projs, { [ME]: teamProj(ME, [x.s], x.drop) }), n)[ME];
       const th = threats(x.s), row = { s: x.s, freed: true, drop: x.drop, th, est: rawEstimate(th), dW: solo.expWeeks - base.expWeeks,
-        dWin: solo.pWin - base.pWin, gR: 0 };
+        dWin: solo.pGoal - base.pGoal, gR: 0 };
       rankFreed([row].concat(freedPlayers().filter(f => f !== x.s).map(f => ({ s: f }))));
       const keep = S.dpp; S.dpp = RATE || keep; decideAll([row]); S.dpp = keep;
       Object.assign(a, { call: row.call, bid: row.bid, chance: row.chance, price: row.price, price80: row.price80, value: row.value });
@@ -718,11 +722,11 @@ function tryMove(adds, drops) {
     const alt = bestDrop(ME, picked[0].s);
     if (alt && alt !== picked[0].drop) {
       const sa = simulate(Object.assign({}, BASE.projs, { [ME]: teamProj(ME, A, [alt]) }), n)[ME];
-      if (sa.pWin - sm.pWin >= MIN_WIN) out.better = { drop: alt, name: pname(alt), dWin: sa.pWin - base.pWin };
+      if (sa.pGoal - sm.pGoal >= MIN_WIN) out.better = { drop: alt, name: pname(alt), dWin: sa.pGoal - base.pGoal };
     }
   }
   const R = [], sg = (x, d = 1) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(d), pc = x => (x > 0 && x < 0.005 ? '<1' : Math.round(x * 100)) + '%';
-  R.push(`Win the league: ${pc(out.winNow)} → ${pc(out.winWith)} (${sg(out.dWin * 100)} points of win odds); expected weeks alive ${sg(out.dW, 2)}.`);
+  R.push(`Goal odds (1st + half of 2nd): ${pc(out.winNow)} → ${pc(out.winWith)} (${sg(out.dWin * 100)} points); top 2: ${pc(out.top2Now)} → ${pc(out.top2With)}; expected weeks alive ${sg(out.dW, 2)}.`);
   if (Math.abs(out.dWin) < MIN_WIN) R.push(`A change under ${MIN_WIN * 100} points is inside the simulation's noise, so the lineup points below decide.`);
   R.push(`Week ${W0} lineup ${sg(out.g1)} pts; your week ${W0} cut risk ${pc(out.cutNow)} → ${pc(out.cutWith)}.`);
   const big = weeks.slice(1).filter(x => Math.abs(x.d) >= 3).slice(0, 3);
@@ -749,7 +753,7 @@ function tryMove(adds, drops) {
     R.push(`Week by week, the add vs the insurance you give up: ${h.weeks.map(x => `wk ${x.w} +${fmt1(x.add)} vs ${fmt1(x.ins)}`).join(', ')}.`);
     R.push(h.verdict);
   }
-  if (out.better) R.push(`Better drop: ${out.better.name} instead (${sg(out.better.dWin * 100)} points of win odds in total).`);
+  if (out.better) R.push(`Better drop: ${out.better.name} instead (${sg(out.better.dWin * 100)} points of goal odds in total).`);
   out.reasons = R;
   return out;
 }
