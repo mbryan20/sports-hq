@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T21:08:54Z",
+ "updated": "2026-12-06T21:17:00Z",
  "week": 13,
  "leagues": {
   "Kosmonauts": {
@@ -244,7 +244,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 3:08p",
+    "built": "Sun 3:17p",
     "skipped": []
    },
    "app": {
@@ -760,7 +760,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 3:08p",
+    "built": "Sun 3:17p",
     "skipped": []
    },
    "app": {
@@ -780,7 +780,7 @@
    "opponent": null,
    "opp_proj": null,
    "roster_synced": null,
-   "proj": 113.4,
+   "proj": 135.2,
    "starters": [
     {
      "slot": "QB",
@@ -791,15 +791,15 @@
      "kickoff": "2026-12-06T18:00:00Z",
      "started": true,
      "proj": 21.8,
-     "status": "OUT",
-     "why": "Sleeper: Out",
+     "status": "Q",
+     "why": "Sleeper: Out, but ESPN says Questionable: unconfirmed",
      "flags": [
-      "OUT"
+      "Q"
      ],
      "exp": "QB1 this week, QB6 lately",
      "news": {
       "note": "The Commanders downgraded Daniels (ankle) to out for the remainder of Sunday's game against the Titans, Ralph Vacchiano of FoxSports.com reports.",
-      "at": "2026-12-06T19:38:00Z",
+      "at": "2026-12-06T19:38:03Z",
       "url": "https://www.espn.com/nfl/player/_/id/4426348/jayden-daniels"
      }
     },
@@ -1025,7 +1025,7 @@
     }
    ],
    "advice": {
-    "matchup": "Projected 5 of 6 this week, +2.8 pts vs the lowest other team, 34% chance of being cut \u2014 DANGER ZONE, check the War Room",
+    "matchup": "Projected 5 of 6 this week, +26.8 pts vs the lowest other team, 8% chance of being cut \u2014 DANGER ZONE, check the War Room",
     "draft": null,
     "danger": true,
     "fixes": [],
@@ -1080,17 +1080,17 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 3:08p",
+    "built": "Sun 3:17p",
     "skipped": [],
     "guillotine": {
      "week": 13,
      "sims": 5000,
      "n": 6,
      "rank": 5,
-     "gap": 2.8,
-     "proj": 128.1,
-     "cut": 0.34,
-     "survive": 0.66,
+     "gap": 26.8,
+     "proj": 119.6,
+     "cut": 0.084,
+     "survive": 0.916,
      "faab": 10,
      "reserve": 5,
      "waivers": "Wed 2:15a",
@@ -1104,7 +1104,7 @@
       "bids": [],
       "freed": {
        "team": "GoodFellas (GoodFellas77)",
-       "cut": 0.394,
+       "cut": 0.882,
        "players": [
         {
          "name": "James Cook III",
@@ -1113,11 +1113,11 @@
          "team": "BUF",
          "proj": 17.9,
          "gain": 5.0,
-         "cut_with": 0.263,
+         "cut_with": 0.051,
          "freed_from": "GoodFellas (GoodFellas77)",
          "price": 4,
-         "max": 3,
-         "call": "coin flip",
+         "max": 2,
+         "call": "priced out",
          "rivals": [
           {
            "name": "Off with his head (damonhawk1)",
@@ -1155,47 +1155,47 @@
      "teams": [
       {
        "name": "GoodFellas (GoodFellas77)",
-       "proj": 125.3,
-       "cut": 0.394,
+       "proj": 92.8,
+       "cut": 0.882,
        "faab": 14,
        "bold": 0.88,
        "me": false
       },
       {
        "name": "michaelbryan",
-       "proj": 128.1,
-       "cut": 0.34,
+       "proj": 119.6,
+       "cut": 0.084,
        "faab": 10,
        "bold": 0.58,
        "me": true
       },
       {
-       "name": "Swegs4",
-       "proj": 142.5,
-       "cut": 0.137,
-       "faab": 0,
-       "bold": 1.0,
-       "me": false
-      },
-      {
        "name": "robert8063",
-       "proj": 143.9,
-       "cut": 0.113,
+       "proj": 135.5,
+       "cut": 0.019,
        "faab": 3,
        "bold": 0.74,
        "me": false
       },
       {
+       "name": "Swegs4",
+       "proj": 142.5,
+       "cut": 0.014,
+       "faab": 0,
+       "bold": 1.0,
+       "me": false
+      },
+      {
        "name": "JHED1979",
-       "proj": 151.4,
-       "cut": 0.016,
+       "proj": 140.0,
+       "cut": 0.0,
        "faab": 1,
        "bold": 1.0,
        "me": false
       },
       {
        "name": "Off with his head (damonhawk1)",
-       "proj": 183.0,
+       "proj": 171.8,
        "cut": 0.0,
        "faab": 19,
        "bold": 0.42,
@@ -1503,7 +1503,7 @@
    "opponent": "Country Roads",
    "opp_proj": null,
    "roster_synced": null,
-   "proj": 118.5,
+   "proj": 140.1,
    "starters": [
     {
      "slot": "WR",
@@ -1529,15 +1529,15 @@
      "kickoff": "2026-12-06T18:00:00Z",
      "started": true,
      "proj": 21.6,
-     "status": "OUT",
-     "why": "ESPN: OUT",
+     "status": "Q",
+     "why": "ESPN: QUESTIONABLE",
      "flags": [
-      "OUT"
+      "Q"
      ],
      "exp": "QB1 this week, QB6 lately",
      "news": {
       "note": "The Commanders downgraded Daniels (ankle) to out for the remainder of Sunday's game against the Titans, Ralph Vacchiano of FoxSports.com reports.",
-      "at": "2026-12-06T19:38:00Z",
+      "at": "2026-12-06T19:38:03Z",
       "url": "https://www.espn.com/nfl/player/_/id/4426348/jayden-daniels"
      }
     },
@@ -1848,7 +1848,7 @@
     }
    ],
    "advice": {
-    "matchup": "118.5 projected vs Country Roads",
+    "matchup": "140.1 projected vs Country Roads",
     "draft": null,
     "danger": false,
     "fixes": [],
@@ -1924,7 +1924,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 3:08p",
+    "built": "Sun 3:17p",
     "skipped": []
    },
    "app": {
@@ -2283,7 +2283,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 3:08p",
+    "built": "Sun 3:17p",
     "skipped": []
    },
    "app": {
@@ -2604,7 +2604,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 3:08p",
+    "built": "Sun 3:17p",
     "skipped": []
    },
    "app": {
@@ -3428,7 +3428,7 @@
      "source": "3-Ball league sheet: picks updated 3/19/26, minors log through 8/20/26; read 2026-10-30"
     },
     "experts": null,
-    "built": "Sun 3:08p",
+    "built": "Sun 3:17p",
     "skipped": []
    },
    "app": {
@@ -4171,7 +4171,7 @@
     },
     "assets": null,
     "experts": null,
-    "built": "Sun 3:08p",
+    "built": "Sun 3:17p",
     "skipped": []
    },
    "app": {
