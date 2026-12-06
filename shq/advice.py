@@ -143,7 +143,12 @@ def trade_block(league):
                 lines.append(f"Trade deadline: {deadline}.")
             league._trades = {"lines": lines, "offers": found,
                               "basis": "FantasyCalc " + ("dynasty" if league.fc_settings["dynasty"] else "redraft")
-                                       + " values; lineup gain in projected points per game"}
+                                       + " values; lineup gain in projected points per game"
+                                       # rule 3e (decision reset, Nov 28): name the goal, and say it isn't his
+                                       + ". Goal used: more lineup points a game now"
+                                       + (" (you haven't said whether this league should win now or build for later)"
+                                          if league.fc_settings["dynasty"] else "")
+                                       + f". Under +{trades.SMALL_GAIN}/gm is marked a small edge"}
     return league._trades
 
 

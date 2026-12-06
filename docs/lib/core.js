@@ -358,7 +358,7 @@
     const offer = o => {
       const p = Math.round((o.get_value - o.give_value) / Math.max(o.give_value, o.get_value) * 100);
       return `<li class="offer"><div><b>Give</b> ${esc(o.give.join(" + "))} <b>→ get</b> ${esc(o.get.join(" + "))}</div>
-        <div class="sub-wrap">to ${esc(o.team)} · value ${n0(o.give_value)} for ${n0(o.get_value)} (${p > 0 ? "+" : ""}${p}%) · your lineup <b class="good">+${o.my_gain}/gm</b>, theirs +${o.their_gain}/gm</div>
+        <div class="sub-wrap">to ${esc(o.team)} · value ${n0(o.give_value)} for ${n0(o.get_value)} (${p > 0 ? "+" : ""}${p}%) · your lineup <b class="${o.small ? "" : "good"}">+${o.my_gain}/gm</b>${o.small ? " (small edge)" : ""}, theirs +${o.their_gain}/gm</div>
         <div class="sub-wrap">${esc(o.why)}${o.cut ? ". You'd cut your worst bench player." : ""}</div></li>`;
     };
     return sec("Trade ideas", (t.offers?.length ? `<ul class="tips offers">${t.offers.map(offer).join("")}</ul>` : "") + ul(t.lines, "muted")

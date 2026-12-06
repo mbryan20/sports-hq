@@ -22,6 +22,7 @@ SKILL = ("QB", "RB", "WR", "TE")
 TOLERANCE = 0.10
 PACKAGE_DISCOUNT = 0.8
 MIN_GAIN = 0.5
+SMALL_GAIN = 1.5         # under this many points a game an offer is labeled "small edge" (decision reset, Nov 28: rule 3b)
 MIN_NEED = 0.5
 MIN_VALUE = 150          # below this FantasyCalc value a player is filler, not a trade piece
 OURS_WEIGHT = 1 / 500    # rank: 500 of extra value by ours counts like 1 point a game of lineup gain
@@ -120,6 +121,7 @@ def offers(slots, mine, teams, limit=3):
                 "give": [_tag(p) for p in give], "get": [_tag(p) for p in get],
                 "give_value": round(gv), "get_value": round(rv),
                 "my_gain": gain, "their_gain": need,
+                "small": gain < SMALL_GAIN,         # a thin edge: shown as such, never the same as a big one
                 "cut": len(get) > len(give),        # I take two players: someone on my bench has to go
                 "why": _starts(starts_me, "you") + "; " + _starts(starts_them, "them")
                        + (f" over {benched[0]['name']} ({benched[0]['ppg']}/gm)" if benched else "")

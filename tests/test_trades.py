@@ -60,6 +60,15 @@ class Offers(unittest.TestCase):
         ids = [x for o in found for x in o["give"] + o["get"]]
         self.assertEqual(len(ids), len(set(ids)))       # no player in two offers
 
+    def test_thin_edges_are_marked_small(self):
+        # decision reset (Nov 28, rule 3b): a +1/gm offer must not look the same as a +8/gm one
+        found = trades.offers(NO_FLEX, self.mine, [self.them])
+        self.assertFalse(found[0]["small"])                 # +8/gm
+        mine = roster(p("A", "RB", 10, 1000), p("B", "RB", 9, 1000), p("C", "WR", 5, 900))
+        them = {"name": "Rival", "players": roster(p("D", "RB", 4, 900), p("E", "WR", 6, 1000), p("F", "WR", 5.5, 950))}
+        o = next(o for o in trades.offers(["RB", "WR"], mine, [them]) if o["get"] == ["E (WR)"])
+        self.assertEqual((o["my_gain"], o["small"]), (1.0, True))   # B (bench) for E: +1/gm only
+
     def test_unfair_or_one_sided_deals_are_dropped(self):
         for x in self.them["players"]:
             x["val"] *= 3                               # everything they have is worth far more

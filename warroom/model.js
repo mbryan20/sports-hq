@@ -460,6 +460,8 @@ function decideAll(rows) {
         : marginal ? `marginal (${D.P[r.s].p === 'K' || D.P[r.s].p === 'DEF' ? D.P[r.s].p : `+${(r.gNear || 0).toFixed(1)} lineup pts a week`}): $0 claim, your rule`
         : bites ? `capped at $${big} (would bid $${free.b}): big money only for players you've named league-winners` : '' });
     r.options = small ? [] : bidOptions(r, value, r.spendCap);
+    // decision reset (Nov 28): a bid that dips into the reserve says so, so it is never mistaken for an ordinary one
+    if (r.bid > spend) r.why = (r.why ? r.why + '; ' : '') + `uses $${r.bid - spend} of your $${S.reserve} reserve: allowed only because your cut risk is 25%+ and this claim lowers it 2+ points (rule 13)`;
     return r;
   };
   rows.filter(r => !r.added && r.dW !== undefined).forEach(price);

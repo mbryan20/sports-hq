@@ -127,6 +127,7 @@ th.sortable{cursor:pointer;text-decoration:underline dotted;text-underline-offse
     <div>
       <h1>Guillotine War Room <small style="font-size:.5em;opacity:.7">v2</small></h1>
       <div class="sub" id="asof"></div>
+      <div class="sub" id="goal"><b>Goal:</b> finish 1st or 2nd; surviving each cut is the floor (your rule 30). The reserve stays untouched while your cut risk is under 25%; at 25% or more, only a claim that lowers this week's cut risk by 2+ points may use it (rule 13).</div>
     </div>
     <div class="kpis" id="kpis"></div>
   </header>
@@ -711,6 +712,8 @@ function decideAll(rows) {
         : marginal ? `marginal (${D.P[r.s].p === 'K' || D.P[r.s].p === 'DEF' ? D.P[r.s].p : `+${(r.gNear || 0).toFixed(1)} lineup pts a week`}): $0 claim, your rule`
         : bites ? `capped at $${big} (would bid $${free.b}): big money only for players you've named league-winners` : '' });
     r.options = small ? [] : bidOptions(r, value, r.spendCap);
+    // decision reset (Nov 28): a bid that dips into the reserve says so, so it is never mistaken for an ordinary one
+    if (r.bid > spend) r.why = (r.why ? r.why + '; ' : '') + `uses $${r.bid - spend} of your $${S.reserve} reserve: allowed only because your cut risk is 25%+ and this claim lowers it 2+ points (rule 13)`;
     return r;
   };
   rows.filter(r => !r.added && r.dW !== undefined).forEach(price);
