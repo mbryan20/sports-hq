@@ -67,7 +67,7 @@ The test: rebuild each past week as it stood, then compare with what happened. T
   - The ratios of what claims really went for to that guess become a win chance for any bid. Freed players
     nobody claimed count as $0. Guesses of $10 or more get their own ladder.
   - A single estimate missed by about $15, and stars went for about 1.65× it.
-- **Value:** the league is winner-take-all, so a player is worth the win odds he adds, after dropping your least
+- **Value:** a player is worth the win odds he adds, after dropping your least
   useful player (rosters are full).
   - Dollars per point of win odds is set automatically: line up this week's freed players by win odds per $
     (at their 80% price), assume a similar crop at each waiver run you're expected to see, and take the rate

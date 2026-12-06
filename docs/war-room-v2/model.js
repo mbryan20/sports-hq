@@ -7,7 +7,7 @@
 // - Score swing: measured from how far real team scores landed from projections (D.sd), growing per week ahead.
 // - Prices: the rival-bid estimate is turned into a chance of winning at each bid from how past claims went
 //   (D.ladder), because one point estimate missed by ~$15 and stars went for ~1.65x it.
-// - Value: the league is winner-take-all, so a player is worth the win odds he adds, priced at the $ per
+// - Value: a player is worth the win odds he adds, priced at the $ per
 //   win-odds point at which your FAAB would run out over the weeks you're expected to stay alive.
 const ME = String(D.me), CUT = D.cut ? String(D.cut.roster) : null;
 const W0 = D.week, LAST = D.last_week;                       // next week to play, last cut week

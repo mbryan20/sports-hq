@@ -8,7 +8,7 @@ const EXPLAIN = {
   faab: 'FAAB left: your waiver budget in dollars. The highest bid wins a claim; on a tie the better waiver spot wins, and you are last.',
   cut: 'Cut risk this week: the chance your score is the lowest this week, so you get cut. Under 10% is comfortable; 25% or more is danger (then your $5 reserve may be spent on a claim that keeps you alive: your rule 13).',
   weeks: 'Expected weeks left: on average, how many more weekly cuts you survive, out of the weeks left, across thousands of simulated seasons.',
-  win: 'Win odds: the share of simulated seasons where you are the last team standing. The league is winner-take-all, so this is what every move is judged on.',
+  win: 'Win odds: the share of simulated seasons where you are the last team standing. Moves are judged on this today; your rule 30 says top 2 matters, and 2nd place isn't counted yet.',
   player: 'Player, position, NFL team and injury tag (Out, Questionable, IR). Tap a name for his card: points every week so far, projections for every week left, rest-of-season rank and why.',
   source: 'Freed = dropped by this week\'s cut team and on waivers: you need a bid. Free agent = add him now for $0.',
   bye: 'His bye week still to come (he scores 0 that week). "passed" = he already had it.',
