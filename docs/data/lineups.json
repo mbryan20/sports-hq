@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T21:07:00Z",
+ "updated": "2026-12-06T21:08:54Z",
  "week": 13,
  "leagues": {
   "Kosmonauts": {
@@ -244,7 +244,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 3:07p",
+    "built": "Sun 3:08p",
     "skipped": []
    },
    "app": {
@@ -760,7 +760,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 3:07p",
+    "built": "Sun 3:08p",
     "skipped": []
    },
    "app": {
@@ -1025,7 +1025,7 @@
     }
    ],
    "advice": {
-    "matchup": "Projected 6 of 6 this week, -4.6 pts vs the lowest other team, 43% chance of being cut \u2014 DANGER ZONE, check the War Room",
+    "matchup": "Projected 5 of 6 this week, +2.8 pts vs the lowest other team, 34% chance of being cut \u2014 DANGER ZONE, check the War Room",
     "draft": null,
     "danger": true,
     "fixes": [],
@@ -1080,17 +1080,17 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 3:07p",
+    "built": "Sun 3:08p",
     "skipped": [],
     "guillotine": {
      "week": 13,
      "sims": 5000,
      "n": 6,
-     "rank": 6,
-     "gap": -4.6,
+     "rank": 5,
+     "gap": 2.8,
      "proj": 128.1,
-     "cut": 0.427,
-     "survive": 0.573,
+     "cut": 0.34,
+     "survive": 0.66,
      "faab": 10,
      "reserve": 5,
      "waivers": "Wed 2:15a",
@@ -1104,7 +1104,7 @@
       "bids": [],
       "freed": {
        "team": "GoodFellas (GoodFellas77)",
-       "cut": 0.288,
+       "cut": 0.394,
        "players": [
         {
          "name": "James Cook III",
@@ -1113,7 +1113,7 @@
          "team": "BUF",
          "proj": 17.9,
          "gain": 5.0,
-         "cut_with": 0.343,
+         "cut_with": 0.263,
          "freed_from": "GoodFellas (GoodFellas77)",
          "price": 4,
          "max": 3,
@@ -1154,41 +1154,41 @@
      },
      "teams": [
       {
-       "name": "michaelbryan",
-       "proj": 128.1,
-       "cut": 0.427,
-       "faab": 10,
-       "bold": 0.58,
-       "me": true
-      },
-      {
        "name": "GoodFellas (GoodFellas77)",
-       "proj": 132.7,
-       "cut": 0.288,
+       "proj": 125.3,
+       "cut": 0.394,
        "faab": 14,
        "bold": 0.88,
        "me": false
       },
       {
+       "name": "michaelbryan",
+       "proj": 128.1,
+       "cut": 0.34,
+       "faab": 10,
+       "bold": 0.58,
+       "me": true
+      },
+      {
        "name": "Swegs4",
        "proj": 142.5,
-       "cut": 0.178,
+       "cut": 0.137,
        "faab": 0,
        "bold": 1.0,
        "me": false
       },
       {
        "name": "robert8063",
-       "proj": 152.5,
-       "cut": 0.076,
+       "proj": 143.9,
+       "cut": 0.113,
        "faab": 3,
        "bold": 0.74,
        "me": false
       },
       {
        "name": "JHED1979",
-       "proj": 151.6,
-       "cut": 0.03,
+       "proj": 151.4,
+       "cut": 0.016,
        "faab": 1,
        "bold": 1.0,
        "me": false
@@ -1196,7 +1196,7 @@
       {
        "name": "Off with his head (damonhawk1)",
        "proj": 183.0,
-       "cut": 0.001,
+       "cut": 0.0,
        "faab": 19,
        "bold": 0.42,
        "me": false
@@ -1924,7 +1924,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 3:07p",
+    "built": "Sun 3:08p",
     "skipped": []
    },
    "app": {
@@ -2283,7 +2283,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 3:07p",
+    "built": "Sun 3:08p",
     "skipped": []
    },
    "app": {
@@ -2604,7 +2604,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 3:07p",
+    "built": "Sun 3:08p",
     "skipped": []
    },
    "app": {
@@ -2639,8 +2639,8 @@
      "why": "",
      "flags": [],
      "cv": {
-      "v": -3.91,
-      "rk": 179,
+      "v": -3.89,
+      "rk": 178,
       "wk": -0.2,
       "src": "22 g"
      },
@@ -2659,10 +2659,10 @@
      "why": "",
      "flags": [],
      "cv": {
-      "v": 2.41,
-      "rk": 26,
+      "v": 1.89,
+      "rk": 38,
       "wk": 0.0,
-      "src": "21 g"
+      "src": "22 g"
      },
      "news": null
     },
@@ -2679,7 +2679,7 @@
      "why": "",
      "flags": [],
      "cv": {
-      "v": -3.25,
+      "v": -3.24,
       "rk": 159,
       "wk": 0.4,
       "src": "12 g"
@@ -2699,7 +2699,7 @@
      "why": "",
      "flags": [],
      "cv": {
-      "v": 4.02,
+      "v": 4.05,
       "rk": 14,
       "wk": 7.7,
       "src": "21 g"
@@ -2719,7 +2719,7 @@
      "why": "",
      "flags": [],
      "cv": {
-      "v": 3.5,
+      "v": 3.52,
       "rk": 19,
       "wk": 7.2,
       "src": "20 g"
@@ -2739,8 +2739,8 @@
      "why": "",
      "flags": [],
      "cv": {
-      "v": 1.41,
-      "rk": 44,
+      "v": 1.43,
+      "rk": 43,
       "wk": 5.1,
       "src": "21 g"
      },
@@ -2759,7 +2759,7 @@
      "why": "",
      "flags": [],
      "cv": {
-      "v": -3.16,
+      "v": -3.14,
       "rk": 156,
       "wk": 0.5,
       "src": "22 g"
@@ -2779,9 +2779,9 @@
      "why": "",
      "flags": [],
      "cv": {
-      "v": 1.17,
+      "v": 1.19,
       "rk": 48,
-      "wk": 4.8,
+      "wk": 4.9,
       "src": "23 g"
      },
      "news": null
@@ -2801,8 +2801,8 @@
       "Q"
      ],
      "cv": {
-      "v": -0.69,
-      "rk": 89,
+      "v": -0.67,
+      "rk": 87,
       "wk": 3.0,
       "src": "19 g"
      },
@@ -2827,8 +2827,8 @@
       "NO GAME"
      ],
      "cv": {
-      "v": -0.85,
-      "rk": 93,
+      "v": -0.84,
+      "rk": 92,
       "wk": 0.0,
       "src": "12 g"
      },
@@ -2851,8 +2851,8 @@
       "NO GAME"
      ],
      "cv": {
-      "v": -3.07,
-      "rk": 152,
+      "v": -3.05,
+      "rk": 151,
       "wk": 0.0,
       "src": "23 g"
      },
@@ -2873,7 +2873,7 @@
       "NO GAME"
      ],
      "cv": {
-      "v": -5.76,
+      "v": -5.75,
       "rk": 239,
       "wk": -0.0,
       "src": "18 g"
@@ -2895,7 +2895,7 @@
       "NO GAME"
      ],
      "cv": {
-      "v": -1.97,
+      "v": -1.94,
       "rk": 121,
       "wk": 0.0,
       "src": "20 g"
@@ -2917,8 +2917,8 @@
       "NO GAME"
      ],
      "cv": {
-      "v": -1.35,
-      "rk": 108,
+      "v": -1.32,
+      "rk": 107,
       "wk": 0.0,
       "src": "21 g"
      },
@@ -2939,7 +2939,7 @@
       "NO GAME"
      ],
      "cv": {
-      "v": -1.7,
+      "v": -1.67,
       "rk": 116,
       "wk": 0.0,
       "src": "21 g"
@@ -2961,8 +2961,8 @@
       "NO GAME"
      ],
      "cv": {
-      "v": -1.45,
-      "rk": 109,
+      "v": -1.43,
+      "rk": 108,
       "wk": 0.0,
       "src": "19 g"
      },
@@ -2983,7 +2983,7 @@
       "NO GAME"
      ],
      "cv": {
-      "v": -3.54,
+      "v": -3.52,
       "rk": 167,
       "wk": 0.0,
       "src": "19 g"
@@ -3303,7 +3303,7 @@
       "3PM (losing)",
       "FG% (losing)"
      ],
-     "basis": "ESPN game logs through Dec 5; last 3 games vs his earlier games this season (a missed game counts as 0 min); usage % from ESPN box scores; injuries from ESPN's injury report. Ideas only: nothing is sent."
+     "basis": "ESPN game logs through Dec 6; last 3 games vs his earlier games this season (a missed game counts as 0 min); usage % from ESPN box scores; injuries from ESPN's injury report. Ideas only: nothing is sent."
     },
     "games": {
      "now": {
@@ -3428,7 +3428,7 @@
      "source": "3-Ball league sheet: picks updated 3/19/26, minors log through 8/20/26; read 2026-10-30"
     },
     "experts": null,
-    "built": "Sun 3:07p",
+    "built": "Sun 3:08p",
     "skipped": []
    },
    "app": {
@@ -3467,7 +3467,7 @@
       "Q"
      ],
      "cv": {
-      "v": 3.56,
+      "v": 3.58,
       "rk": 17,
       "wk": 0.0,
       "src": "20 g"
@@ -3491,7 +3491,7 @@
      "why": "",
      "flags": [],
      "cv": {
-      "v": 2.59,
+      "v": 2.62,
       "rk": 23,
       "wk": 6.3,
       "src": "16 g"
@@ -3511,7 +3511,7 @@
      "why": "",
      "flags": [],
      "cv": {
-      "v": -0.06,
+      "v": -0.03,
       "rk": 74,
       "wk": 3.6,
       "src": "21 g"
@@ -3533,8 +3533,8 @@
       "Q"
      ],
      "cv": {
-      "v": 2.99,
-      "rk": 21,
+      "v": 3.02,
+      "rk": 20,
       "wk": 6.7,
       "src": "23 g"
      },
@@ -3559,7 +3559,7 @@
       "NO GAME"
      ],
      "cv": {
-      "v": 0.65,
+      "v": 0.68,
       "rk": 60,
       "wk": 0.0,
       "src": "23 g"
@@ -3581,7 +3581,7 @@
       "NO GAME"
      ],
      "cv": {
-      "v": -0.04,
+      "v": -0.03,
       "rk": 73,
       "wk": 0.0,
       "src": "21 g"
@@ -3601,7 +3601,7 @@
      "why": "",
      "flags": [],
      "cv": {
-      "v": -3.34,
+      "v": -3.32,
       "rk": 160,
       "wk": 0.3,
       "src": "18 g"
@@ -3621,8 +3621,8 @@
      "why": "",
      "flags": [],
      "cv": {
-      "v": -1.74,
-      "rk": 117,
+      "v": -1.72,
+      "rk": 116,
       "wk": 1.9,
       "src": "20 g"
      },
@@ -3641,8 +3641,8 @@
      "why": "",
      "flags": [],
      "cv": {
-      "v": -4.63,
-      "rk": 197,
+      "v": -4.61,
+      "rk": 195,
       "wk": -1.0,
       "src": "23 g"
      },
@@ -3665,8 +3665,8 @@
       "NO GAME"
      ],
      "cv": {
-      "v": 2.25,
-      "rk": 29,
+      "v": 2.26,
+      "rk": 28,
       "wk": 0.0,
       "src": "22 g"
      },
@@ -3687,8 +3687,8 @@
       "NO GAME"
      ],
      "cv": {
-      "v": -3.98,
-      "rk": 180,
+      "v": -3.96,
+      "rk": 179,
       "wk": -0.0,
       "src": "22 g"
      },
@@ -3709,7 +3709,7 @@
       "NO GAME"
      ],
      "cv": {
-      "v": -1.86,
+      "v": -1.84,
       "rk": 119,
       "wk": 0.0,
       "src": "21 g"
@@ -3731,7 +3731,7 @@
       "NO GAME"
      ],
      "cv": {
-      "v": -5.98,
+      "v": -5.97,
       "rk": 244,
       "wk": -0.0,
       "src": "23 g"
@@ -3753,7 +3753,7 @@
       "NO GAME"
      ],
      "cv": {
-      "v": -6.46,
+      "v": -6.44,
       "rk": 261,
       "wk": -0.0,
       "src": "19 g"
@@ -3768,7 +3768,7 @@
     "fixes": [],
     "moves": [],
     "adds": [
-     "Drop Sidy Cissoko (value -6.0/g, 26 min/g), add Kevin Porter Jr. (PG/SG, ORL, value +0.7/g, 27 min/g, 36% rostered): +6.7/g for the rest of the season (helps AST, PTS, FT%).",
+     "Drop Sidy Cissoko (value -6.0/g, 26 min/g), add Kevin Porter Jr. (PG/SG, ORL, value +0.8/g, 27 min/g, 36% rostered): +6.7/g for the rest of the season (helps AST, PTS, FT%).",
      "Drop Brice Sensabaugh (value -4.6/g, 20 min/g), add Grayson Allen (PG/SG, CHA, value -1.1/g, 27 min/g, 16% rostered): +3.5/g for the rest of the season (helps 3PM, FT%, AST).",
      "Drop Peyton Watson (value -3.3/g, 28 min/g), add Dominick Barlow (PF/C, PHI, value -1.3/g, 19 min/g, 7% rostered): +2.1/g for the rest of the season (helps FG%, FT%, REB)."
     ],
@@ -3854,7 +3854,7 @@
     "radar": {
      "rising": [
       {
-       "text": "De'Anthony Melton (PG, GS), on your bench, worth a start on his next game day (no game today; his value -1.9/g beats your weakest starter, Brice Sensabaugh, at -4.6/g): minutes 21 \u2192 27 in his last 3 games (Nov 27\u2013Dec 1) vs 18 before, played 17 of them, started 3 of 3 (5 of 18 before), since Stephen Curry went out [ESPN Dec 5: Out, Head coach Steve Kerr said Saturday that Curry (abdomen) will be listed as questionable\u2026]. Fits 3PM (losing), FT% (close). 0 games left this week, 3 next week.",
+       "text": "De'Anthony Melton (PG, GS), on your bench, worth a start on his next game day (no game today; his value -1.8/g beats your weakest starter, Brice Sensabaugh, at -4.6/g): minutes 21 \u2192 27 in his last 3 games (Nov 27\u2013Dec 1) vs 18 before, played 17 of them, started 3 of 3 (5 of 18 before), since Stephen Curry went out [ESPN Dec 5: Out, Head coach Steve Kerr said Saturday that Curry (abdomen) will be listed as questionable\u2026]. Fits 3PM (losing), FT% (close). 0 games left this week, 3 next week.",
        "short": "De'Anthony Melton (GS, your bench): minutes 21 \u2192 27, now starting; fits 3PM, FT% (ESPN game logs through Dec 1)",
        "links": [
         [
@@ -3873,10 +3873,10 @@
        "fade": false,
        "fade_why": null,
        "fade_clause": "",
-       "verdict": "worth a start on his next game day (no game today; his value -1.9/g beats your weakest starter, Brice Sensabaugh, at -4.6/g)"
+       "verdict": "worth a start on his next game day (no game today; his value -1.8/g beats your weakest starter, Brice Sensabaugh, at -4.6/g)"
       },
       {
-       "text": "Taylor Hendricks (PF, MEM), on your bench, keep him on the bench for now (no game today; his season value -6.5/g doesn't beat your weakest starter, Brice Sensabaugh, at -4.6/g, by 1+): minutes 16 \u2192 21 in his last 3 games (Dec 1\u2013Dec 5) vs 17 before, played 15 of them, usage 18% \u2192 21%, since Cameron Boozer went out [ESPN Nov 23: Out, Boozer (ankle) will be re-evaluated in four weeks, Brett Siegel of ClutchPoints.com\u2026]. Fits FG% (losing). 0 games left this week, 2 next week.",
+       "text": "Taylor Hendricks (PF, MEM), on your bench, keep him on the bench for now (no game today; his season value -6.4/g doesn't beat your weakest starter, Brice Sensabaugh, at -4.6/g, by 1+): minutes 16 \u2192 21 in his last 3 games (Dec 1\u2013Dec 5) vs 17 before, played 15 of them, usage 18% \u2192 21%, since Cameron Boozer went out [ESPN Nov 23: Out, Boozer (ankle) will be re-evaluated in four weeks, Brett Siegel of ClutchPoints.com\u2026]. Fits FG% (losing). 0 games left this week, 2 next week.",
        "short": "Taylor Hendricks (MEM, your bench): minutes 16 \u2192 21, usage 18% \u2192 21%; fits FG% (ESPN game logs through Dec 5)",
        "links": [
         [
@@ -3895,7 +3895,7 @@
        "fade": false,
        "fade_why": null,
        "fade_clause": "",
-       "verdict": "keep him on the bench for now (no game today; his season value -6.5/g doesn't beat your weakest starter, Brice Sensabaugh, at -4.6/g, by 1+)"
+       "verdict": "keep him on the bench for now (no game today; his season value -6.4/g doesn't beat your weakest starter, Brice Sensabaugh, at -4.6/g, by 1+)"
       },
       {
        "text": "John Collins (PF, DET), on your bench, keep him on the bench for now (no game today; his season value -4.0/g doesn't beat your weakest starter, Brice Sensabaugh, at -4.6/g, by 1+): minutes 25 \u2192 27 in his last 3 games (Nov 30\u2013Dec 5) vs 17 before, usage 18% \u2192 26%, since Cade Cunningham went out [ESPN Dec 4: Out, Cunningham (knee) won't play Saturday against the Celtics.]. Doesn't add much in the categories you need this week. 0 games left this week, 2 next week.",
@@ -4057,7 +4057,7 @@
       "AST (close)",
       "FG% (losing)"
      ],
-     "basis": "ESPN game logs through Dec 5; last 3 games vs his earlier games this season (a missed game counts as 0 min); usage % from ESPN box scores; injuries from ESPN's injury report. Ideas only: nothing is sent."
+     "basis": "ESPN game logs through Dec 6; last 3 games vs his earlier games this season (a missed game counts as 0 min); usage % from ESPN box scores; injuries from ESPN's injury report. Ideas only: nothing is sent."
     },
     "games": {
      "now": {
@@ -4171,7 +4171,7 @@
     },
     "assets": null,
     "experts": null,
-    "built": "Sun 3:07p",
+    "built": "Sun 3:08p",
     "skipped": []
    },
    "app": {
