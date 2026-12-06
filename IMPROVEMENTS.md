@@ -882,6 +882,8 @@ Measure (the health.json check that should move), Design, Decision.
   fixes 5 days before Sunday's lock". Checked Dec 6: `picks/pp/pools.py:12` `SEASON_END = {"cfp": 14, "bto": 16}`; the
   newest slate is `picks/slates/2026-w14.json`; picks-backup.yml still has its 4 weekly crons and `picks/pp/backup.py`
   has no season check; `shq/digest.py:203` sets `"urgent": not nba` for every football starter fix, byes included.
+  Michael's sports notes (Dec 1-2): the Yahoo pool's season ended Dec 5, and his CFP balance has been 0 since week 13
+  ("it is over for me"), so only BTO is still live after this weekend.
 - **Expected impact:** no backup cards or failure pushes for finished pools; the morning "urgent" count means "act today".
 - **Effort:** S
 - **Risk:** Low-Med (a wrong end week skips a live pool's backup; the laptop still posts the real card)
