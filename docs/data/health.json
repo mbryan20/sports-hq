@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-07T22:10:14Z",
+ "generated": "2026-12-08T08:55:29Z",
  "summary": {
   "ok": 15,
-  "watch": 5,
+  "watch": 4,
   "drift": 0,
   "weak": 3,
-  "waiting": 4,
+  "waiting": 5,
   "info": 20,
   "errors": 0
  },
@@ -14,22 +14,10 @@
    "section": "warroom",
    "id": "wr.proj_mae",
    "label": "Team-score miss with Sleeper projections (1 week ahead)",
-   "value": 17.9,
-   "n": 115,
+   "value": 18.6,
+   "n": 121,
    "unit": "pts",
    "baseline": 16.6,
-   "baseline_set": "2026-11-03",
-   "tolerance": 2.0,
-   "status": "watch"
-  },
-  {
-   "section": "warroom",
-   "id": "wr.proj_edge",
-   "label": "Sleeper projections' edge over the blend",
-   "value": 2.0,
-   "n": 115,
-   "unit": "pts",
-   "baseline": 3.1,
    "baseline_set": "2026-11-03",
    "tolerance": 2.0,
    "status": "watch"
@@ -39,7 +27,7 @@
    "id": "wr.ladder_cov50",
    "label": "Bids at the ladder's 50% price that won",
    "value": 0.62,
-   "n": 271,
+   "n": 269,
    "unit": "%",
    "target": 0.5,
    "tolerance": 0.15,
@@ -61,8 +49,8 @@
    "section": "radar",
    "id": "radar.edge",
    "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-   "value": -4.1,
-   "n": 62,
+   "value": -4.73,
+   "n": 58,
    "unit": "z",
    "baseline": 0.34,
    "baseline_set": "2026-11-10",
@@ -137,7 +125,7 @@
     "paused": {}
    },
    "notes": [
-    "Calls logged weekly on Tuesdays, Sep-Jan; each matures 12 weeks later and is right when FantasyCalc moved our way against the same position in that league. Under half right over the last 30 pauses that position (site and advice go back to the market) until a review passes it again."
+    "Calls logged today; each matures 12 weeks later and is right when FantasyCalc moved our way against the same position in that league. Under half right over the last 30 pauses that position (site and advice go back to the market) until a review passes it again."
    ]
   },
   {
@@ -148,55 +136,55 @@
     {
      "id": "exp.sleeper_acc",
      "label": "Start/sit pairs Sleeper's projections called right (season so far)",
-     "value": 0.5812,
-     "n": 20937,
+     "value": 0.581,
+     "n": 22709,
      "unit": "%",
      "status": "info"
     },
     {
      "id": "exp.experts_acc",
      "label": "Start/sit pairs ESPN's experts called right (season so far)",
-     "value": 0.5725,
-     "n": 20937,
+     "value": 0.5715,
+     "n": 22709,
      "unit": "%",
      "status": "info"
     },
     {
      "id": "exp.blend_edge",
      "label": "50/50 experts + Sleeper blend vs Sleeper alone (pairs called right)",
-     "value": 0.0031,
-     "n": 20937,
+     "value": 0.0016,
+     "n": 22709,
      "unit": "%",
      "status": "info"
     },
     {
      "id": "exp.last_week_edge",
      "label": "Blend vs Sleeper alone, last completed week",
-     "value": 0.0043,
-     "n": 1621,
+     "value": -0.0153,
+     "n": 1772,
      "unit": "%",
      "status": "info"
     },
     {
      "id": "exp.calls_right",
      "label": "Our \"Start X over Y\" calls where X outscored Y",
-     "value": 0.5,
-     "n": 6,
+     "value": 0.625,
+     "n": 8,
      "unit": "%",
      "status": "waiting"
     },
     {
      "id": "exp.calls_vs_experts",
      "label": "Our calls the experts disagreed with that were right",
-     "value": 0.667,
-     "n": 3,
+     "value": 0.75,
+     "n": 4,
      "unit": "%",
      "status": "waiting"
     }
    ],
    "details": {
     "acc": {
-     "n": 20937,
+     "n": 22709,
      "weeks": {
       "1": {
        "sleeper": 0.5449,
@@ -269,30 +257,38 @@
        "experts": 0.5984,
        "blend": 0.6212,
        "n": 1621
+      },
+      "13": {
+       "sleeper": 0.5779,
+       "experts": 0.5604,
+       "blend": 0.5626,
+       "n": 1772
       }
      },
-     "sleeper": 0.5812,
-     "experts": 0.5725,
-     "blend": 0.5843,
-     "edge": 0.0031,
+     "sleeper": 0.581,
+     "experts": 0.5715,
+     "blend": 0.5826,
+     "edge": 0.0016,
      "blend_wins": 6
     },
     "calls": {
-     "n": 6,
-     "right": 3,
-     "experts_split": 3,
-     "split_right": 2,
-     "agree": 3,
+     "n": 8,
+     "right": 5,
+     "experts_split": 4,
+     "split_right": 3,
+     "agree": 4,
      "lines": [
       "Week 8 Bro-vid19: start Aaron Jones Sr. (5.0) over Jordan Mason (2.0) right; experts had them #26 vs #24",
       "Week 9 Stempak: start Ollie Gordon II (6.9) over Rhamondre Stevenson (13.3) wrong; experts had them #15 vs #17",
       "Week 10 Domo Arigato: start Devaughn Vele (2.4) over Kaelon Black (13.6) wrong; experts had them #50 vs #33",
       "Week 10 Stempak: start Emmett Johnson (32.1) over Chase Brown (24.3) right; experts had them #13 vs #15",
       "Week 12 3-Ball FB: start Fernando Mendoza (12.0) over Tyler Shough (14.2) wrong; experts had them #8 vs #10",
-      "Week 12 Domo Arigato: start Stefon Diggs (10.1) over Mike Gesicki (1.6) right; experts had them #12 vs #8"
+      "Week 12 Domo Arigato: start Stefon Diggs (10.1) over Mike Gesicki (1.6) right; experts had them #12 vs #8",
+      "Week 13 Domo Arigato: start Rhamondre Stevenson (13.6) over Kaelon Black (3.6) right; experts had them #12 vs #35",
+      "Week 13 Guillotine: start Jordan Love (24.8) over Jayden Daniels (0.4) right; experts had them #8 vs #1"
      ],
-     "rate": 0.5,
-     "split_rate": 0.667
+     "rate": 0.625,
+     "split_rate": 0.75
     },
     "weeks": [
      1,
@@ -306,13 +302,14 @@
      9,
      10,
      11,
-     12
+     12,
+     13
     ]
    },
    "notes": [
-    "Weeks 1-12: 20937 pairs of players at a position ranked within 12 spots by the experts, both played, half-PPR. Sleeper 58.1%, experts 57.2%, blend 58.4%; the blend beat Sleeper in 6 of 12 weeks.",
+    "Weeks 1-13: 22709 pairs of players at a position ranked within 12 spots by the experts, both played, half-PPR. Sleeper 58.1%, experts 57.1%, blend 58.3%; the blend beat Sleeper in 6 of 13 weeks.",
     "Start/sit stays on Sleeper's projections; the experts are shown next to each call (switch when the blend is 1%+ better in 70%+ of weeks).",
-    "Our lineup moves: 3 of 6 right; the experts disagreed on 3 and we were right on 2 of those."
+    "Our lineup moves: 5 of 8 right; the experts disagreed on 4 and we were right on 3 of those."
    ]
   },
   {
@@ -5450,7 +5447,7 @@
       ]
      }
     },
-    "through_week": 13
+    "through_week": 14
    },
    "notes": [
     "Week 12: 125 players were hurt, on a new team or newly starting going in (121 injury tags, 1 new teams, 5 new starting QBs). 0 we projected at 0 scored 5+; 0 we projected at 5+ did not play. Average miss 3.1 pts for them vs 4.2 for everyone else.",
@@ -5468,8 +5465,8 @@
     {
      "id": "wr.proj_mae",
      "label": "Team-score miss with Sleeper projections (1 week ahead)",
-     "value": 17.9,
-     "n": 115,
+     "value": 18.6,
+     "n": 121,
      "unit": "pts",
      "baseline": 16.6,
      "baseline_set": "2026-11-03",
@@ -5479,59 +5476,59 @@
     {
      "id": "wr.blend_mae",
      "label": "Team-score miss with the old season/last-3 blend",
-     "value": 19.9,
-     "n": 115,
+     "value": 21.2,
+     "n": 121,
      "unit": "pts",
      "status": "info"
     },
     {
      "id": "wr.proj_edge",
      "label": "Sleeper projections' edge over the blend",
-     "value": 2.0,
-     "n": 115,
+     "value": 2.7,
+     "n": 121,
      "unit": "pts",
      "baseline": 3.1,
      "baseline_set": "2026-11-03",
      "tolerance": 2.0,
-     "status": "watch"
+     "status": "ok"
     },
     {
      "id": "wr.swing",
      "label": "Score swing (spread of real scores around projections)",
-     "value": 22.4,
-     "n": 150,
+     "value": 22.7,
+     "n": 156,
      "unit": "pts",
      "status": "info"
     },
     {
      "id": "wr.swing_k2",
      "label": "Score swing 2 weeks ahead",
-     "value": 26.3,
-     "n": 24,
+     "value": 28.3,
+     "n": 30,
      "unit": "pts",
      "status": "info"
     },
     {
      "id": "wr.swing_k3",
      "label": "Score swing 3 weeks ahead",
-     "value": 30.4,
-     "n": 15,
+     "value": 32.4,
+     "n": 21,
      "unit": "pts",
      "status": "info"
     },
     {
      "id": "wr.swing_k4",
      "label": "Score swing 4 weeks ahead",
-     "value": 34.0,
-     "n": 7,
+     "value": 36.8,
+     "n": 13,
      "unit": "pts",
      "status": "info"
     },
     {
      "id": "wr.cut_skill",
      "label": "Cut predictions vs a coin toss (in-sample, Sleeper projections)",
-     "value": 0.048,
-     "n": 12,
+     "value": 0.051,
+     "n": 13,
      "unit": "%",
      "baseline": -0.017,
      "baseline_set": "2026-11-03",
@@ -5542,15 +5539,15 @@
      "id": "wr.best_sd",
      "label": "Swing that would have predicted the cuts best",
      "value": 32,
-     "n": 12,
+     "n": 13,
      "unit": "pts",
      "status": "info"
     },
     {
      "id": "wr.price_est_mae",
      "label": "Raw price estimate miss",
-     "value": 7.2,
-     "n": 271,
+     "value": 7.3,
+     "n": 269,
      "unit": "$",
      "baseline": 9.3,
      "baseline_set": "2026-11-03",
@@ -5561,7 +5558,7 @@
      "id": "wr.ladder_cov50",
      "label": "Bids at the ladder's 50% price that won",
      "value": 0.62,
-     "n": 271,
+     "n": 269,
      "unit": "%",
      "target": 0.5,
      "tolerance": 0.15,
@@ -5571,7 +5568,7 @@
      "id": "wr.ladder_cov80",
      "label": "Bids at the ladder's 80% price that won",
      "value": 0.8,
-     "n": 271,
+     "n": 269,
      "unit": "%",
      "target": 0.8,
      "tolerance": 0.12,
@@ -5580,42 +5577,42 @@
    ],
    "details": {
     "projection": {
-     "weeks": "3-12",
-     "n": 115,
-     "sleeper_mae": 17.9,
-     "blend_mae": 19.9,
-     "sleeper_bias": -0.6,
-     "edge": 2.0
+     "weeks": "3-13",
+     "n": 121,
+     "sleeper_mae": 18.6,
+     "blend_mae": 21.2,
+     "sleeper_bias": -1.5,
+     "edge": 2.7
     },
     "swing": {
-     "sd": 22.4,
-     "n": 150,
+     "sd": 22.7,
+     "n": 156,
      "by_weeks_ahead": {
       "1": [
-       23.8,
-       34
+       24.9,
+       40
       ],
       "2": [
-       26.3,
-       24
+       28.3,
+       30
       ],
       "3": [
-       30.4,
-       15
+       32.4,
+       21
       ],
       "4": [
-       34.0,
-       7
+       36.8,
+       13
       ]
      }
     },
     "cuts_by_swing": {
      "14": {
-      "n": 12,
-      "logloss": 2.586,
-      "coin_toss": 2.485,
-      "skill": -0.041,
-      "cut_team_rank": 5.8,
+      "n": 13,
+      "logloss": 2.526,
+      "coin_toss": 2.431,
+      "skill": -0.039,
+      "cut_team_rank": 5.6,
       "ranks": [
        14,
        11,
@@ -5628,16 +5625,17 @@
        1,
        8,
        1,
-       1
+       1,
+       4
       ],
-      "cut_team_chance": 0.2
+      "cut_team_chance": 0.198
      },
      "18": {
-      "n": 12,
-      "logloss": 2.429,
-      "coin_toss": 2.485,
-      "skill": 0.023,
-      "cut_team_rank": 5.8,
+      "n": 13,
+      "logloss": 2.377,
+      "coin_toss": 2.431,
+      "skill": 0.022,
+      "cut_team_rank": 5.6,
       "ranks": [
        14,
        11,
@@ -5650,16 +5648,17 @@
        1,
        8,
        1,
-       1
+       1,
+       4
       ],
       "cut_team_chance": 0.174
      },
-     "22": {
-      "n": 12,
-      "logloss": 2.364,
-      "coin_toss": 2.485,
-      "skill": 0.048,
-      "cut_team_rank": 5.8,
+     "23": {
+      "n": 13,
+      "logloss": 2.308,
+      "coin_toss": 2.431,
+      "skill": 0.051,
+      "cut_team_rank": 5.6,
       "ranks": [
        14,
        11,
@@ -5672,16 +5671,17 @@
        1,
        8,
        1,
-       1
+       1,
+       4
       ],
-      "cut_team_chance": 0.156
+      "cut_team_chance": 0.154
      },
      "27": {
-      "n": 12,
-      "logloss": 2.334,
-      "coin_toss": 2.485,
-      "skill": 0.061,
-      "cut_team_rank": 5.8,
+      "n": 13,
+      "logloss": 2.288,
+      "coin_toss": 2.431,
+      "skill": 0.059,
+      "cut_team_rank": 5.6,
       "ranks": [
        14,
        11,
@@ -5694,16 +5694,17 @@
        1,
        8,
        1,
-       1
+       1,
+       4
       ],
-      "cut_team_chance": 0.141
+      "cut_team_chance": 0.144
      },
      "32": {
-      "n": 12,
-      "logloss": 2.326,
-      "coin_toss": 2.485,
-      "skill": 0.064,
-      "cut_team_rank": 5.8,
+      "n": 13,
+      "logloss": 2.28,
+      "coin_toss": 2.431,
+      "skill": 0.062,
+      "cut_team_rank": 5.6,
       "ranks": [
        14,
        11,
@@ -5716,16 +5717,17 @@
        1,
        8,
        1,
-       1
+       1,
+       4
       ],
-      "cut_team_chance": 0.131
+      "cut_team_chance": 0.135
      },
      "36": {
-      "n": 12,
-      "logloss": 2.326,
-      "coin_toss": 2.485,
-      "skill": 0.064,
-      "cut_team_rank": 5.8,
+      "n": 13,
+      "logloss": 2.281,
+      "coin_toss": 2.431,
+      "skill": 0.062,
+      "cut_team_rank": 5.6,
       "ranks": [
        14,
        11,
@@ -5738,16 +5740,17 @@
        1,
        8,
        1,
-       1
+       1,
+       4
       ],
-      "cut_team_chance": 0.126
+      "cut_team_chance": 0.13
      }
     },
     "prices": {
-     "n": 271,
+     "n": 269,
      "cov50": 0.62,
      "cov80": 0.8,
-     "est_mae": 7.2,
+     "est_mae": 7.3,
      "by": {
       "pos DEF": {
        "n": 36,
@@ -5768,10 +5771,10 @@
        "est_mae": 9.2
       },
       "pos RB": {
-       "n": 53,
+       "n": 52,
        "cov50": 0.42,
-       "cov80": 0.74,
-       "est_mae": 13.6
+       "cov80": 0.75,
+       "est_mae": 13.8
       },
       "pos TE": {
        "n": 33,
@@ -5780,16 +5783,16 @@
        "est_mae": 5.5
       },
       "pos WR": {
-       "n": 89,
-       "cov50": 0.55,
-       "cov80": 0.7,
-       "est_mae": 7.0
+       "n": 88,
+       "cov50": 0.56,
+       "cov80": 0.69,
+       "est_mae": 7.1
       },
       "legs 1-6": {
-       "n": 141,
-       "cov50": 0.53,
+       "n": 139,
+       "cov50": 0.54,
        "cov80": 0.73,
-       "est_mae": 9.8
+       "est_mae": 10.0
       },
       "legs 7-12": {
        "n": 130,
@@ -5804,7 +5807,7 @@
        "est_mae": 16.6
       },
       "estimate under $10": {
-       "n": 206,
+       "n": 204,
        "cov50": 0.66,
        "cov80": 0.8,
        "est_mae": 4.3
@@ -5813,7 +5816,7 @@
     }
    },
    "notes": [
-    "Far-week misses as shown on the page: 1 wk ahead 23.8 pts (n=34), 2 wk ahead 26.3 pts (n=24), 3 wk ahead 30.4 pts (n=15), 4 wk ahead 34.0 pts (n=7)"
+    "Far-week misses as shown on the page: 1 wk ahead 24.9 pts (n=40), 2 wk ahead 28.3 pts (n=30), 3 wk ahead 32.4 pts (n=21), 4 wk ahead 36.8 pts (n=13)"
    ]
   },
   {
@@ -7868,8 +7871,8 @@
     {
      "id": "gd.v2_skill",
      "label": "War Room v2 cut odds vs a coin toss (as shown before kickoff)",
-     "value": 0.272,
-     "n": 4,
+     "value": 0.257,
+     "n": 5,
      "unit": "%",
      "baseline": 0.201,
      "baseline_set": "2026-11-24",
@@ -7879,8 +7882,8 @@
     {
      "id": "gd.dash_skill",
      "label": "Dashboard cut odds vs a coin toss (as shown before kickoff)",
-     "value": 0.038,
-     "n": 5,
+     "value": 0.064,
+     "n": 6,
      "unit": "%",
      "baseline": -0.183,
      "baseline_set": "2026-11-17",
@@ -7890,33 +7893,35 @@
    ],
    "details": {
     "v2": {
-     "n": 4,
-     "logloss": 1.552,
-     "coin_toss": 2.131,
-     "skill": 0.272,
+     "n": 5,
+     "logloss": 1.534,
+     "coin_toss": 2.063,
+     "skill": 0.257,
      "cut_team_rank": 2.2,
      "ranks": [
       1,
       6,
       1,
-      1
+      1,
+      2
      ],
-     "cut_team_chance": 0.275
+     "cut_team_chance": 0.266
     },
     "dashboard": {
-     "n": 5,
-     "logloss": 2.102,
-     "coin_toss": 2.185,
-     "skill": 0.038,
-     "cut_team_rank": 4.0,
+     "n": 6,
+     "logloss": 1.984,
+     "coin_toss": 2.119,
+     "skill": 0.064,
+     "cut_team_rank": 3.5,
      "ranks": [
       10,
       2,
       6,
       1,
+      1,
       1
      ],
-     "cut_team_chance": 0.189
+     "cut_team_chance": 0.199
     },
     "weeks": [
      [
@@ -7954,11 +7959,19 @@
      [
       "dashboard",
       12
+     ],
+     [
+      "v2",
+      13
+     ],
+     [
+      "dashboard",
+      13
      ]
     ]
    },
    "notes": [
-    "Same weeks: War Room v2 log-loss 1.552 vs dashboard 2.102 (coin toss 2.185)."
+    "Same weeks: War Room v2 log-loss 1.534 vs dashboard 1.984 (coin toss 2.119)."
    ]
   },
   {
@@ -7969,27 +7982,24 @@
     {
      "id": "radar.held",
      "label": "Radar free agents shown on the site whose bigger role held (next 3 team games)",
-     "value": 0.7,
-     "n": 10,
+     "value": 0.86,
+     "n": 7,
      "unit": "%",
-     "baseline": 0.7,
-     "baseline_set": "2026-11-10",
-     "tolerance": 0.15,
-     "status": "ok"
+     "status": "waiting"
     },
     {
      "id": "radar.held_all",
      "label": "Every flagged free agent whose bigger role held, shown or not",
-     "value": 0.69,
-     "n": 62,
+     "value": 0.66,
+     "n": 58,
      "unit": "%",
      "status": "info"
     },
     {
      "id": "radar.edge",
      "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-     "value": -4.1,
-     "n": 62,
+     "value": -4.73,
+     "n": 58,
      "unit": "z",
      "baseline": 0.34,
      "baseline_set": "2026-11-10",
@@ -8000,30 +8010,30 @@
    ],
    "details": {
     "mornings": 14,
-    "wire_mornings": 9,
-    "wire_value": 0.44,
+    "wire_mornings": 8,
+    "wire_value": 0.74,
     "shown": {
-     "n": 10,
-     "held": 7,
-     "held_rate": 0.7,
-     "value": -1.3,
-     "edge_n": 10,
-     "edge": -1.74,
-     "added_later": 5
+     "n": 7,
+     "held": 6,
+     "held_rate": 0.86,
+     "value": -0.17,
+     "edge_n": 7,
+     "edge": -0.91,
+     "added_later": 3
     },
     "flags": {
-     "n": 62,
-     "held": 43,
-     "held_rate": 0.69,
-     "value": -3.65,
-     "edge_n": 62,
-     "edge": -4.1,
-     "added_later": 15
+     "n": 58,
+     "held": 38,
+     "held_rate": 0.66,
+     "value": -3.99,
+     "edge_n": 58,
+     "edge": -4.73,
+     "added_later": 13
     },
-    "every_value": -5.6
+    "every_value": -5.55
    },
    "notes": [
-    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 9 mornings (state/nba_owned.json starts Nov 3); shown flags alone -1.74 (n=10)."
+    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 8 mornings (state/nba_owned.json starts Nov 3); shown flags alone -0.91 (n=7)."
    ]
   },
   {
