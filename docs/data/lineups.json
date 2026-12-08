@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T22:47:00Z",
+ "updated": "2026-12-08T22:57:00Z",
  "week": 14,
  "leagues": {
   "Kosmonauts": {
@@ -250,7 +250,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 4:47p",
+    "built": "Tue 4:57p",
     "skipped": []
    },
    "app": {
@@ -764,7 +764,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 4:47p",
+    "built": "Tue 4:57p",
     "skipped": []
    },
    "app": {
@@ -1038,9 +1038,9 @@
      "Start Jordan Love (21.6) over Jayden Daniels (19.4) at QB, +2.2"
     ],
     "adds": [
-     "Add James Cook (RB, BUF, 15.8 proj) on waivers, drop Jayden Daniels (War Room v2: bid, bid $1, +4.9 pts this week; claims run Wed 2:15a CT)",
-     "Add Trevor Lawrence (QB, JAX, 21.7 proj) on waivers, drop Jakobi Meyers (War Room v2: backup, bid $0; claims run Wed 2:15a CT)",
-     "Add Mike Evans (WR, SF, 12.8 proj) on waivers, drop Jakobi Meyers (War Room v2: coin flip, bid $0, +2.5 pts this week; claims run Wed 2:15a CT)"
+     "Add James Cook (RB, BUF, 16.2 proj) on waivers, drop Jayden Daniels (War Room v2: bid, bid $1, +5.2 pts this week; claims run Wed 2:15a CT)",
+     "Add Trevor Lawrence (QB, JAX, 21.5 proj) on waivers, drop Jakobi Meyers (War Room v2: coin flip, bid $0; claims run Wed 2:15a CT)",
+     "Add SF DEF (DEF, SF, 7.7 proj) now, no claim needed, drop Jayden Daniels (War Room v2: add free, +1.5 pts this week)"
     ],
     "trades": {
      "lines": [
@@ -1075,9 +1075,8 @@
       "Jordan Love": "QB14 this week, QB12 lately",
       "Breece Hall": "RB25 this week, RB17 lately",
       "Trevor Lawrence": "QB18 this week, QB5 lately",
-      "Mike Evans": "WR14 this week, WR10 lately",
       "James Cook": "RB6 this week, RB3 lately",
-      "C.J. Stroud": "QB4 this week, QB7 lately"
+      "Ladd McConkey": "WR22 this week, WR26 lately"
      },
      "disagree": [
       "Free agent Chris Olave (NO) is WR13 with the experts this week, ahead of your starter Jakobi Meyers (WR36); we project 10.2 vs 6.8.",
@@ -1085,7 +1084,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 4:47p",
+    "built": "Tue 4:57p",
     "skipped": [],
     "guillotine": {
      "week": 14,
@@ -1376,9 +1375,9 @@
        "name": "James Cook",
        "pos": "RB",
        "team": "BUF",
-       "proj": 15.8,
-       "gain": 4.9,
-       "gain_ros": 18.2,
+       "proj": 16.2,
+       "gain": 5.2,
+       "gain_ros": 17.2,
        "call": "bid",
        "bid": 1,
        "price": 1,
@@ -1386,7 +1385,7 @@
        "est_price": 1,
        "drop": "Jayden Daniels",
        "why": null,
-       "win_chance": 0.551,
+       "win_chance": 0.552,
        "free": false,
        "source": "freed",
        "injury": null,
@@ -1411,17 +1410,17 @@
        "name": "Trevor Lawrence",
        "pos": "QB",
        "team": "JAX",
-       "proj": 21.7,
+       "proj": 21.5,
        "gain": 0,
-       "gain_ros": 7.2,
-       "call": "backup",
+       "gain_ros": 6.9,
+       "call": "coin flip",
        "bid": 0,
        "price": 0,
        "max": 1,
        "est_price": 1,
        "drop": "Jakobi Meyers",
-       "why": "backup: runs only if you lose Mike Evans (same drop)",
-       "win_chance": 0.245,
+       "why": "drop changed: a better claim uses the first choice",
+       "win_chance": 0.271,
        "free": false,
        "source": "freed",
        "injury": null,
@@ -1443,91 +1442,12 @@
        "v2": true
       },
       {
-       "name": "Mike Evans",
-       "pos": "WR",
-       "team": "SF",
-       "proj": 12.8,
-       "gain": 2.5,
-       "gain_ros": 8.2,
-       "call": "coin flip",
-       "bid": 0,
-       "price": 0,
-       "max": 1,
-       "est_price": 1,
-       "drop": "Jakobi Meyers",
-       "why": "drop changed: a better claim uses the first choice",
-       "win_chance": 0.305,
-       "free": false,
-       "source": "freed",
-       "injury": null,
-       "rivals": [
-        {
-         "name": "Swegs4",
-         "bid": 0
-        },
-        {
-         "name": "Off with his head (damonhawk1)",
-         "bid": 2
-        },
-        {
-         "name": "robert8063",
-         "bid": 0
-        }
-       ],
-       "sid": "2216",
-       "v2": true
-      },
-      {
-       "name": "Matt Gay",
-       "pos": "K",
-       "team": "LV",
-       "proj": 8.2,
-       "gain": 1.1,
-       "gain_ros": 4.8,
-       "call": "add free",
-       "bid": 0,
-       "price": 0,
-       "max": 0,
-       "est_price": 0,
-       "drop": "Jayden Daniels",
-       "why": "free agent",
-       "win_chance": null,
-       "free": true,
-       "source": "free agent",
-       "injury": null,
-       "rivals": [],
-       "sid": "6083",
-       "v2": true
-      },
-      {
-       "name": "SEA DEF",
-       "pos": "DEF",
-       "team": "SEA",
-       "proj": 8.5,
-       "gain": 2.3,
-       "gain_ros": 4.1,
-       "call": "add free",
-       "bid": 0,
-       "price": 0,
-       "max": 0,
-       "est_price": 0,
-       "drop": "Jayden Daniels",
-       "why": "free agent",
-       "win_chance": null,
-       "free": true,
-       "source": "free agent",
-       "injury": null,
-       "rivals": [],
-       "sid": "SEA",
-       "v2": true
-      },
-      {
        "name": "SF DEF",
        "pos": "DEF",
        "team": "SF",
        "proj": 7.7,
        "gain": 1.5,
-       "gain_ros": 3.4,
+       "gain_ros": 5,
        "call": "add free",
        "bid": 0,
        "price": 0,
@@ -1544,12 +1464,78 @@
        "v2": true
       },
       {
+       "name": "SEA DEF",
+       "pos": "DEF",
+       "team": "SEA",
+       "proj": 8.5,
+       "gain": 2.3,
+       "gain_ros": 4.8,
+       "call": "add free",
+       "bid": 0,
+       "price": 0,
+       "max": 0,
+       "est_price": 0,
+       "drop": "Jayden Daniels",
+       "why": "free agent",
+       "win_chance": null,
+       "free": true,
+       "source": "free agent",
+       "injury": null,
+       "rivals": [],
+       "sid": "SEA",
+       "v2": true
+      },
+      {
+       "name": "Matt Gay",
+       "pos": "K",
+       "team": "LV",
+       "proj": 8.2,
+       "gain": 1.1,
+       "gain_ros": 4.4,
+       "call": "add free",
+       "bid": 0,
+       "price": 0,
+       "max": 0,
+       "est_price": 0,
+       "drop": "Jayden Daniels",
+       "why": "free agent",
+       "win_chance": null,
+       "free": true,
+       "source": "free agent",
+       "injury": null,
+       "rivals": [],
+       "sid": "6083",
+       "v2": true
+      },
+      {
+       "name": "Evan McPherson",
+       "pos": "K",
+       "team": "CIN",
+       "proj": 6.8,
+       "gain": 0,
+       "gain_ros": 2.1,
+       "call": "add free",
+       "bid": 0,
+       "price": 0,
+       "max": 0,
+       "est_price": 0,
+       "drop": "Jayden Daniels",
+       "why": "free agent",
+       "win_chance": null,
+       "free": true,
+       "source": "free agent",
+       "injury": null,
+       "rivals": [],
+       "sid": "7839",
+       "v2": true
+      },
+      {
        "name": "Spencer Shrader",
        "pos": "K",
        "team": "IND",
        "proj": 7.3,
        "gain": 0.2,
-       "gain_ros": 2.2,
+       "gain_ros": 2,
        "call": "add free",
        "bid": 0,
        "price": 0,
@@ -1566,12 +1552,12 @@
        "v2": true
       },
       {
-       "name": "CLE DEF",
-       "pos": "DEF",
-       "team": "CLE",
-       "proj": 8.3,
-       "gain": 2.1,
-       "gain_ros": 3,
+       "name": "Ladd McConkey",
+       "pos": "WR",
+       "team": "LAC",
+       "proj": 11.1,
+       "gain": 0.8,
+       "gain_ros": 1.4,
        "call": "add free",
        "bid": 0,
        "price": 0,
@@ -1584,29 +1570,7 @@
        "source": "free agent",
        "injury": null,
        "rivals": [],
-       "sid": "CLE",
-       "v2": true
-      },
-      {
-       "name": "C.J. Stroud",
-       "pos": "QB",
-       "team": "HOU",
-       "proj": 23.9,
-       "gain": 2.2,
-       "gain_ros": 2.2,
-       "call": "add free",
-       "bid": 0,
-       "price": 0,
-       "max": 0,
-       "est_price": 0,
-       "drop": "Jayden Daniels",
-       "why": "free agent",
-       "win_chance": null,
-       "free": true,
-       "source": "free agent",
-       "injury": null,
-       "rivals": [],
-       "sid": "9758",
+       "sid": "11635",
        "v2": true
       }
      ],
@@ -2077,7 +2041,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 4:47p",
+    "built": "Tue 4:57p",
     "skipped": []
    },
    "app": {
@@ -2440,7 +2404,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 4:47p",
+    "built": "Tue 4:57p",
     "skipped": []
    },
    "app": {
@@ -2738,7 +2702,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 4:47p",
+    "built": "Tue 4:57p",
     "skipped": []
    },
    "app": {
@@ -3579,7 +3543,7 @@
      "source": "3-Ball league sheet: picks updated 3/19/26, minors log through 8/20/26; read 2026-10-30"
     },
     "experts": null,
-    "built": "Tue 4:47p",
+    "built": "Tue 4:57p",
     "skipped": []
    },
    "app": {
@@ -4383,7 +4347,7 @@
     },
     "assets": null,
     "experts": null,
-    "built": "Tue 4:47p",
+    "built": "Tue 4:57p",
     "skipped": []
    },
    "app": {
