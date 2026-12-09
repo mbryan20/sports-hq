@@ -49,11 +49,11 @@
    "me": false,
    "faab": 3,
    "boldest_bid_pct": 74,
-   "projected_next_week": 113.8,
-   "cut_risk_next_week": 0.48,
+   "projected_next_week": 113.9,
+   "cut_risk_next_week": 0.479,
    "expected_weeks_left": 1.1,
    "win_odds": 0.069,
-   "top2_odds": 0.189
+   "top2_odds": 0.19
   },
   {
    "team": "Swegs4",
@@ -61,7 +61,7 @@
    "faab": 0,
    "boldest_bid_pct": 100,
    "projected_next_week": 119.8,
-   "cut_risk_next_week": 0.346,
+   "cut_risk_next_week": 0.347,
    "expected_weeks_left": 1.7,
    "win_odds": 0.166,
    "top2_odds": 0.358
@@ -230,7 +230,7 @@
    "ir": false,
    "season_avg": 18.6,
    "last3_avg": 14.9,
-   "proj_next_week": 21.5,
+   "proj_next_week": 21.3,
    "bye_week": null
   },
   {
@@ -436,7 +436,7 @@
    "ir": false,
    "season_avg": 16.4,
    "last3_avg": 8.5,
-   "proj_next_week": 19.4,
+   "proj_next_week": 19.5,
    "bye_week": null
   },
   {
@@ -449,7 +449,7 @@
    "ir": false,
    "season_avg": 8.3,
    "last3_avg": 10.8,
-   "proj_next_week": 6.8,
+   "proj_next_week": 6.7,
    "bye_week": null
   },
   {
@@ -596,7 +596,7 @@
    "ir": false,
    "season_avg": 18.6,
    "last3_avg": 14.9,
-   "proj_next_week": 21.5,
+   "proj_next_week": 21.3,
    "bye_week": null,
    "source": "freed",
    "gain_next_week": 0,
@@ -715,7 +715,7 @@
    "gain_rest_of_season": 6.4,
    "drop": "Jayden Daniels",
    "drop_id": "11566",
-   "extra_weeks_alive": 0.07,
+   "extra_weeks_alive": 0.08,
    "extra_win_odds": 0.023,
    "est_price": 0,
    "price_80": 1,
@@ -801,96 +801,6 @@
      "bid": 0,
      "raw": 0,
      "claim_chance": 0.106
-    }
-   ]
-  },
-  {
-   "sleeper_id": "2216",
-   "name": "Mike Evans",
-   "pos": "WR",
-   "team": "SF",
-   "injury": null,
-   "ir": false,
-   "season_avg": 12,
-   "last3_avg": 10.7,
-   "proj_next_week": 12.6,
-   "bye_week": null,
-   "source": "freed",
-   "gain_next_week": 2.3,
-   "gain_rest_of_season": 7,
-   "drop": "Jayden Daniels",
-   "drop_id": "11566",
-   "extra_weeks_alive": 0.08,
-   "extra_win_odds": 0.021,
-   "est_price": 1,
-   "price_80": 2,
-   "value": 0,
-   "bid": 0,
-   "win_chance": 0.307,
-   "your_max": 0,
-   "cut_risk_drop": 0.01,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Skip",
-   "why": "adds too little to matter",
-   "why_line": "starts for you 3 of the next 4 weeks; +2.1 pts of goal odds (1st + half of 2nd)",
-   "chain_drop": null,
-   "chain_order": null,
-   "fires_if": null,
-   "win_curve": [
-    0.31,
-    0.79,
-    0.91,
-    0.94,
-    0.97,
-    0.98,
-    0.98,
-    0.98,
-    0.99,
-    0.99,
-    1
-   ],
-   "can_outbid": [
-    {
-     "team": "Swegs4",
-     "faab": 0,
-     "claim_chance": 0.389
-    },
-    {
-     "team": "damonhawk1",
-     "faab": 19,
-     "claim_chance": 0.113
-    },
-    {
-     "team": "robert8063",
-     "faab": 3,
-     "claim_chance": 0.248
-    },
-    {
-     "team": "JHED1979",
-     "faab": 1,
-     "claim_chance": 0.248
-    }
-   ],
-   "bid_options": [],
-   "likely_rival_bids": [
-    {
-     "team": "Swegs4",
-     "bid": 0,
-     "raw": 0,
-     "claim_chance": 0.389
-    },
-    {
-     "team": "damonhawk1",
-     "bid": 2,
-     "raw": 2,
-     "claim_chance": 0.113
-    },
-    {
-     "team": "robert8063",
-     "bid": 0,
-     "raw": 0,
-     "claim_chance": 0.248
     }
    ]
   },
@@ -985,6 +895,96 @@
    ]
   },
   {
+   "sleeper_id": "2216",
+   "name": "Mike Evans",
+   "pos": "WR",
+   "team": "SF",
+   "injury": null,
+   "ir": false,
+   "season_avg": 12,
+   "last3_avg": 10.7,
+   "proj_next_week": 12.6,
+   "bye_week": null,
+   "source": "freed",
+   "gain_next_week": 2.3,
+   "gain_rest_of_season": 7,
+   "drop": "Jayden Daniels",
+   "drop_id": "11566",
+   "extra_weeks_alive": 0.08,
+   "extra_win_odds": 0.021,
+   "est_price": 1,
+   "price_80": 2,
+   "value": 0,
+   "bid": 0,
+   "win_chance": 0.307,
+   "your_max": 0,
+   "cut_risk_drop": 0.01,
+   "uses_reserve": false,
+   "handcuff_check": null,
+   "call": "Skip",
+   "why": "adds too little to matter",
+   "why_line": "starts for you 3 of the next 4 weeks; +2.1 pts of goal odds (1st + half of 2nd)",
+   "chain_drop": null,
+   "chain_order": null,
+   "fires_if": null,
+   "win_curve": [
+    0.31,
+    0.79,
+    0.91,
+    0.94,
+    0.97,
+    0.98,
+    0.98,
+    0.98,
+    0.99,
+    0.99,
+    1
+   ],
+   "can_outbid": [
+    {
+     "team": "Swegs4",
+     "faab": 0,
+     "claim_chance": 0.389
+    },
+    {
+     "team": "damonhawk1",
+     "faab": 19,
+     "claim_chance": 0.113
+    },
+    {
+     "team": "robert8063",
+     "faab": 3,
+     "claim_chance": 0.248
+    },
+    {
+     "team": "JHED1979",
+     "faab": 1,
+     "claim_chance": 0.248
+    }
+   ],
+   "bid_options": [],
+   "likely_rival_bids": [
+    {
+     "team": "Swegs4",
+     "bid": 0,
+     "raw": 0,
+     "claim_chance": 0.389
+    },
+    {
+     "team": "damonhawk1",
+     "bid": 2,
+     "raw": 2,
+     "claim_chance": 0.113
+    },
+    {
+     "team": "robert8063",
+     "bid": 0,
+     "raw": 0,
+     "claim_chance": 0.248
+    }
+   ]
+  },
+  {
    "sleeper_id": "SF",
    "name": "SF DEF",
    "pos": "DEF",
@@ -1000,7 +1000,7 @@
    "gain_rest_of_season": 5,
    "drop": "Jayden Daniels",
    "drop_id": "11566",
-   "extra_weeks_alive": 0.07,
+   "extra_weeks_alive": 0.08,
    "extra_win_odds": 0.016,
    "est_price": 0,
    "price_80": 0,
@@ -1039,7 +1039,7 @@
    "drop": "Jayden Daniels",
    "drop_id": "11566",
    "extra_weeks_alive": 0.07,
-   "extra_win_odds": 0.014,
+   "extra_win_odds": 0.015,
    "est_price": 0,
    "price_80": 0,
    "value": 0,
@@ -1051,7 +1051,7 @@
    "handcuff_check": null,
    "call": "Add free",
    "why": "free agent",
-   "why_line": "starts for you 2 of the next 4 weeks; +1.4 pts of goal odds (1st + half of 2nd)",
+   "why_line": "starts for you 2 of the next 4 weeks; +1.5 pts of goal odds (1st + half of 2nd)",
    "chain_drop": null,
    "chain_order": null,
    "fires_if": null,
@@ -1205,7 +1205,7 @@
    "drop": "Jayden Daniels",
    "drop_id": "11566",
    "extra_weeks_alive": 0.04,
-   "extra_win_odds": 0.011,
+   "extra_win_odds": 0.012,
    "est_price": 1,
    "price_80": 2,
    "value": 0,
@@ -1217,7 +1217,7 @@
    "handcuff_check": null,
    "call": "Skip",
    "why": "adds too little to matter",
-   "why_line": "starts for you 2 of the next 4 weeks; +1.1 pts of goal odds (1st + half of 2nd)",
+   "why_line": "starts for you 2 of the next 4 weeks; +1.2 pts of goal odds (1st + half of 2nd)",
    "chain_drop": null,
    "chain_order": null,
    "fires_if": null,
@@ -1300,7 +1300,7 @@
    "price_80": 3,
    "value": 0,
    "bid": 0,
-   "win_chance": 0.258,
+   "win_chance": 0.257,
    "your_max": 0,
    "cut_risk_drop": 0.008,
    "uses_reserve": false,
@@ -1333,17 +1333,17 @@
     {
      "team": "damonhawk1",
      "faab": 19,
-     "claim_chance": 0.103
+     "claim_chance": 0.104
     },
     {
      "team": "Swegs4",
      "faab": 0,
-     "claim_chance": 0.103
+     "claim_chance": 0.104
     },
     {
      "team": "JHED1979",
      "faab": 1,
-     "claim_chance": 0.103
+     "claim_chance": 0.104
     }
    ],
    "bid_options": [],
@@ -1358,13 +1358,13 @@
      "team": "damonhawk1",
      "bid": 4,
      "raw": 4,
-     "claim_chance": 0.103
+     "claim_chance": 0.104
     },
     {
      "team": "Swegs4",
      "bid": 0,
      "raw": 0,
-     "claim_chance": 0.103
+     "claim_chance": 0.104
     }
    ]
   },
@@ -1722,9 +1722,9 @@
    "price_80": 3,
    "value": 0,
    "bid": 0,
-   "win_chance": 0.258,
+   "win_chance": 0.257,
    "your_max": 0,
-   "cut_risk_drop": 0.005,
+   "cut_risk_drop": 0.006,
    "uses_reserve": false,
    "handcuff_check": null,
    "call": "Skip",
@@ -1755,17 +1755,17 @@
     {
      "team": "damonhawk1",
      "faab": 19,
-     "claim_chance": 0.103
+     "claim_chance": 0.104
     },
     {
      "team": "Swegs4",
      "faab": 0,
-     "claim_chance": 0.103
+     "claim_chance": 0.104
     },
     {
      "team": "JHED1979",
      "faab": 1,
-     "claim_chance": 0.103
+     "claim_chance": 0.104
     }
    ],
    "bid_options": [],
@@ -1780,13 +1780,13 @@
      "team": "damonhawk1",
      "bid": 4,
      "raw": 4,
-     "claim_chance": 0.103
+     "claim_chance": 0.104
     },
     {
      "team": "Swegs4",
      "bid": 0,
      "raw": 0,
-     "claim_chance": 0.103
+     "claim_chance": 0.104
     }
    ]
   },
@@ -1814,7 +1814,7 @@
    "bid": 0,
    "win_chance": 0.691,
    "your_max": 0,
-   "cut_risk_drop": 0.006,
+   "cut_risk_drop": 0.007,
    "uses_reserve": false,
    "handcuff_check": null,
    "call": "Skip",
@@ -1904,97 +1904,7 @@
    "bid": 0,
    "win_chance": 0.691,
    "your_max": 0,
-   "cut_risk_drop": 0.004,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Skip",
-   "why": "adds too little to matter",
-   "why_line": "starts for you 1 of the next 4 weeks; +0.1 pts of goal odds (1st + half of 2nd)",
-   "chain_drop": null,
-   "chain_order": null,
-   "fires_if": null,
-   "win_curve": [
-    0.69,
-    0.94,
-    0.98,
-    0.99,
-    0.99,
-    0.99,
-    1,
-    1,
-    1,
-    1,
-    1
-   ],
-   "can_outbid": [
-    {
-     "team": "Swegs4",
-     "faab": 0,
-     "claim_chance": 0.106
-    },
-    {
-     "team": "damonhawk1",
-     "faab": 19,
-     "claim_chance": 0.082
-    },
-    {
-     "team": "robert8063",
-     "faab": 3,
-     "claim_chance": 0.082
-    },
-    {
-     "team": "JHED1979",
-     "faab": 1,
-     "claim_chance": 0.082
-    }
-   ],
-   "bid_options": [],
-   "likely_rival_bids": [
-    {
-     "team": "Swegs4",
-     "bid": 0,
-     "raw": 0,
-     "claim_chance": 0.106
-    },
-    {
-     "team": "damonhawk1",
-     "bid": 0,
-     "raw": 0,
-     "claim_chance": 0.082
-    },
-    {
-     "team": "robert8063",
-     "bid": 0,
-     "raw": 0,
-     "claim_chance": 0.082
-    }
-   ]
-  },
-  {
-   "sleeper_id": "10229",
-   "name": "Rashee Rice",
-   "pos": "WR",
-   "team": "KC",
-   "injury": null,
-   "ir": false,
-   "season_avg": 9.2,
-   "last3_avg": 6.1,
-   "proj_next_week": 10.7,
-   "bye_week": null,
-   "source": "freed",
-   "gain_next_week": 0.4,
-   "gain_rest_of_season": 0.7,
-   "drop": "Jayden Daniels",
-   "drop_id": "11566",
-   "extra_weeks_alive": 0.01,
-   "extra_win_odds": 0.001,
-   "est_price": 0,
-   "price_80": 1,
-   "value": 0,
-   "bid": 0,
-   "win_chance": 0.691,
-   "your_max": 0,
-   "cut_risk_drop": 0.002,
+   "cut_risk_drop": 0.005,
    "uses_reserve": false,
    "handcuff_check": null,
    "call": "Skip",
@@ -2069,14 +1979,14 @@
    "ir": false,
    "season_avg": 10.3,
    "last3_avg": 10.5,
-   "proj_next_week": 10.7,
+   "proj_next_week": 10.8,
    "bye_week": null,
    "source": "free agent",
-   "gain_next_week": 0.4,
-   "gain_rest_of_season": 0.6,
+   "gain_next_week": 0.5,
+   "gain_rest_of_season": 0.7,
    "drop": "Jayden Daniels",
    "drop_id": "11566",
-   "extra_weeks_alive": 0,
+   "extra_weeks_alive": 0.01,
    "extra_win_odds": 0.001,
    "est_price": 0,
    "price_80": 0,
@@ -2097,6 +2007,96 @@
    "can_outbid": [],
    "bid_options": [],
    "likely_rival_bids": []
+  },
+  {
+   "sleeper_id": "10229",
+   "name": "Rashee Rice",
+   "pos": "WR",
+   "team": "KC",
+   "injury": null,
+   "ir": false,
+   "season_avg": 9.2,
+   "last3_avg": 6.1,
+   "proj_next_week": 10.7,
+   "bye_week": null,
+   "source": "freed",
+   "gain_next_week": 0.4,
+   "gain_rest_of_season": 0.7,
+   "drop": "Jayden Daniels",
+   "drop_id": "11566",
+   "extra_weeks_alive": 0,
+   "extra_win_odds": 0.001,
+   "est_price": 0,
+   "price_80": 1,
+   "value": 0,
+   "bid": 0,
+   "win_chance": 0.691,
+   "your_max": 0,
+   "cut_risk_drop": 0.002,
+   "uses_reserve": false,
+   "handcuff_check": null,
+   "call": "Skip",
+   "why": "adds too little to matter",
+   "why_line": "starts for you 1 of the next 4 weeks; +0.1 pts of goal odds (1st + half of 2nd)",
+   "chain_drop": null,
+   "chain_order": null,
+   "fires_if": null,
+   "win_curve": [
+    0.69,
+    0.94,
+    0.98,
+    0.99,
+    0.99,
+    0.99,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "can_outbid": [
+    {
+     "team": "Swegs4",
+     "faab": 0,
+     "claim_chance": 0.106
+    },
+    {
+     "team": "damonhawk1",
+     "faab": 19,
+     "claim_chance": 0.082
+    },
+    {
+     "team": "robert8063",
+     "faab": 3,
+     "claim_chance": 0.082
+    },
+    {
+     "team": "JHED1979",
+     "faab": 1,
+     "claim_chance": 0.082
+    }
+   ],
+   "bid_options": [],
+   "likely_rival_bids": [
+    {
+     "team": "Swegs4",
+     "bid": 0,
+     "raw": 0,
+     "claim_chance": 0.106
+    },
+    {
+     "team": "damonhawk1",
+     "bid": 0,
+     "raw": 0,
+     "claim_chance": 0.082
+    },
+    {
+     "team": "robert8063",
+     "bid": 0,
+     "raw": 0,
+     "claim_chance": 0.082
+    }
+   ]
   },
   {
    "sleeper_id": "2747",
