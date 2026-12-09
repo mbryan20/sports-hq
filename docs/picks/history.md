@@ -166,3 +166,26 @@ Entries were read read-only from all three sites in Michael's Chrome; all were s
 - Bad decision that lost: the CFP card staked 100% of the balance (23,808) on two long-shot covers (+19.5 and +7.5). Each was close to 50/50 at best, so about a one-in-four chance of ruin on a coin flip; both lost and ended the pool. Sizing was the error, not the picks. Ruled out going forward by the Nov 28 no-all-in rule.
 - Card vs entries: Michael followed the card everywhere (nothing of his own to grade). The one place his own earlier picks beat the card was Yahoo, where the card's flips on toss-ups cost 3 points. Following the card is repeatable but not free: a flip on a near coin flip loses about as often as it wins and also cost him the pick that kept him closest to 1st.
 - Lesson: no change. The Nov 28 rules (no switch on a toss-up unless 60%+ and 10+ points better; no all-in; challenged bets get resized) already cover both problems.
+
+## Week 14 (CFBD 14, Dec 4-5) — graded Tue Dec 8, 2026
+Entries were read read-only from all three sites in Michael's Chrome (Tue ~11:45pm); all were signed in. Cards graded are the last posted before each pool locked (BTO Friday final, Yahoo Saturday refresh). No CFP card was posted: he had 0 points after Week 13, and the CFP history shows "You didn't pick this week."
+
+**Records (card vs entered)**
+- BTO: card 1-0, net +$3,680; entered the same. One Bet mode (exactly one bet, 100% of the balance, 4 line points): New Mexico -2.5 (pool line -6.5 plus 4 LP), $3,680, won 30-27 over North Dakota State.
+- CFP: no card, no entry.
+- Yahoo: card 8-2 (missed Liberty, lost 17-20 to Jacksonville St., and Miami (FL), lost 31-34 to Wake Forest). Entered 7-3 on the site: 7-1 on the 8 saved picks, plus two Friday games that were never saved (Liberty and Georgia Southern) and count as misses. TB1: Texas Tech 20-Utah 23 (actual 33-34), UCLA 16-Indiana 27 (actual 21-31). TB2 not entered.
+
+**Standings**
+- BTO: $7,360, #11 of 49, Three Bet mode. Above the playoff line: #12 has $6,790, #13 $6,500; leader $25,600. He climbed from #25. The pool runs through week 16; the week 15 games weren't posted yet when this was read.
+- CFP: 0 pts, out. Week 14 was the pool's last week; the final leader has 94,000.
+- Yahoo: 209 pts, 4th of 14, season over (ended Dec 5). 1st 219, 2nd 217, 3rd 213, 5th 208. Only 1st paid. The site still lists 12 dropped points for him, so his 7-point week was not the one dropped. Not confirmed: whether Yahoo recalculates the drop after the season.
+
+**Differences (judged on pre-kickoff information)**
+- Yahoo Wake Forest@Miami (FL), card Miami vs entered Wake Forest: a coin flip. The card rated Miami 52% by stats and 58% by the market, and it labeled the game "Toss-up: your saved Wake Forest is fine", so no switch was pushed. Wake won 34-31. His pick stood and won, which is how the Nov 28 toss-up rule is meant to work.
+- Yahoo Texas@Georgia, card Georgia vs entered Texas: the card was better. Georgia was 71% by stats and 74% by the market, with 90% of Yahoo players on Georgia. A contrarian pick only pays when it can move you toward 1st. By Saturday's 8am refresh 1st was already out of reach (205 vs 215 with 5 games left), so taking Texas cost about half a point of expected score and bought nothing. Georgia won 34-17. With Georgia he'd have had 210, still 4th.
+- Not a pick difference, but it cost a point: the Friday games Jacksonville St.@Liberty and Louisiana Tech@Georgia Southern were never saved. The card had Liberty (lost) and Georgia Southern (won 41-17), so the unsaved games cost 1 point and no places. A card error to fix: Saturday's card said "Final: Louisiana Tech won" for that game. Georgia Southern won 41-17, and the grader scored it correctly.
+
+**Process vs outcome**
+- Good decision that won: the BTO bet used all 4 free line points (pool -6.5 → -2.5). New Mexico won by exactly 3, so the line points were the whole margin. Taking free points was the process; the result was close to a coin flip (New Mexico at -7.5 in the CFP pool did not cover).
+- Card vs entries: his two Yahoo departures split 1-1 (Wake Forest, a toss-up, won; Texas, about 1 in 4, lost). Net 0 against the card, then -1 for the unsaved Friday game. No repeatable edge either way. The Texas pick is lower expected value unless it's chasing 1st, and 1st was already gone.
+- Lesson: no change. The toss-up rule did its job (no push to switch Wake Forest), and the BTO One Bet stake was the site's required 100%, not a sizing choice.

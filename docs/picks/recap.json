@@ -2,14 +2,14 @@
  "year": 2026,
  "weeks": [
   8,
-  13
+  14
  ],
  "net": -100,
  "net_unknown": [
   "Yahoo Pick'em (Kosmos)"
  ],
  "headline": {
-  "sentence": "Yahoo 4th of 14 after week 13; BTO peaked at $9,200 after week 12, now $3,680 and still alive; CFP climbed to 23,808 pts then busted Nov 28.",
+  "sentence": "Yahoo 4th of 14 after week 14; BTO peaked at $9,200 after week 12, now $7,360 and still alive; CFP climbed to 23,808 pts then busted Nov 28.",
   "money": "Net so far: -$100 (entries only; Yahoo Pick'em (Kosmos) entry fee not confirmed)"
  },
  "pools": {
@@ -47,9 +47,21 @@
     [
      13,
      3680.0
+    ],
+    [
+     14,
+     7360.0
     ]
    ],
    "best": [
+    {
+     "week": 14,
+     "game": "North Dakota State @ New Mexico",
+     "pick": "New Mexico -2.5 (LP 4)",
+     "won": true,
+     "margin": 0.5,
+     "amount": 3680.0
+    },
     {
      "week": 11,
      "game": "MIN @ GB",
@@ -65,14 +77,6 @@
      "won": true,
      "margin": 24.5,
      "amount": 3060.0
-    },
-    {
-     "week": 13,
-     "game": "KC @ BUF",
-     "pick": "BUF -0.5 (LP 2)",
-     "won": true,
-     "margin": 2.5,
-     "amount": 1840.0
     }
    ],
    "worst": [
@@ -101,15 +105,15 @@
      "amount": -1840.0
     }
    ],
-   "graded_picks": 17,
+   "graded_picks": 18,
    "finish": {
     "status": "Still alive.",
     "rank": [
-     25,
-     50
+     11,
+     49
     ],
-    "rank_week": 13,
-    "standing": "$3,680, #25 of 50 (Week 13 1-3, net -$5,520); playoff line #12 $7,900; leader $15,800"
+    "rank_week": 14,
+    "standing": "$7,360, #11 of 49 (Week 14 1-0, net +$3,680; One Bet mode); above the playoff line (#12 $6,790); leader $25,600"
    },
    "money": {
     "entry": 75,
@@ -118,7 +122,7 @@
    },
    "card_vs_entry": {
     "better": 2,
-    "same": 2,
+    "same": 3,
     "worse": 1,
     "diff": 3590.0,
     "weeks": [
@@ -161,6 +165,14 @@
       "card_net": -5520.0,
       "entered_net": -5520.0,
       "diff": 0.0
+     },
+     {
+      "week": 14,
+      "card": "1-0",
+      "entered": "1-0",
+      "card_net": 3680.0,
+      "entered_net": 3680.0,
+      "diff": 0.0
      }
     ]
    }
@@ -198,6 +210,10 @@
     ],
     [
      13,
+     0.0
+    ],
+    [
+     14,
      0.0
     ]
    ],
@@ -351,9 +367,21 @@
     [
      13,
      202.0
+    ],
+    [
+     14,
+     209.0
     ]
    ],
    "best": [
+    {
+     "week": 14,
+     "game": "Wake Forest @ Miami (FL)",
+     "pick": "Wake Forest",
+     "won": true,
+     "margin": 3.0,
+     "chance": 0.417
+    },
     {
      "week": 11,
      "game": "Kansas @ West Virginia",
@@ -369,14 +397,6 @@
      "won": true,
      "margin": 7.0,
      "chance": 0.483
-    },
-    {
-     "week": 12,
-     "game": "LSU @ Tennessee",
-     "pick": "Tennessee",
-     "won": true,
-     "margin": 14.0,
-     "chance": 0.489
     }
    ],
    "worst": [
@@ -405,15 +425,15 @@
      "chance": 0.827
     }
    ],
-   "graded_picks": 100,
+   "graded_picks": 108,
    "finish": {
     "status": "Final week still to play.",
     "rank": [
      4,
      14
     ],
-    "rank_week": 13,
-    "standing": "202 pts (Week 13 18-7), 4th of 14; leaders 211 (two tied), 3rd 207"
+    "rank_week": 14,
+    "standing": "209 pts (Week 14 7-3; 2 Friday games unsaved), 4th of 14, season over; 1st 219, 2nd 217, 3rd 213"
    },
    "money": {
     "entry": null,
@@ -421,10 +441,10 @@
     "net": null
    },
    "card_vs_entry": {
-    "better": 2,
+    "better": 3,
     "same": 3,
     "worse": 0,
-    "diff": 4.0,
+    "diff": 5.0,
     "weeks": [
      {
       "week": 9,
@@ -465,6 +485,14 @@
       "card_net": 0.0,
       "entered_net": 0.0,
       "diff": 0
+     },
+     {
+      "week": 14,
+      "card": "8-2",
+      "entered": "7-1",
+      "card_net": 0.0,
+      "entered_net": 0.0,
+      "diff": 1
      }
     ]
    }

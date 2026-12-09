@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-08",
  "note": "Anonymous field-level numbers; names stay in the private Drive folder.",
  "cfp": {
-  "players_profiled": 33,
+  "players_profiled": 23,
   "weeks": [
    2,
    3,
@@ -15,46 +15,47 @@
    10,
    11,
    12,
-   13
+   13,
+   14
   ],
   "wager_share_quantiles": {
    "p10": 0.5,
-   "p50": 0.833,
+   "p50": 0.75,
    "p90": 1.0
   },
-  "bets_per_week_mean": 4.78,
+  "bets_per_week_mean": 4.83,
   "dog_rate_by_spread": [
    [
     0,
     7,
-    0.445
+    0.447
    ],
    [
     7,
     14,
-    0.35
+    0.339
    ],
    [
     14,
     99,
-    0.349
+    0.318
    ]
   ],
   "labels": {
-   "risk-averse": 7,
-   "balanced": 10,
-   "risky": 16
+   "risk-averse": 4,
+   "balanced": 9,
+   "risky": 10
   },
   "fair_test": {
    "wager_share_mae": {
-    "model": 0.106,
-    "baseline_min": 0.291,
-    "n": 264
+    "model": 0.123,
+    "baseline_min": 0.269,
+    "n": 202
    },
    "side_brier": {
     "model": 0.235,
     "baseline_fav": 0.371,
-    "n": 3190
+    "n": 3261
    }
   }
  },
@@ -62,20 +63,20 @@
   "members_profiled": 13,
   "fair_test": {
    "pick_brier": {
-    "model": 0.1088,
-    "baseline_fav": 0.1345,
-    "n": 3472
+    "model": 0.1101,
+    "baseline_fav": 0.1356,
+    "n": 3570
    },
    "group_dog_count_mae": {
-    "model": 1.587,
-    "baseline_fav": 1.437,
-    "games": 325,
+    "model": 1.584,
+    "baseline_fav": 1.445,
+    "games": 335,
     "verdict": "model loses: not used alone"
    }
   },
   "herding": {
-   "herd_games": 31,
-   "close_non_herd_games": 151,
+   "herd_games": 32,
+   "close_non_herd_games": 155,
    "herd": {
     "open_fav_was_dog": [
      4,
@@ -128,10 +129,10 @@
      94
     ]
    },
-   "herd_spread_mean": 2.76,
+   "herd_spread_mean": 2.89,
    "matched": [
     296,
-    325
+    335
    ],
    "pub_effect": {
     "group_dog_share_when_yahoo_majority_on_dog": 0.592,
