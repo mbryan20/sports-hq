@@ -244,6 +244,20 @@ class BidRules(unittest.TestCase):
         D["rules"] = {"second_place_weight": 0}                     # 0 = back to judging on 1st only
         self.assertEqual(self.run_js(D, f"simulate({projs}, 400).B.pGoal"), 0)
 
+    def test_rivals_fill_holes_and_out_players_score_zero(self):
+        # Dec 8: a rival with no QB this week (bye) was scored 0 at QB while starting QBs sat unclaimed, and players Sleeper
+        # had tagged Out kept their full projection. Now a rival's week counts its best free pickups; Michael's doesn't
+        # (his adds are the page's own advice), and an Out tag zeroes this week only.
+        D = self.league(None, roster=["mq"], players={
+            "mq": {"p": "QB", "own": 1, "pw": [20] * 4},
+            "fa": {"p": "QB", "pw": [18] * 4},                          # unclaimed starting QB
+            "hurt": {"p": "WR", "own": 2, "si": "Out", "pw": [15] * 4}})
+        D["teams"]["2"]["roster"] = ["hurt"]
+        got = self.run_js(D, "[teamProj('2')[9], teamProj('2')[10], teamProj('1')[9], proj('hurt', 9), proj('hurt', 10)]")
+        self.assertEqual(got, [18, 33, 20, 0, 15])
+        D["rules"] = {"rival_free_adds": 0}                             # 0 = today's rosters, as before
+        self.assertEqual(self.run_js(D, "teamProj('2')[9]"), 0)
+
     # ---- Nov 10 review fixes (Q-038 to Q-041) ----
     @staticmethod
     def league(ladder, roster=(), players=None):

@@ -233,7 +233,10 @@ def build(now, nfl=None, fetch=get_json, players=None):
         P[sid] = {"n": info["name"], "p": pos, "t": team, "w": w, "g": len(played_w),
                   "a": round(sum(played_w) / len(played_w), 2) if played_w else 0,
                   "r": round(sum(rec) / len(rec), 2) if rec else 0, "st": status, "inj": inj[0], "ip": inj[1],
-                  "bye": [b for b in nfl.bye.get(team, []) if b >= W0], "own": own.get(sid, 0)}
+                  "bye": [b for b in nfl.bye.get(team, []) if b >= W0], "own": own.get(sid, 0),
+                  # Sleeper's live injury tag (Dec 8): nflverse's report for a week only appears from Wednesday, so on
+                  # waiver Tuesday a player already ruled out (Tee Higgins, Brock Bowers) carried no tag at all
+                  "si": (db.get(sid) or {}).get("injury_status") or ""}
         if pw:
             P[sid]["pw"] = pw          # Sleeper's projection for each week W0..last
     keep = {k: v for k, v in P.items() if v["own"] or v["a"] >= 4 or (v["p"] in ("DEF", "K") and v["a"] >= 5)
