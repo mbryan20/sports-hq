@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T01:37:00Z",
+ "updated": "2026-12-09T01:47:00Z",
  "week": 14,
  "leagues": {
   "Kosmonauts": {
@@ -250,7 +250,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 7:37p",
+    "built": "Tue 7:47p",
     "skipped": []
    },
    "app": {
@@ -618,7 +618,7 @@
      "opp": "vs IND",
      "kickoff": "2026-12-13T18:00:00Z",
      "started": false,
-     "proj": 7.1,
+     "proj": 7.0,
      "status": null,
      "why": "",
      "flags": [],
@@ -764,7 +764,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 7:37p",
+    "built": "Tue 7:47p",
     "skipped": []
    },
    "app": {
@@ -1032,7 +1032,7 @@
     }
    ],
    "advice": {
-    "matchup": "Projected 3 of 5 this week, +29.7 pts vs the lowest other team, 10% chance of being cut \u2014 DANGER ZONE, check the War Room",
+    "matchup": "Projected 3 of 5 this week, +29.8 pts vs the lowest other team, 10% chance of being cut \u2014 DANGER ZONE, check the War Room",
     "draft": null,
     "danger": true,
     "fixes": [
@@ -1090,17 +1090,17 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 7:37p",
+    "built": "Tue 7:47p",
     "skipped": [],
     "guillotine": {
      "week": 14,
      "sims": 5000,
      "n": 5,
      "rank": 3,
-     "gap": 29.7,
+     "gap": 29.8,
      "proj": 144.4,
-     "cut": 0.104,
-     "survive": 0.896,
+     "cut": 0.103,
+     "survive": 0.897,
      "faab": 10,
      "reserve": 5,
      "waivers": "Wed 2:15a",
@@ -1119,7 +1119,7 @@
         "team": "BUF",
         "proj": 16.2,
         "gain": 5.8,
-        "cut_with": 0.074,
+        "cut_with": 0.073,
         "freed_from": null,
         "price": 6,
         "max": 2,
@@ -1230,7 +1230,7 @@
       ],
       "freed": {
        "team": "robert8063",
-       "cut": 0.47,
+       "cut": 0.472,
        "players": [
         {
          "name": "Jaxon Smith-Njigba",
@@ -1239,7 +1239,7 @@
          "team": "SEA",
          "proj": 18.8,
          "gain": 8.4,
-         "cut_with": 0.064,
+         "cut_with": 0.063,
          "freed_from": "robert8063",
          "price": 9,
          "max": 3,
@@ -1249,25 +1249,6 @@
            "name": "Off with his head (damonhawk1)",
            "bid": 8
           },
-          {
-           "name": "JHED1979",
-           "bid": 1
-          }
-         ]
-        },
-        {
-         "name": "Saquon Barkley",
-         "sid": "4866",
-         "pos": "RB",
-         "team": "PHI",
-         "proj": 13.4,
-         "gain": 3.0,
-         "cut_with": 0.087,
-         "freed_from": "robert8063",
-         "price": 2,
-         "max": 1,
-         "call": "priced out",
-         "rivals": [
           {
            "name": "JHED1979",
            "bid": 1
@@ -1291,6 +1272,25 @@
            "name": "Off with his head (damonhawk1)",
            "bid": 1
           },
+          {
+           "name": "JHED1979",
+           "bid": 1
+          }
+         ]
+        },
+        {
+         "name": "Saquon Barkley",
+         "sid": "4866",
+         "pos": "RB",
+         "team": "PHI",
+         "proj": 13.3,
+         "gain": 2.9,
+         "cut_with": 0.087,
+         "freed_from": "robert8063",
+         "price": 2,
+         "max": 1,
+         "call": "priced out",
+         "rivals": [
           {
            "name": "JHED1979",
            "bid": 1
@@ -1323,8 +1323,8 @@
      "teams": [
       {
        "name": "robert8063",
-       "proj": 114.7,
-       "cut": 0.47,
+       "proj": 114.6,
+       "cut": 0.472,
        "faab": 3,
        "bold": 0.74,
        "me": false
@@ -1332,7 +1332,7 @@
       {
        "name": "Swegs4",
        "proj": 122.9,
-       "cut": 0.302,
+       "cut": 0.301,
        "faab": 0,
        "bold": 1.0,
        "me": false
@@ -1340,7 +1340,7 @@
       {
        "name": "michaelbryan",
        "proj": 144.4,
-       "cut": 0.104,
+       "cut": 0.103,
        "faab": 10,
        "bold": 0.58,
        "me": true
@@ -1383,7 +1383,7 @@
        "team": "BUF",
        "proj": 16.2,
        "gain": 5.2,
-       "gain_ros": 18.3,
+       "gain_ros": 18.1,
        "call": "bid",
        "bid": 1,
        "price": 1,
@@ -1426,7 +1426,7 @@
        "est_price": 1,
        "drop": "Breece Hall",
        "why": "drop changed: a better claim uses the first choice",
-       "win_chance": 0.271,
+       "win_chance": 0.268,
        "free": false,
        "source": "freed",
        "injury": null,
@@ -1453,7 +1453,7 @@
        "team": "SF",
        "proj": 11.4,
        "gain": 1.1,
-       "gain_ros": 6.4,
+       "gain_ros": 6.3,
        "call": "bid",
        "bid": 0,
        "price": 0,
@@ -2082,7 +2082,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 7:37p",
+    "built": "Tue 7:47p",
     "skipped": []
    },
    "app": {
@@ -2451,7 +2451,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 7:37p",
+    "built": "Tue 7:47p",
     "skipped": []
    },
    "app": {
@@ -2751,7 +2751,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 7:37p",
+    "built": "Tue 7:47p",
     "skipped": []
    },
    "app": {
@@ -3594,7 +3594,7 @@
      "source": "3-Ball league sheet: picks updated 3/19/26, minors log through 8/20/26; read 2026-10-30"
     },
     "experts": null,
-    "built": "Tue 7:37p",
+    "built": "Tue 7:47p",
     "skipped": []
    },
    "app": {
@@ -4397,7 +4397,7 @@
     },
     "assets": null,
     "experts": null,
-    "built": "Tue 7:37p",
+    "built": "Tue 7:47p",
     "skipped": []
    },
    "app": {
