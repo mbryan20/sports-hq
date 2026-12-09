@@ -31,10 +31,18 @@ const MIN_WIN = 0.003;    // win odds a move must add to be worth a claim: below
 
 // ---------- projections ----------
 let PJ = {};
+// this week's injury tag: Sleeper's live tag first (si), else the official report (inj)
+const OUT_TAG = p => { const t = p.si || p.inj || ''; if (['Out', 'IR', 'Sus', 'PUP', 'NA', 'COV'].includes(t)) return 'out';
+  return t === 'Doubtful' ? 'doubtful' : ''; };
 function proj(s, w) {
   const k = s + ':' + w; if (k in PJ) return PJ[k];
   const p = D.P[s]; let v = 0;
-  if (p && p.pw) v = p.pw[w - W0] || 0;              // Sleeper's projection (byes and players ruled out are already 0)
+  if (p && p.pw) {
+    v = p.pw[w - W0] || 0;                           // Sleeper's projection (byes are 0)
+    // Sleeper keeps projecting players it has tagged Out (Dec 8: Tee Higgins 12.6, Brock Bowers 15.2, Parker Washington
+    // 11.5), so this week's projection follows the live tag: Out, IR, suspended = 0; Doubtful = 30%
+    if (w === W0) { const tag = OUT_TAG(p); if (tag === 'out') v = 0; else if (tag === 'doubtful') v *= .3; }
+  }
   else if (p && p.g > 0) {                           // no Sleeper projection: fall back to recent points
     v = 0.5 * p.r + 0.5 * p.a;
     if (p.g < 3) v *= 0.85;
@@ -122,7 +130,39 @@ function injuryAdj(r, w, L) {
 const insurance = (r, h, w) => Math.max(0, injuryAdj(r, w) - injuryAdj(r.filter(x => x !== h), w));
 // a week's expected lineup points: the projection less the expected RB injury loss
 const weekTot = (r, w) => { const L = lineup(r, w); return L.tot + injuryAdj(r, w, L); };
-function teamProj(t, extra, drop) { const o = {}; for (const w of WEEKS) o[w] = weekTot(roster(t, extra, drop), w); return o; }
+// Rivals' free pickups (Dec 8). The cut is decided by the lineups teams actually play, after the waiver run and free-agent
+// adds, not by today's rosters: on Dec 8 one rival had no QB for week 14 (Dak on a bye) and another had empty WR and TE
+// slots, scored as 0 while starting QBs (C.J. Stroud, Bryce Young) and TEs sat unclaimed. That put them at 48% and 35% to
+// be cut and Michael at 8%; with each rival filling its holes it was nearer 30%, 27% and 18-21%.
+// So each rival's week counts up to rival_free_adds free agents (the best few at each position, nobody can outbid him for
+// them). Players freed by the cut aren't in this pool (they go by FAAB; the bid model prices that contest). Michael's own
+// roster isn't filled: his adds are the moves the page recommends, so his odds read "if you make none of them".
+const FREE_ADDS = RULES.rival_free_adds === undefined ? 2 : RULES.rival_free_adds;
+let FA_POOL = null;
+function faPool() {
+  if (FA_POOL) return FA_POOL;
+  const owned = new Set(S.adds), freed = new Set(freedPlayers());
+  for (const t of ALIVE) D.teams[t].roster.forEach(s => owned.add(s));
+  return FA_POOL = Object.keys(D.P).filter(s => !owned.has(s) && !freed.has(s) && D.P[s].own === 0);
+}
+function withFreeAdds(r, w) {
+  if (!FREE_ADDS) return r;
+  const byPos = {};
+  for (const s of faPool()) { const v = proj(s, w); if (v > 0) (byPos[D.P[s].p] = byPos[D.P[s].p] || []).push([s, v]); }
+  const pool = [].concat(...Object.values(byPos).map(a => a.sort((x, y) => y[1] - x[1]).slice(0, 6).map(x => x[0])));
+  let cur = r.slice();
+  for (let k = 0; k < FREE_ADDS; k++) {
+    const b = weekTot(cur, w); let best = null, bg = 0.5;
+    for (const s of pool) { if (cur.includes(s)) continue; const g = weekTot(cur.concat([s]), w) - b; if (g > bg) { bg = g; best = s; } }
+    if (!best) break; cur = cur.concat([best]);
+  }
+  return cur;
+}
+function teamProj(t, extra, drop) {
+  const o = {};
+  for (const w of WEEKS) { const r = roster(t, extra, drop); o[w] = weekTot(t === ME ? r : withFreeAdds(r, w), w); }
+  return o;
+}
 // Rule 14's side-by-side for dropping handcuff h to add s: (a) what h scores if his starter misses time and the starter's
 // risk, (b) what s adds week by week, (c) who starts instead without h. ok = s clearly wins even after the insurance
 // (cuffClear): his lineup points over the season are at least clear_margin x the insurance AND min_gap points more, he
@@ -326,7 +366,7 @@ const MIN_CHANCE = 0.10;
 // out this week and projected 0 for an injury (not a bye): Out or on IR (Q-040)
 function outNow(s) {
   const p = D.P[s];
-  return !!p && (p.inj === 'Out' || p.st === 'RES') && proj(s, W0) === 0 && !(p.bye || []).includes(W0);
+  return !!p && (OUT_TAG(p) === 'out' || p.st === 'RES') && proj(s, W0) === 0 && !(p.bye || []).includes(W0);
 }
 
 // Bids worth comparing for one player: the best-value bid, the bids that won about 25%, 50% and 80% of
@@ -341,7 +381,7 @@ function bidOptions(r, value, spend) {
 
 let BASE = null;
 function computeBase() {
-  PJ = {}; PAIRS = {}; for (const k in STR) delete STR[k]; RATE = null;
+  PJ = {}; PAIRS = {}; FA_POOL = null; for (const k in STR) delete STR[k]; RATE = null;
   const projs = {}; for (const t of ALIVE) projs[t] = teamProj(t);
   BASE = { projs, sim: simulate(projs, S.sims) };
 }
