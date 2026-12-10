@@ -795,7 +795,7 @@ def build_cfp_slate(W, slate):
 def build_bto(W, slate):
     b = slate["bto"]
     if not b.get("games"):
-        return {"id": "bto", "title": "BTO Beat the Odds", "deadline": "Due Fri 8:00pm CT (games lock at kickoff)",
+        return {"id": "bto", "title": "BTO Beat the Odds", "deadline": "Deadline shows once BTO posts the games",
                 "status": b["status"], "rows": [],
                 "notes": [f"Balance ${b.get('balance', 0):,} ({b.get('balance_note', '')}), #{b.get('rank', '?')} of {b.get('players', 49)}; mode {b.get('mode', '?')}" + (": exactly 3 bets incl. Big Game, 50%+ of balance, 4 line points." if b.get("mode") in ("Three Bet", "three") else "."),
                           f"Playoff line (12th) ${b.get('twelfth', 0):,}; leader ${b.get('leader', 0):,}."]}

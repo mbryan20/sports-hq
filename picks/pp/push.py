@@ -223,7 +223,7 @@ def lock_head(card, games, now):
 
 def pool_line(card, status, unsaved=(), games=None, now=None):
     pid = card["id"]
-    head = f"{LABEL[pid]} ({lock_head(card, games, now or datetime.now(CT))})" if pid in LOCKS else LABEL[pid]
+    head = f"{LABEL[pid]} ({lock_head(card, games, now or datetime.now(CT))})" if pid in LOCKS and games else LABEL[pid]
     if card.get("status") and not card["rows"]:
         return f"{head}: {card['status']}"
     if status == "match":
