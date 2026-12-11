@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T02:04:15Z",
+ "generated": "2026-12-11T08:55:29Z",
  "summary": {
   "ok": 13,
   "watch": 6,
@@ -75,8 +75,8 @@
    "section": "radar",
    "id": "radar.edge",
    "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-   "value": -4.89,
-   "n": 62,
+   "value": -4.88,
+   "n": 64,
    "unit": "z",
    "baseline": 0.34,
    "baseline_set": "2026-11-10",
@@ -9850,23 +9850,23 @@
      "id": "radar.held",
      "label": "Radar free agents shown on the site whose bigger role held (next 3 team games)",
      "value": 1.0,
-     "n": 6,
+     "n": 7,
      "unit": "%",
      "status": "waiting"
     },
     {
      "id": "radar.held_all",
      "label": "Every flagged free agent whose bigger role held, shown or not",
-     "value": 0.61,
-     "n": 62,
+     "value": 0.64,
+     "n": 64,
      "unit": "%",
      "status": "info"
     },
     {
      "id": "radar.edge",
      "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-     "value": -4.89,
-     "n": 62,
+     "value": -4.88,
+     "n": 64,
      "unit": "z",
      "baseline": 0.34,
      "baseline_set": "2026-11-10",
@@ -9878,29 +9878,29 @@
    "details": {
     "mornings": 14,
     "wire_mornings": 7,
-    "wire_value": 0.71,
+    "wire_value": 0.87,
     "shown": {
-     "n": 6,
-     "held": 6,
+     "n": 7,
+     "held": 7,
      "held_rate": 1.0,
-     "value": 0.36,
-     "edge_n": 6,
-     "edge": -0.35,
-     "added_later": 3
+     "value": 1.29,
+     "edge_n": 7,
+     "edge": 0.42,
+     "added_later": 4
     },
     "flags": {
-     "n": 62,
-     "held": 38,
-     "held_rate": 0.61,
-     "value": -4.18,
-     "edge_n": 62,
-     "edge": -4.89,
-     "added_later": 12
+     "n": 64,
+     "held": 41,
+     "held_rate": 0.64,
+     "value": -4.01,
+     "edge_n": 64,
+     "edge": -4.88,
+     "added_later": 14
     },
-    "every_value": -5.66
+    "every_value": -5.65
    },
    "notes": [
-    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 7 mornings (state/nba_owned.json starts Nov 3); shown flags alone -0.35 (n=6)."
+    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 7 mornings (state/nba_owned.json starts Nov 3); shown flags alone 0.42 (n=7)."
    ]
   },
   {
