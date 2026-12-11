@@ -1248,7 +1248,8 @@ def degraded_notes():
 
 
 # Pools whose season is over for Michael: no card, no push line (Sunday tidy row 2, his "apply tidy" Nov 30).
-SEASON_OVER = {"cfp": "your CFP balance hit 0 on Nov 28 and rebuys closed Nov 7"}
+SEASON_OVER = {"cfp": "your CFP balance hit 0 on Nov 28 and rebuys closed Nov 7",
+               "yahoo": "Yahoo pick'em season ended Dec 5 (week 14), per method/pool-rules.md"}
 
 
 def live_pools(pools):
