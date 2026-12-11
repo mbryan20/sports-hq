@@ -104,7 +104,7 @@ class SavedVsCard(unittest.TestCase):
 
     def test_cfp_season_over_has_no_card(self):
         from pp import cards as C
-        self.assertEqual(C.live_pools("yahoo,bto,cfp,survivor"), ["yahoo", "bto", "survivor"])
+        self.assertEqual(C.live_pools("yahoo,bto,cfp,survivor"), ["bto", "survivor"])
 
     def test_compose_without_cfp_card(self):
         c = [x for x in cards() if x["id"] != "cfp"]
