@@ -1,6 +1,6 @@
 {
  "league": "Damon’s Guillotine League 2026",
- "data_as_of": "Week 13 final; GoodFellas77 cut in week 13 (confirmed); moves through Fri 11:50a CT",
+ "data_as_of": "Week 13 final; GoodFellas77 cut in week 13 (confirmed); moves through Fri 11:50a CT; week 14 scores counted (1 game finished)",
  "last_sleeper_move": "2026-12-11T17:50:51Z",
  "week": 14,
  "last_week": 17,
@@ -21,7 +21,7 @@
   "recommended_bids_total": 0,
   "dollars_per_win_point": null,
   "reserve_released": false,
-  "my_cut_risk": 0.239
+  "my_cut_risk": 0.211
  },
  "settings": {
   "projections": "Sleeper weekly",
@@ -36,11 +36,11 @@
   "price_model": "rival by rival (fitted on 2962 rival-player chances)"
  },
  "me": {
-  "cut_risk_next_week": 0.239,
+  "cut_risk_next_week": 0.211,
   "expected_weeks_left": 1.6,
-  "win_odds": 0.075,
-  "top2_odds": 0.236,
-  "goal_odds": 0.156,
+  "win_odds": 0.078,
+  "top2_odds": 0.246,
+  "goal_odds": 0.162,
   "projected_next_week": 147.2
  },
  "cut_risks": [
@@ -49,11 +49,22 @@
    "me": false,
    "faab": 2,
    "boldest_bid_pct": 100,
-   "projected_next_week": 143.1,
-   "cut_risk_next_week": 0.299,
-   "expected_weeks_left": 1.5,
-   "win_odds": 0.084,
-   "top2_odds": 0.263
+   "projected_next_week": 142.3,
+   "cut_risk_next_week": 0.276,
+   "expected_weeks_left": 1.6,
+   "win_odds": 0.087,
+   "top2_odds": 0.275
+  },
+  {
+   "team": "Swegs4",
+   "me": false,
+   "faab": 0,
+   "boldest_bid_pct": 100,
+   "projected_next_week": 143.5,
+   "cut_risk_next_week": 0.255,
+   "expected_weeks_left": 1.9,
+   "win_odds": 0.162,
+   "top2_odds": 0.404
   },
   {
    "team": "michaelbryan",
@@ -61,43 +72,32 @@
    "faab": 10,
    "boldest_bid_pct": 58,
    "projected_next_week": 147.2,
-   "cut_risk_next_week": 0.239,
+   "cut_risk_next_week": 0.211,
    "expected_weeks_left": 1.6,
-   "win_odds": 0.075,
-   "top2_odds": 0.236
-  },
-  {
-   "team": "Swegs4",
-   "me": false,
-   "faab": 0,
-   "boldest_bid_pct": 100,
-   "projected_next_week": 148.8,
-   "cut_risk_next_week": 0.214,
-   "expected_weeks_left": 2,
-   "win_odds": 0.168,
-   "top2_odds": 0.423
+   "win_odds": 0.078,
+   "top2_odds": 0.246
   },
   {
    "team": "JHED1979",
    "me": false,
    "faab": 0,
    "boldest_bid_pct": 100,
-   "projected_next_week": 151.5,
-   "cut_risk_next_week": 0.178,
+   "projected_next_week": 149.2,
+   "cut_risk_next_week": 0.179,
    "expected_weeks_left": 2,
-   "win_odds": 0.154,
-   "top2_odds": 0.391
+   "win_odds": 0.156,
+   "top2_odds": 0.393
   },
   {
    "team": "damonhawk1",
    "me": false,
    "faab": 11,
    "boldest_bid_pct": 42,
-   "projected_next_week": 165.1,
-   "cut_risk_next_week": 0.07,
+   "projected_next_week": 160.5,
+   "cut_risk_next_week": 0.079,
    "expected_weeks_left": 2.9,
-   "win_odds": 0.519,
-   "top2_odds": 0.687
+   "win_odds": 0.517,
+   "top2_odds": 0.683
   }
  ],
  "freed_players": [],
@@ -316,19 +316,19 @@
    "drop": "Rome Odunze",
    "drop_id": "11620",
    "extra_weeks_alive": 0.02,
-   "extra_win_odds": 0.013,
+   "extra_win_odds": 0.014,
    "est_price": 0,
    "price_80": 0,
    "value": 0,
    "bid": 0,
    "win_chance": null,
    "your_max": 0,
-   "cut_risk_drop": -0.003,
+   "cut_risk_drop": -0.004,
    "uses_reserve": false,
    "handcuff_check": null,
    "call": "Add free",
    "why": "free agent",
-   "why_line": "starts for you 2 of the next 4 weeks; +1.3 pts of goal odds (1st + half of 2nd)",
+   "why_line": "starts for you 2 of the next 4 weeks; +1.4 pts of goal odds (1st + half of 2nd)",
    "chain_drop": null,
    "chain_order": null,
    "fires_if": null,
@@ -354,7 +354,7 @@
    "drop": "Jameson Williams",
    "drop_id": "8148",
    "extra_weeks_alive": 0.03,
-   "extra_win_odds": 0.006,
+   "extra_win_odds": 0.007,
    "est_price": 0,
    "price_80": 0,
    "value": 0,
@@ -366,7 +366,7 @@
    "handcuff_check": null,
    "call": "Add free",
    "why": "free agent",
-   "why_line": "starts for you 2 of the next 4 weeks; +0.6 pts of goal odds (1st + half of 2nd)",
+   "why_line": "starts for you 2 of the next 4 weeks; +0.7 pts of goal odds (1st + half of 2nd)",
    "chain_drop": null,
    "chain_order": null,
    "fires_if": null,
@@ -391,7 +391,7 @@
    "gain_rest_of_season": 2.7,
    "drop": "Jared Goff",
    "drop_id": "3163",
-   "extra_weeks_alive": 0.01,
+   "extra_weeks_alive": 0,
    "extra_win_odds": 0.003,
    "est_price": 0,
    "price_80": 0,
@@ -3125,7 +3125,7 @@
  "worst_case_spend": 0,
  "rules": {
   "reserve": 5,
-  "reserve_rule": "keeps $5 while your cut risk this week is under 25%; at 25% or more, a claim that lowers it by 2+ pts may use it (now 24%: kept)",
+  "reserve_rule": "keeps $5 while your cut risk this week is under 25%; at 25% or more, a claim that lowers it by 2+ pts may use it (now 21%: kept)",
   "league_winners": [],
   "big_bid_cap": 3,
   "marginal": "K, DEF and adds worth under 2 lineup pts a week go in at $0",
