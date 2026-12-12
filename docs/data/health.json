@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-11T08:55:29Z",
+ "generated": "2026-12-12T01:56:46Z",
  "summary": {
   "ok": 13,
-  "watch": 6,
-  "drift": 0,
+  "watch": 5,
+  "drift": 1,
   "weak": 3,
   "waiting": 5,
   "info": 20,
@@ -52,12 +52,12 @@
    "section": "warroom",
    "id": "wr.ladder_cov50",
    "label": "Bids at the ladder's 50% price that won",
-   "value": 0.64,
+   "value": 0.65,
    "n": 292,
    "unit": "%",
    "target": 0.5,
    "tolerance": 0.15,
-   "status": "watch"
+   "status": "drift"
   },
   {
    "section": "recs",
@@ -6993,7 +6993,7 @@
   {
    "id": "warroom",
    "title": "War Room v2 (guillotine bids)",
-   "status": "watch",
+   "status": "drift",
    "checks": [
     {
      "id": "wr.proj_mae",
@@ -7090,12 +7090,12 @@
     {
      "id": "wr.ladder_cov50",
      "label": "Bids at the ladder's 50% price that won",
-     "value": 0.64,
+     "value": 0.65,
      "n": 292,
      "unit": "%",
      "target": 0.5,
      "tolerance": 0.15,
-     "status": "watch"
+     "status": "drift"
     },
     {
      "id": "wr.ladder_cov80",
@@ -7281,7 +7281,7 @@
     },
     "prices": {
      "n": 292,
-     "cov50": 0.64,
+     "cov50": 0.65,
      "cov80": 0.8,
      "est_mae": 7.0,
      "by": {
@@ -7305,19 +7305,19 @@
       },
       "pos RB": {
        "n": 57,
-       "cov50": 0.4,
+       "cov50": 0.42,
        "cov80": 0.72,
-       "est_mae": 13.3
+       "est_mae": 13.4
       },
       "pos TE": {
        "n": 34,
        "cov50": 0.68,
-       "cov80": 0.94,
+       "cov80": 0.91,
        "est_mae": 5.5
       },
       "pos WR": {
        "n": 93,
-       "cov50": 0.58,
+       "cov50": 0.59,
        "cov80": 0.69,
        "est_mae": 7.0
       },
@@ -7325,23 +7325,23 @@
        "n": 140,
        "cov50": 0.54,
        "cov80": 0.71,
-       "est_mae": 10.3
+       "est_mae": 10.2
       },
       "legs 7-13": {
        "n": 152,
-       "cov50": 0.73,
+       "cov50": 0.74,
        "cov80": 0.88,
-       "est_mae": 4.0
+       "est_mae": 4.1
       },
       "estimate $10+": {
-       "n": 67,
-       "cov50": 0.49,
-       "cov80": 0.81,
-       "est_mae": 17.8
+       "n": 68,
+       "cov50": 0.51,
+       "cov80": 0.79,
+       "est_mae": 17.7
       },
       "estimate under $10": {
-       "n": 225,
-       "cov50": 0.68,
+       "n": 224,
+       "cov50": 0.69,
        "cov80": 0.8,
        "est_mae": 3.8
       }
@@ -13742,7 +13742,7 @@
       "hit": false
      }
     ],
-    "pending": 16,
+    "pending": 20,
     "lost": 0,
     "done": [
      "3-Ball BB|2026-11-06",
@@ -14027,7 +14027,7 @@
        }
       }
      },
-     "pending": 16,
+     "pending": 20,
      "lost": 0,
      "unmatched": []
     }
@@ -14040,7 +14040,7 @@
     "Week ending 2026-11-22: 0 swaps, gain n/a/g, add ahead in 0; 26 streamer pairs, edge +0.77/g.",
     "Week ending 2026-11-29: 0 swaps, gain n/a/g, add ahead in 0; 24 streamer pairs, edge -0.53/g.",
     "Week ending 2026-12-06: 0 swaps, gain n/a/g, add ahead in 0; 22 streamer pairs, edge -1.24/g.",
-    "Waiting for their week to finish: 16 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
+    "Waiting for their week to finish: 20 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
     "How: what the basketball tabs showed at the first data commit from 8am CT, judged over the rest of that fantasy week on ESPN's game logs, in the league's categories weighted by that morning's need, above a waiver-level player (the \"+N this week\" units); a missed game adds 0. A swap or pair shown on several mornings of a week counts once."
    ]
   },
@@ -14301,7 +14301,7 @@
     "ready": [
      "shrunk"
     ],
-    "mornings": 70,
+    "mornings": 72,
     "first": "2026-11-06",
     "match": 1.0,
     "match_swaps": 0.12
@@ -14316,7 +14316,7 @@
     "Week ending 2026-11-22: site swaps -1.36/g (n=21, miss 15.2), streamers +0.51/g; DARKO minutes swaps -1.42/g (n=24, miss 13.81), streamers -2.34/g; shrunk swaps +3.79/g (n=22, miss 11.2), streamers +0.53/g.",
     "Week ending 2026-11-29: site swaps +3.00/g (n=21, miss 5.58), streamers +1.90/g; DARKO minutes swaps +2.15/g (n=22, miss 8.44), streamers +1.43/g; shrunk swaps +2.05/g (n=18, miss 5.9), streamers +2.22/g.",
     "Week ending 2026-12-06: site swaps -0.77/g (n=22, miss 11.23), streamers -1.44/g; DARKO minutes swaps -0.69/g (n=20, miss 11.81), streamers -0.49/g; shrunk swaps -0.90/g (n=20, miss 11.27), streamers -0.62/g.",
-    "Same mornings for all three: 70 league mornings with a DARKO reading since 2026-11-06 (state/nba_darko.json: DARKO's Time Machine as of each morning, backfilled before Nov 12, then read once a day from 7am CT; kept for my rostered players, those named by that morning's advice, and the 10 best free agents per league). The replay of the site's own values reproduces 100% of the streamers and 12% of the swaps shown.",
+    "Same mornings for all three: 72 league mornings with a DARKO reading since 2026-11-06 (state/nba_darko.json: DARKO's Time Machine as of each morning, backfilled before Nov 12, then read once a day from 7am CT; kept for my rostered players, those named by that morning's advice, and the 10 best free agents per league). The replay of the site's own values reproduces 100% of the streamers and 12% of the swaps shown.",
     "How: each morning's picks replayed under each source with the site's rules, judged like the swaps above (league units, need-weighted, above a waiver-level player). DARKO minutes = each line rescaled to DARKO's projected minutes (darko.app; only our minutes factor is kept); shrunk = a season average pulled toward ESPN's season projection by games played (tonight's projection, not that morning's)."
    ]
   },
