@@ -61,6 +61,27 @@ def best_lineup(players, value, pos):
     return tot
 
 
+def live_week(week, slots, teams, players, fetch=get_json):
+    """The games already started in the week being forecast, so the cut odds count real scores instead of pregame
+    projections (Dec 12). {"teams": {NFL team: "in" | "post"}, "pts": {player: points so far}, "slot": {starter: his
+    lineup slot}} for surviving teams' players whose game has started; None before the week's first kickoff, or when
+    ESPN's scoreboard or Sleeper's matchups can't be read (the odds are then the pregame ones)."""
+    try:
+        started = {t: g["state"] for t, g in espn.games(SEASON, week).items() if g["state"] in ("in", "post")}
+        matchups = (fetch(f"{BASE}/league/{LEAGUE_ID}/matchups/{week}") or []) if started else []
+    except Exception as e:
+        print(f"live scores for week {week} not read ({e}); pregame odds")
+        return None
+    pts, slot = {}, {}
+    for m in matchups:
+        if str(m.get("roster_id")) not in teams:
+            continue
+        on = lambda p: (players.get(p) or {}).get("t") in started
+        pts.update({p: round(float(v or 0), 2) for p, v in (m.get("players_points") or {}).items() if on(p)})
+        slot.update({p: s for p, s in zip(m.get("starters") or [], slots) if on(p)})
+    return {"teams": started, "pts": pts, "slot": slot} if pts else None
+
+
 def measure_sd(matchups, projections, pos):
     """How far real team scores land from their projected best lineup, after removing each week's league-wide
     shift (only differences between teams decide a cut). Returns (sd, team-weeks used)."""
@@ -244,15 +265,21 @@ def build(now, nfl=None, fetch=get_json, players=None):
     for h in hist:
         h["n"], h["p"] = (P[h["sid"]]["n"], P[h["sid"]]["p"]) if h["sid"] in P else (nfl.player(h["sid"], db)["name"], "?")
 
+    slots = [s for s in lg.get("roster_positions") or [] if s not in ("BN", "IR", "TAXI")]
+    surviving = {t for t in teams if not cut or t != str(cut["roster"])}
+    live = live_week(W0, slots, surviving, keep, fetch) if slots else None
     last_tx = max((t.get("status_updated") or 0 for t in txs if t.get("status") == "complete"), default=0)
     cut_txt = (f"{rname[cut['roster']]} cut in week {played}" + (" (confirmed)" if cut["confirmed"] else " (projected, not yet confirmed)")
                if cut else "no cut yet")
     asof = (f"Week {played} final" + {"espn": " (just finished; Sleeper still scoring)", "nflverse": " (Sleeper still scoring)"}.get(source, "")
             + f"; {cut_txt}; moves through {ct_label(parse_iso(iso_ms(last_tx)))} CT")
+    if live:
+        done = sum(1 for s in live["teams"].values() if s == "post") // 2
+        asof += f"; week {W0} scores counted ({done} game{'' if done == 1 else 's'} finished)"
     return {
         "league": (lg.get("name") or "").replace("Guilltoine", "Guillotine"), "P": keep, "teams": teams, "dead": dead, "hist": hist, "budget": before,
         "bye": {t: v for t, v in nfl.bye.items()}, "me": me, "cut": cut, "week": W0,
-        "last_week": last,
+        "last_week": last, "live": live,
         "sd": dict(zip(("measured", "n"), measure_sd(weekly, proj, lambda s: (db.get(s) or {}).get("position") or keep.get(s, {}).get("p"))),
                    growth=SD_GROWTH),
         # a cut whose waiver run hasn't processed has no outcomes yet: its players aren't "unclaimed"

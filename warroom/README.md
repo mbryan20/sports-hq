@@ -62,6 +62,11 @@ The test: rebuild each past week as it stood, then compare with what happened. T
   best lineup, after removing each week's league-wide shift. It was 22 points in early November.
   - It grows about 1.25 points per week further out (misses measured 23 → 27 from 1 to 4 weeks ahead).
   - Before, a fixed 21 made the rest-of-season odds too sure.
+- **Games already played this week (Dec 12):** once a game starts, its starters keep their slot and count their real
+  points, benched and unowned players in it can't help this week, and the team's swing shrinks to the share of its lineup
+  still to play (`live_week` in `model.py`, `swingOf` in `model.js`). Before, the odds stayed pregame until Monday night ended.
+  - Replayed on weeks 1-13: the team really cut was the top pick 6 of 13 times before kickoff and 11 of 13 on Monday morning.
+    Pregame odds beat a blind guess only a little (log loss 2.28 vs 2.43), so treat them as rough until Sunday's games are in.
 - **Prices:** the model's raw guess of the top rival bid is checked against every past claim, rebuilt as of
   that waiver run (`calibration_cases` in `model.py`, the `--calibrate` mode of `export.js`, `ladder` in `build.py`).
   - The ratios of what claims really went for to that guess become a win chance for any bid. Freed players

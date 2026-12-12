@@ -34,7 +34,21 @@ let PJ = {};
 // this week's injury tag: Sleeper's live tag first (si), else the official report (inj)
 const OUT_TAG = p => { const t = p.si || p.inj || ''; if (['Out', 'IR', 'Sus', 'PUP', 'NA', 'COV'].includes(t)) return 'out';
   return t === 'Doubtful' ? 'doubtful' : ''; };
+// Games already played this week (Dec 12; Michael, Dec 8-9: the survival odds were nowhere close). D.live (model.py live_week):
+// {teams: {NFL team: 'in' | 'post'}, pts: {player: points so far}, slot: {player: the slot he was started in}}. Until now the
+// War Room kept Thursday's and Sunday's pregame projections until Monday night ended, so on Monday morning the cut odds
+// ignored nearly every score. Once a player's game starts: a starter keeps his slot and counts his real points (during the
+// game: the larger of points so far and his projection), a benched or unowned player can't help this week, and the team's
+// swing shrinks to the share of its lineup still to play (see swingOf). No games started = the same numbers as before.
+const LIVE = D.live || null;
+const gameState = (s, w) => (LIVE && w === W0 && D.P[s] && LIVE.teams[D.P[s].t]) || '';
+const lockedSlot = (s, w) => (gameState(s, w) && LIVE.slot[s]) || null;
 function proj(s, w) {
+  const g = gameState(s, w); if (!g) return pregame(s, w);
+  const pts = LIVE.pts[s] || 0;
+  return g === 'in' && lockedSlot(s, w) ? Math.max(pts, pregame(s, w)) : pts;
+}
+function pregame(s, w) {
   const k = s + ':' + w; if (k in PJ) return PJ[k];
   const p = D.P[s]; let v = 0;
   if (p && p.pw) {
@@ -55,10 +69,12 @@ function proj(s, w) {
 }
 const SLOTS = [['QB',['QB']],['RB',['RB']],['RB',['RB']],['WR',['WR']],['WR',['WR']],['WR',['WR']],['TE',['TE']],['K',['K']],['DEF',['DEF']],['FLEX',['RB','WR','TE']],['FLEX',['RB','WR','TE']]];
 function lineup(roster, w, ov) {     // ov: {player: points} overrides (a handcuff's points as the starter)
-  const pool = roster.filter(s => D.P[s]).map(s => ({ s, p: D.P[s].p, v: ov && s in ov ? ov[s] : proj(s, w) })).sort((a, b) => b.v - a.v);
+  const mine = roster.filter(s => D.P[s]), locked = mine.filter(s => lockedSlot(s, w));
+  const pool = mine.filter(s => !gameState(s, w)).map(s => ({ s, p: D.P[s].p, v: ov && s in ov ? ov[s] : proj(s, w) })).sort((a, b) => b.v - a.v);
   const used = new Set(), st = []; let tot = 0;
   for (const [slot, ok] of SLOTS) {
-    const c = pool.find(x => !used.has(x.s) && ok.includes(x.p));
+    const l = locked.find(s => !used.has(s) && lockedSlot(s, w) === slot);      // already played in this slot
+    const c = l ? { s: l, v: proj(l, w) } : pool.find(x => !used.has(x.s) && ok.includes(x.p));
     if (c) { used.add(c.s); st.push({ slot, s: c.s, v: c.v }); tot += c.v; } else st.push({ slot, s: null, v: 0 });
   }
   return { tot, st };
@@ -100,7 +116,7 @@ function handcuffPairs(r) {
 const isHandcuff = (r, s) => handcuffPairs(r).some(x => x[1] === s);
 function missChance(s, w) {
   const p = D.P[s];
-  if (!p || proj(s, w) === 0) return 0;
+  if (!p || gameState(s, w) || proj(s, w) === 0) return 0;      // his game has started: he played or he didn't
   if (w === W0 && HC.tag_miss[p.inj] !== undefined) return HC.tag_miss[p.inj];
   return HC.base_miss;
 }
@@ -214,7 +230,7 @@ const KEEP_FLOOR = 8;
 function keeper(d) {
   const p = D.P[d];
   if (!p || !['RB', 'WR', 'TE'].includes(p.p)) return false;
-  const near = NEAR.length ? NEAR.reduce((a, w) => a + proj(d, w), 0) / NEAR.length : 0;
+  const near = NEAR.length ? NEAR.reduce((a, w) => a + pregame(d, w), 0) / NEAR.length : 0;
   return Math.max(p.a || 0, near) >= KEEP_FLOOR;
 }
 // Never a likely starter either (his rule 7, Nov 12 revamp): someone in this week's lineup is a drop only when the add
@@ -238,9 +254,22 @@ function bestDrop(t, s, skip, anyone = false) {
 
 // ---------- simulation ----------
 const swing = w => S.sd + SD_GROWTH * (w - W0);              // further-out weeks are less certain
+// this week's swing for one team: the swing times the square root of the share of its lineup (by pregame projection) still to
+// play; a game in progress counts half
+function swingOf(t, w) {
+  if (!LIVE || w !== W0 || !D.teams[t]) return swing(w);
+  let all = 0, left = 0;
+  for (const x of lineup(roster(t), w).st) {
+    if (!x.s) continue;
+    const v = Math.max(1, pregame(x.s, w)), g = gameState(x.s, w);
+    all += v; left += g === 'post' ? 0 : g === 'in' ? v / 2 : v;
+  }
+  return all ? swing(w) * Math.sqrt(left / all) : swing(w);
+}
 function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function simulate(projs, n) {
   const R = rng(20261027), teams = Object.keys(projs);
+  const sds = Object.fromEntries(WEEKS.map(w => [w, Object.fromEntries(teams.map(t => [t, swingOf(t, w)]))]));
   const cut = {}; teams.forEach(t => cut[t] = Object.fromEntries(WEEKS.map(w => [w, 0])));
   const win = Object.fromEntries(teams.map(t => [t, 0])), top2 = Object.fromEntries(teams.map(t => [t, 0]));
   const gauss = () => { let u = 0, v = 0; while (!u) u = R(); v = R(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
@@ -248,8 +277,8 @@ function simulate(projs, n) {
     let alive = teams.slice(), final2 = alive.length === 2;
     for (const w of WEEKS) {
       if (alive.length < 2) break;
-      let lo = null, lv = 1e9; const sd = swing(w);
-      for (const t of alive) { const x = projs[t][w] + sd * gauss(); if (x < lv) { lv = x; lo = t; } }
+      let lo = null, lv = 1e9;
+      for (const t of alive) { const x = projs[t][w] + sds[w][t] * gauss(); if (x < lv) { lv = x; lo = t; } }
       cut[lo][w]++; alive = alive.filter(t => t !== lo);
       if (alive.length === 2 && !final2) { final2 = true; alive.forEach(t => top2[t]++); }
     }
@@ -609,7 +638,7 @@ function whyLine(r) {
   if (hc) bits.unshift(`drops a handcuff (your rule 14): ${hc.handcuff} ~${fmt1(hc.as_starter)} pts if ${hc.starter} sits; ${hc.verdict}`);
   const flags = [];
   if (p.inj) flags.push(`${p.inj}: check news from the last 48 hours`);
-  else if (proj(r.s, W0) === 0 && !(p.bye || []).includes(W0)) flags.push(`projected 0 in week ${W0} with no injury tag: check news`);
+  else if (!gameState(r.s, W0) && proj(r.s, W0) === 0 && !(p.bye || []).includes(W0)) flags.push(`projected 0 in week ${W0} with no injury tag: check news`);
   if ((p.bye || []).some(w => w >= W0 && w <= W0 + 1)) flags.push(`bye week ${(p.bye || []).find(w => w >= W0)}`);
   // his rules first: why the bid is capped or $0
   if (r.usesReserve) bits.unshift(`uses your reserve: your cut risk this week is ${Math.round(myCutRisk() * 100)}% and this lowers it ${Math.round((r.dCut || 0) * 100)} pts (your rule)`);

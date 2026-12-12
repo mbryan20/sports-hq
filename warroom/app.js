@@ -188,7 +188,7 @@ function renderLineup() {
   let h = `<thead><tr><th>Slot ${qx('slot')}</th><th>Player ${qx('player')}</th><th class="n">Wk ${W0} proj ${qx('proj')}</th><th class="n">Season avg ${qx('avg')}</th></tr></thead><tbody>`;
   for (const x of L.st) {
     const p = x.s ? D.P[x.s] : null;
-    const flag = !p ? '<span class="pill p-bad">Empty</span>' : x.v < 4 ? ' <span class="pill p-bad">Weak</span>' : '';
+    const flag = !p ? '<span class="pill p-bad">Empty</span>' : gameState(x.s, W0) ? ` <span class="pill p-mute">${gameState(x.s, W0) === 'post' ? 'final' : 'playing'}</span>` : x.v < 4 ? ' <span class="pill p-bad">Weak</span>' : '';
     h += `<tr><td class="pos">${x.slot}</td><td>${p ? pbtn(x.s) + ' <span class="pos">' + p.p + ' ' + p.t + '</span>' : ''}${flag}</td><td class="n">${fmt(x.v)}</td><td class="n">${p ? fmt(p.a) : ''}</td></tr>`;
   }
   const bench = r.filter(s => !on.has(s) && D.P[s]);

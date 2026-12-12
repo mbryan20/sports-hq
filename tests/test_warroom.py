@@ -112,6 +112,30 @@ class Cut(unittest.TestCase):
         self.assertNotIn("note", d["cut"])
 
 
+class Live(unittest.TestCase):
+    """Dec 12: the week's finished games reach the model (model.live_week)."""
+    MS = {f"{model.BASE}/league/{model.LEAGUE_ID}/matchups/8": [
+        {"roster_id": 1, "starters": ["a", "b"], "players_points": {"a": 11.8, "b": 0, "c": 7}},
+        {"roster_id": 3, "starters": ["z"], "players_points": {"z": 5}}]}
+    P = {"a": {"t": "MIN"}, "b": {"t": "DAL"}, "c": {"t": "NE"}, "z": {"t": "MIN"}}
+
+    def live(self, games, fetch=None):
+        with mock.patch("warroom.model.espn.games", games):
+            return model.live_week(8, ["WR", "FLEX"], {"1", "2"}, self.P, fetch or (lambda url, params=None: self.MS.get(url, [])))
+
+    def test_only_started_games_of_surviving_teams(self):
+        got = self.live(lambda s, w: {"MIN": {"state": "post"}, "NE": {"state": "post"}, "DAL": {"state": "pre"}})
+        self.assertEqual(got, {"teams": {"MIN": "post", "NE": "post"}, "pts": {"a": 11.8, "c": 7.0}, "slot": {"a": "WR"}})
+
+    def test_nothing_before_kickoff_or_when_a_source_fails(self):
+        self.assertIsNone(self.live(lambda s, w: {"MIN": {"state": "pre"}}))
+
+        def down(*a, **k):
+            raise OSError("down")
+        self.assertIsNone(self.live(down))
+        self.assertIsNone(self.live(lambda s, w: {"MIN": {"state": "post"}}, fetch=down))
+
+
 CHOPPED_AT = 1793077200000            # Tue Oct 27 2026, ~3:20pm CT
 
 
@@ -257,6 +281,28 @@ class BidRules(unittest.TestCase):
         self.assertEqual(got, [18, 33, 20, 0, 15])
         D["rules"] = {"rival_free_adds": 0}                             # 0 = today's rosters, as before
         self.assertEqual(self.run_js(D, "teamProj('2')[9]"), 0)
+
+    def test_played_games_count_their_real_scores(self):
+        # Dec 12: cut odds kept pregame projections all weekend. A finished starter keeps his slot and his points, a benched
+        # player whose game is over can't be swapped in, and nobody can pick up a free agent whose game is over.
+        players = {"q": {"p": "QB", "own": 1, "t": "NE", "pw": [20] * 4}, "q2": {"p": "QB", "own": 1, "t": "MIN", "pw": [25] * 4},
+                   "w": {"p": "WR", "own": 1, "t": "DAL", "pw": [10] * 4}, "b": {"p": "WR", "own": 1, "t": "MIN", "pw": [0] * 4}, "fa": {"p": "QB", "t": "NE", "pw": [18] * 4},
+                   "r": {"p": "RB", "own": 2, "t": "NE", "pw": [30] * 4}}
+        D = self.league(None, roster=["q", "q2", "w", "b"], players=players)
+        D["teams"]["2"]["roster"] = ["r"]
+        expr = "[lineup(roster('1'), 9).tot, lineup(roster('1'), 10).tot, teamProj('2')[9] > 40, +swingOf('1', 9).toFixed(2), +swingOf('2', 9).toFixed(2)]"
+        self.assertEqual(self.run_js(D, expr), [35, 35, True, 23, 23])               # no games yet: as before (q2 25 + w 10)
+        D["live"] = {"teams": {"NE": "post", "MIN": "post"}, "pts": {"q": 4.5, "q2": 31, "b": 25, "r": 12}, "slot": {"q": "QB", "r": "FLEX"}}
+        got = self.run_js(D, expr)
+        # q started and scored 4.5; q2's 31 and b's 25 sat on the bench; week 10 is untouched; swing = 23 x sqrt(10 / 30 still to play)
+        self.assertEqual(got[:2] + got[3:], [14.5, 35, 13.28, 0])
+        self.assertEqual(self.run_js(D, "[teamProj('2')[9], lineup(roster('2'), 9).st.find(x => x.s === 'r').slot]"), [12, "FLEX"])
+        # both teams done: the lower real score is certain to be cut
+        D["teams"]["1"]["roster"] = ["q"]
+        self.assertEqual(self.run_js(D, "S.sims = 200; computeBase(); [BASE.sim['1'].pCut[9], BASE.sim['2'].pCut[9]]"), [1, 0])
+        # still playing: the larger of points so far and the projection, at half swing
+        D["live"] = {"teams": {"NE": "in"}, "pts": {"q": 4.5, "r": 12}, "slot": {"q": "QB", "r": "FLEX"}}
+        self.assertEqual(self.run_js(D, "[proj('q', 9), +swingOf('1', 9).toFixed(2)]"), [20, 16.26])
 
     # ---- Nov 10 review fixes (Q-038 to Q-041) ----
     @staticmethod
