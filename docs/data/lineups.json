@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T18:07:00Z",
+ "updated": "2026-12-13T18:17:01Z",
  "week": 14,
  "leagues": {
   "Kosmonauts": {
@@ -181,8 +181,8 @@
      ],
      "exp": "RB72 this week, RB10 lately",
      "news": {
-      "note": "Tuten (ankle/foot) is listed as questionable for Monday's game versus the Steelers, Michael DiRocco of ESPN reports.",
-      "at": "2026-12-12T20:56:00Z",
+      "note": "Mike Garafolo of NFL Network noted Sunday \"the likelihood\" is that Tuten (ankle/foot) will be available for Monday night's game against the Steelers.",
+      "at": "2026-12-13T17:57:00Z",
       "url": "https://www.espn.com/nfl/player/_/id/4882093/bhayshul-tuten"
      }
     },
@@ -246,7 +246,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 12:07p",
+    "built": "Sun 12:17p",
     "skipped": []
    },
    "app": {
@@ -266,21 +266,22 @@
    "opponent": "mattschadegg",
    "opp_proj": 55.4,
    "roster_synced": null,
-   "proj": 74.1,
+   "proj": 41.2,
    "starters": [
     {
      "slot": "QB",
-     "name": "Caleb Williams",
-     "team": "CHI",
-     "pos": "QB",
-     "opp": "@MIA",
-     "kickoff": "2026-12-13T18:00:00Z",
-     "started": true,
-     "proj": 18.9,
+     "name": "Empty",
+     "team": null,
+     "pos": "",
+     "opp": null,
+     "kickoff": null,
+     "started": false,
+     "proj": 0.0,
      "status": null,
      "why": "",
-     "flags": [],
-     "exp": "QB5 this week, QB9 lately",
+     "flags": [
+      "EMPTY"
+     ],
      "news": null
     },
     {
@@ -375,24 +376,18 @@
     },
     {
      "slot": "SUPER_FLEX",
-     "name": "Bhayshul Tuten",
-     "team": "JAX",
+     "name": "Jaylen Wright",
+     "team": "MIA",
      "pos": "RB",
-     "opp": "vs PIT",
-     "kickoff": "2026-12-15T01:15:00Z",
-     "started": false,
-     "proj": 10.6,
-     "status": "Q",
-     "why": "Sleeper: Questionable",
-     "flags": [
-      "Q"
-     ],
-     "exp": "RB72 this week, RB10 lately",
-     "news": {
-      "note": "Tuten (ankle/foot) is listed as questionable for Monday's game versus the Steelers, Michael DiRocco of ESPN reports.",
-      "at": "2026-12-12T20:56:00Z",
-      "url": "https://www.espn.com/nfl/player/_/id/4882093/bhayshul-tuten"
-     }
+     "opp": "vs CHI",
+     "kickoff": "2026-12-13T18:00:00Z",
+     "started": true,
+     "proj": 3.2,
+     "status": null,
+     "why": "",
+     "flags": [],
+     "exp": "RB27 this week, RB45 lately",
+     "news": null
     },
     {
      "slot": "K",
@@ -410,16 +405,18 @@
     },
     {
      "slot": "DEF",
-     "name": "Detroit Lions",
-     "team": "DET",
-     "pos": "DEF",
-     "opp": "vs TEN",
-     "kickoff": "2026-12-13T18:00:00Z",
-     "started": true,
-     "proj": 6.6,
+     "name": "Empty",
+     "team": null,
+     "pos": "",
+     "opp": null,
+     "kickoff": null,
+     "started": false,
+     "proj": 0.0,
      "status": null,
      "why": "",
-     "flags": [],
+     "flags": [
+      "EMPTY"
+     ],
      "news": null
     }
    ],
@@ -437,6 +434,21 @@
      "why": "",
      "flags": [],
      "exp": "WR43 this week, WR38 lately",
+     "news": null
+    },
+    {
+     "slot": "BN",
+     "name": "Caleb Williams",
+     "team": "CHI",
+     "pos": "QB",
+     "opp": "@MIA",
+     "kickoff": "2026-12-13T18:00:00Z",
+     "started": true,
+     "proj": 18.9,
+     "status": null,
+     "why": "",
+     "flags": [],
+     "exp": "QB5 this week, QB9 lately",
      "news": null
     },
     {
@@ -471,21 +483,6 @@
     },
     {
      "slot": "BN",
-     "name": "Jaylen Wright",
-     "team": "MIA",
-     "pos": "RB",
-     "opp": "vs CHI",
-     "kickoff": "2026-12-13T18:00:00Z",
-     "started": true,
-     "proj": 3.2,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "exp": "RB27 this week, RB45 lately",
-     "news": null
-    },
-    {
-     "slot": "BN",
      "name": "Devaughn Vele",
      "team": "NO",
      "pos": "WR",
@@ -498,6 +495,27 @@
      "flags": [],
      "exp": "WR39 this week, WR37 lately",
      "news": null
+    },
+    {
+     "slot": "BN",
+     "name": "Bhayshul Tuten",
+     "team": "JAX",
+     "pos": "RB",
+     "opp": "vs PIT",
+     "kickoff": "2026-12-15T01:15:00Z",
+     "started": false,
+     "proj": 10.6,
+     "status": "Q",
+     "why": "Sleeper: Questionable",
+     "flags": [
+      "Q"
+     ],
+     "exp": "RB72 this week, RB10 lately",
+     "news": {
+      "note": "Mike Garafolo of NFL Network noted Sunday \"the likelihood\" is that Tuten (ankle/foot) will be available for Monday night's game against the Steelers.",
+      "at": "2026-12-13T17:57:00Z",
+      "url": "https://www.espn.com/nfl/player/_/id/4882093/bhayshul-tuten"
+     }
     },
     {
      "slot": "BN",
@@ -655,6 +673,20 @@
     },
     {
      "slot": "BN",
+     "name": "Detroit Lions",
+     "team": "DET",
+     "pos": "DEF",
+     "opp": "vs TEN",
+     "kickoff": "2026-12-13T18:00:00Z",
+     "started": true,
+     "proj": 6.6,
+     "status": null,
+     "why": "",
+     "flags": [],
+     "news": null
+    },
+    {
+     "slot": "BN",
      "name": "Philadelphia Eagles",
      "team": "PHI",
      "pos": "DEF",
@@ -669,7 +701,7 @@
     }
    ],
    "advice": {
-    "matchup": "74.1 vs 55.4 (mattschadegg): projected to win by 18.7 \u00b7 Out of the playoff race: draft pick #3 now",
+    "matchup": "41.2 vs 55.4 (mattschadegg): projected to lose by 14.2 \u00b7 Out of the playoff race: draft pick #3 now",
     "draft": {
      "out": true,
      "eliminated": true,
@@ -682,10 +714,14 @@
      "text": "Out of the playoff race (4-9, can't make the playoffs). Draft-pick mode: worst record picks first, fewer points breaks a tie. Normal lineups stay; small start/sit swaps and points-only pickups are left out (rule 17)."
     },
     "danger": false,
-    "fixes": [],
+    "fixes": [
+     "QB (QB) empty slot \u2192 no bench fit: add Mason Rudolph (PIT, 11.1 proj), drop Evan Engram (5.2 proj), and start him",
+     "DEF (DEF) empty slot \u2192 no healthy bench fit"
+    ],
     "moves": [
      "Start Zach Charbonnet (15.6) over Kaelon Black (4.1) at RB, +11.5",
-     "Start Tre Tucker (10.0) over Jalen Nailor (3.4) at WR, +6.6"
+     "Start Tre Tucker (10.0) over Jalen Nailor (3.4) at WR, +6.6",
+     "Start Bhayshul Tuten (10.6) over Chris Rodriguez Jr. (5.9) at RB, +4.7"
     ],
     "adds": [
      "Add Mason Rudolph (QB, PIT, 12.5/gm, value 1,021, ours 790) for Evan Engram (TE, your TE2, 5.5/gm): starts at SUPER_FLEX over Stefon Diggs, lineup +0.1/gm, +6.5 pts over the next 4 weeks. Dynasty: value 790 vs Evan Engram 256 (+534): you gain long-term value too",
@@ -722,19 +758,19 @@
      "week": 14,
      "published": true,
      "names": {
-      "Caleb Williams": "QB5 this week, QB9 lately",
       "Kaelon Black": "RB45 this week, RB35 lately",
       "Chris Rodriguez Jr.": "RB39 this week, RB21 lately",
       "Jalen Nailor": "WR73 this week, WR55 lately",
       "Ja'Kobi Lane": "WR91 this week, WR63 lately",
       "Kenyon Sadiq": "TE33 this week, TE26 lately",
       "Mike Gesicki": "TE20 this week, TE13 lately",
-      "Bhayshul Tuten": "RB72 this week, RB10 lately",
+      "Jaylen Wright": "RB27 this week, RB45 lately",
       "Tre Tucker": "WR43 this week, WR38 lately",
+      "Caleb Williams": "QB5 this week, QB9 lately",
       "Will Shipley": "RB49 this week, RB45 lately",
       "Keon Coleman": "not ranked to play this week, WR51 lately",
-      "Jaylen Wright": "RB27 this week, RB45 lately",
       "Devaughn Vele": "WR39 this week, WR37 lately",
+      "Bhayshul Tuten": "RB72 this week, RB10 lately",
       "Tetairoa McMillan": "WR7 this week, WR13 lately",
       "Tyler Shough": "not ranked to play this week, QB13 lately",
       "Malachi Fields": "WR38 this week, WR39 lately",
@@ -746,10 +782,12 @@
       "Mason Rudolph": "QB26 this week, QB19 lately",
       "Andy Dalton": "QB31 this week, QB27 lately"
      },
-     "disagree": [],
+     "disagree": [
+      "We say start Bhayshul Tuten over Chris Rodriguez Jr. (10.6 vs 5.9 projected); experts rank Chris Rodriguez Jr. RB39, Bhayshul Tuten RB72."
+     ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 12:07p",
+    "built": "Sun 12:17p",
     "skipped": []
    },
    "app": {
@@ -1052,7 +1090,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 12:07p",
+    "built": "Sun 12:17p",
     "skipped": [],
     "guillotine": {
      "week": 14,
@@ -1061,8 +1099,8 @@
      "rank": 1,
      "gap": 15.9,
      "proj": 159.0,
-     "cut": 0.052,
-     "survive": 0.948,
+     "cut": 0.054,
+     "survive": 0.946,
      "faab": 10,
      "reserve": 5,
      "waivers": "Wed 2:15a",
@@ -1076,7 +1114,7 @@
       "bids": [],
       "freed": {
        "team": "robert8063",
-       "cut": 0.356,
+       "cut": 0.359,
        "players": []
       }
      },
@@ -1104,7 +1142,7 @@
       {
        "name": "robert8063",
        "proj": 143.1,
-       "cut": 0.356,
+       "cut": 0.359,
        "faab": 2,
        "bold": 1.0,
        "me": false
@@ -1112,7 +1150,7 @@
       {
        "name": "Swegs4",
        "proj": 146.9,
-       "cut": 0.243,
+       "cut": 0.245,
        "faab": 0,
        "bold": 1.0,
        "me": false
@@ -1120,15 +1158,15 @@
       {
        "name": "JHED1979",
        "proj": 150.2,
-       "cut": 0.2,
+       "cut": 0.204,
        "faab": 0,
        "bold": 1.0,
        "me": false
       },
       {
        "name": "Off with his head (damonhawk1)",
-       "proj": 156.4,
-       "cut": 0.149,
+       "proj": 157.4,
+       "cut": 0.139,
        "faab": 11,
        "bold": 0.42,
        "me": false
@@ -1136,7 +1174,7 @@
       {
        "name": "michaelbryan",
        "proj": 159.0,
-       "cut": 0.052,
+       "cut": 0.054,
        "faab": 10,
        "bold": 0.58,
        "me": true
@@ -1680,7 +1718,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 12:07p",
+    "built": "Sun 12:17p",
     "skipped": []
    },
    "app": {
@@ -2050,7 +2088,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 12:07p",
+    "built": "Sun 12:17p",
     "skipped": []
    },
    "app": {
@@ -2365,7 +2403,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 12:07p",
+    "built": "Sun 12:17p",
     "skipped": []
    },
    "app": {
@@ -2526,7 +2564,7 @@
      "started": false,
      "proj": 0.0,
      "status": "OUT",
-     "why": "Out (right hamstring soreness) per NBA injury report, 11:45am",
+     "why": "Out (right hamstring soreness) per NBA injury report, 12:00pm",
      "flags": [
       "OUT"
      ],
@@ -2572,7 +2610,7 @@
      "started": false,
      "proj": 0.0,
      "status": null,
-     "why": "Available (trade pending) per NBA injury report, 11:45am",
+     "why": "Available (trade pending) per NBA injury report, 12:00pm",
      "flags": [],
      "cv": {
       "v": -3.31,
@@ -2773,7 +2811,7 @@
     "trades": null,
     "values": null,
     "notes": [
-     "De'Aaron Fox (UT) Out (right hamstring soreness) per NBA injury report, 11:45am \u2192 no bench fit; best FA Kris Dunn (LAC) [ESPN, Dec 12 5:31p: Fox (hamstring) is out for Sunday's game against the Clippers, Paul Garcia of ProjectSpurs.com reports.]",
+     "De'Aaron Fox (UT) Out (right hamstring soreness) per NBA injury report, 12:00pm \u2192 no bench fit; best FA Kris Dunn (LAC) [ESPN, Dec 12 5:31p: Fox (hamstring) is out for Sunday's game against the Clippers, Paul Garcia of ProjectSpurs.com reports.]",
      "6 of 9 starters play tonight"
     ],
     "cats": {
@@ -3223,7 +3261,7 @@
      "source": "3-Ball league sheet: picks updated 3/19/26, minors log through 8/20/26; read 2026-10-30"
     },
     "experts": null,
-    "built": "Sun 12:07p",
+    "built": "Sun 12:17p",
     "skipped": []
    },
    "app": {
@@ -3231,7 +3269,7 @@
     "lineup": "https://fantasy.espn.com/basketball/team?leagueId=184031&teamId=7",
     "add": "https://fantasy.espn.com/basketball/players/add?leagueId=184031&teamId=7"
    },
-   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (11:45am CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
+   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (12:00pm CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
   },
   "Ball is Life": {
    "name": "Ball is Life",
@@ -3975,7 +4013,7 @@
     },
     "assets": null,
     "experts": null,
-    "built": "Sun 12:07p",
+    "built": "Sun 12:17p",
     "skipped": []
    },
    "app": {
@@ -3983,7 +4021,7 @@
     "lineup": "https://fantasy.espn.com/basketball/team?leagueId=190278&teamId=5",
     "add": "https://fantasy.espn.com/basketball/players/add?leagueId=190278&teamId=5"
    },
-   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (11:45am CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
+   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (12:00pm CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
   }
  }
 }
