@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-14T00:12:42Z",
+ "generated": "2026-12-14T08:55:31Z",
  "summary": {
-  "ok": 13,
+  "ok": 14,
   "watch": 5,
   "drift": 1,
-  "weak": 3,
+  "weak": 2,
   "waiting": 5,
   "info": 20,
   "errors": 0
@@ -75,8 +75,8 @@
    "section": "radar",
    "id": "radar.edge",
    "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-   "value": -2.16,
-   "n": 53,
+   "value": -2.1,
+   "n": 50,
    "unit": "z",
    "baseline": 0.34,
    "baseline_set": "2026-11-10",
@@ -92,19 +92,6 @@
    "n": 21,
    "unit": "z",
    "baseline": -0.44,
-   "baseline_set": "2026-11-16",
-   "tolerance": 1.5,
-   "status": "weak",
-   "floor": 0.0
-  },
-  {
-   "section": "swaps",
-   "id": "stream.edge",
-   "label": "Streamers: value over the next one listed (z per game of the higher-ranked, rest of the week)",
-   "value": -0.1,
-   "n": 112,
-   "unit": "z",
-   "baseline": 0.23,
    "baseline_set": "2026-11-16",
    "tolerance": 1.5,
    "status": "weak",
@@ -151,7 +138,7 @@
     "paused": {}
    },
    "notes": [
-    "Calls logged today; each matures 12 weeks later and is right when FantasyCalc moved our way against the same position in that league. Under half right over the last 30 pauses that position (site and advice go back to the market) until a review passes it again."
+    "Calls logged weekly on Tuesdays, Sep-Jan; each matures 12 weeks later and is right when FantasyCalc moved our way against the same position in that league. Under half right over the last 30 pauses that position (site and advice go back to the market) until a review passes it again."
    ]
   },
   {
@@ -7079,7 +7066,7 @@
     {
      "id": "wr.price_est_mae",
      "label": "Raw price estimate miss",
-     "value": 7.2,
+     "value": 7.3,
      "n": 291,
      "unit": "$",
      "baseline": 9.3,
@@ -7283,7 +7270,7 @@
      "n": 291,
      "cov50": 0.65,
      "cov80": 0.8,
-     "est_mae": 7.2,
+     "est_mae": 7.3,
      "by": {
       "pos DEF": {
        "n": 41,
@@ -7307,7 +7294,7 @@
        "n": 56,
        "cov50": 0.43,
        "cov80": 0.73,
-       "est_mae": 14.0
+       "est_mae": 14.1
       },
       "pos TE": {
        "n": 34,
@@ -7319,7 +7306,7 @@
        "n": 93,
        "cov50": 0.58,
        "cov80": 0.7,
-       "est_mae": 7.2
+       "est_mae": 7.3
       },
       "legs 1-6": {
        "n": 139,
@@ -7331,7 +7318,7 @@
        "n": 152,
        "cov50": 0.74,
        "cov80": 0.89,
-       "est_mae": 4.4
+       "est_mae": 4.5
       },
       "estimate $10+": {
        "n": 70,
@@ -9857,16 +9844,16 @@
     {
      "id": "radar.held_all",
      "label": "Every flagged free agent whose bigger role held, shown or not",
-     "value": 0.64,
-     "n": 55,
+     "value": 0.65,
+     "n": 52,
      "unit": "%",
      "status": "info"
     },
     {
      "id": "radar.edge",
      "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-     "value": -2.16,
-     "n": 53,
+     "value": -2.1,
+     "n": 50,
      "unit": "z",
      "baseline": 0.34,
      "baseline_set": "2026-11-10",
@@ -9878,29 +9865,29 @@
    "details": {
     "mornings": 14,
     "wire_mornings": 9,
-    "wire_value": -1.1,
+    "wire_value": -1.13,
     "shown": {
      "n": 7,
      "held": 6,
      "held_rate": 0.86,
-     "value": 0.59,
+     "value": 0.56,
      "edge_n": 7,
-     "edge": 1.7,
+     "edge": 1.68,
      "added_later": 3
     },
     "flags": {
-     "n": 55,
-     "held": 35,
-     "held_rate": 0.64,
-     "value": -3.27,
-     "edge_n": 53,
-     "edge": -2.16,
+     "n": 52,
+     "held": 34,
+     "held_rate": 0.65,
+     "value": -3.22,
+     "edge_n": 50,
+     "edge": -2.1,
      "added_later": 14
     },
-    "every_value": -5.96
+    "every_value": -5.91
    },
    "notes": [
-    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 9 mornings (state/nba_owned.json starts Nov 3); shown flags alone 1.7 (n=7)."
+    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 9 mornings (state/nba_owned.json starts Nov 3); shown flags alone 1.68 (n=7)."
    ]
   },
   {
@@ -9953,20 +9940,19 @@
     {
      "id": "stream.edge",
      "label": "Streamers: value over the next one listed (z per game of the higher-ranked, rest of the week)",
-     "value": -0.1,
-     "n": 112,
+     "value": 0.17,
+     "n": 133,
      "unit": "z",
      "baseline": 0.23,
      "baseline_set": "2026-11-16",
      "tolerance": 1.5,
-     "status": "weak",
-     "floor": 0.0
+     "status": "ok"
     },
     {
      "id": "stream.order",
      "label": "Streamer pairs where the higher-ranked one did better",
-     "value": 0.54,
-     "n": 112,
+     "value": 0.57,
+     "n": 133,
      "unit": "%",
      "status": "info"
     }
@@ -13740,9 +13726,597 @@
       "edge": -9.03,
       "edge_pg": -9.03,
       "hit": false
+     },
+     {
+      "v": 1,
+      "league": "3-Ball BB",
+      "day": "2026-12-07",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "3-Ball BB|2026-12-13|4277956|4397140",
+      "pick": "Jordan Poole",
+      "next": "Kevin Porter Jr.",
+      "rank": 1,
+      "when": "this week",
+      "est_edge": 0.5,
+      "pick_stats": {
+       "actual": -3.1,
+       "played": 3,
+       "exp_games": 3,
+       "exp_pg": 3.12
+      },
+      "next_stats": {
+       "actual": 13.7,
+       "played": 2,
+       "exp_games": 2,
+       "exp_pg": 4.47
+      },
+      "edge": -16.8,
+      "edge_pg": -5.6,
+      "hit": false
+     },
+     {
+      "v": 1,
+      "league": "3-Ball BB",
+      "day": "2026-12-07",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "3-Ball BB|2026-12-13|4397140|4395626",
+      "pick": "Kevin Porter Jr.",
+      "next": "Tre Jones",
+      "rank": 2,
+      "when": "this week",
+      "est_edge": 6.1,
+      "pick_stats": {
+       "actual": 13.7,
+       "played": 2,
+       "exp_games": 2,
+       "exp_pg": 4.47
+      },
+      "next_stats": {
+       "actual": 3.72,
+       "played": 3,
+       "exp_games": 3,
+       "exp_pg": 0.95
+      },
+      "edge": 9.98,
+      "edge_pg": 4.99,
+      "hit": true
+     },
+     {
+      "v": 1,
+      "league": "Ball is Life",
+      "day": "2026-12-07",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "Ball is Life|2026-12-13|4397140|4870562",
+      "pick": "Kevin Porter Jr.",
+      "next": "Dominick Barlow",
+      "rank": 1,
+      "when": "this week",
+      "est_edge": 5.5,
+      "pick_stats": {
+       "actual": 4.34,
+       "played": 2,
+       "exp_games": 2,
+       "exp_pg": 5.5
+      },
+      "next_stats": {
+       "actual": -4.5,
+       "played": 2,
+       "exp_games": 2,
+       "exp_pg": 2.73
+      },
+      "edge": 8.84,
+      "edge_pg": 4.42,
+      "hit": true
+     },
+     {
+      "v": 1,
+      "league": "Ball is Life",
+      "day": "2026-12-07",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "Ball is Life|2026-12-13|4870562|5061589",
+      "pick": "Dominick Barlow",
+      "next": "Yves Missi",
+      "rank": 2,
+      "when": "this week",
+      "est_edge": 2.3,
+      "pick_stats": {
+       "actual": -4.5,
+       "played": 2,
+       "exp_games": 2,
+       "exp_pg": 2.73
+      },
+      "next_stats": {
+       "actual": -11.64,
+       "played": 3,
+       "exp_games": 3,
+       "exp_pg": 1.08
+      },
+      "edge": 7.14,
+      "edge_pg": 3.57,
+      "hit": true
+     },
+     {
+      "v": 1,
+      "league": "3-Ball BB",
+      "day": "2026-12-08",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "3-Ball BB|2026-12-13|4395626|2991139",
+      "pick": "Tre Jones",
+      "next": "Kris Dunn",
+      "rank": 2,
+      "when": "this week",
+      "est_edge": 0.3,
+      "pick_stats": {
+       "actual": -0.36,
+       "played": 2,
+       "exp_games": 2,
+       "exp_pg": 2.63
+      },
+      "next_stats": {
+       "actual": -7.49,
+       "played": 2,
+       "exp_games": 2,
+       "exp_pg": 2.49
+      },
+      "edge": 7.13,
+      "edge_pg": 3.56,
+      "hit": true
+     },
+     {
+      "v": 1,
+      "league": "Ball is Life",
+      "day": "2026-12-08",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "Ball is Life|2026-12-13|4397140|4395702",
+      "pick": "Kevin Porter Jr.",
+      "next": "Isaiah Joe",
+      "rank": 1,
+      "when": "this week",
+      "est_edge": 9.1,
+      "pick_stats": {
+       "actual": 6.81,
+       "played": 2,
+       "exp_games": 2,
+       "exp_pg": 6.33
+      },
+      "next_stats": {
+       "actual": 1.69,
+       "played": 2,
+       "exp_games": 2,
+       "exp_pg": 1.79
+      },
+      "edge": 5.12,
+      "edge_pg": 2.56,
+      "hit": true
+     },
+     {
+      "v": 1,
+      "league": "Ball is Life",
+      "day": "2026-12-08",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "Ball is Life|2026-12-13|4395702|4870562",
+      "pick": "Isaiah Joe",
+      "next": "Dominick Barlow",
+      "rank": 2,
+      "when": "this week",
+      "est_edge": 1.6,
+      "pick_stats": {
+       "actual": 1.69,
+       "played": 2,
+       "exp_games": 2,
+       "exp_pg": 1.79
+      },
+      "next_stats": {
+       "actual": -7.69,
+       "played": 2,
+       "exp_games": 2,
+       "exp_pg": 1.02
+      },
+      "edge": 9.38,
+      "edge_pg": 4.69,
+      "hit": true
+     },
+     {
+      "v": 1,
+      "league": "3-Ball BB",
+      "day": "2026-12-09",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "3-Ball BB|2026-12-13|4397140|3102530",
+      "pick": "Kevin Porter Jr.",
+      "next": "Jusuf Nurkic",
+      "rank": 1,
+      "when": "this week",
+      "est_edge": 2.0,
+      "pick_stats": {
+       "actual": 10.62,
+       "played": 2,
+       "exp_games": 2,
+       "exp_pg": 6.25
+      },
+      "next_stats": {
+       "actual": 10.26,
+       "played": 2,
+       "exp_games": 2,
+       "exp_pg": 5.27
+      },
+      "edge": 0.36,
+      "edge_pg": 0.18,
+      "hit": true
+     },
+     {
+      "v": 1,
+      "league": "3-Ball BB",
+      "day": "2026-12-09",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "3-Ball BB|2026-12-13|3102530|4395626",
+      "pick": "Jusuf Nurkic",
+      "next": "Tre Jones",
+      "rank": 2,
+      "when": "this week",
+      "est_edge": 5.2,
+      "pick_stats": {
+       "actual": 10.26,
+       "played": 2,
+       "exp_games": 2,
+       "exp_pg": 5.27
+      },
+      "next_stats": {
+       "actual": -0.33,
+       "played": 2,
+       "exp_games": 2,
+       "exp_pg": 2.64
+      },
+      "edge": 10.59,
+      "edge_pg": 5.29,
+      "hit": true
+     },
+     {
+      "v": 1,
+      "league": "Ball is Life",
+      "day": "2026-12-09",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "Ball is Life|2026-12-13|4277919|4397140",
+      "pick": "Mo Bamba",
+      "next": "Kevin Porter Jr.",
+      "rank": 1,
+      "when": "this week",
+      "est_edge": 2.1,
+      "pick_stats": {
+       "actual": -7.82,
+       "played": 1,
+       "exp_games": 2,
+       "exp_pg": 3.64
+      },
+      "next_stats": {
+       "actual": 1.97,
+       "played": 2,
+       "exp_games": 2,
+       "exp_pg": 2.6
+      },
+      "edge": -9.79,
+      "edge_pg": -4.9,
+      "hit": false
+     },
+     {
+      "v": 1,
+      "league": "Ball is Life",
+      "day": "2026-12-09",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "Ball is Life|2026-12-13|4397140|4066211",
+      "pick": "Kevin Porter Jr.",
+      "next": "Robert Williams III",
+      "rank": 2,
+      "when": "this week",
+      "est_edge": 0.2,
+      "pick_stats": {
+       "actual": 1.97,
+       "played": 2,
+       "exp_games": 2,
+       "exp_pg": 2.6
+      },
+      "next_stats": {
+       "actual": 1.54,
+       "played": 2,
+       "exp_games": 2,
+       "exp_pg": 2.52
+      },
+      "edge": 0.43,
+      "edge_pg": 0.21,
+      "hit": true
+     },
+     {
+      "v": 1,
+      "league": "3-Ball BB",
+      "day": "2026-12-11",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "3-Ball BB|2026-12-13|3102530|2991139",
+      "pick": "Jusuf Nurkic",
+      "next": "Kris Dunn",
+      "rank": 2,
+      "when": "this week",
+      "est_edge": 2.0,
+      "pick_stats": {
+       "actual": 14.73,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 6.12
+      },
+      "next_stats": {
+       "actual": -7.23,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 4.11
+      },
+      "edge": 21.96,
+      "edge_pg": 21.96,
+      "hit": true
+     },
+     {
+      "v": 1,
+      "league": "Ball is Life",
+      "day": "2026-12-11",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "Ball is Life|2026-12-13|4395702|4600663",
+      "pick": "Isaiah Joe",
+      "next": "Zach Edey",
+      "rank": 2,
+      "when": "this week",
+      "est_edge": 1.1,
+      "pick_stats": {
+       "actual": -8.93,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 1.08
+      },
+      "next_stats": {
+       "actual": 6.93,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 0.05
+      },
+      "edge": -15.86,
+      "edge_pg": -15.86,
+      "hit": false
+     },
+     {
+      "v": 1,
+      "league": "3-Ball BB",
+      "day": "2026-12-12",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "3-Ball BB|2026-12-13|4397140|2991139",
+      "pick": "Kevin Porter Jr.",
+      "next": "Kris Dunn",
+      "rank": 1,
+      "when": "this week",
+      "est_edge": 2.7,
+      "pick_stats": {
+       "actual": 1.59,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 6.81
+      },
+      "next_stats": {
+       "actual": -7.23,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 4.11
+      },
+      "edge": 8.82,
+      "edge_pg": 8.82,
+      "hit": true
+     },
+     {
+      "v": 1,
+      "league": "3-Ball BB",
+      "day": "2026-12-12",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "3-Ball BB|2026-12-13|2991139|4870562",
+      "pick": "Kris Dunn",
+      "next": "Dominick Barlow",
+      "rank": 2,
+      "when": "this week",
+      "est_edge": 0.4,
+      "pick_stats": {
+       "actual": -7.23,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 4.11
+      },
+      "next_stats": {
+       "actual": -8.09,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 3.72
+      },
+      "edge": 0.86,
+      "edge_pg": 0.86,
+      "hit": true
+     },
+     {
+      "v": 1,
+      "league": "Ball is Life",
+      "day": "2026-12-12",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "Ball is Life|2026-12-13|4397140|4277919",
+      "pick": "Kevin Porter Jr.",
+      "next": "Mo Bamba",
+      "rank": 1,
+      "when": "this week",
+      "est_edge": 0.3,
+      "pick_stats": {
+       "actual": -2.38,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 2.34
+      },
+      "next_stats": {
+       "actual": -8.96,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 2.04
+      },
+      "edge": 6.58,
+      "edge_pg": 6.58,
+      "hit": true
+     },
+     {
+      "v": 1,
+      "league": "Ball is Life",
+      "day": "2026-12-12",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "Ball is Life|2026-12-13|4277919|4600663",
+      "pick": "Mo Bamba",
+      "next": "Zach Edey",
+      "rank": 2,
+      "when": "this week",
+      "est_edge": 0.7,
+      "pick_stats": {
+       "actual": -8.96,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 2.04
+      },
+      "next_stats": {
+       "actual": 4.91,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 1.33
+      },
+      "edge": -13.87,
+      "edge_pg": -13.87,
+      "hit": false
+     },
+     {
+      "v": 1,
+      "league": "3-Ball BB",
+      "day": "2026-12-13",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "3-Ball BB|2026-12-13|4432170|3936099",
+      "pick": "Isaiah Jackson",
+      "next": "Derrick Jones Jr.",
+      "rank": 1,
+      "when": "this week",
+      "est_edge": 0.5,
+      "pick_stats": {
+       "actual": -1.59,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 2.49
+      },
+      "next_stats": {
+       "actual": 5.07,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 1.99
+      },
+      "edge": -6.66,
+      "edge_pg": -6.66,
+      "hit": false
+     },
+     {
+      "v": 1,
+      "league": "3-Ball BB",
+      "day": "2026-12-13",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "3-Ball BB|2026-12-13|3936099|2991139",
+      "pick": "Derrick Jones Jr.",
+      "next": "Kris Dunn",
+      "rank": 2,
+      "when": "this week",
+      "est_edge": 0.6,
+      "pick_stats": {
+       "actual": 5.07,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 1.99
+      },
+      "next_stats": {
+       "actual": -5.31,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 1.43
+      },
+      "edge": 10.38,
+      "edge_pg": 10.38,
+      "hit": true
+     },
+     {
+      "v": 1,
+      "league": "Ball is Life",
+      "day": "2026-12-13",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "Ball is Life|2026-12-13|3936099|4432170",
+      "pick": "Derrick Jones Jr.",
+      "next": "Isaiah Jackson",
+      "rank": 1,
+      "when": "this week",
+      "est_edge": 0.2,
+      "pick_stats": {
+       "actual": 3.31,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 0.76
+      },
+      "next_stats": {
+       "actual": -2.08,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 0.57
+      },
+      "edge": 5.39,
+      "edge_pg": 5.39,
+      "hit": true
+     },
+     {
+      "v": 1,
+      "league": "Ball is Life",
+      "day": "2026-12-13",
+      "week": "2026-12-13",
+      "partial": false,
+      "key": "Ball is Life|2026-12-13|4432170|2990984",
+      "pick": "Isaiah Jackson",
+      "next": "Buddy Hield",
+      "rank": 2,
+      "when": "this week",
+      "est_edge": 0.9,
+      "pick_stats": {
+       "actual": -2.08,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": 0.57
+      },
+      "next_stats": {
+       "actual": 0.87,
+       "played": 1,
+       "exp_games": 1,
+       "exp_pg": -0.28
+      },
+      "edge": -2.95,
+      "edge_pg": -2.95,
+      "hit": false
      }
     ],
-    "pending": 28,
+    "pending": 0,
     "lost": 0,
     "done": [
      "3-Ball BB|2026-11-06",
@@ -13806,7 +14380,21 @@
      "3-Ball BB|2026-12-05",
      "Ball is Life|2026-12-05",
      "3-Ball BB|2026-12-06",
-     "Ball is Life|2026-12-06"
+     "Ball is Life|2026-12-06",
+     "3-Ball BB|2026-12-07",
+     "Ball is Life|2026-12-07",
+     "3-Ball BB|2026-12-08",
+     "Ball is Life|2026-12-08",
+     "3-Ball BB|2026-12-09",
+     "Ball is Life|2026-12-09",
+     "3-Ball BB|2026-12-10",
+     "Ball is Life|2026-12-10",
+     "3-Ball BB|2026-12-11",
+     "Ball is Life|2026-12-11",
+     "3-Ball BB|2026-12-12",
+     "Ball is Life|2026-12-12",
+     "3-Ball BB|2026-12-13",
+     "Ball is Life|2026-12-13"
     ],
     "unmatched": [],
     "v": 1,
@@ -13833,15 +14421,15 @@
       ]
      },
      "streamers": {
-      "n": 112,
-      "edge": -0.1,
-      "edge_total": -0.27,
-      "hits": 61,
-      "hit_rate": 0.54,
-      "est_edge": 1.12,
+      "n": 133,
+      "edge": 0.17,
+      "edge_total": 0.12,
+      "hits": 76,
+      "hit_rate": 0.57,
+      "est_edge": 1.28,
       "picks": [
-       2.72,
-       -0.17,
+       2.93,
+       -0.04,
        0.91
       ]
      },
@@ -14025,22 +14613,59 @@
          0.83
         ]
        }
+      },
+      "2026-12-13": {
+       "swaps": {
+        "n": 0,
+        "gain": null,
+        "gain_total": null,
+        "hits": 0,
+        "hit_rate": null,
+        "est": null,
+        "est_err": null,
+        "est_bias": null,
+        "dead": 0,
+        "adds": [
+         null,
+         null,
+         null
+        ],
+        "drops": [
+         null,
+         null,
+         null
+        ]
+       },
+       "streamers": {
+        "n": 21,
+        "edge": 1.6,
+        "edge_total": 2.24,
+        "hits": 15,
+        "hit_rate": 0.71,
+        "est_edge": 2.11,
+        "picks": [
+         4.14,
+         0.84,
+         0.93
+        ]
+       }
       }
      },
-     "pending": 28,
+     "pending": 0,
      "lost": 0,
      "unmatched": []
     }
    },
    "notes": [
     "21 swaps judged: the add out-produced the drop in 11 (52%); gained -0.44 z per game of the add (-0.48 over the week). The site showed +7.63 on average and the result was -8.11 from that (average miss 13.32).",
-    "112 streamer pairs judged (each streamer vs the next one listed): the higher-ranked did better in 61 (54%), by -0.10 z per game; the list promised +1.12 over the week, it came out -0.27.",
+    "133 streamer pairs judged (each streamer vs the next one listed): the higher-ranked did better in 76 (57%), by +0.17 z per game; the list promised +1.28 over the week, it came out +0.12.",
     "Week ending 2026-11-08: 8 swaps, gain +0.10/g, add ahead in 4; 12 streamer pairs, edge +1.56/g.",
     "Week ending 2026-11-15: 13 swaps, gain -0.78/g, add ahead in 7; 28 streamer pairs, edge -0.33/g.",
     "Week ending 2026-11-22: 0 swaps, gain n/a/g, add ahead in 0; 26 streamer pairs, edge +0.77/g.",
     "Week ending 2026-11-29: 0 swaps, gain n/a/g, add ahead in 0; 24 streamer pairs, edge -0.53/g.",
     "Week ending 2026-12-06: 0 swaps, gain n/a/g, add ahead in 0; 22 streamer pairs, edge -1.24/g.",
-    "Waiting for their week to finish: 28 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
+    "Week ending 2026-12-13: 0 swaps, gain n/a/g, add ahead in 0; 21 streamer pairs, edge +1.60/g.",
+    "Waiting for their week to finish: 0 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
     "How: what the basketball tabs showed at the first data commit from 8am CT, judged over the rest of that fantasy week on ESPN's game logs, in the league's categories weighted by that morning's need, above a waiver-level player (the \"+N this week\" units); a missed game adds 0. A swap or pair shown on several mornings of a week counts once."
    ]
   },
@@ -14052,32 +14677,32 @@
     {
      "id": "src.darko_gain",
      "label": "Value trial: DARKO minutes' swap gain minus the site's (z per add game)",
-     "value": 0.89,
-     "n": 102,
+     "value": 1.02,
+     "n": 124,
      "unit": "z",
      "status": "info"
     },
     {
      "id": "src.darko_err",
      "label": "Value trial: DARKO minutes' \"+N\" miss minus the site's (below 0 = closer)",
-     "value": 0.79,
-     "n": 102,
+     "value": 0.53,
+     "n": 124,
      "unit": "z",
      "status": "info"
     },
     {
      "id": "src.shrunk_gain",
      "label": "Value trial: shrunk values' swap gain minus the site's (z per add game)",
-     "value": 0.92,
-     "n": 81,
+     "value": 0.6,
+     "n": 102,
      "unit": "z",
      "status": "info"
     },
     {
      "id": "src.shrunk_err",
      "label": "Value trial: shrunk values' \"+N\" miss minus the site's (below 0 = closer)",
-     "value": -0.27,
-     "n": 81,
+     "value": -0.12,
+     "n": 102,
      "unit": "z",
      "status": "info"
     }
@@ -14214,6 +14839,32 @@
        "err": 11.27,
        "bias": -6.71
       }
+     },
+     "2026-12-13": {
+      "site": {
+       "stream": 0.37,
+       "swap": -0.31,
+       "n_stream": 18,
+       "n_swap": 19,
+       "err": 9.54,
+       "bias": -8.75
+      },
+      "darko_minutes": {
+       "stream": -0.45,
+       "swap": 1.38,
+       "n_stream": 23,
+       "n_swap": 22,
+       "err": 8.91,
+       "bias": -6.03
+      },
+      "shrunk": {
+       "stream": 0.18,
+       "swap": -0.78,
+       "n_stream": 19,
+       "n_swap": 21,
+       "err": 10.17,
+       "bias": -9.37
+      }
      }
     },
     "diff": {
@@ -14276,25 +14927,37 @@
        "swap": -0.13,
        "err": 0.04
       }
+     },
+     "2026-12-13": {
+      "darko_minutes": {
+       "stream": -0.82,
+       "swap": 1.69,
+       "err": -0.63
+      },
+      "shrunk": {
+       "stream": -0.19,
+       "swap": -0.47,
+       "err": 0.63
+      }
      }
     },
     "gate": {
      "darko_minutes": {
-      "weeks": 5,
-      "n": 102,
+      "weeks": 6,
+      "n": 124,
       "gain": 1.35,
-      "err": 11.11,
-      "ref_gain": 0.46,
-      "ref_err": 10.32,
+      "err": 10.72,
+      "ref_gain": 0.33,
+      "ref_err": 10.19,
       "ready": false
      },
      "shrunk": {
-      "weeks": 5,
-      "n": 81,
-      "gain": 1.38,
-      "err": 10.05,
-      "ref_gain": 0.46,
-      "ref_err": 10.32,
+      "weeks": 6,
+      "n": 102,
+      "gain": 0.93,
+      "err": 10.07,
+      "ref_gain": 0.33,
+      "ref_err": 10.19,
       "ready": true
      }
     },
@@ -14304,19 +14967,20 @@
     "mornings": 76,
     "first": "2026-11-06",
     "match": 1.0,
-    "match_swaps": 0.12
+    "match_swaps": 0.09
    },
    "notes": [
     "Ready to switch on: shrunk (shq/config.py NBA_VALUE_SOURCE, now \"site\"; a one-line change a session makes after Michael is told).",
     "Rule: a source switches on after 2+ complete fantasy weeks and 20+ of its swaps judged, with a higher swap gain per add game and a smaller miss on its own \"+N\" than the site's values over those weeks (pooled by swaps).",
-    "DARKO minutes: 5 complete weeks, 102 swaps: gain +1.35/g vs the site's +0.46, miss 11.11 vs 10.32.",
-    "shrunk: 5 complete weeks, 81 swaps: gain +1.38/g vs the site's +0.46, miss 10.05 vs 10.32 (ready).",
+    "DARKO minutes: 6 complete weeks, 124 swaps: gain +1.35/g vs the site's +0.33, miss 10.72 vs 10.19.",
+    "shrunk: 6 complete weeks, 102 swaps: gain +0.93/g vs the site's +0.33, miss 10.07 vs 10.19 (ready).",
     "Week ending 2026-11-08: site swaps +0.10/g (n=8, miss 7.73), streamers -0.62/g; DARKO minutes swaps +3.06/g (n=9, miss 5.87), streamers -1.04/g; shrunk swaps -1.90/g (n=6, miss 9.19), streamers -1.43/g.",
     "Week ending 2026-11-15: site swaps +1.21/g (n=20, miss 10.23), streamers +1.13/g; DARKO minutes swaps +4.09/g (n=27, miss 12.11), streamers +1.99/g; shrunk swaps +1.39/g (n=15, miss 12.04), streamers +0.90/g.",
     "Week ending 2026-11-22: site swaps -1.36/g (n=21, miss 15.2), streamers +0.51/g; DARKO minutes swaps -1.42/g (n=24, miss 13.81), streamers -2.34/g; shrunk swaps +3.79/g (n=22, miss 11.2), streamers +0.53/g.",
     "Week ending 2026-11-29: site swaps +3.00/g (n=21, miss 5.58), streamers +1.90/g; DARKO minutes swaps +2.15/g (n=22, miss 8.44), streamers +1.43/g; shrunk swaps +2.05/g (n=18, miss 5.9), streamers +2.22/g.",
     "Week ending 2026-12-06: site swaps -0.77/g (n=22, miss 11.23), streamers -1.44/g; DARKO minutes swaps -0.69/g (n=20, miss 11.81), streamers -0.49/g; shrunk swaps -0.90/g (n=20, miss 11.27), streamers -0.62/g.",
-    "Same mornings for all three: 76 league mornings with a DARKO reading since 2026-11-06 (state/nba_darko.json: DARKO's Time Machine as of each morning, backfilled before Nov 12, then read once a day from 7am CT; kept for my rostered players, those named by that morning's advice, and the 10 best free agents per league). The replay of the site's own values reproduces 100% of the streamers and 12% of the swaps shown.",
+    "Week ending 2026-12-13: site swaps -0.31/g (n=19, miss 9.54), streamers +0.37/g; DARKO minutes swaps +1.38/g (n=22, miss 8.91), streamers -0.45/g; shrunk swaps -0.78/g (n=21, miss 10.17), streamers +0.18/g.",
+    "Same mornings for all three: 76 league mornings with a DARKO reading since 2026-11-06 (state/nba_darko.json: DARKO's Time Machine as of each morning, backfilled before Nov 12, then read once a day from 7am CT; kept for my rostered players, those named by that morning's advice, and the 10 best free agents per league). The replay of the site's own values reproduces 100% of the streamers and 9% of the swaps shown.",
     "How: each morning's picks replayed under each source with the site's rules, judged like the swaps above (league units, need-weighted, above a waiver-level player). DARKO minutes = each line rescaled to DARKO's projected minutes (darko.app; only our minutes factor is kept); shrunk = a season average pulled toward ESPN's season projection by games played (tonight's projection, not that morning's)."
    ]
   },
