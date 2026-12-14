@@ -14,6 +14,7 @@ from .swap import MIN_FILL, eligible, fa_over_bench, playable, q_tag, slide_fix,
 
 DEAD = OUTISH | {"D"}
 DANGER_CUT = 0.20   # guillotine elimination chance that counts as urgent
+NO_STREAM_FIX = "nobody on your bench fits, so leave it empty (dynasty: no pickups for one week's games)"   # rule 1
 
 
 def due(now, last_generated):
@@ -89,7 +90,11 @@ def v2_calls(league):
 def fix_pool(league, v2=None):
     """Free agents a lineup fix may name. Guillotine with War Room v2 current: only players you can add now (no waiver
     claim: they can't be added before the Wednesday run), so a fix never contradicts v2's bid list (Nov 10: "add
-    Harold Fannin Jr. ... and start him" while v2 had him as a $1 claim and Pat Freiermuth was a free add)."""
+    Harold Fannin Jr. ... and start him" while v2 had him as a $1 claim and Pat Freiermuth was a free add).
+    A `no_stream` league (Sunday's Best, fantasy-rules.md rule 1): nobody. A lineup fix is a pickup for this week's
+    games, and he takes the zero instead (Dec 14: "add Mason Rudolph, drop Evan Engram" led the home page)."""
+    if getattr(league, "no_stream", False):
+        return []
     fas = free_agents(league)
     v2 = v2_calls(league) if v2 is None else v2
     return [p for p in fas if str(p["id"]) not in v2["claims"]] if v2 else fas
@@ -123,7 +128,7 @@ def _fix(league, starter, used, now, spots):
         if pick:
             used.add(pick["id"])
             return f"start {pick['name']} ({strength_text(pick)})", True
-        return "no healthy bench fit", False
+        return NO_STREAM_FIX if getattr(league, "no_stream", False) else "no healthy bench fit", False
     used.add(fa["id"])
     row = (v2 or {}).get("rows", {}).get(str(fa["id"]))
     room = (_v2_room(league, row, used) if row else None) or _room(league, fa, used, spots, (v2 or {}).get("keep"))
@@ -200,7 +205,8 @@ def league_items(league, now):
             if nba and s["bye"] and not from_bench:
                 continue
             label = s["name"] if not s.get("empty") else s["slot"]
-            items.append({"league": league.name, "urgent": not nba,
+            # nothing to do about it (rule 1 leaves the slot empty): a note, never a fix or a push
+            items.append({"league": league.name, "urgent": not nba and fix != NO_STREAM_FIX,
                           "text": f"{label} ({s['slot']}) {why} → {fix}" + cite(s)})
         elif s.get("conflict"):
             # sources disagree on whether he plays: say so, never bench him on it

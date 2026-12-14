@@ -161,6 +161,58 @@ class FreeAgentFix(unittest.TestCase):
         self.assertNotIn("Better", notify.sent[-1]["message"])
 
 
+class NoOneWeekPickupInSundaysBest(unittest.TestCase):
+    """Dec 14, Domo Arigato: the home page's first "Do this now" line was "QB empty slot → no bench fit: add Mason
+    Rudolph (PIT, 11.3 proj), drop Evan Engram (5.2 proj), and start him". Rule 1 (Nov 12): in Sunday's Best never
+    suggest a pickup for this week's games; leave the slot empty and take the zero."""
+    SLOTS = ["QB", "RB", "WR", "K", "SUPER_FLEX"]
+    fix = FreeAgentFix.fix
+
+    def league(self, starters, bench, fas, open_spots=0):
+        lg = FreeAgentFix.league(self, starters, bench, fas, open_spots)
+        lg.no_stream = True
+        return lg
+
+    def night(self):
+        empty = lambda slot: {**p(slot, slot, [slot], proj=0), "empty": True}
+        return self.league([empty("QB"), empty("RB"), empty("K")],
+                           [p("Evan Engram", "BN", ["TE"], proj=5.2), p("Chris Rodriguez Jr.", "BN", ["RB"], proj=5.9),
+                            p("Chris Boswell", "BN", ["K"], proj=6.7)],
+                           [p("Mason Rudolph", "FA", ["QB"], proj=11.3), p("Waiver RB", "FA", ["RB"], proj=18.0)], 1)
+
+    def test_no_pickup_is_named_and_his_own_bench_still_is(self):
+        lg = self.night()
+        self.assertEqual(self.fix(lg), ["RB (RB) empty slot → start Chris Rodriguez Jr. (5.9 proj)",
+                                        "K (K) empty slot → start Chris Boswell (6.7 proj)"])
+        a = advice.build(lg, NOW)
+        self.assertEqual(a["fixes"], self.fix(lg))                      # league page says the same
+        self.assertIn("QB (QB) empty slot → " + digest.NO_STREAM_FIX, a["notes"])   # said, but nothing to do
+        self.assertNotIn("Rudolph", str(a["fixes"] + a["notes"]))
+
+    def test_other_leagues_still_name_the_free_agent(self):
+        lg = self.night()
+        lg.no_stream = False
+        self.assertIn("add Mason Rudolph", self.fix(lg)[0])
+
+    def test_injury_watch_sends_nothing_when_there_is_nothing_to_do(self):
+        from shq import notify, run
+        run.push_once = lambda key, title, msg, **kw: notify.push(title, msg)
+        soon = NOW + dt.timedelta(hours=1)
+        lg = self.league([p("Hurt QB", "QB", ["QB"], status="OUT", kickoff=soon)], [],
+                         [p("Waiver QB", "FA", ["QB"], proj=15.7, kickoff=soon)])
+        lg.key, lg.week, lg.can_write = "t", 14, False
+        notify.sent.clear()
+        self.assertEqual(run.injury_watch(lg, NOW), ["no bench for Hurt QB (left empty, rule 1)"])
+        self.assertEqual(notify.sent, [])
+        lg.bench = [p("Backup QB", "BN", ["QB"], proj=4.0, kickoff=soon)]   # his own backup: pushed, no "Better: add"
+        self.assertEqual(run.injury_watch(lg, NOW), ["suggested Hurt QB -> Backup QB"])
+        self.assertNotIn("Better", notify.sent[-1]["message"])
+
+    def test_the_flag_is_on_for_sundays_best_only(self):
+        from shq.config import LEAGUES
+        self.assertEqual([l["name"] for l in LEAGUES if l.get("no_stream")], ["Domo Arigato"])
+
+
 class SlideFix(unittest.TestCase):
     """Dec 4, Domo Arigato: Tyler Shough (QB) Out with no bench QB read "no bench fit: add Kedon Slovis (12.9), drop
     Jaylen Wright" while Caleb Williams sat in SUPER_FLEX and could slide to QB, with a bench RB starting in his place."""

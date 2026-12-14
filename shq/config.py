@@ -39,6 +39,7 @@ YAHOO_SCORING = {
 LEAGUES = [
     {"name": "Kosmonauts", "sport": "nfl", "platform": "yahoo"},
     {"name": "Domo Arigato", "sport": "nfl", "platform": "sleeper", "dynasty": True,
+     "no_stream": True,   # rule 1: never a pickup for this week's games; a slot nobody can fill stays empty
      "draft_order": "worst_record_fewest_points"},   # rule 17: draft-pick mode once out of the race (shq/draft_race.py)
     {"name": "Guillotine", "sport": "nfl", "platform": "sleeper", "league_id": "1385516543386845184", "format": "guillotine"},
     {"name": "3-Ball FB", "sport": "nfl", "platform": "espn", "league_id": 1829431, "team_id": 10, "season": 2026, "dynasty": True, "assets": True,

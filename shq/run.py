@@ -164,6 +164,9 @@ def injury_watch(league, now):
             else:
                 tip = "No playable FA found."
             slide = None if nba else slide_fix(out, league.starters, league.bench, now)
+            if getattr(league, "no_stream", False) and not slide:   # rule 1: no pickup to name, so nothing to push
+                actions.append(f"no bench for {out['name']} (left empty, rule 1)")
+                continue
             if slide and not fa_over_bench(slide[1], fa):   # a starter can slide over: no add needed
                 tip = (f"Move {slide[0]['name']} to {slot} and start {slide[1]['name']} ({strength_text(slide[1])}) "
                        f"at {slide[0]['slot']}.")
@@ -424,6 +427,7 @@ def main():
                     outage.append(pushes.stale_cause(name, lg.captured, "ESPN"))
                     notes.append(f"{name}: ESPN snapshot is stale")
             lg.dynasty = bool(cfg.get("dynasty"))
+            lg.no_stream = bool(cfg.get("no_stream"))   # rule 1 (shq/digest.py fix_pool)
             lg.assets = bool(cfg.get("assets"))  # 3-Ball: picks and minors from the league sheet
             if cfg.get("draft_order"):   # rule 17: the draft pick he holds now; draft-pick mode once out of the race
                 try:
