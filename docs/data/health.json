@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-13T08:55:30Z",
+ "generated": "2026-12-14T00:12:42Z",
  "summary": {
   "ok": 13,
-  "watch": 6,
-  "drift": 0,
+  "watch": 5,
+  "drift": 1,
   "weak": 3,
   "waiting": 5,
   "info": 20,
@@ -52,12 +52,12 @@
    "section": "warroom",
    "id": "wr.ladder_cov50",
    "label": "Bids at the ladder's 50% price that won",
-   "value": 0.64,
-   "n": 292,
+   "value": 0.65,
+   "n": 291,
    "unit": "%",
    "target": 0.5,
    "tolerance": 0.15,
-   "status": "watch"
+   "status": "drift"
   },
   {
    "section": "recs",
@@ -75,8 +75,8 @@
    "section": "radar",
    "id": "radar.edge",
    "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-   "value": -4.01,
-   "n": 59,
+   "value": -2.16,
+   "n": 53,
    "unit": "z",
    "baseline": 0.34,
    "baseline_set": "2026-11-10",
@@ -151,7 +151,7 @@
     "paused": {}
    },
    "notes": [
-    "Calls logged weekly on Tuesdays, Sep-Jan; each matures 12 weeks later and is right when FantasyCalc moved our way against the same position in that league. Under half right over the last 30 pauses that position (site and advice go back to the market) until a review passes it again."
+    "Calls logged today; each matures 12 weeks later and is right when FantasyCalc moved our way against the same position in that league. Under half right over the last 30 pauses that position (site and advice go back to the market) until a review passes it again."
    ]
   },
   {
@@ -6993,7 +6993,7 @@
   {
    "id": "warroom",
    "title": "War Room v2 (guillotine bids)",
-   "status": "watch",
+   "status": "drift",
    "checks": [
     {
      "id": "wr.proj_mae",
@@ -7079,8 +7079,8 @@
     {
      "id": "wr.price_est_mae",
      "label": "Raw price estimate miss",
-     "value": 7.1,
-     "n": 292,
+     "value": 7.2,
+     "n": 291,
      "unit": "$",
      "baseline": 9.3,
      "baseline_set": "2026-11-03",
@@ -7090,18 +7090,18 @@
     {
      "id": "wr.ladder_cov50",
      "label": "Bids at the ladder's 50% price that won",
-     "value": 0.64,
-     "n": 292,
+     "value": 0.65,
+     "n": 291,
      "unit": "%",
      "target": 0.5,
      "tolerance": 0.15,
-     "status": "watch"
+     "status": "drift"
     },
     {
      "id": "wr.ladder_cov80",
      "label": "Bids at the ladder's 80% price that won",
      "value": 0.8,
-     "n": 292,
+     "n": 291,
      "unit": "%",
      "target": 0.8,
      "tolerance": 0.12,
@@ -7280,10 +7280,10 @@
      }
     },
     "prices": {
-     "n": 292,
-     "cov50": 0.64,
+     "n": 291,
+     "cov50": 0.65,
      "cov80": 0.8,
-     "est_mae": 7.1,
+     "est_mae": 7.2,
      "by": {
       "pos DEF": {
        "n": 41,
@@ -7295,7 +7295,7 @@
        "n": 31,
        "cov50": 0.94,
        "cov80": 0.97,
-       "est_mae": 2.5
+       "est_mae": 2.6
       },
       "pos QB": {
        "n": 36,
@@ -7304,10 +7304,10 @@
        "est_mae": 8.4
       },
       "pos RB": {
-       "n": 57,
-       "cov50": 0.4,
-       "cov80": 0.72,
-       "est_mae": 13.5
+       "n": 56,
+       "cov50": 0.43,
+       "cov80": 0.73,
+       "est_mae": 14.0
       },
       "pos TE": {
        "n": 34,
@@ -7317,32 +7317,32 @@
       },
       "pos WR": {
        "n": 93,
-       "cov50": 0.59,
-       "cov80": 0.69,
-       "est_mae": 7.1
+       "cov50": 0.58,
+       "cov80": 0.7,
+       "est_mae": 7.2
       },
       "legs 1-6": {
-       "n": 140,
-       "cov50": 0.54,
+       "n": 139,
+       "cov50": 0.55,
        "cov80": 0.71,
        "est_mae": 10.3
       },
       "legs 7-13": {
        "n": 152,
        "cov50": 0.74,
-       "cov80": 0.88,
-       "est_mae": 4.2
+       "cov80": 0.89,
+       "est_mae": 4.4
       },
       "estimate $10+": {
-       "n": 67,
-       "cov50": 0.51,
-       "cov80": 0.79,
-       "est_mae": 17.9
+       "n": 70,
+       "cov50": 0.5,
+       "cov80": 0.8,
+       "est_mae": 17.8
       },
       "estimate under $10": {
-       "n": 225,
-       "cov50": 0.68,
-       "cov80": 0.8,
+       "n": 221,
+       "cov50": 0.69,
+       "cov80": 0.81,
        "est_mae": 3.9
       }
      }
@@ -9849,24 +9849,24 @@
     {
      "id": "radar.held",
      "label": "Radar free agents shown on the site whose bigger role held (next 3 team games)",
-     "value": 0.88,
-     "n": 8,
+     "value": 0.86,
+     "n": 7,
      "unit": "%",
      "status": "waiting"
     },
     {
      "id": "radar.held_all",
      "label": "Every flagged free agent whose bigger role held, shown or not",
-     "value": 0.66,
-     "n": 59,
+     "value": 0.64,
+     "n": 55,
      "unit": "%",
      "status": "info"
     },
     {
      "id": "radar.edge",
      "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-     "value": -4.01,
-     "n": 59,
+     "value": -2.16,
+     "n": 53,
      "unit": "z",
      "baseline": 0.34,
      "baseline_set": "2026-11-10",
@@ -9877,30 +9877,30 @@
    ],
    "details": {
     "mornings": 14,
-    "wire_mornings": 10,
-    "wire_value": 0.26,
+    "wire_mornings": 9,
+    "wire_value": -1.1,
     "shown": {
-     "n": 8,
-     "held": 7,
-     "held_rate": 0.88,
-     "value": 0.42,
-     "edge_n": 8,
-     "edge": 0.16,
+     "n": 7,
+     "held": 6,
+     "held_rate": 0.86,
+     "value": 0.59,
+     "edge_n": 7,
+     "edge": 1.7,
      "added_later": 3
     },
     "flags": {
-     "n": 59,
-     "held": 39,
-     "held_rate": 0.66,
-     "value": -3.75,
-     "edge_n": 59,
-     "edge": -4.01,
+     "n": 55,
+     "held": 35,
+     "held_rate": 0.64,
+     "value": -3.27,
+     "edge_n": 53,
+     "edge": -2.16,
      "added_later": 14
     },
-    "every_value": -5.89
+    "every_value": -5.96
    },
    "notes": [
-    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 10 mornings (state/nba_owned.json starts Nov 3); shown flags alone 0.16 (n=8)."
+    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 9 mornings (state/nba_owned.json starts Nov 3); shown flags alone 1.7 (n=7)."
    ]
   },
   {
@@ -13742,7 +13742,7 @@
       "hit": false
      }
     ],
-    "pending": 24,
+    "pending": 28,
     "lost": 0,
     "done": [
      "3-Ball BB|2026-11-06",
@@ -14027,7 +14027,7 @@
        }
       }
      },
-     "pending": 24,
+     "pending": 28,
      "lost": 0,
      "unmatched": []
     }
@@ -14040,7 +14040,7 @@
     "Week ending 2026-11-22: 0 swaps, gain n/a/g, add ahead in 0; 26 streamer pairs, edge +0.77/g.",
     "Week ending 2026-11-29: 0 swaps, gain n/a/g, add ahead in 0; 24 streamer pairs, edge -0.53/g.",
     "Week ending 2026-12-06: 0 swaps, gain n/a/g, add ahead in 0; 22 streamer pairs, edge -1.24/g.",
-    "Waiting for their week to finish: 24 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
+    "Waiting for their week to finish: 28 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
     "How: what the basketball tabs showed at the first data commit from 8am CT, judged over the rest of that fantasy week on ESPN's game logs, in the league's categories weighted by that morning's need, above a waiver-level player (the \"+N this week\" units); a missed game adds 0. A swap or pair shown on several mornings of a week counts once."
    ]
   },
@@ -14301,7 +14301,7 @@
     "ready": [
      "shrunk"
     ],
-    "mornings": 74,
+    "mornings": 76,
     "first": "2026-11-06",
     "match": 1.0,
     "match_swaps": 0.12
@@ -14316,7 +14316,7 @@
     "Week ending 2026-11-22: site swaps -1.36/g (n=21, miss 15.2), streamers +0.51/g; DARKO minutes swaps -1.42/g (n=24, miss 13.81), streamers -2.34/g; shrunk swaps +3.79/g (n=22, miss 11.2), streamers +0.53/g.",
     "Week ending 2026-11-29: site swaps +3.00/g (n=21, miss 5.58), streamers +1.90/g; DARKO minutes swaps +2.15/g (n=22, miss 8.44), streamers +1.43/g; shrunk swaps +2.05/g (n=18, miss 5.9), streamers +2.22/g.",
     "Week ending 2026-12-06: site swaps -0.77/g (n=22, miss 11.23), streamers -1.44/g; DARKO minutes swaps -0.69/g (n=20, miss 11.81), streamers -0.49/g; shrunk swaps -0.90/g (n=20, miss 11.27), streamers -0.62/g.",
-    "Same mornings for all three: 74 league mornings with a DARKO reading since 2026-11-06 (state/nba_darko.json: DARKO's Time Machine as of each morning, backfilled before Nov 12, then read once a day from 7am CT; kept for my rostered players, those named by that morning's advice, and the 10 best free agents per league). The replay of the site's own values reproduces 100% of the streamers and 12% of the swaps shown.",
+    "Same mornings for all three: 76 league mornings with a DARKO reading since 2026-11-06 (state/nba_darko.json: DARKO's Time Machine as of each morning, backfilled before Nov 12, then read once a day from 7am CT; kept for my rostered players, those named by that morning's advice, and the 10 best free agents per league). The replay of the site's own values reproduces 100% of the streamers and 12% of the swaps shown.",
     "How: each morning's picks replayed under each source with the site's rules, judged like the swaps above (league units, need-weighted, above a waiver-level player). DARKO minutes = each line rescaled to DARKO's projected minutes (darko.app; only our minutes factor is kept); shrunk = a season average pulled toward ESPN's season projection by games played (tonight's projection, not that morning's)."
    ]
   },
