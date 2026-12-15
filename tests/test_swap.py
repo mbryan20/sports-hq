@@ -173,6 +173,16 @@ class SwapDryRun(unittest.TestCase):
         wilson["conflict"] = False                                    # a plain Questionable can still be suggested
         self.assertEqual([b["name"] for _, b, _ in start_sit(starters, [wilson])], ["Garrett Wilson"])
 
+    def test_start_sit_never_starts_a_doubtful_player(self):
+        # Dec 15: "Start Ollie Gordon II over Xavier Hutchinson" in 3-Ball while Stempak's page benched him as Doubtful
+        p = lambda i, name, slot, proj, **kw: {"id": i, "name": name, "slot": slot, "positions": ["RB", "FLEX"], "status": None,
+                                               "bye": False, "started": False, "proj": proj, **kw}
+        starters = [p(1, "Xavier Hutchinson", "FLEX", 8.2)]
+        gordon = p(2, "Ollie Gordon II", "BN", 13.6, status="D")
+        self.assertEqual(start_sit(starters, [gordon]), [])
+        gordon["status"] = "Q"                                        # Questionable still counts, as before
+        self.assertEqual([b["name"] for _, b, _ in start_sit(starters, [gordon])], ["Ollie Gordon II"])
+
     def test_weekly_helpers(self):
         lg = self.league()
         self.assertTrue(start_sit(lg.starters, lg.bench))

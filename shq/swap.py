@@ -5,7 +5,7 @@ A player here is a dict with at least:
 """
 import datetime as dt
 
-from .status import OUTISH
+from .status import DEAD, OUTISH
 
 FLEX_SLOTS = {
     "FLEX": {"RB", "WR", "TE"}, "W/R/T": {"RB", "WR", "TE"},
@@ -108,11 +108,13 @@ def start_sit(starters, bench, limit=3, min_gain=1.0):
     """Greedy best bench→starter upgrades for the week ahead. Dead slots (OUT/bye) count as 0.
     A bench player whose Out is unconfirmed (status.confirm shows him as Q with `conflict`, e.g. Sleeper says
     Out but ESPN's Out note is from last week) is never moved in: unconfirmed means don't act either way
-    (Nov 10: "Start Garrett Wilson" while Sleeper listed him Out)."""
+    (Nov 10: "Start Garrett Wilson" while Sleeper listed him Out).
+    Nor is a Doubtful one: the same page benches a Doubtful starter (Dec 15, Ollie Gordon II: "start him" in 3-Ball,
+    "bench him" in Stempak)."""
     def value(p):
         return 0.0 if (p["status"] in OUTISH or p["bye"] or p.get("empty")) else p["proj"]
 
-    live_bench = [b for b in bench if b["status"] not in OUTISH and not b["bye"] and not b.get("conflict")]
+    live_bench = [b for b in bench if b["status"] not in DEAD and not b["bye"] and not b.get("conflict")]
     pairs = sorted(
         ((value(b) - value(s), s, b) for s in starters for b in live_bench
          if eligible(s["slot"], b["positions"]) and not s["started"] and not b["started"]),
