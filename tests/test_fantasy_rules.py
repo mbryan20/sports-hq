@@ -124,6 +124,21 @@ class IrMoveEarnsItsPlace(unittest.TestCase):
                                       "full, and he has no game today. ESPN blocks adds and drops until he moves, so no "
                                       "pickups today; move him on a day he plays."])
 
+    def two(self, byes):
+        ir = [{"name": n, "bye": b, "status": None, "news": None} for n, b in zip(("LaMelo Ball", "Jaren Jackson Jr."), byes)]
+        lg = league(CORE + [self.DEEP, self.SPARE, self.FA], [p["id"] for p in CORE] + ["deep", "spare"], ir=ir)
+        return nba_swaps.build(lg)["lines"]
+
+    def test_two_in_ir_reads_as_two(self):
+        """Dec 15: "Leave LaMelo Ball and Jaren Jackson Jr. in IR ...: and he has no game today"."""
+        line, = self.two((True, True))
+        self.assertIn("moving them out takes a drop with your roster full, and they have no game today. ESPN blocks adds "
+                      "and drops until they move, so no pickups today; move them on a day they play.", line)
+
+    def test_two_in_ir_names_the_one_without_a_game(self):
+        line, = self.two((False, True))
+        self.assertIn(", and Jaren Jackson Jr. has no game today.", line)
+
     def test_fix_now_does_not_tell_him_to_move_him(self):
         lg, _ = self.build(bye=True)
         lg.sport, lg.starters, lg.bench = "nba", [], []

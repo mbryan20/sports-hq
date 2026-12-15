@@ -201,15 +201,18 @@ def ir_first(league, drops, used):
     who = " and ".join(blocked)
     hold = (f"Leave {who} in IR for now: moving {'them' if len(blocked) > 1 else 'him'} out takes a drop with your "
             "roster full")
-    if any(p.get("bye") for p in ir):
-        return blocked, [], hold + (", and he has no game today. ESPN blocks adds and drops until he moves, so no "
-                                    "pickups today; move him on a day he plays.")
+    off = [p["name"] for p in ir if p.get("bye")]
+    if off:
+        many = len(blocked) > 1
+        none = "he has no" if not many else "they have no" if len(off) == len(blocked) else f"{' and '.join(off)} has no"
+        return blocked, [], hold + (f", and {none} game today. ESPN blocks adds and drops until {'they move' if many else 'he moves'}, "
+                                    f"so no pickups today; move {'them' if many else 'him'} on a day {'they play' if many else 'he plays'}.")
     slot = {str(p["id"]): p.get("slot") for p in league.data["roster"]}
     left = [p for p in drops if p["id"] not in used]
     left.sort(key=lambda p: (not dead(p), p["v"], slot.get(str(p["id"])) != 12))   # dead spot, then weakest first
     if len(left) < need or any(role(p) and not dead(p) for p in left[:need]):
         return blocked, [], (hold + ", and every player you could drop has a real role. No pickups today (ESPN "
-                             "blocks adds and drops until he moves); take the zero.")
+                             f"blocks adds and drops until {'they move' if len(blocked) > 1 else 'he moves'}); take the zero.")
     return blocked, left[:need], None
 
 

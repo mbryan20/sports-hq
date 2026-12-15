@@ -74,7 +74,9 @@
   };
 
   // ---------- summaries ----------
-  const realAdds = list => (list || []).filter(t => !/^(No free agent|FA adds need)/i.test(t));
+  const realAdds = list => (list || []).filter(t => !/^(No free agent|FA adds need)/i.test(t) && !isHold(t));
+  // "Leave X in IR for now: ..." (shq/nba_swaps.py ir_first) says make no pickup, so it is never counted or labelled as an add
+  const isHold = t => /^Leave .+ in IR for now/i.test(t);
   const offerText = o => `Give ${o.give.join(" + ")} → get ${o.get.join(" + ")} (to ${o.team}, you +${o.my_gain}/gm)`;
   // One guillotine bid line, call first. Rows from War Room v2 (b.v2: shq/guillotine.py v2_rows) carry its
   // call, bid, drop, why and win chance; the dashboard model's own rows (the fallback) carry a likely price.
@@ -133,7 +135,7 @@
       const a = lg.advice || {};
       const g = a.guillotine, c = a.cats;
       const fixes = (a.fixes || []).filter(t => !S.isCleared(name, t, d)), moves = a.moves || [], adds = realAdds(a.adds), offers = a.trades?.offers || [];
-      const chase = (c?.chase || []).filter(t => !/^No category/i.test(t));
+      const chase = (c?.chase || []).filter(t => !/^No category/i.test(t)), holds = (a.adds || []).filter(isHold);
       const starters = lg.starters || [];
       const open = starters.filter(p => !p.started && p.kickoff).map(p => p.kickoff).sort();
       let score;
@@ -150,9 +152,9 @@
       // a chase line ("Keep in the lineup: …") changes nothing, so it's a "keep", never a move, and comes after the adds
       const top = fixes[0] ? { kind: "fix", text: fixes[0] } : moves[0] ? { kind: "move", text: moves[0] }
         : bid0 ? { kind: "add", text: bidText(bid0) } : adds[0] ? { kind: "add", text: adds[0] }
-        : chase[0] ? { kind: "keep", text: chase[0] } : offers[0] ? { kind: "trade", text: offerText(offers[0]) } : null;
+        : holds[0] ? { kind: "keep", text: holds[0] } : chase[0] ? { kind: "keep", text: chase[0] } : offers[0] ? { kind: "trade", text: offerText(offers[0]) } : null;
       out.push({
-        name, lg, a, g, c, state, score, top, fixes, moves, adds, offers, chase,
+        name, lg, a, g, c, state, score, top, fixes, moves, adds, offers, chase, holds, out: !!a.draft?.out,
         sport: lg.sport, platform: lg.platform, week: lg.week, opponent: lg.opponent,
         headline: a.matchup || lg.message || "", nextLock: open[0] || null,
         locked: starters.filter(p => p.started).length, total: starters.length,
@@ -195,10 +197,11 @@
   S.feed = function (d = S.data) {
     const items = [];
     for (const L of S.leagues(d)) {
-      const push = (kind, text, extra = {}) => items.push({ kind, text, league: L.name, state: L.state, ...extra });
+      const push = (kind, text, extra = {}) => items.push({ kind, text, league: L.name, state: L.state, out: L.out, ...extra });
       L.fixes.forEach(t => push("fix", t));
       if (L.g && L.g.cut > 0.2) push("risk", `Cut risk ${pct(L.g.cut)}: rank ${L.g.rank} of ${L.g.n}`);
       L.moves.forEach(t => push("move", t));
+      L.holds.forEach(t => push("keep", t));
       L.chase.forEach(t => push("keep", t));
       actBids(L.g).slice(0, 5).forEach(b => push("add", bidText(b)));
       // War Room v2's calls cover the guillotine's adds (with its drops); the generic add ideas stay on the league page
@@ -209,7 +212,9 @@
     S.pickAlerts(d).forEach(t => items.push({ kind: "pick", league: "Picks", text: t, href: S.url("picks/") }));
     const dg = S.digestToday(d);
     (dg?.items || []).filter(i => i.league === "Picks" && i.urgent).forEach(i => items.push({ kind: "pick", league: "Picks", text: i.text, href: S.url("picks/") }));
-    return items.sort((x, y) => RANK[x.kind] - RANK[y.kind]);
+    // a league that's out of its playoff race (shq/draft_race.py) comes after every league he can still win, whatever the
+    // kind: on Dec 15 four lineup lines for a 4-10 team sat above that night's guillotine deadline
+    return items.sort((x, y) => (x.out ? 1 : 0) - (y.out ? 1 : 0) || RANK[x.kind] - RANK[y.kind]);
   };
 
   // ---------- small render pieces ----------

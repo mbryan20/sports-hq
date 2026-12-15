@@ -55,6 +55,26 @@ class PicksStale(unittest.TestCase):
         self.assertTrue(self.stale("2026-10-31T10:30:00+00:00", ms(2026, 10, 31, 17)))
 
 
+class FeedOrder(PicksStale):
+    """Home page list, Dec 15: a 4-10 team's empty slots led it, and "Leave X in IR" was counted as an add."""
+    HOLD = "Leave LaMelo Ball in IR for now: moving him out takes a drop with your roster full"
+    DATA = {"lineups": {"leagues": {
+        "Domo": {"sport": "nfl", "advice": {"fixes": ["QB empty"], "moves": ["Start A over B"], "draft": {"out": True}}},
+        "Alive": {"sport": "nfl", "advice": {"fixes": ["RB empty"], "moves": ["Start C over D"], "adds": ["Add E, drop F"],
+                                             "draft": {"out": False}}},
+        "Hoops": {"sport": "nba", "advice": {"adds": [HOLD, "Drop G, add H"]}},
+        "Quiet": {"sport": "nba", "advice": {"adds": [HOLD]}}}}}
+
+    def test_a_league_he_is_out_of_comes_last(self):
+        got = self.js(f"SHQ.feed({json.dumps(self.DATA)}).map(i => [i.league, i.kind])")
+        self.assertEqual(got, [["Alive", "fix"], ["Alive", "move"], ["Alive", "add"], ["Hoops", "add"], ["Hoops", "keep"],
+                               ["Quiet", "keep"], ["Domo", "fix"], ["Domo", "move"]])
+
+    def test_leave_him_in_ir_is_never_an_add(self):
+        got = self.js(f"SHQ.leagues({json.dumps(self.DATA)}).map(L => [L.name, L.adds.length, L.top.kind])")
+        self.assertEqual(got, [["Domo", 0, "fix"], ["Alive", 1, "fix"], ["Hoops", 1, "add"], ["Quiet", 0, "keep"]])
+
+
 class TryMoveBox(PicksStale):
     """Every league page carries the Try a move / Ask Claude box (Q-054); lib/move.js mounts it when it shows."""
 
