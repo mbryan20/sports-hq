@@ -21,7 +21,7 @@
   "recommended_bids_total": 2,
   "dollars_per_win_point": 0.3,
   "reserve_released": true,
-  "my_cut_risk": 0.434
+  "my_cut_risk": 0.43
  },
  "settings": {
   "projections": "Sleeper weekly",
@@ -36,11 +36,11 @@
   "price_model": "rival by rival (fitted on 2936 rival-player chances)"
  },
  "me": {
-  "cut_risk_next_week": 0.434,
+  "cut_risk_next_week": 0.43,
   "expected_weeks_left": 0.9,
   "win_odds": 0.088,
-  "top2_odds": 0.285,
-  "goal_odds": 0.186,
+  "top2_odds": 0.288,
+  "goal_odds": 0.188,
   "projected_next_week": 144.7
  },
  "cut_risks": [
@@ -50,31 +50,31 @@
    "faab": 10,
    "boldest_bid_pct": 58,
    "projected_next_week": 144.7,
-   "cut_risk_next_week": 0.434,
+   "cut_risk_next_week": 0.43,
    "expected_weeks_left": 0.9,
    "win_odds": 0.088,
-   "top2_odds": 0.285
+   "top2_odds": 0.288
   },
   {
    "team": "robert8063",
    "me": false,
    "faab": 2,
    "boldest_bid_pct": 100,
-   "projected_next_week": 153.9,
-   "cut_risk_next_week": 0.264,
+   "projected_next_week": 153.4,
+   "cut_risk_next_week": 0.27,
    "expected_weeks_left": 1.3,
-   "win_odds": 0.117,
-   "top2_odds": 0.421
+   "win_odds": 0.116,
+   "top2_odds": 0.417
   },
   {
    "team": "JHED1979",
    "me": false,
    "faab": 0,
    "boldest_bid_pct": 100,
-   "projected_next_week": 158.3,
+   "projected_next_week": 158.1,
    "cut_risk_next_week": 0.195,
    "expected_weeks_left": 1.5,
-   "win_odds": 0.191,
+   "win_odds": 0.19,
    "top2_odds": 0.522
   },
   {
@@ -83,10 +83,10 @@
    "faab": 11,
    "boldest_bid_pct": 42,
    "projected_next_week": 168.3,
-   "cut_risk_next_week": 0.107,
+   "cut_risk_next_week": 0.106,
    "expected_weeks_left": 2.3,
-   "win_odds": 0.604,
-   "top2_odds": 0.772
+   "win_odds": 0.606,
+   "top2_odds": 0.773
   }
  ],
  "freed_players": [
@@ -485,7 +485,7 @@
    "gain_rest_of_season": 20.9,
    "drop": "Jared Goff",
    "drop_id": "3163",
-   "extra_weeks_alive": 0.29,
+   "extra_weeks_alive": 0.3,
    "extra_win_odds": 0.087,
    "est_price": 0,
    "price_80": 2,
@@ -588,7 +588,7 @@
    "drop": "Rome Odunze",
    "drop_id": "11620",
    "extra_weeks_alive": 0.22,
-   "extra_win_odds": 0.065,
+   "extra_win_odds": 0.066,
    "est_price": 3,
    "price_80": 5,
    "value": 2,
@@ -600,7 +600,7 @@
    "handcuff_check": null,
    "call": "Coin flip",
    "why": null,
-   "why_line": "starts for you 3 of the next 3 weeks; +6.5 pts of goal odds (1st + half of 2nd); can be outbid by damonhawk1 ($11, 62% to claim), robert8063 ($2, 62% to claim)",
+   "why_line": "starts for you 3 of the next 3 weeks; +6.6 pts of goal odds (1st + half of 2nd); can be outbid by damonhawk1 ($11, 62% to claim), robert8063 ($2, 62% to claim)",
    "chain_drop": "Rome Odunze",
    "chain_order": 1,
    "fires_if": null,
@@ -704,50 +704,12 @@
    "bid": 0,
    "win_chance": null,
    "your_max": 0,
-   "cut_risk_drop": 0.131,
+   "cut_risk_drop": 0.13,
    "uses_reserve": false,
    "handcuff_check": null,
    "call": "Add free",
    "why": "free agent",
    "why_line": "starts for you 2 of the next 3 weeks; +4.5 pts of goal odds (1st + half of 2nd)",
-   "chain_drop": null,
-   "chain_order": null,
-   "fires_if": null,
-   "win_curve": null,
-   "can_outbid": [],
-   "bid_options": [],
-   "likely_rival_bids": []
-  },
-  {
-   "sleeper_id": "7523",
-   "name": "Trevor Lawrence",
-   "pos": "QB",
-   "team": "JAX",
-   "injury": null,
-   "ir": false,
-   "season_avg": 17.8,
-   "last3_avg": 12.7,
-   "proj_next_week": 22.1,
-   "bye_week": null,
-   "source": "free agent",
-   "gain_next_week": 4,
-   "gain_rest_of_season": 10.2,
-   "drop": "Jared Goff",
-   "drop_id": "3163",
-   "extra_weeks_alive": 0.13,
-   "extra_win_odds": 0.038,
-   "est_price": 0,
-   "price_80": 0,
-   "value": 0,
-   "bid": 0,
-   "win_chance": null,
-   "your_max": 0,
-   "cut_risk_drop": 0.052,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Add free",
-   "why": "free agent",
-   "why_line": "starts for you 3 of the next 3 weeks; +3.8 pts of goal odds (1st + half of 2nd)",
    "chain_drop": null,
    "chain_order": null,
    "fires_if": null,
@@ -778,7 +740,7 @@
    "price_80": 1,
    "value": 1,
    "bid": 0,
-   "win_chance": 0.384,
+   "win_chance": 0.383,
    "your_max": 1,
    "cut_risk_drop": 0.044,
    "uses_reserve": false,
@@ -816,20 +778,20 @@
     {
      "team": "robert8063",
      "faab": 2,
-     "claim_chance": 0.177
+     "claim_chance": 0.179
     }
    ],
    "bid_options": [
     {
      "bid": 0,
-     "win_chance": 0.384,
+     "win_chance": 0.383,
      "avg_payoff": 0.4,
      "recommended": true,
      "over_spendable": false
     },
     {
      "bid": 1,
-     "win_chance": 0.882,
+     "win_chance": 0.881,
      "avg_payoff": 0,
      "recommended": false,
      "over_spendable": false
@@ -852,9 +814,47 @@
      "team": "robert8063",
      "bid": 0,
      "raw": 0,
-     "claim_chance": 0.177
+     "claim_chance": 0.179
     }
    ]
+  },
+  {
+   "sleeper_id": "7523",
+   "name": "Trevor Lawrence",
+   "pos": "QB",
+   "team": "JAX",
+   "injury": null,
+   "ir": false,
+   "season_avg": 17.8,
+   "last3_avg": 12.7,
+   "proj_next_week": 21,
+   "bye_week": null,
+   "source": "free agent",
+   "gain_next_week": 2.9,
+   "gain_rest_of_season": 9.1,
+   "drop": "Jared Goff",
+   "drop_id": "3163",
+   "extra_weeks_alive": 0.11,
+   "extra_win_odds": 0.034,
+   "est_price": 0,
+   "price_80": 0,
+   "value": 0,
+   "bid": 0,
+   "win_chance": null,
+   "your_max": 0,
+   "cut_risk_drop": 0.038,
+   "uses_reserve": false,
+   "handcuff_check": null,
+   "call": "Add free",
+   "why": "free agent",
+   "why_line": "starts for you 3 of the next 3 weeks; +3.4 pts of goal odds (1st + half of 2nd)",
+   "chain_drop": null,
+   "chain_order": null,
+   "fires_if": null,
+   "win_curve": null,
+   "can_outbid": [],
+   "bid_options": [],
+   "likely_rival_bids": []
   },
   {
    "sleeper_id": "6786",
@@ -873,19 +873,19 @@
    "drop": "Jameson Williams",
    "drop_id": "8148",
    "extra_weeks_alive": 0.1,
-   "extra_win_odds": 0.033,
+   "extra_win_odds": 0.034,
    "est_price": 1,
    "price_80": 2,
    "value": 1,
    "bid": 0,
-   "win_chance": 0.264,
+   "win_chance": 0.265,
    "your_max": 1,
-   "cut_risk_drop": 0.035,
+   "cut_risk_drop": 0.034,
    "uses_reserve": false,
    "handcuff_check": null,
    "call": "Coin flip",
    "why": "drop changed: a better claim uses the first choice",
-   "why_line": "starts for you 3 of the next 3 weeks; +3.3 pts of goal odds (1st + half of 2nd); can be outbid by JHED1979 ($0, 47% to claim), robert8063 ($2, 39% to claim)",
+   "why_line": "starts for you 3 of the next 3 weeks; +3.4 pts of goal odds (1st + half of 2nd); can be outbid by JHED1979 ($0, 47% to claim), robert8063 ($2, 39% to claim)",
    "chain_drop": "Jameson Williams",
    "chain_order": 1,
    "fires_if": null,
@@ -911,18 +911,18 @@
     {
      "team": "robert8063",
      "faab": 2,
-     "claim_chance": 0.394
+     "claim_chance": 0.392
     },
     {
      "team": "damonhawk1",
      "faab": 11,
-     "claim_chance": 0.177
+     "claim_chance": 0.179
     }
    ],
    "bid_options": [
     {
      "bid": 0,
-     "win_chance": 0.264,
+     "win_chance": 0.265,
      "avg_payoff": 0.3,
      "recommended": true,
      "over_spendable": false
@@ -953,13 +953,13 @@
      "team": "robert8063",
      "bid": 0,
      "raw": 0,
-     "claim_chance": 0.394
+     "claim_chance": 0.392
     },
     {
      "team": "damonhawk1",
      "bid": 1,
      "raw": 1,
-     "claim_chance": 0.177
+     "claim_chance": 0.179
     }
    ]
   },
@@ -980,29 +980,29 @@
    "drop": "Garrett Wilson",
    "drop_id": "8146",
    "extra_weeks_alive": 0.11,
-   "extra_win_odds": 0.032,
+   "extra_win_odds": 0.033,
    "est_price": 1,
-   "price_80": 3,
+   "price_80": 2,
    "value": 1,
    "bid": 0,
-   "win_chance": 0.19,
+   "win_chance": 0.199,
    "your_max": 1,
-   "cut_risk_drop": 0.048,
+   "cut_risk_drop": 0.05,
    "uses_reserve": false,
    "handcuff_check": null,
    "call": "Long shot",
    "why": "drop changed: a better claim uses the first choice; valued with your Kenneth Walker III claim in mind",
-   "why_line": "starts for you 3 of the next 3 weeks; +3.2 pts of goal odds (1st + half of 2nd); can be outbid by damonhawk1 ($11, 26% to claim), robert8063 ($2, 32% to claim)",
+   "why_line": "starts for you 3 of the next 3 weeks; +3.3 pts of goal odds (1st + half of 2nd); can be outbid by robert8063 ($2, 35% to claim), JHED1979 ($0, 62% to claim)",
    "chain_drop": "Garrett Wilson",
    "chain_order": 1,
    "fires_if": null,
    "win_curve": [
-    0.19,
-    0.63,
-    0.77,
-    0.89,
+    0.2,
+    0.66,
+    0.81,
     0.92,
     0.94,
+    0.96,
     1,
     1,
     1,
@@ -1011,62 +1011,62 @@
    ],
    "can_outbid": [
     {
-     "team": "damonhawk1",
-     "faab": 11,
-     "claim_chance": 0.261
-    },
-    {
      "team": "robert8063",
      "faab": 2,
-     "claim_chance": 0.324
+     "claim_chance": 0.346
     },
     {
      "team": "JHED1979",
      "faab": 0,
      "claim_chance": 0.62
+    },
+    {
+     "team": "damonhawk1",
+     "faab": 11,
+     "claim_chance": 0.199
     }
    ],
    "bid_options": [
     {
      "bid": 0,
-     "win_chance": 0.19,
+     "win_chance": 0.199,
      "avg_payoff": 0.2,
      "recommended": true,
      "over_spendable": false
     },
     {
      "bid": 1,
-     "win_chance": 0.626,
+     "win_chance": 0.66,
      "avg_payoff": 0,
      "recommended": false,
      "over_spendable": false
     },
     {
-     "bid": 3,
-     "win_chance": 0.889,
-     "avg_payoff": -1.8,
+     "bid": 2,
+     "win_chance": 0.811,
+     "avg_payoff": -0.8,
      "recommended": false,
      "over_spendable": false
     }
    ],
    "likely_rival_bids": [
     {
-     "team": "damonhawk1",
-     "bid": 2,
-     "raw": 2,
-     "claim_chance": 0.261
-    },
-    {
      "team": "robert8063",
      "bid": 1,
      "raw": 1,
-     "claim_chance": 0.324
+     "claim_chance": 0.346
     },
     {
      "team": "JHED1979",
      "bid": 0,
      "raw": 0,
      "claim_chance": 0.62
+    },
+    {
+     "team": "damonhawk1",
+     "bid": 2,
+     "raw": 2,
+     "claim_chance": 0.199
     }
    ]
   },
@@ -1094,7 +1094,7 @@
    "bid": 0,
    "win_chance": null,
    "your_max": 0,
-   "cut_risk_drop": 0.06,
+   "cut_risk_drop": 0.061,
    "uses_reserve": false,
    "handcuff_check": null,
    "call": "Add free",
@@ -1121,23 +1121,23 @@
    "bye_week": null,
    "source": "freed",
    "gain_next_week": 4.6,
-   "gain_rest_of_season": 6.4,
+   "gain_rest_of_season": 6.5,
    "drop": "Rome Odunze",
    "drop_id": "11620",
    "extra_weeks_alive": 0.11,
-   "extra_win_odds": 0.023,
+   "extra_win_odds": 0.024,
    "est_price": 1,
    "price_80": 2,
    "value": 0,
    "bid": 0,
-   "win_chance": 0.264,
+   "win_chance": 0.265,
    "your_max": 0,
-   "cut_risk_drop": 0.06,
+   "cut_risk_drop": 0.061,
    "uses_reserve": false,
    "handcuff_check": null,
    "call": "Skip",
    "why": "adds too little to matter",
-   "why_line": "starts for you 2 of the next 3 weeks; +2.3 pts of goal odds (1st + half of 2nd)",
+   "why_line": "starts for you 2 of the next 3 weeks; +2.4 pts of goal odds (1st + half of 2nd)",
    "chain_drop": null,
    "chain_order": null,
    "fires_if": null,
@@ -1163,12 +1163,12 @@
     {
      "team": "robert8063",
      "faab": 2,
-     "claim_chance": 0.394
+     "claim_chance": 0.392
     },
     {
      "team": "damonhawk1",
      "faab": 11,
-     "claim_chance": 0.177
+     "claim_chance": 0.179
     }
    ],
    "bid_options": [],
@@ -1183,13 +1183,13 @@
      "team": "robert8063",
      "bid": 0,
      "raw": 0,
-     "claim_chance": 0.394
+     "claim_chance": 0.392
     },
     {
      "team": "damonhawk1",
      "bid": 1,
      "raw": 1,
-     "claim_chance": 0.177
+     "claim_chance": 0.179
     }
    ]
   },
@@ -1210,7 +1210,7 @@
    "drop": "Travis Kelce",
    "drop_id": "1466",
    "extra_weeks_alive": 0.07,
-   "extra_win_odds": 0.019,
+   "extra_win_odds": 0.02,
    "est_price": 0,
    "price_80": 1,
    "value": 0,
@@ -1222,7 +1222,7 @@
    "handcuff_check": null,
    "call": "Skip",
    "why": "adds too little to matter",
-   "why_line": "starts for you 3 of the next 3 weeks; +1.9 pts of goal odds (1st + half of 2nd)",
+   "why_line": "starts for you 3 of the next 3 weeks; +2.0 pts of goal odds (1st + half of 2nd)",
    "chain_drop": null,
    "chain_order": null,
    "fires_if": null,
@@ -1295,19 +1295,19 @@
    "drop": "Rome Odunze",
    "drop_id": "11620",
    "extra_weeks_alive": 0.02,
-   "extra_win_odds": 0.005,
+   "extra_win_odds": 0.006,
    "est_price": 1,
    "price_80": 1,
    "value": 0,
    "bid": 0,
-   "win_chance": 0.438,
+   "win_chance": 0.439,
    "your_max": 0,
-   "cut_risk_drop": 0.01,
+   "cut_risk_drop": 0.011,
    "uses_reserve": false,
    "handcuff_check": null,
    "call": "Skip",
    "why": "adds too little to matter",
-   "why_line": "starts for you 2 of the next 3 weeks; +0.5 pts of goal odds (1st + half of 2nd)",
+   "why_line": "starts for you 2 of the next 3 weeks; +0.6 pts of goal odds (1st + half of 2nd)",
    "chain_drop": null,
    "chain_order": null,
    "fires_if": null,
@@ -1328,7 +1328,7 @@
     {
      "team": "JHED1979",
      "faab": 0,
-     "claim_chance": 0.394
+     "claim_chance": 0.392
     },
     {
      "team": "damonhawk1",
@@ -1338,7 +1338,7 @@
     {
      "team": "robert8063",
      "faab": 2,
-     "claim_chance": 0.177
+     "claim_chance": 0.179
     }
    ],
    "bid_options": [],
@@ -1347,7 +1347,7 @@
      "team": "JHED1979",
      "bid": 0,
      "raw": 0,
-     "claim_chance": 0.394
+     "claim_chance": 0.392
     },
     {
      "team": "damonhawk1",
@@ -1359,7 +1359,7 @@
      "team": "robert8063",
      "bid": 0,
      "raw": 0,
-     "claim_chance": 0.177
+     "claim_chance": 0.179
     }
    ]
   },
@@ -1387,7 +1387,7 @@
    "bid": 0,
    "win_chance": 0.753,
    "your_max": 0,
-   "cut_risk_drop": 0.002,
+   "cut_risk_drop": 0.003,
    "uses_reserve": false,
    "handcuff_check": null,
    "call": "Skip",
@@ -1470,7 +1470,7 @@
    "price_80": 1,
    "value": 0,
    "bid": 0,
-   "win_chance": 0.438,
+   "win_chance": 0.439,
    "your_max": 0,
    "cut_risk_drop": 0,
    "uses_reserve": false,
@@ -1498,7 +1498,7 @@
     {
      "team": "JHED1979",
      "faab": 0,
-     "claim_chance": 0.394
+     "claim_chance": 0.392
     },
     {
      "team": "damonhawk1",
@@ -1508,7 +1508,7 @@
     {
      "team": "robert8063",
      "faab": 2,
-     "claim_chance": 0.177
+     "claim_chance": 0.179
     }
    ],
    "bid_options": [],
@@ -1517,7 +1517,7 @@
      "team": "JHED1979",
      "bid": 0,
      "raw": 0,
-     "claim_chance": 0.394
+     "claim_chance": 0.392
     },
     {
      "team": "damonhawk1",
@@ -1529,7 +1529,7 @@
      "team": "robert8063",
      "bid": 0,
      "raw": 0,
-     "claim_chance": 0.177
+     "claim_chance": 0.179
     }
    ]
   },
@@ -1889,7 +1889,7 @@
    "gain_rest_of_season": -1.4,
    "drop": "Ka'imi Fairbairn",
    "drop_id": "3451",
-   "extra_weeks_alive": -0.03,
+   "extra_weeks_alive": -0.02,
    "extra_win_odds": -0.005,
    "est_price": 0,
    "price_80": 1,
@@ -1897,7 +1897,7 @@
    "bid": 0,
    "win_chance": 0.753,
    "your_max": -1,
-   "cut_risk_drop": -0.016,
+   "cut_risk_drop": -0.015,
    "uses_reserve": false,
    "handcuff_check": null,
    "call": "Skip",
@@ -4763,7 +4763,7 @@
    "win_chance": 0.29,
    "kind": "claim",
    "fires_if": null,
-   "why": "starts for you 3 of the next 3 weeks; +6.5 pts of goal odds (1st + half of 2nd); can be outbid by damonhawk1 ($11, 62% to claim), robert8063 ($2, 62% to claim)"
+   "why": "starts for you 3 of the next 3 weeks; +6.6 pts of goal odds (1st + half of 2nd); can be outbid by damonhawk1 ($11, 62% to claim), robert8063 ($2, 62% to claim)"
   },
   {
    "order": 3,
@@ -4774,7 +4774,7 @@
    "bid": 0,
    "drop": "Travis Kelce",
    "drop_id": "1466",
-   "win_chance": 0.384,
+   "win_chance": 0.383,
    "kind": "claim",
    "fires_if": null,
    "why": "starts for you 3 of the next 3 weeks; +3.6 pts of goal odds (1st + half of 2nd); can be outbid by JHED1979 ($0, 47% to claim), damonhawk1 ($11, 12% to claim)"
@@ -4788,10 +4788,10 @@
    "bid": 0,
    "drop": "Jameson Williams",
    "drop_id": "8148",
-   "win_chance": 0.264,
+   "win_chance": 0.265,
    "kind": "claim",
    "fires_if": null,
-   "why": "starts for you 3 of the next 3 weeks; +3.3 pts of goal odds (1st + half of 2nd); can be outbid by JHED1979 ($0, 47% to claim), robert8063 ($2, 39% to claim)"
+   "why": "starts for you 3 of the next 3 weeks; +3.4 pts of goal odds (1st + half of 2nd); can be outbid by JHED1979 ($0, 47% to claim), robert8063 ($2, 39% to claim)"
   },
   {
    "order": 5,
@@ -4802,10 +4802,10 @@
    "bid": 0,
    "drop": "Garrett Wilson",
    "drop_id": "8146",
-   "win_chance": 0.19,
+   "win_chance": 0.199,
    "kind": "claim",
    "fires_if": null,
-   "why": "starts for you 3 of the next 3 weeks; +3.2 pts of goal odds (1st + half of 2nd); can be outbid by damonhawk1 ($11, 26% to claim), robert8063 ($2, 32% to claim)"
+   "why": "starts for you 3 of the next 3 weeks; +3.3 pts of goal odds (1st + half of 2nd); can be outbid by robert8063 ($2, 35% to claim), JHED1979 ($0, 62% to claim)"
   }
  ],
  "worst_case_spend": 2,
