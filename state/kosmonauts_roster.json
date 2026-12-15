@@ -1,5 +1,5 @@
 {
- "captured": "2026-12-15T13:38:40Z",
+ "captured": "2026-12-15T22:34:43Z",
  "players": [
   {
    "slot": "QB",
@@ -15,10 +15,10 @@
   },
   {
    "slot": "RB",
-   "name": "Travis Etienne Jr.",
-   "yahoo_id": "33413",
+   "name": "Chase Brown",
+   "yahoo_id": "40196",
    "key": null,
-   "team": "NO",
+   "team": "CIN",
    "pos": "RB",
    "eligible": [
     "RB"
@@ -27,10 +27,10 @@
   },
   {
    "slot": "RB",
-   "name": "Chase Brown",
-   "yahoo_id": "40196",
+   "name": "Bhayshul Tuten",
+   "yahoo_id": "41900",
    "key": null,
-   "team": "CIN",
+   "team": "JAX",
    "pos": "RB",
    "eligible": [
     "RB"
@@ -75,6 +75,18 @@
   },
   {
    "slot": "BN",
+   "name": "Travis Etienne Jr.",
+   "yahoo_id": "33413",
+   "key": null,
+   "team": "NO",
+   "pos": "RB",
+   "eligible": [
+    "RB"
+   ],
+   "status": null
+  },
+  {
+   "slot": "BN",
    "name": "Sione Vaki",
    "yahoo_id": "41006",
    "key": null,
@@ -94,18 +106,6 @@
    "pos": "WR",
    "eligible": [
     "WR"
-   ],
-   "status": null
-  },
-  {
-   "slot": "BN",
-   "name": "Bhayshul Tuten",
-   "yahoo_id": "41900",
-   "key": null,
-   "team": "JAX",
-   "pos": "RB",
-   "eligible": [
-    "RB"
    ],
    "status": null
   },
@@ -135,7 +135,7 @@
   },
   {
    "slot": "DEF",
-   "name": "Jacksonville",
+   "name": "Jaguars",
    "yahoo_id": "100030",
    "key": null,
    "team": "JAX",
@@ -433,7 +433,7 @@
    "eligible": [
     "RB"
    ],
-   "status": "IR"
+   "status": "IR-Return"
   },
   {
    "slot": "FA",
@@ -473,15 +473,15 @@
   },
   {
    "slot": "FA",
-   "name": "Audric Estime",
-   "yahoo_id": "41019",
+   "name": "Kenny Gainwell",
+   "yahoo_id": "33538",
    "key": null,
-   "team": "NO",
+   "team": "TB",
    "pos": "RB",
    "eligible": [
     "RB"
    ],
-   "status": null
+   "status": "IR"
   },
   {
    "slot": "FA",
@@ -497,15 +497,15 @@
   },
   {
    "slot": "FA",
-   "name": "Kenny Gainwell",
-   "yahoo_id": "33538",
+   "name": "Audric Estime",
+   "yahoo_id": "41019",
    "key": null,
-   "team": "TB",
+   "team": "NO",
    "pos": "RB",
    "eligible": [
     "RB"
    ],
-   "status": "IR"
+   "status": null
   },
   {
    "slot": "FA",
@@ -617,10 +617,10 @@
   },
   {
    "slot": "FA",
-   "name": "Courtland Sutton",
-   "yahoo_id": "31010",
+   "name": "Devaughn Vele",
+   "yahoo_id": "41097",
    "key": null,
-   "team": "DEN",
+   "team": "NO",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -629,10 +629,10 @@
   },
   {
    "slot": "FA",
-   "name": "Devaughn Vele",
-   "yahoo_id": "41097",
+   "name": "Courtland Sutton",
+   "yahoo_id": "31010",
    "key": null,
-   "team": "NO",
+   "team": "DEN",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -961,7 +961,7 @@
    "eligible": [
     "K"
    ],
-   "status": null
+   "status": "Inactive"
   },
   {
    "slot": "FA",
@@ -1085,10 +1085,10 @@
   },
   {
    "slot": "FA",
-   "name": "Bengals",
-   "yahoo_id": "100004",
+   "name": "Packers",
+   "yahoo_id": "100009",
    "key": null,
-   "team": "CIN",
+   "team": "GB",
    "pos": "DEF",
    "eligible": [
     "DEF"
@@ -1097,10 +1097,10 @@
   },
   {
    "slot": "FA",
-   "name": "Packers",
-   "yahoo_id": "100009",
+   "name": "Bengals",
+   "yahoo_id": "100004",
    "key": null,
-   "team": "GB",
+   "team": "CIN",
    "pos": "DEF",
    "eligible": [
     "DEF"
@@ -1145,10 +1145,10 @@
   },
   {
    "slot": "FA",
-   "name": "Chargers",
-   "yahoo_id": "100024",
+   "name": "Commanders",
+   "yahoo_id": "100028",
    "key": null,
-   "team": "LAC",
+   "team": "WAS",
    "pos": "DEF",
    "eligible": [
     "DEF"
@@ -1157,10 +1157,10 @@
   },
   {
    "slot": "FA",
-   "name": "Commanders",
-   "yahoo_id": "100028",
+   "name": "Chargers",
+   "yahoo_id": "100024",
    "key": null,
-   "team": "WAS",
+   "team": "LAC",
    "pos": "DEF",
    "eligible": [
     "DEF"
@@ -1205,18 +1205,6 @@
   },
   {
    "slot": "FA",
-   "name": "Falcons",
-   "yahoo_id": "100001",
-   "key": null,
-   "team": "ATL",
-   "pos": "DEF",
-   "eligible": [
-    "DEF"
-   ],
-   "status": null
-  },
-  {
-   "slot": "FA",
    "name": "Colts",
    "yahoo_id": "100011",
    "key": null,
@@ -1226,7 +1214,19 @@
     "DEF"
    ],
    "status": null
+  },
+  {
+   "slot": "FA",
+   "name": "Falcons",
+   "yahoo_id": "100001",
+   "key": null,
+   "team": "ATL",
+   "pos": "DEF",
+   "eligible": [
+    "DEF"
+   ],
+   "status": null
   }
  ],
- "fa_captured": "2026-12-15T13:38:40Z"
+ "fa_captured": "2026-12-15T22:34:43Z"
 }
