@@ -1,5 +1,5 @@
 {
- "captured": "2026-12-14T22:35:34Z",
+ "captured": "2026-12-15T13:38:40Z",
  "players": [
   {
    "slot": "QB",
@@ -27,15 +27,15 @@
   },
   {
    "slot": "RB",
-   "name": "Sione Vaki",
-   "yahoo_id": "41006",
+   "name": "Chase Brown",
+   "yahoo_id": "40196",
    "key": null,
-   "team": "DET",
+   "team": "CIN",
    "pos": "RB",
    "eligible": [
     "RB"
    ],
-   "status": "Questionable"
+   "status": null
   },
   {
    "slot": "WR",
@@ -75,15 +75,15 @@
   },
   {
    "slot": "BN",
-   "name": "Chase Brown",
-   "yahoo_id": "40196",
+   "name": "Sione Vaki",
+   "yahoo_id": "41006",
    "key": null,
-   "team": "CIN",
+   "team": "DET",
    "pos": "RB",
    "eligible": [
     "RB"
    ],
-   "status": null
+   "status": "Questionable"
   },
   {
    "slot": "BN",
@@ -107,7 +107,7 @@
    "eligible": [
     "RB"
    ],
-   "status": "Questionable"
+   "status": null
   },
   {
    "slot": "BN",
@@ -135,7 +135,7 @@
   },
   {
    "slot": "DEF",
-   "name": "Jaguars",
+   "name": "Jacksonville",
    "yahoo_id": "100030",
    "key": null,
    "team": "JAX",
@@ -373,18 +373,6 @@
    "eligible": [
     "RB"
    ],
-   "status": "Questionable"
-  },
-  {
-   "slot": "FA",
-   "name": "Chris Rodriguez Jr.",
-   "yahoo_id": "40231",
-   "key": null,
-   "team": "JAX",
-   "pos": "RB",
-   "eligible": [
-    "RB"
-   ],
    "status": null
   },
   {
@@ -393,6 +381,18 @@
    "yahoo_id": "30227",
    "key": null,
    "team": "CIN",
+   "pos": "RB",
+   "eligible": [
+    "RB"
+   ],
+   "status": null
+  },
+  {
+   "slot": "FA",
+   "name": "Chris Rodriguez Jr.",
+   "yahoo_id": "40231",
+   "key": null,
+   "team": "JAX",
    "pos": "RB",
    "eligible": [
     "RB"
@@ -545,10 +545,10 @@
   },
   {
    "slot": "FA",
-   "name": "Keenan Allen",
-   "yahoo_id": "26699",
+   "name": "Pat Bryant",
+   "yahoo_id": "41860",
    "key": null,
-   "team": "SF",
+   "team": "DEN",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -557,10 +557,10 @@
   },
   {
    "slot": "FA",
-   "name": "Pat Bryant",
-   "yahoo_id": "41860",
+   "name": "Keenan Allen",
+   "yahoo_id": "26699",
    "key": null,
-   "team": "DEN",
+   "team": "SF",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -601,14 +601,14 @@
    "eligible": [
     "WR"
    ],
-   "status": "Out"
+   "status": "Questionable"
   },
   {
    "slot": "FA",
-   "name": "Courtland Sutton",
-   "yahoo_id": "31010",
+   "name": "Marvin Harrison Jr.",
+   "yahoo_id": "40893",
    "key": null,
-   "team": "DEN",
+   "team": "HOU",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -617,10 +617,10 @@
   },
   {
    "slot": "FA",
-   "name": "Marvin Harrison Jr.",
-   "yahoo_id": "40893",
+   "name": "Courtland Sutton",
+   "yahoo_id": "31010",
    "key": null,
-   "team": "HOU",
+   "team": "DEN",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -721,7 +721,7 @@
    "eligible": [
     "TE"
    ],
-   "status": "Out"
+   "status": "Doubtful"
   },
   {
    "slot": "FA",
@@ -805,7 +805,7 @@
    "eligible": [
     "TE"
    ],
-   "status": "Out"
+   "status": "Questionable"
   },
   {
    "slot": "FA",
@@ -817,7 +817,7 @@
    "eligible": [
     "TE"
    ],
-   "status": "Out"
+   "status": "Questionable"
   },
   {
    "slot": "FA",
@@ -1169,10 +1169,10 @@
   },
   {
    "slot": "FA",
-   "name": "Cowboys",
-   "yahoo_id": "100006",
+   "name": "Jets",
+   "yahoo_id": "100020",
    "key": null,
-   "team": "DAL",
+   "team": "NYJ",
    "pos": "DEF",
    "eligible": [
     "DEF"
@@ -1181,10 +1181,10 @@
   },
   {
    "slot": "FA",
-   "name": "Jets",
-   "yahoo_id": "100020",
+   "name": "Cowboys",
+   "yahoo_id": "100006",
    "key": null,
-   "team": "NYJ",
+   "team": "DAL",
    "pos": "DEF",
    "eligible": [
     "DEF"
@@ -1228,5 +1228,5 @@
    "status": null
   }
  ],
- "fa_captured": "2026-12-14T22:35:34Z"
+ "fa_captured": "2026-12-15T13:38:40Z"
 }
