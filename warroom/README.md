@@ -78,6 +78,19 @@ The test: rebuild each past week as it stood, then compare with what happened. T
     (at their 80% price), assume a similar crop at each waiver run you're expected to see, and take the rate
     where your money runs out. The slider overrides it.
 - **Bid:** the amount with the best chance × (value − bid), so it's often below the likely price.
+
+## Why it changed, what drives it (Dec 15 2026; job rules 3d and 3f, approved Nov 28)
+Both are read-only: no bid, call or number in `bids.json` changes because of them.
+- **Changes since the first list:** each build compares its claim list with the one already posted for the same waiver run
+  (`list_changes` in `build.py`) and keeps the differences in `data.json` `changes`. A change with news behind it (an injury
+  tag, a projection that moved 1.5+ points, FAAB, his roster, his rules, a different cut team) is "Reversed" and says the
+  news; one without is "Moved" and says to keep the claim he has. On Tue Dec 8 the list changed six times, once with news.
+- **Would more money help** (`moneyPlans` in `model.js`): the best split of each total over the top five targets, judged
+  together, beside the page's own bids, which are picked one at a time. On Dec 15 the page bid $2 of $10 at 42% cut risk
+  while $5 was worth about 6 more points of top-2 odds: values are rounded down to whole dollars and the rate per point
+  assumes the money is scarce. Changing the bids themselves is a sizing change and needs Michael's OK (rule 3e).
+- **What drives it** (`drivers`): each input moved low and high, one at a time. **Where it could be wrong:** his own recent
+  losing bids against what won, and the assumptions.
   - The aim is to spend well, not win every claim.
   - "Coin flip" means worth bidding but under 50% to win.
   - All bids together stay under FAAB minus the reserve, and no two claims share a drop (a claim moved to its

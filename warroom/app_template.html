@@ -117,6 +117,9 @@ th.sortable{cursor:pointer;text-decoration:underline dotted;text-underline-offse
 .card .foot{display:flex;justify-content:flex-end}
 @media (max-width:700px){.bidtable{display:none}.cards{display:block}}
 @media (max-width:860px){main{order:-1}}
+/* what drives it (Dec 15): every cell wraps, so nothing runs off a phone */
+.view{min-width:0}#drivepanel{min-width:0;max-width:100%}#drive th,#drive td{white-space:normal;vertical-align:top}#drive h3{margin:16px 0 4px}#drive .sub,#drive li{white-space:normal;overflow-wrap:anywhere}#drive ul,#changed ul{margin:4px 0;padding-left:18px}
+@media (max-width:700px){#drive table{font-size:12.5px}#drive th,#drive td{padding:5px 4px}}
 </style>
 </head>
 <body>
@@ -133,6 +136,9 @@ th.sortable{cursor:pointer;text-decoration:underline dotted;text-underline-offse
   </header>
 
   <div class="callout" id="headline"></div>
+  <details class="fold" id="drivepanel"><summary>Would more money help? What drives this, and where it could be wrong</summary>
+    <div id="drive"></div>
+  </details>
 
   <div class="grid">
     <aside class="rail" aria-label="Model controls"><details class="fold" id="railfold"><summary>Model controls</summary>

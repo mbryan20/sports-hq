@@ -653,6 +653,94 @@ function claimList(rows) {
     .sort((a, b) => b.bid - a.bid || (a.chain === b.chain ? (a.chainOrder || 0) - (b.chainOrder || 0) : (b.ev || 0) - (a.ev || 0)));
 }
 
+// ---------- what drives it (decision reset, approved Nov 28; built Dec 15) ----------
+// Read-only views for the page: nothing here changes a bid, a call or bids.json.
+
+// Every way to split $0..FAAB over the top targets (at most 5, each with its own drop), judged together: each mix of wins
+// is simulated once, then weighted by the chance each bid wins. Returns, per total, the split with the best goal odds, plus
+// the page's own bids (`now`; -1 = the page makes no claim on him). Wins count as independent, and a player he loses joins
+// no rival, so the gain from bidding is if anything a little low.
+const PLAN_MAX = 5;
+function moneyPlans(rows, n = 3000) {
+  const used = new Set(), T = [];
+  for (const r of rows.filter(r => !r.added && r.freed && r.dWin >= MIN_WIN && r.drop && !outNow(r.s) && r.est !== undefined).sort((a, b) => b.dWin - a.dWin)) {
+    if (T.length >= PLAN_MAX) break;
+    let d = r.drop;
+    if (used.has(d)) d = bestDrop(ME, r.s, used);
+    if (!d || used.has(d)) continue;
+    used.add(d); T.push({ r, drop: d, cap: isMarginal(r) ? 0 : bigCap(r.s) });
+  }
+  if (!T.length) return null;
+  const faab = D.teams[ME].faab, K = T.length, out = [];
+  for (let m = 0; m < (1 << K); m++) {
+    const on = T.filter((_, i) => m >> i & 1);
+    out.push(simulate(Object.assign({}, BASE.projs, { [ME]: teamProj(ME, on.map(x => x.r.s), on.map(x => x.drop)) }), n)[ME]);
+  }
+  const chance = T.map(x => Array.from({ length: faab + 1 }, (_, b) => winChance(b, x.r.est, x.r)));
+  const judge = bids => {
+    const e = { bids, total: bids.reduce((a, b) => a + Math.max(0, b), 0), cut: 0, top2: 0, win: 0, goal: 0 };
+    out.forEach((o, m) => {
+      let p = 1;
+      for (let i = 0; i < K; i++) { const c = bids[i] < 0 ? 0 : chance[i][bids[i]]; p *= m >> i & 1 ? c : 1 - c; }
+      e.cut += p * o.pCut[W0]; e.top2 += p * o.pTop2; e.win += p * o.pWin; e.goal += p * o.pGoal;
+    });
+    return e;
+  };
+  const best = [];
+  const walk = (i, left, bids) => {
+    if (i === K) { const e = judge(bids); if (!best[e.total] || e.goal > best[e.total].goal) best[e.total] = e; return; }
+    for (let b = 0; b <= Math.min(left, T[i].cap); b++) walk(i + 1, left - b, bids.concat(b));
+  };
+  walk(0, faab, []);
+  return { players: T.map(x => ({ s: x.r.s, drop: x.drop })), best: best.filter(Boolean),
+    now: judge(T.map(x => isBid(x.r) && x.r.drop === x.drop ? x.r.bid : -1)) };
+}
+
+// His losing claims in the last few waiver runs: what he bid and what won. The plainest test of the prices.
+function myLostBids(runs = 2) {
+  const legs = [...new Set(D.hist.map(h => h.leg))].sort((a, b) => b - a).slice(0, runs);
+  return D.hist.filter(h => legs.includes(h.leg) && h.bids.length).map(h => {
+    const mine = h.bids.find(([r]) => String(r) === ME);
+    return mine && String(h.win) !== ME ? { leg: h.leg, sid: h.sid, mine: mine[1], won: h.bid, by: String(h.win) } : null;
+  }).filter(Boolean);
+}
+
+// Each input moved low and high, one at a time: this week's cut risk, top-2 odds and the claims the list would make.
+// Biggest mover of top-2 odds first. Every setting is put back when done, even on an error.
+function drivers(n = 3000) {
+  const keep = Object.assign({}, S), w2 = RULES.second_place_weight, miss = HC.base_miss, faab = D.teams[ME].faab;
+  const restore = () => { Object.assign(S, keep); RULES.second_place_weight = w2; HC.base_miss = miss; };
+  const read = (shift = 0) => {
+    S.sims = n; computeBase();
+    if (shift) {
+      const mine = Object.assign({}, BASE.projs[ME]); for (const w of WEEKS) mine[w] += shift;
+      const me = simulate(Object.assign({}, BASE.projs, { [ME]: mine }), n)[ME];
+      return { cut: me.pCut[W0], top2: me.pTop2, spend: null, list: null };
+    }
+    const rows = candidates(); decideAll(rows);
+    const list = claimList(rows), me = BASE.sim[ME];
+    return { cut: me.pCut[W0], top2: me.pTop2, spend: list.reduce((a, r) => a + r.bid, 0), list: list.map(r => `${r.s}:${r.bid}:${r.drop}`).join(',') };
+  };
+  const one = (label, set, shift) => { try { set(); return { label, ...read(shift) }; } finally { restore(); } }, same = () => {};
+  const INPUTS = [
+    ['What your lineup really scores', ['10 points a week under projection', same, -10], ['10 points a week over', same, 10]],
+    ['How far scores swing from projections', ['16 points', () => { S.sd = 16; }], ['30 points', () => { S.sd = 30; }]],
+    ['A starting running back missing a week', ['5% chance', () => { HC.base_miss = 0.05; }], ['25% chance', () => { HC.base_miss = 0.25; }]],
+    ['How hard rivals bid', ['half as much', () => { S.aggr = 0.5; }], ['half as much again', () => { S.aggr = 1.5; }]],
+    ['Money you keep in reserve', ['$0', () => { S.reserve = 0; }], [`all $${faab}`, () => { S.reserve = faab; }]],
+    ['Credit for finishing 2nd', ['none', () => { RULES.second_place_weight = 0; }], ['same as 1st', () => { RULES.second_place_weight = 1; }]],
+    ['What a point of goal odds is worth to you', ['$0.50', () => { S.dpp = 0.5; }], ['$2', () => { S.dpp = 2; }]],
+  ];
+  try {
+    const now = one('now', same);
+    const rows = INPUTS.map(([name, lo, hi]) => {
+      const a = one(...lo), b = one(...hi), moved = x => x.list !== null && x.list !== now.list;
+      return { name, lo: a, hi: b, move: Math.max(Math.abs(a.top2 - now.top2), Math.abs(b.top2 - now.top2)), bidsMove: moved(a) || moved(b) };
+    }).sort((x, y) => y.move - x.move || y.bidsMove - x.bidsMove);
+    return { now, rows };
+  } finally { restore(); computeBase(); }
+}
+
 // Everything the AI write-up and the Tuesday checks need, at the default settings.
 function exportBids() {
   S.adds = new Set(); computeBase();

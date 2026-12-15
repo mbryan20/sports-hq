@@ -104,6 +104,91 @@ def rival_model(cases, inputs, hist, me):
             "cap": {t: round(max(v), 3) for t, v in pers.items() if len(v) >= 3}}
 
 
+# tags that take a player out of this week's lineup, and how far a projection has to move to count as news
+OUT_TAGS = {"Out", "IR", "Sus", "PUP", "NA", "COV", "Doubtful"}
+PROJ_NEWS = 1.5
+MAX_CHANGES = 12
+
+
+def list_changes(old, new, old_data, new_data):
+    """Job rule 3d ("Reversed: why", approved Nov 28): what changed in the posted claim list since the last build of the
+    same waiver run, each with the news behind it. Returns [{name, was, now, why, news}]. `news` false means nothing
+    happened: the numbers moved on their own, so a claim he already entered can stay (Dec 8: the list changed five
+    times in one day with no news and no label)."""
+    cut_old, cut_new = old.get("cut") or {}, new.get("cut") or {}
+    if not cut_new or cut_old.get("week") != cut_new.get("week") or old.get("week") != new.get("week"):
+        return []
+    if cut_new.get("freed_status") == "cleared" or cut_old.get("freed_status") == "cleared":
+        return []                                                  # the run is over: an empty list is not a reversal
+    P0, P1 = old_data.get("P") or {}, new_data.get("P") or {}
+    by_id = lambda out: {c["sleeper_id"]: c for c in out.get("claim_list") or []}
+    was, now = by_id(old), by_id(new)
+    say = lambda c: f"${c['bid']}, drop {c['drop'] or 'nobody'}" if c else "no claim"
+    tag = lambda P, s: (P.get(s) or {}).get("si") or (P.get(s) or {}).get("inj") or ""
+    wk = lambda P, s: ((P.get(s) or {}).get("pw") or [None])[0]
+    name = lambda s: (P1.get(s) or P0.get(s) or {}).get("n", s)
+
+    general = []
+    if cut_old.get("team") != cut_new.get("team"):
+        general.append(f"the cut team changed from {cut_old.get('team')} to {cut_new.get('team')}")
+    if (old_data.get("rules") or {}) != (new_data.get("rules") or {}):
+        general.append("your War Room rules changed")
+    me = str(new_data.get("me"))
+    T0, T1 = old_data.get("teams") or {}, new_data.get("teams") or {}
+    mine0, mine1 = set((T0.get(me) or {}).get("roster") or []), set((T1.get(me) or {}).get("roster") or [])
+    if mine0 and mine0 != mine1:
+        moved = [f"added {name(s)}" for s in sorted(mine1 - mine0)] + [f"dropped {name(s)}" for s in sorted(mine0 - mine1)]
+        general.append("your roster changed (" + ", ".join(moved[:4]) + ")")
+    money = [f"{T1[t].get('n', t)} ${T0[t]['faab']} to ${T1[t]['faab']}" for t in sorted(T1)
+             if t in T0 and T0[t].get("faab") != T1[t].get("faab")]
+    if money:
+        general.append("FAAB changed (" + ", ".join(money[:3]) + ")")
+    # one of his own players newly out (or back) moves every call
+    for s in sorted(mine0 & mine1):
+        if (tag(P0, s) in OUT_TAGS) != (tag(P1, s) in OUT_TAGS):
+            general.append(f"{name(s)} is {'now ' + tag(P1, s) if tag(P1, s) in OUT_TAGS else 'no longer ' + tag(P0, s)}")
+
+    out = []
+    for s in list(was) + [s for s in now if s not in was]:
+        a, b = was.get(s), now.get(s)
+        if a and b and a["bid"] == b["bid"] and a.get("drop_id") == b.get("drop_id"):
+            continue
+        why = list(general)
+        for x in [s] + [c["drop_id"] for c in (a, b) if c and c.get("drop_id")]:
+            if x in mine0 and (tag(P0, x) in OUT_TAGS) != (tag(P1, x) in OUT_TAGS):
+                continue                                           # already said above
+            if tag(P0, x) != tag(P1, x):
+                note = f"{name(x)}'s tag went from {tag(P0, x) or 'none'} to {tag(P1, x) or 'none'}"
+            elif wk(P0, x) is not None and wk(P1, x) is not None and abs(wk(P1, x) - wk(P0, x)) >= PROJ_NEWS:
+                note = f"{name(x)}'s projection went from {wk(P0, x)} to {wk(P1, x)}"
+            else:
+                continue
+            if note not in why:
+                why.append(note)
+        out.append({"name": name(s), "was": say(a), "now": say(b), "news": bool(why),
+                    "why": "; ".join(why[:3]) if why else "no news, the numbers moved on their own: keep the claim you have"})
+    return out
+
+
+def change_log(old, new, old_data, new_data):
+    """The changes to show for this waiver run: those already posted for it, plus this build's (newest last)."""
+    cut = new.get("cut") or {}
+    same = lambda e: e.get("cut_week") == cut.get("week")
+    if not cut or cut.get("freed_status") == "cleared":
+        return []
+    log = [e for e in old_data.get("changes") or [] if same(e)]
+    log += [{**c, "cut_week": cut.get("week"), "asof": new.get("data_as_of")} for c in list_changes(old, new, old_data, new_data)]
+    return log[-MAX_CHANGES:]
+
+
+def posted(name):
+    """A file of the last build, or {} when it isn't there or can't be read (a first build has nothing to compare with)."""
+    try:
+        return json.loads((OUT / name).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 def page_files(blob):
     """The page (data inlined) plus what the league pages' Try-a-move box loads (docs/lib/move.js, Q-054): the same
     data and model as separate files, so the Guillotine page runs the War Room's own numbers."""
@@ -134,6 +219,13 @@ def main():
     data["rules"] = json.loads((HERE / "rules.json").read_text(encoding="utf-8"))   # Michael's own numbers
     blob = json.dumps(data, separators=(",", ":"), sort_keys=True)
     bids = node(data=blob)
+    # "Reversed: why": compared with the list already posted, before it is overwritten
+    try:
+        data["changes"] = change_log(posted("bids.json"), json.loads(bids), posted("data.json"), data)
+    except Exception as e:                      # a label is never worth losing Tuesday's bids over
+        print(f"change labels skipped: {e!r}")
+        data["changes"] = []
+    blob = json.dumps(data, separators=(",", ":"), sort_keys=True)
     files = (("bids.json", bids),) + page_files(blob)
     changed = [name for name, text in files if write_if_changed(OUT / name, text)]
     summary = json.loads(bids)

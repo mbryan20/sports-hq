@@ -117,6 +117,9 @@ th.sortable{cursor:pointer;text-decoration:underline dotted;text-underline-offse
 .card .foot{display:flex;justify-content:flex-end}
 @media (max-width:700px){.bidtable{display:none}.cards{display:block}}
 @media (max-width:860px){main{order:-1}}
+/* what drives it (Dec 15): every cell wraps, so nothing runs off a phone */
+.view{min-width:0}#drivepanel{min-width:0;max-width:100%}#drive th,#drive td{white-space:normal;vertical-align:top}#drive h3{margin:16px 0 4px}#drive .sub,#drive li{white-space:normal;overflow-wrap:anywhere}#drive ul,#changed ul{margin:4px 0;padding-left:18px}
+@media (max-width:700px){#drive table{font-size:12.5px}#drive th,#drive td{padding:5px 4px}}
 </style>
 </head>
 <body>
@@ -133,6 +136,9 @@ th.sortable{cursor:pointer;text-decoration:underline dotted;text-underline-offse
   </header>
 
   <div class="callout" id="headline"></div>
+  <details class="fold" id="drivepanel"><summary>Would more money help? What drives this, and where it could be wrong</summary>
+    <div id="drive"></div>
+  </details>
 
   <div class="grid">
     <aside class="rail" aria-label="Model controls"><details class="fold" id="railfold"><summary>Model controls</summary>
@@ -905,6 +911,94 @@ function claimList(rows) {
     .sort((a, b) => b.bid - a.bid || (a.chain === b.chain ? (a.chainOrder || 0) - (b.chainOrder || 0) : (b.ev || 0) - (a.ev || 0)));
 }
 
+// ---------- what drives it (decision reset, approved Nov 28; built Dec 15) ----------
+// Read-only views for the page: nothing here changes a bid, a call or bids.json.
+
+// Every way to split $0..FAAB over the top targets (at most 5, each with its own drop), judged together: each mix of wins
+// is simulated once, then weighted by the chance each bid wins. Returns, per total, the split with the best goal odds, plus
+// the page's own bids (`now`; -1 = the page makes no claim on him). Wins count as independent, and a player he loses joins
+// no rival, so the gain from bidding is if anything a little low.
+const PLAN_MAX = 5;
+function moneyPlans(rows, n = 3000) {
+  const used = new Set(), T = [];
+  for (const r of rows.filter(r => !r.added && r.freed && r.dWin >= MIN_WIN && r.drop && !outNow(r.s) && r.est !== undefined).sort((a, b) => b.dWin - a.dWin)) {
+    if (T.length >= PLAN_MAX) break;
+    let d = r.drop;
+    if (used.has(d)) d = bestDrop(ME, r.s, used);
+    if (!d || used.has(d)) continue;
+    used.add(d); T.push({ r, drop: d, cap: isMarginal(r) ? 0 : bigCap(r.s) });
+  }
+  if (!T.length) return null;
+  const faab = D.teams[ME].faab, K = T.length, out = [];
+  for (let m = 0; m < (1 << K); m++) {
+    const on = T.filter((_, i) => m >> i & 1);
+    out.push(simulate(Object.assign({}, BASE.projs, { [ME]: teamProj(ME, on.map(x => x.r.s), on.map(x => x.drop)) }), n)[ME]);
+  }
+  const chance = T.map(x => Array.from({ length: faab + 1 }, (_, b) => winChance(b, x.r.est, x.r)));
+  const judge = bids => {
+    const e = { bids, total: bids.reduce((a, b) => a + Math.max(0, b), 0), cut: 0, top2: 0, win: 0, goal: 0 };
+    out.forEach((o, m) => {
+      let p = 1;
+      for (let i = 0; i < K; i++) { const c = bids[i] < 0 ? 0 : chance[i][bids[i]]; p *= m >> i & 1 ? c : 1 - c; }
+      e.cut += p * o.pCut[W0]; e.top2 += p * o.pTop2; e.win += p * o.pWin; e.goal += p * o.pGoal;
+    });
+    return e;
+  };
+  const best = [];
+  const walk = (i, left, bids) => {
+    if (i === K) { const e = judge(bids); if (!best[e.total] || e.goal > best[e.total].goal) best[e.total] = e; return; }
+    for (let b = 0; b <= Math.min(left, T[i].cap); b++) walk(i + 1, left - b, bids.concat(b));
+  };
+  walk(0, faab, []);
+  return { players: T.map(x => ({ s: x.r.s, drop: x.drop })), best: best.filter(Boolean),
+    now: judge(T.map(x => isBid(x.r) && x.r.drop === x.drop ? x.r.bid : -1)) };
+}
+
+// His losing claims in the last few waiver runs: what he bid and what won. The plainest test of the prices.
+function myLostBids(runs = 2) {
+  const legs = [...new Set(D.hist.map(h => h.leg))].sort((a, b) => b - a).slice(0, runs);
+  return D.hist.filter(h => legs.includes(h.leg) && h.bids.length).map(h => {
+    const mine = h.bids.find(([r]) => String(r) === ME);
+    return mine && String(h.win) !== ME ? { leg: h.leg, sid: h.sid, mine: mine[1], won: h.bid, by: String(h.win) } : null;
+  }).filter(Boolean);
+}
+
+// Each input moved low and high, one at a time: this week's cut risk, top-2 odds and the claims the list would make.
+// Biggest mover of top-2 odds first. Every setting is put back when done, even on an error.
+function drivers(n = 3000) {
+  const keep = Object.assign({}, S), w2 = RULES.second_place_weight, miss = HC.base_miss, faab = D.teams[ME].faab;
+  const restore = () => { Object.assign(S, keep); RULES.second_place_weight = w2; HC.base_miss = miss; };
+  const read = (shift = 0) => {
+    S.sims = n; computeBase();
+    if (shift) {
+      const mine = Object.assign({}, BASE.projs[ME]); for (const w of WEEKS) mine[w] += shift;
+      const me = simulate(Object.assign({}, BASE.projs, { [ME]: mine }), n)[ME];
+      return { cut: me.pCut[W0], top2: me.pTop2, spend: null, list: null };
+    }
+    const rows = candidates(); decideAll(rows);
+    const list = claimList(rows), me = BASE.sim[ME];
+    return { cut: me.pCut[W0], top2: me.pTop2, spend: list.reduce((a, r) => a + r.bid, 0), list: list.map(r => `${r.s}:${r.bid}:${r.drop}`).join(',') };
+  };
+  const one = (label, set, shift) => { try { set(); return { label, ...read(shift) }; } finally { restore(); } }, same = () => {};
+  const INPUTS = [
+    ['What your lineup really scores', ['10 points a week under projection', same, -10], ['10 points a week over', same, 10]],
+    ['How far scores swing from projections', ['16 points', () => { S.sd = 16; }], ['30 points', () => { S.sd = 30; }]],
+    ['A starting running back missing a week', ['5% chance', () => { HC.base_miss = 0.05; }], ['25% chance', () => { HC.base_miss = 0.25; }]],
+    ['How hard rivals bid', ['half as much', () => { S.aggr = 0.5; }], ['half as much again', () => { S.aggr = 1.5; }]],
+    ['Money you keep in reserve', ['$0', () => { S.reserve = 0; }], [`all $${faab}`, () => { S.reserve = faab; }]],
+    ['Credit for finishing 2nd', ['none', () => { RULES.second_place_weight = 0; }], ['same as 1st', () => { RULES.second_place_weight = 1; }]],
+    ['What a point of goal odds is worth to you', ['$0.50', () => { S.dpp = 0.5; }], ['$2', () => { S.dpp = 2; }]],
+  ];
+  try {
+    const now = one('now', same);
+    const rows = INPUTS.map(([name, lo, hi]) => {
+      const a = one(...lo), b = one(...hi), moved = x => x.list !== null && x.list !== now.list;
+      return { name, lo: a, hi: b, move: Math.max(Math.abs(a.top2 - now.top2), Math.abs(b.top2 - now.top2)), bidsMove: moved(a) || moved(b) };
+    }).sort((x, y) => y.move - x.move || y.bidsMove - x.bidsMove);
+    return { now, rows };
+  } finally { restore(); computeBase(); }
+}
+
 // Everything the AI write-up and the Tuesday checks need, at the default settings.
 function exportBids() {
   S.adds = new Set(); computeBase();
@@ -1395,9 +1489,15 @@ function planHtml() {
     + (claimBy[r.drop] ? ` (your ${esc(D.P[claimBy[r.drop].s].n)} claim also drops him: give that claim another drop, or skip this add)` : '') + '.</li>');
   const worst = fromJson ? TUESDAY.worst_case_spend : (() => { const c = {}; for (const r of live) c[r.drop] = Math.max(c[r.drop] || 0, r.bid); return Object.values(c).reduce((a, b) => a + b, 0); })();
   const open = D.cut && D.cut.freed_status === 'on waivers';
+  // "Reversed: why" (job rule 3d): how this list changed since it was first posted for this waiver run
+  const changes = (fromJson ? D.changes || [] : []).slice(-6);
   const when = open && D.waivers ? `before waivers run (${esc(D.waivers)})` : 'this week (nothing on waivers until the next cut)';
   return `<div class="plan"><p><b>Your moves ${when}:</b></p>`
     + (li.length ? `<ol>${li.join('')}</ol>` : '<p>Nothing worth claiming or adding this week.</p>')
+    + (changes.length ? (() => { const news = changes.filter(c => c.news), n = changes.length;
+      return `<details class="sub" id="changed"><summary><b>${n} change${n === 1 ? '' : 's'} since this week's first list.</b> `
+        + (news.length ? `News is behind ${news.length === n ? (n === 1 ? 'it' : 'all of them') : news.length}: ${news.map(c => esc(c.name)).join(', ')}.` : 'No news behind them: keep the claims you have.')
+        + ` Tap for why.</summary><ul>${changes.map(c => `<li>${c.news ? 'Reversed' : 'Moved'}: <b>${esc(c.name)}</b> was ${esc(c.was)}, now ${esc(c.now)}. Why: ${esc(c.why)}.</li>`).join('')}</ul></details>`; })() : '')
     + (() => { const gone = BIDROWS.filter(r => !r.added && rowSkip(r));
       return gone.length ? `<p class="sub">Left out: ${gone.map(r => `add ${esc(D.P[r.s].n)}, drop ${esc(D.P[r.drop].n)}: ${esc(SHQSKIP.tag(rowSkip(r)))}`).join('; ')}.</p>` : ''; })()
     + (list.length ? `<p class="sub">The most these claims can cost: $${worst} of the $${MONEY.spend} you can spend ($${S.reserve} always kept back). `
@@ -1418,6 +1518,49 @@ function renderHeader(top) {
   const order = ALIVE.slice().sort((a, b) => BASE.sim[b].pCut[W0] - BASE.sim[a].pCut[W0]).slice(0, 3);
   let t = `<p><b>Week ${W0} cut watch:</b> ${order.map(x => `${esc(tname(x))}${x === ME ? ' (you)' : ''} ${pct(BASE.sim[x].pCut[W0])}`).join(' · ')}.</p>`;
   $('headline').innerHTML = planHtml() + t;
+}
+
+// ---------- what drives it, where it could be wrong (job rule 3f; approved Nov 28, built Dec 15) ----------
+// Worked out only when the fold is opened (a second or two of simulating), and again if a control has moved since.
+let DRIVEKEY = null;
+function renderDrive() {
+  const key = JSON.stringify([S.sd, S.aggr, S.reserve, S.dpp, [...S.adds]]);
+  if (key === DRIVEKEY) return;
+  DRIVEKEY = key;
+  $('drive').innerHTML = '<p class="sub">Working it out…</p>';
+  setTimeout(() => { try { $('drive').innerHTML = driveHtml(); } catch (e) { DRIVEKEY = null; $('drive').innerHTML = '<p class="sub">This part could not be worked out. The bids above are not affected.</p>'; } }, 30);
+}
+function driveHtml() {
+  const plans = moneyPlans(BIDROWS), drv = drivers(), lost = myLostBids(), faab = D.teams[ME].faab;
+  const short = s => D.P[s].p === 'DEF' ? pname(s) : pname(s).replace(/ (Jr\.?|Sr\.?|II|III|IV|V)$/, '').split(' ').slice(1).join(' ') || pname(s);
+  const bidText = (p, b) => b.map((x, i) => x < 0 ? null : `${esc(short(p.players[i].s))} $${x}`).filter(Boolean).join(', ') || 'no claims';
+  const waiversOpen = D.cut && D.cut.freed_status !== 'cleared';
+  let h = '';
+  if (plans && waiversOpen) {
+    const row = (e, lab, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td>${lab}</td><td class="num">${pct(e.top2)}</td><td class="num">${pct(e.cut)}</td><td>${bidText(plans, e.bids)}</td></tr>`;
+    // the answer first: what the money he can spend, and then the rest of it, would add
+    const free = Math.max(0, faab - S.reserve), upTo = c => plans.best.filter(e => e.total <= c).reduce((a, e) => !a || e.top2 > a.top2 ? e : a, null);
+    const a = upTo(free), z = upTo(faab), pts = (x, y) => Math.max(0, Math.round((x.top2 - y.top2) * 100));
+    const worth = (n, what) => n >= 2 ? `${what} adds about ${n} points to your chance of finishing in the top 2` : `${what} adds next to nothing`;
+    const answer = (free > plans.now.total && a ? `The list above spends $${plans.now.total}. ${worth(pts(a, plans.now), `Spending $${a.total}`)} (${pct(plans.now.top2)} to ${pct(a.top2)}).` : `The list above spends $${plans.now.total}.`)
+      + (a && z && z.total > a.total ? ` ${worth(pts(z, a), `Going on to $${z.total}`)}, but that uses the $${S.reserve} you keep back.` : '');
+    h += `<h3>What more money would buy</h3><p>${answer}</p><p class="sub">Each row is the best way to split that much over the ${plans.players.length} best targets. The list above picks each bid on its own; this judges them together.</p>`
+      + `<div class="scroll"><table><tr><th>Spend</th><th class="num">Top 2</th><th class="num">Cut risk</th><th>Bids</th></tr>`
+      + row(plans.now, `<b>$${plans.now.total}, the list above</b>`, 'me') + plans.best.filter(e => e.total >= plans.now.total).map(e => row(e, '$' + e.total)).join('') + '</table></div>'
+      + `<p class="note">Top 2 = your chance of finishing 1st or 2nd. Cut risk = your chance of the lowest score this week.</p>`;
+  }
+  const cell = x => `${esc(x.label)}: top 2 <b>${pct(x.top2)}</b>, cut ${pct(x.cut)}${x.spend === null ? '' : `, bids $${x.spend}`}`;
+  h += `<h3>What drives it</h3><p class="sub">Each input moved low and high, one at a time; the biggest mover of your top-2 odds comes first. Now: top 2 ${pct(drv.now.top2)}, cut ${pct(drv.now.cut)}, bids $${drv.now.spend}.</p>`
+    + `<div class="scroll"><table><tr><th>Input</th><th>Low</th><th>High</th><th>Changes the bids?</th></tr>`
+    + drv.rows.map(r => `<tr><td><b>${esc(r.name)}</b></td><td>${cell(r.lo)}</td><td>${cell(r.hi)}</td><td>${r.lo.list === null ? 'not tested' : r.bidsMove ? '<b>Yes</b>' : 'No'}</td></tr>`).join('') + '</table></div>';
+  h += `<h3>Where it could be wrong</h3><ul class="sub">`
+    + `<li><b>Prices.</b> The chance a bid wins comes from this league's past claims, and it has been too hopeful for stars.`
+    + (lost.length ? ` In the last two waiver runs you lost ${lost.length} claim${lost.length === 1 ? '' : 's'}: ${lost.slice(0, 8).map(x => `${esc(pname(x.sid))} (you $${x.mine}, won at $${x.won})`).join(', ')}.` : '') + '</li>'
+    + `<li><b>Each bid is picked alone.</b> Small values are rounded down to whole dollars, so a $0 claim can be listed where $1 would win far more often. The first table shows what that costs.</li>`
+    + `<li><b>Projections.</b> Real team scores land about 16 points from them in a typical week, more than the gap between most teams.</li>`
+    + `<li><b>Rosters stay as they are.</b> Players you lose don't make a rival stronger here, though in real life they do.</li>`
+    + `<li><b>Half credit for 2nd place is Claude's guess.</b> The payout split isn't confirmed.</li></ul>`;
+  return h;
 }
 
 // ---------- rest of season (Nov 14) ----------
@@ -1449,7 +1592,9 @@ let timer = null;
 function rerender() {
   computeBase();
   const top = LASTTOP = renderBids(); renderLineup(); renderSurv(); renderForecast(); renderRivals(); renderMarket(); renderRos(); renderHeader(top);
+  if ($('drivepanel').open) renderDrive();
 }
+$('drivepanel').addEventListener('toggle', () => { if ($('drivepanel').open) renderDrive(); });
 for (const [id, set, lab, start] of ctl) {
   const el = $(id), o = $(id + 'O');
   el.value = start;
