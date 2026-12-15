@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-14T08:55:31Z",
+ "generated": "2026-12-15T05:44:17Z",
  "summary": {
-  "ok": 14,
+  "ok": 15,
   "watch": 5,
   "drift": 1,
   "weak": 2,
-  "waiting": 5,
-  "info": 20,
+  "waiting": 3,
+  "info": 21,
   "errors": 0
  },
  "flags": [
@@ -53,7 +53,7 @@
    "id": "wr.ladder_cov50",
    "label": "Bids at the ladder's 50% price that won",
    "value": 0.65,
-   "n": 291,
+   "n": 290,
    "unit": "%",
    "target": 0.5,
    "tolerance": 0.15,
@@ -75,8 +75,8 @@
    "section": "radar",
    "id": "radar.edge",
    "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-   "value": -2.1,
-   "n": 50,
+   "value": -3.39,
+   "n": 55,
    "unit": "z",
    "baseline": 0.34,
    "baseline_set": "2026-11-10",
@@ -138,7 +138,7 @@
     "paused": {}
    },
    "notes": [
-    "Calls logged weekly on Tuesdays, Sep-Jan; each matures 12 weeks later and is right when FantasyCalc moved our way against the same position in that league. Under half right over the last 30 pauses that position (site and advice go back to the market) until a review passes it again."
+    "Calls logged today; each matures 12 weeks later and is right when FantasyCalc moved our way against the same position in that league. Under half right over the last 30 pauses that position (site and advice go back to the market) until a review passes it again."
    ]
   },
   {
@@ -149,16 +149,16 @@
     {
      "id": "exp.sleeper_acc",
      "label": "Start/sit pairs Sleeper's projections called right (season so far)",
-     "value": 0.581,
-     "n": 22709,
+     "value": 0.5802,
+     "n": 24511,
      "unit": "%",
      "status": "info"
     },
     {
      "id": "exp.experts_acc",
      "label": "Start/sit pairs ESPN's experts called right (season so far)",
-     "value": 0.5715,
-     "n": 22709,
+     "value": 0.5713,
+     "n": 24511,
      "unit": "%",
      "status": "info"
     },
@@ -166,38 +166,41 @@
      "id": "exp.blend_edge",
      "label": "50/50 experts + Sleeper blend vs Sleeper alone (pairs called right)",
      "value": 0.0016,
-     "n": 22709,
+     "n": 24511,
      "unit": "%",
      "status": "info"
     },
     {
      "id": "exp.last_week_edge",
      "label": "Blend vs Sleeper alone, last completed week",
-     "value": -0.0153,
-     "n": 1772,
+     "value": 0.0017,
+     "n": 1802,
      "unit": "%",
      "status": "info"
     },
     {
      "id": "exp.calls_right",
      "label": "Our \"Start X over Y\" calls where X outscored Y",
-     "value": 0.625,
-     "n": 8,
+     "value": 0.643,
+     "n": 14,
      "unit": "%",
-     "status": "waiting"
+     "baseline": 0.643,
+     "baseline_set": "2026-12-15",
+     "tolerance": 0.1,
+     "status": "ok"
     },
     {
      "id": "exp.calls_vs_experts",
      "label": "Our calls the experts disagreed with that were right",
-     "value": 0.75,
-     "n": 4,
+     "value": 0.6,
+     "n": 5,
      "unit": "%",
-     "status": "waiting"
+     "status": "info"
     }
    ],
    "details": {
     "acc": {
-     "n": 22709,
+     "n": 24511,
      "weeks": {
       "1": {
        "sleeper": 0.5449,
@@ -276,20 +279,26 @@
        "experts": 0.5604,
        "blend": 0.5626,
        "n": 1772
+      },
+      "14": {
+       "sleeper": 0.5702,
+       "experts": 0.5677,
+       "blend": 0.5719,
+       "n": 1802
       }
      },
-     "sleeper": 0.581,
-     "experts": 0.5715,
-     "blend": 0.5826,
+     "sleeper": 0.5802,
+     "experts": 0.5713,
+     "blend": 0.5818,
      "edge": 0.0016,
-     "blend_wins": 6
+     "blend_wins": 7
     },
     "calls": {
-     "n": 8,
-     "right": 5,
-     "experts_split": 4,
+     "n": 14,
+     "right": 9,
+     "experts_split": 5,
      "split_right": 3,
-     "agree": 4,
+     "agree": 8,
      "lines": [
       "Week 8 Bro-vid19: start Aaron Jones Sr. (5.0) over Jordan Mason (2.0) right; experts had them #26 vs #24",
       "Week 9 Stempak: start Ollie Gordon II (6.9) over Rhamondre Stevenson (13.3) wrong; experts had them #15 vs #17",
@@ -298,10 +307,16 @@
       "Week 12 3-Ball FB: start Fernando Mendoza (12.0) over Tyler Shough (14.2) wrong; experts had them #8 vs #10",
       "Week 12 Domo Arigato: start Stefon Diggs (10.1) over Mike Gesicki (1.6) right; experts had them #12 vs #8",
       "Week 13 Domo Arigato: start Rhamondre Stevenson (13.6) over Kaelon Black (3.6) right; experts had them #12 vs #35",
-      "Week 13 Guillotine: start Jordan Love (24.8) over Jayden Daniels (0.4) right; experts had them #8 vs #1"
+      "Week 13 Guillotine: start Jordan Love (24.8) over Jayden Daniels (0.4) right; experts had them #8 vs #1",
+      "Week 14 3-Ball FB: start Jaylen Wright (13.2) over Cam Skattebo (5.7) right; experts had them #27 vs #32",
+      "Week 14 Bro-vid19: start Sione Vaki (5.4) over Jaylen Warren (7.9) wrong; experts had them #17 vs #19",
+      "Week 14 Domo Arigato: start Garrett Wilson (7.1) over Mike Gesicki (4.9) right; experts had them #17 vs #19",
+      "Week 14 Domo Arigato: start Tetairoa McMillan (15.6) over Keon Coleman (2.0) right",
+      "Week 14 Domo Arigato: start Zach Charbonnet (15.9) over Kaelon Black (12.5) right; experts had them #12 vs #44",
+      "Week 14 Kosmonauts: start Zay Flowers (16.8) over Carnell Tate (20.2) wrong; experts had them #10 vs #6"
      ],
-     "rate": 0.625,
-     "split_rate": 0.75
+     "rate": 0.643,
+     "split_rate": 0.6
     },
     "weeks": [
      1,
@@ -316,13 +331,14 @@
      10,
      11,
      12,
-     13
+     13,
+     14
     ]
    },
    "notes": [
-    "Weeks 1-13: 22709 pairs of players at a position ranked within 12 spots by the experts, both played, half-PPR. Sleeper 58.1%, experts 57.1%, blend 58.3%; the blend beat Sleeper in 6 of 13 weeks.",
+    "Weeks 1-14: 24511 pairs of players at a position ranked within 12 spots by the experts, both played, half-PPR. Sleeper 58.0%, experts 57.1%, blend 58.2%; the blend beat Sleeper in 7 of 14 weeks.",
     "Start/sit stays on Sleeper's projections; the experts are shown next to each call (switch when the blend is 1%+ better in 70%+ of weeks).",
-    "Our lineup moves: 5 of 8 right; the experts disagreed on 4 and we were right on 3 of those."
+    "Our lineup moves: 9 of 14 right; the experts disagreed on 5 and we were right on 3 of those."
    ]
   },
   {
@@ -6964,7 +6980,7 @@
       ]
      }
     },
-    "through_week": 14
+    "through_week": 15
    },
    "notes": [
     "Week 13: 145 players were hurt, on a new team or newly starting going in (138 injury tags, 5 new teams, 5 new starting QBs). 2 we projected at 0 scored 5+; 0 we projected at 5+ did not play. Average miss 4.6 pts for them vs 4.0 for everyone else.",
@@ -7067,7 +7083,7 @@
      "id": "wr.price_est_mae",
      "label": "Raw price estimate miss",
      "value": 7.3,
-     "n": 291,
+     "n": 290,
      "unit": "$",
      "baseline": 9.3,
      "baseline_set": "2026-11-03",
@@ -7078,7 +7094,7 @@
      "id": "wr.ladder_cov50",
      "label": "Bids at the ladder's 50% price that won",
      "value": 0.65,
-     "n": 291,
+     "n": 290,
      "unit": "%",
      "target": 0.5,
      "tolerance": 0.15,
@@ -7088,7 +7104,7 @@
      "id": "wr.ladder_cov80",
      "label": "Bids at the ladder's 80% price that won",
      "value": 0.8,
-     "n": 291,
+     "n": 290,
      "unit": "%",
      "target": 0.8,
      "tolerance": 0.12,
@@ -7267,7 +7283,7 @@
      }
     },
     "prices": {
-     "n": 291,
+     "n": 290,
      "cov50": 0.65,
      "cov80": 0.8,
      "est_mae": 7.3,
@@ -7291,10 +7307,10 @@
        "est_mae": 8.4
       },
       "pos RB": {
-       "n": 56,
-       "cov50": 0.43,
-       "cov80": 0.73,
-       "est_mae": 14.1
+       "n": 55,
+       "cov50": 0.44,
+       "cov80": 0.71,
+       "est_mae": 14.3
       },
       "pos TE": {
        "n": 34,
@@ -7309,10 +7325,10 @@
        "est_mae": 7.3
       },
       "legs 1-6": {
-       "n": 139,
+       "n": 138,
        "cov50": 0.55,
-       "cov80": 0.71,
-       "est_mae": 10.3
+       "cov80": 0.7,
+       "est_mae": 10.4
       },
       "legs 7-13": {
        "n": 152,
@@ -7327,9 +7343,9 @@
        "est_mae": 17.8
       },
       "estimate under $10": {
-       "n": 221,
-       "cov50": 0.69,
-       "cov80": 0.81,
+       "n": 220,
+       "cov50": 0.7,
+       "cov80": 0.8,
        "est_mae": 3.9
       }
      }
@@ -9836,24 +9852,24 @@
     {
      "id": "radar.held",
      "label": "Radar free agents shown on the site whose bigger role held (next 3 team games)",
-     "value": 0.86,
-     "n": 7,
+     "value": 0.75,
+     "n": 8,
      "unit": "%",
      "status": "waiting"
     },
     {
      "id": "radar.held_all",
      "label": "Every flagged free agent whose bigger role held, shown or not",
-     "value": 0.65,
-     "n": 52,
+     "value": 0.67,
+     "n": 57,
      "unit": "%",
      "status": "info"
     },
     {
      "id": "radar.edge",
      "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-     "value": -2.1,
-     "n": 50,
+     "value": -3.39,
+     "n": 55,
      "unit": "z",
      "baseline": 0.34,
      "baseline_set": "2026-11-10",
@@ -9864,30 +9880,30 @@
    ],
    "details": {
     "mornings": 14,
-    "wire_mornings": 9,
-    "wire_value": -1.13,
+    "wire_mornings": 11,
+    "wire_value": -0.48,
     "shown": {
-     "n": 7,
+     "n": 8,
      "held": 6,
-     "held_rate": 0.86,
-     "value": 0.56,
-     "edge_n": 7,
-     "edge": 1.68,
+     "held_rate": 0.75,
+     "value": -0.23,
+     "edge_n": 8,
+     "edge": 0.25,
      "added_later": 3
     },
     "flags": {
-     "n": 52,
-     "held": 34,
-     "held_rate": 0.65,
-     "value": -3.22,
-     "edge_n": 50,
-     "edge": -2.1,
-     "added_later": 14
+     "n": 57,
+     "held": 38,
+     "held_rate": 0.67,
+     "value": -3.87,
+     "edge_n": 55,
+     "edge": -3.39,
+     "added_later": 12
     },
-    "every_value": -5.91
+    "every_value": -5.97
    },
    "notes": [
-    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 9 mornings (state/nba_owned.json starts Nov 3); shown flags alone 1.68 (n=7)."
+    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 11 mornings (state/nba_owned.json starts Nov 3); shown flags alone 0.25 (n=8)."
    ]
   },
   {
@@ -14316,7 +14332,7 @@
       "hit": false
      }
     ],
-    "pending": 0,
+    "pending": 4,
     "lost": 0,
     "done": [
      "3-Ball BB|2026-11-06",
@@ -14651,7 +14667,7 @@
        }
       }
      },
-     "pending": 0,
+     "pending": 4,
      "lost": 0,
      "unmatched": []
     }
@@ -14665,7 +14681,7 @@
     "Week ending 2026-11-29: 0 swaps, gain n/a/g, add ahead in 0; 24 streamer pairs, edge -0.53/g.",
     "Week ending 2026-12-06: 0 swaps, gain n/a/g, add ahead in 0; 22 streamer pairs, edge -1.24/g.",
     "Week ending 2026-12-13: 0 swaps, gain n/a/g, add ahead in 0; 21 streamer pairs, edge +1.60/g.",
-    "Waiting for their week to finish: 0 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
+    "Waiting for their week to finish: 4 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
     "How: what the basketball tabs showed at the first data commit from 8am CT, judged over the rest of that fantasy week on ESPN's game logs, in the league's categories weighted by that morning's need, above a waiver-level player (the \"+N this week\" units); a missed game adds 0. A swap or pair shown on several mornings of a week counts once."
    ]
   },
@@ -14964,7 +14980,7 @@
     "ready": [
      "shrunk"
     ],
-    "mornings": 76,
+    "mornings": 78,
     "first": "2026-11-06",
     "match": 1.0,
     "match_swaps": 0.09
@@ -14980,7 +14996,7 @@
     "Week ending 2026-11-29: site swaps +3.00/g (n=21, miss 5.58), streamers +1.90/g; DARKO minutes swaps +2.15/g (n=22, miss 8.44), streamers +1.43/g; shrunk swaps +2.05/g (n=18, miss 5.9), streamers +2.22/g.",
     "Week ending 2026-12-06: site swaps -0.77/g (n=22, miss 11.23), streamers -1.44/g; DARKO minutes swaps -0.69/g (n=20, miss 11.81), streamers -0.49/g; shrunk swaps -0.90/g (n=20, miss 11.27), streamers -0.62/g.",
     "Week ending 2026-12-13: site swaps -0.31/g (n=19, miss 9.54), streamers +0.37/g; DARKO minutes swaps +1.38/g (n=22, miss 8.91), streamers -0.45/g; shrunk swaps -0.78/g (n=21, miss 10.17), streamers +0.18/g.",
-    "Same mornings for all three: 76 league mornings with a DARKO reading since 2026-11-06 (state/nba_darko.json: DARKO's Time Machine as of each morning, backfilled before Nov 12, then read once a day from 7am CT; kept for my rostered players, those named by that morning's advice, and the 10 best free agents per league). The replay of the site's own values reproduces 100% of the streamers and 9% of the swaps shown.",
+    "Same mornings for all three: 78 league mornings with a DARKO reading since 2026-11-06 (state/nba_darko.json: DARKO's Time Machine as of each morning, backfilled before Nov 12, then read once a day from 7am CT; kept for my rostered players, those named by that morning's advice, and the 10 best free agents per league). The replay of the site's own values reproduces 100% of the streamers and 9% of the swaps shown.",
     "How: each morning's picks replayed under each source with the site's rules, judged like the swaps above (league units, need-weighted, above a waiver-level player). DARKO minutes = each line rescaled to DARKO's projected minutes (darko.app; only our minutes factor is kept); shrunk = a season average pulled toward ESPN's season projection by games played (tonight's projection, not that morning's)."
    ]
   },
