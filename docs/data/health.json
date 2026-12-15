@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-15T05:44:17Z",
+ "generated": "2026-12-15T08:55:28Z",
  "summary": {
   "ok": 15,
-  "watch": 5,
-  "drift": 1,
+  "watch": 4,
+  "drift": 2,
   "weak": 2,
   "waiting": 3,
   "info": 21,
@@ -40,13 +40,13 @@
    "section": "warroom",
    "id": "wr.proj_mae",
    "label": "Team-score miss with Sleeper projections (1 week ahead)",
-   "value": 18.6,
-   "n": 121,
+   "value": 19.3,
+   "n": 126,
    "unit": "pts",
    "baseline": 16.6,
    "baseline_set": "2026-11-03",
    "tolerance": 2.0,
-   "status": "watch"
+   "status": "drift"
   },
   {
    "section": "warroom",
@@ -7001,27 +7001,27 @@
     {
      "id": "wr.proj_mae",
      "label": "Team-score miss with Sleeper projections (1 week ahead)",
-     "value": 18.6,
-     "n": 121,
+     "value": 19.3,
+     "n": 126,
      "unit": "pts",
      "baseline": 16.6,
      "baseline_set": "2026-11-03",
      "tolerance": 2.0,
-     "status": "watch"
+     "status": "drift"
     },
     {
      "id": "wr.blend_mae",
      "label": "Team-score miss with the old season/last-3 blend",
-     "value": 21.2,
-     "n": 121,
+     "value": 21.9,
+     "n": 126,
      "unit": "pts",
      "status": "info"
     },
     {
      "id": "wr.proj_edge",
      "label": "Sleeper projections' edge over the blend",
-     "value": 2.7,
-     "n": 121,
+     "value": 2.5,
+     "n": 126,
      "unit": "pts",
      "baseline": 3.1,
      "baseline_set": "2026-11-03",
@@ -7031,40 +7031,40 @@
     {
      "id": "wr.swing",
      "label": "Score swing (spread of real scores around projections)",
-     "value": 22.7,
-     "n": 156,
+     "value": 23.5,
+     "n": 161,
      "unit": "pts",
      "status": "info"
     },
     {
      "id": "wr.swing_k2",
      "label": "Score swing 2 weeks ahead",
-     "value": 28.3,
-     "n": 30,
+     "value": 30.3,
+     "n": 35,
      "unit": "pts",
      "status": "info"
     },
     {
      "id": "wr.swing_k3",
      "label": "Score swing 3 weeks ahead",
-     "value": 32.4,
-     "n": 21,
+     "value": 34.8,
+     "n": 26,
      "unit": "pts",
      "status": "info"
     },
     {
      "id": "wr.swing_k4",
      "label": "Score swing 4 weeks ahead",
-     "value": 36.8,
-     "n": 13,
+     "value": 38.4,
+     "n": 18,
      "unit": "pts",
      "status": "info"
     },
     {
      "id": "wr.cut_skill",
      "label": "Cut predictions vs a coin toss (in-sample, Sleeper projections)",
-     "value": 0.051,
-     "n": 13,
+     "value": 0.05,
+     "n": 14,
      "unit": "%",
      "baseline": -0.017,
      "baseline_set": "2026-11-03",
@@ -7075,7 +7075,7 @@
      "id": "wr.best_sd",
      "label": "Swing that would have predicted the cuts best",
      "value": 32,
-     "n": 13,
+     "n": 14,
      "unit": "pts",
      "status": "info"
     },
@@ -7113,42 +7113,42 @@
    ],
    "details": {
     "projection": {
-     "weeks": "3-13",
-     "n": 121,
-     "sleeper_mae": 18.6,
-     "blend_mae": 21.2,
-     "sleeper_bias": -1.5,
-     "edge": 2.7
+     "weeks": "3-14",
+     "n": 126,
+     "sleeper_mae": 19.3,
+     "blend_mae": 21.9,
+     "sleeper_bias": -1.2,
+     "edge": 2.5
     },
     "swing": {
-     "sd": 22.7,
-     "n": 156,
+     "sd": 23.5,
+     "n": 161,
      "by_weeks_ahead": {
       "1": [
-       24.9,
-       40
+       27.3,
+       45
       ],
       "2": [
-       28.3,
-       30
+       30.3,
+       35
       ],
       "3": [
-       32.4,
-       21
+       34.8,
+       26
       ],
       "4": [
-       36.8,
-       13
+       38.4,
+       18
       ]
      }
     },
     "cuts_by_swing": {
      "14": {
-      "n": 13,
-      "logloss": 2.526,
-      "coin_toss": 2.431,
+      "n": 14,
+      "logloss": 2.466,
+      "coin_toss": 2.373,
       "skill": -0.039,
-      "cut_team_rank": 5.6,
+      "cut_team_rank": 5.4,
       "ranks": [
        14,
        11,
@@ -7162,16 +7162,17 @@
        8,
        1,
        1,
-       4
+       4,
+       3
       ],
-      "cut_team_chance": 0.198
+      "cut_team_chance": 0.197
      },
      "18": {
-      "n": 13,
-      "logloss": 2.377,
-      "coin_toss": 2.431,
-      "skill": 0.022,
-      "cut_team_rank": 5.6,
+      "n": 14,
+      "logloss": 2.326,
+      "coin_toss": 2.373,
+      "skill": 0.02,
+      "cut_team_rank": 5.4,
       "ranks": [
        14,
        11,
@@ -7185,16 +7186,17 @@
        8,
        1,
        1,
-       4
+       4,
+       3
       ],
-      "cut_team_chance": 0.174
+      "cut_team_chance": 0.175
      },
-     "23": {
-      "n": 13,
-      "logloss": 2.308,
-      "coin_toss": 2.431,
-      "skill": 0.051,
-      "cut_team_rank": 5.6,
+     "24": {
+      "n": 14,
+      "logloss": 2.254,
+      "coin_toss": 2.373,
+      "skill": 0.05,
+      "cut_team_rank": 5.4,
       "ranks": [
        14,
        11,
@@ -7208,16 +7210,17 @@
        8,
        1,
        1,
-       4
+       4,
+       3
       ],
-      "cut_team_chance": 0.154
+      "cut_team_chance": 0.155
      },
      "27": {
-      "n": 13,
-      "logloss": 2.288,
-      "coin_toss": 2.431,
-      "skill": 0.059,
-      "cut_team_rank": 5.6,
+      "n": 14,
+      "logloss": 2.241,
+      "coin_toss": 2.373,
+      "skill": 0.056,
+      "cut_team_rank": 5.4,
       "ranks": [
        14,
        11,
@@ -7231,16 +7234,17 @@
        8,
        1,
        1,
-       4
+       4,
+       3
       ],
-      "cut_team_chance": 0.144
+      "cut_team_chance": 0.148
      },
      "32": {
-      "n": 13,
-      "logloss": 2.28,
-      "coin_toss": 2.431,
-      "skill": 0.062,
-      "cut_team_rank": 5.6,
+      "n": 14,
+      "logloss": 2.233,
+      "coin_toss": 2.373,
+      "skill": 0.059,
+      "cut_team_rank": 5.4,
       "ranks": [
        14,
        11,
@@ -7254,16 +7258,17 @@
        8,
        1,
        1,
-       4
+       4,
+       3
       ],
-      "cut_team_chance": 0.135
+      "cut_team_chance": 0.139
      },
      "36": {
-      "n": 13,
-      "logloss": 2.281,
-      "coin_toss": 2.431,
-      "skill": 0.062,
-      "cut_team_rank": 5.6,
+      "n": 14,
+      "logloss": 2.233,
+      "coin_toss": 2.373,
+      "skill": 0.059,
+      "cut_team_rank": 5.4,
       "ranks": [
        14,
        11,
@@ -7277,9 +7282,10 @@
        8,
        1,
        1,
-       4
+       4,
+       3
       ],
-      "cut_team_chance": 0.13
+      "cut_team_chance": 0.134
      }
     },
     "prices": {
@@ -7352,7 +7358,7 @@
     }
    },
    "notes": [
-    "Far-week misses as shown on the page: 1 wk ahead 24.9 pts (n=40), 2 wk ahead 28.3 pts (n=30), 3 wk ahead 32.4 pts (n=21), 4 wk ahead 36.8 pts (n=13)"
+    "Far-week misses as shown on the page: 1 wk ahead 27.3 pts (n=45), 2 wk ahead 30.3 pts (n=35), 3 wk ahead 34.8 pts (n=26), 4 wk ahead 38.4 pts (n=18)"
    ]
   },
   {
@@ -9741,8 +9747,8 @@
     {
      "id": "gd.v2_skill",
      "label": "War Room v2 cut odds vs a coin toss (as shown before kickoff)",
-     "value": 0.257,
-     "n": 5,
+     "value": 0.232,
+     "n": 6,
      "unit": "%",
      "baseline": 0.201,
      "baseline_set": "2026-11-24",
@@ -9752,8 +9758,8 @@
     {
      "id": "gd.dash_skill",
      "label": "Dashboard cut odds vs a coin toss (as shown before kickoff)",
-     "value": 0.064,
-     "n": 6,
+     "value": 0.059,
+     "n": 7,
      "unit": "%",
      "baseline": -0.183,
      "baseline_set": "2026-11-17",
@@ -9763,35 +9769,37 @@
    ],
    "details": {
     "v2": {
-     "n": 5,
-     "logloss": 1.534,
-     "coin_toss": 2.063,
-     "skill": 0.257,
-     "cut_team_rank": 2.2,
+     "n": 6,
+     "logloss": 1.527,
+     "coin_toss": 1.988,
+     "skill": 0.232,
+     "cut_team_rank": 2.3,
      "ranks": [
       1,
       6,
       1,
       1,
-      2
+      2,
+      3
      ],
-     "cut_team_chance": 0.266
+     "cut_team_chance": 0.259
     },
     "dashboard": {
-     "n": 6,
-     "logloss": 1.984,
-     "coin_toss": 2.119,
-     "skill": 0.064,
-     "cut_team_rank": 3.5,
+     "n": 7,
+     "logloss": 1.925,
+     "coin_toss": 2.046,
+     "skill": 0.059,
+     "cut_team_rank": 3.3,
      "ranks": [
       10,
       2,
       6,
       1,
       1,
-      1
+      1,
+      2
      ],
-     "cut_team_chance": 0.199
+     "cut_team_chance": 0.2
     },
     "weeks": [
      [
@@ -9837,11 +9845,19 @@
      [
       "dashboard",
       13
+     ],
+     [
+      "v2",
+      14
+     ],
+     [
+      "dashboard",
+      14
      ]
     ]
    },
    "notes": [
-    "Same weeks: War Room v2 log-loss 1.534 vs dashboard 1.984 (coin toss 2.119)."
+    "Same weeks: War Room v2 log-loss 1.527 vs dashboard 1.925 (coin toss 2.046)."
    ]
   },
   {
