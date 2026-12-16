@@ -29,6 +29,7 @@ class WeeksAndKeep(unittest.TestCase):
         self.assertEqual(P.weeks_left_for("cfp", 14), 1)
         self.assertEqual(P.weeks_left_for("cfp", 15), 1)
         self.assertEqual(P.weeks_left_for("bto", 13), 4)
+        self.assertEqual([P.weeks_left_for("bto", w) for w in (16, 17)], [2, 1])  # BTO was off in CFBD week 15
 
     def test_keep_within_margin_flip_beyond(self):
         t = [{"k": "a", "ev": 100.0}, {"k": "b", "ev": 106.0}, {"k": "c", "ev": 110.0}]

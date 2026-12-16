@@ -66,11 +66,16 @@ class Week:
     def __init__(self, week):
         self.week, self.year = week, YEAR
         self.games = [g for g in M.games(YEAR) if g["week"] == week]
+        self.bowl_week = not self.games  # after Army-Navy BTO plays bowl and playoff games next to the NFL
+        if self.bowl_week:
+            self.games = [g for g in M.bowls(YEAR) if g["week"] == week]
         self.by_pair = {(norm(g["awayTeam"]), norm(g["homeTeam"])): g for g in self.games}
         # CFBD lines (cached up to 6h, keeps the opener) with ESPN's current line on top
         # (no CFBD key/budget: a saved copy of any age, else ESPN's scoreboard; market.NOTE says which)
-        # NFL-only weeks (after Army-Navy) have no college lines to read
-        self.lines = overlay(lines(YEAR, week, max_age_h=6, games=self.games), week, YEAR, self.games) if self.games else {}
+        # Bowl weeks: CFBD and ESPN file every bowl under postseason week 1. Weeks with no college games have no lines
+        post = {"post": True} if self.bowl_week else {}
+        lw = 1 if self.bowl_week else week
+        self.lines = overlay(lines(YEAR, lw, max_age_h=6, games=self.games, **post), lw, YEAR, self.games, **post) if self.games else {}
         self.research, self.notes, self.researched_at = load_research(week)
         self.rng = np.random.default_rng(2026 * 100 + week)
         self._sims = {}

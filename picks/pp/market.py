@@ -118,11 +118,16 @@ def fallback(year, week, games=(), why="CFBD unavailable", fetch=None):
     return out
 
 
-def lines(year, week=None, max_age_h=24 * 365, games=(), fetch=None):
-    """{CFBD game id: consensus}. Never fails for want of CFBD when a week is given: see the module note."""
+def lines(year, week=None, max_age_h=24 * 365, games=(), fetch=None, post=False):
+    """{CFBD game id: consensus}. post: bowl games (postseason week 1). Never fails for want of CFBD when a week is given: see the module note."""
     kw = {"year": year}
     if week is not None:
         kw["week"] = week
+    if post:
+        kw["seasonType"] = "postseason"
+        if fetch is None:
+            from . import lines as espn
+            fetch = lambda lg, w, y: espn.espn_odds(lg, w, y, post=True)
     n = len(STALE)
     try:
         data = cfbd("/lines", max_age_h=max_age_h, **kw)

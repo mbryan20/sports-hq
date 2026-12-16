@@ -16,7 +16,7 @@ PICK_RE = re.compile(r"^(?P<team>.+?)\s+(?P<line>[+-]\d+(?:\.\d+)?)")
 
 def cfb_result(week, game):
     away, home = [x.strip() for x in game.replace("★", "").split(" @ ")]
-    for g in M.games(YEAR):
+    for g in M.games(YEAR) + M.bowls(YEAR):
         if g["week"] == week and {norm(g["awayTeam"]), norm(g["homeTeam"])} == {norm(away), norm(home)}:
             if not g.get("completed"):
                 return None

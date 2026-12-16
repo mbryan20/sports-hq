@@ -85,9 +85,9 @@ def parse_event(e, league):
     return rec
 
 
-def espn_odds(league, week, year=2026, max_age_h=0.25):
+def espn_odds(league, week, year=2026, max_age_h=0.25, post=False):
     """Current ESPN lines for a CFBD/ESPN week (CFB) or NFL week. Fresh by default (15-min cache)."""
-    kw = {"seasontype": 2, "week": week, "dates": year}
+    kw = {"seasontype": 3 if post else 2, "week": week, "dates": year}
     if league == "CFB":
         kw.update(groups=80, limit=300)  # all FBS games, not just the top 25
     d = get_json("espn", SB[league], max_age_h=max_age_h, **kw)
@@ -106,14 +106,14 @@ def find(events, away, home):
     return None, False
 
 
-def overlay(cfbd_lines, week, year=2026, games=()):
+def overlay(cfbd_lines, week, year=2026, games=(), post=False):
     """Cards: replace CFBD's (up to 6h old) spread/total/win prob with ESPN's current line where ESPN
     has one; keep CFBD's opening line. ESPN event ids are CFBD game ids; `games` (CFBD) guards against
     ESPN listing home/away the other way round. Never fails the card build."""
     out = dict(cfbd_lines)
     cfbd_games = {str(g["id"]): g for g in games}
     try:
-        events = espn_odds("CFB", week, year)
+        events = espn_odds("CFB", week, year, post=True) if post else espn_odds("CFB", week, year)
     except Exception as ex:
         print("ESPN odds unavailable, using CFBD lines:", ex)
         return out

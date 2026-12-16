@@ -7,7 +7,9 @@ only games before week w, so the backtest is walk-forward with no leakage.
 Points: OLS map from expected EPA/success/home field to points, fit on 2025 walk-forward.
 """
 import json
+from datetime import datetime, timedelta
 from functools import lru_cache
+from zoneinfo import ZoneInfo
 import numpy as np
 from .http import cfbd, CFBDUnavailable
 
@@ -20,6 +22,22 @@ def games(year):
     # current season refreshes about daily so ratings and grading see new results
     age = 20 if year >= 2026 else 24 * 365
     return [g for g in cfbd("/games", max_age_h=age, year=year, classification="fbs") if g.get("seasonType") == "regular" or g.get("seasonType") is None]
+
+
+@lru_cache(None)
+def bowls(year):
+    """Bowl and playoff games. CFBD files them all under postseason week 1, so each gets the card week it is played in:
+    Tuesday-Monday weeks counted on from the last regular week (Army-Navy), the way cards.current_week counts."""
+    reg = [g for g in games(year) if g.get("startDate")]
+    if not reg:
+        return []
+    ct = lambda g: datetime.fromisoformat(g["startDate"].replace("Z", "+00:00")).astimezone(ZoneInfo("America/Chicago")).date()
+    last = max(reg, key=lambda g: g["startDate"])
+    d = ct(last)
+    tue = d + timedelta(days=(1 - d.weekday()) % 7 or 7)  # the Tuesday after it starts the next card week
+    age = 20 if year >= 2026 else 24 * 365
+    return [{**g, "week": last["week"] + 1 + (ct(g) - tue).days // 7}
+            for g in cfbd("/games", max_age_h=age, year=year, classification="fbs", seasonType="postseason") if g.get("startDate")]
 
 
 # Q-055: with no CFBD key (the backup card in GitHub Actions) pp.http serves saved copies of any age. When nothing

@@ -10,6 +10,9 @@ N = 10_000
 # ends after week 14 (commissioner email Nov 24); BTO's regular season is 16 weeks (2025 rules doc, "rules are
 # the same" in 2026). Before Nov 27 the sizing sims assumed 6 weeks left all season.
 SEASON_END = {"cfp": 14, "bto": 16}
+# BTO played no games in CFBD week 15 (Dec 8-14), so BTO week 15 = CFBD week 16 and BTO week 16 = CFBD week 17
+# (organizer's Dec 15 2026 email, for BTO week 15: "Two weeks left in our regular season").
+BTO_OFF_WEEK = 15
 # Keep the posted size unless another is this much better in expected prize (my judgment, Nov 26: the rival
 # bet-size model's error is about this size, so smaller gaps are noise and would flip cards on thin edges).
 KEEP_MARGIN = 0.07
@@ -17,7 +20,10 @@ KEEP_MARGIN = 0.07
 
 def weeks_left_for(pool, week):
     """Weeks still to play in the pool, this week included."""
-    return max(1, SEASON_END[pool] - int(week) + 1)
+    week = int(week)
+    if pool == "bto" and week > BTO_OFF_WEEK:
+        week -= 1
+    return max(1, SEASON_END[pool] - week + 1)
 
 
 def keep_or_best(table, best, keep, key, margin=KEEP_MARGIN):
