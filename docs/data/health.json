@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T08:55:28Z",
+ "generated": "2026-12-16T03:58:08Z",
  "summary": {
   "ok": 15,
   "watch": 4,
@@ -75,8 +75,8 @@
    "section": "radar",
    "id": "radar.edge",
    "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-   "value": -3.39,
-   "n": 55,
+   "value": -3.34,
+   "n": 54,
    "unit": "z",
    "baseline": 0.34,
    "baseline_set": "2026-11-10",
@@ -138,7 +138,7 @@
     "paused": {}
    },
    "notes": [
-    "Calls logged today; each matures 12 weeks later and is right when FantasyCalc moved our way against the same position in that league. Under half right over the last 30 pauses that position (site and advice go back to the market) until a review passes it again."
+    "Calls logged weekly on Tuesdays, Sep-Jan; each matures 12 weeks later and is right when FantasyCalc moved our way against the same position in that league. Under half right over the last 30 pauses that position (site and advice go back to the market) until a review passes it again."
    ]
   },
   {
@@ -7315,8 +7315,8 @@
       "pos RB": {
        "n": 55,
        "cov50": 0.44,
-       "cov80": 0.71,
-       "est_mae": 14.3
+       "cov80": 0.73,
+       "est_mae": 14.4
       },
       "pos TE": {
        "n": 34,
@@ -7352,7 +7352,7 @@
        "n": 220,
        "cov50": 0.7,
        "cov80": 0.8,
-       "est_mae": 3.9
+       "est_mae": 4.0
       }
      }
     }
@@ -9868,7 +9868,7 @@
     {
      "id": "radar.held",
      "label": "Radar free agents shown on the site whose bigger role held (next 3 team games)",
-     "value": 0.75,
+     "value": 0.62,
      "n": 8,
      "unit": "%",
      "status": "waiting"
@@ -9877,15 +9877,15 @@
      "id": "radar.held_all",
      "label": "Every flagged free agent whose bigger role held, shown or not",
      "value": 0.67,
-     "n": 57,
+     "n": 55,
      "unit": "%",
      "status": "info"
     },
     {
      "id": "radar.edge",
      "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-     "value": -3.39,
-     "n": 55,
+     "value": -3.34,
+     "n": 54,
      "unit": "z",
      "baseline": 0.34,
      "baseline_set": "2026-11-10",
@@ -9896,30 +9896,30 @@
    ],
    "details": {
     "mornings": 14,
-    "wire_mornings": 11,
-    "wire_value": -0.48,
+    "wire_mornings": 10,
+    "wire_value": -0.68,
     "shown": {
      "n": 8,
-     "held": 6,
-     "held_rate": 0.75,
-     "value": -0.23,
+     "held": 5,
+     "held_rate": 0.62,
+     "value": -0.52,
      "edge_n": 8,
-     "edge": 0.25,
+     "edge": 0.16,
      "added_later": 3
     },
     "flags": {
-     "n": 57,
-     "held": 38,
+     "n": 55,
+     "held": 37,
      "held_rate": 0.67,
-     "value": -3.87,
-     "edge_n": 55,
-     "edge": -3.39,
+     "value": -4.02,
+     "edge_n": 54,
+     "edge": -3.34,
      "added_later": 12
     },
-    "every_value": -5.97
+    "every_value": -6.05
    },
    "notes": [
-    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 11 mornings (state/nba_owned.json starts Nov 3); shown flags alone 0.25 (n=8)."
+    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 10 mornings (state/nba_owned.json starts Nov 3); shown flags alone 0.16 (n=8)."
    ]
   },
   {
@@ -14348,7 +14348,7 @@
       "hit": false
      }
     ],
-    "pending": 4,
+    "pending": 8,
     "lost": 0,
     "done": [
      "3-Ball BB|2026-11-06",
@@ -14683,7 +14683,7 @@
        }
       }
      },
-     "pending": 4,
+     "pending": 8,
      "lost": 0,
      "unmatched": []
     }
@@ -14697,7 +14697,7 @@
     "Week ending 2026-11-29: 0 swaps, gain n/a/g, add ahead in 0; 24 streamer pairs, edge -0.53/g.",
     "Week ending 2026-12-06: 0 swaps, gain n/a/g, add ahead in 0; 22 streamer pairs, edge -1.24/g.",
     "Week ending 2026-12-13: 0 swaps, gain n/a/g, add ahead in 0; 21 streamer pairs, edge +1.60/g.",
-    "Waiting for their week to finish: 4 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
+    "Waiting for their week to finish: 8 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
     "How: what the basketball tabs showed at the first data commit from 8am CT, judged over the rest of that fantasy week on ESPN's game logs, in the league's categories weighted by that morning's need, above a waiver-level player (the \"+N this week\" units); a missed game adds 0. A swap or pair shown on several mornings of a week counts once."
    ]
   },
@@ -15070,7 +15070,8 @@
      11,
      12,
      13,
-     14
+     14,
+     15
     ],
     "card": {
      "w": 109,
