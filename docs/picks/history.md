@@ -189,3 +189,27 @@ Entries were read read-only from all three sites in Michael's Chrome (Tue ~11:45
 - Good decision that won: the BTO bet used all 4 free line points (pool -6.5 → -2.5). New Mexico won by exactly 3, so the line points were the whole margin. Taking free points was the process; the result was close to a coin flip (New Mexico at -7.5 in the CFP pool did not cover).
 - Card vs entries: his two Yahoo departures split 1-1 (Wake Forest, a toss-up, won; Texas, about 1 in 4, lost). Net 0 against the card, then -1 for the unsaved Friday game. No repeatable edge either way. The Texas pick is lower expected value unless it's chasing 1st, and 1st was already gone.
 - Lesson: no change. The toss-up rule did its job (no push to switch Wake Forest), and the BTO One Bet stake was the site's required 100%, not a sizing choice.
+
+## Week 15 (CFBD 15, Dec 8-14) — graded Tue Dec 15, 2026
+Nothing to grade: no pool had games this week. All three sites were read read-only in Michael's Chrome (Tue ~8:10pm) and all were signed in. BTO skipped the Army-Navy week, and its own "Week 15" is the Dec 17-21 slate. CFP and Yahoo are over.
+
+**Records (card vs entered)**
+- BTO: no games, no card, no entry. The history page ends at Week 14.
+- CFP: no week 15; the pool ended after week 14.
+- Yahoo: no week 15; the season ended Dec 5.
+
+**Standings**
+- BTO: $7,360, #11 of 49, Three Bet mode. Every balance is the same as after Week 14: #12 $6,790 is the last playoff spot, #13 has $6,500, the leader $25,600. Two regular-season weeks left (organizer's Dec 15 email).
+- CFP: 0 pts, out; final leader 94,000.
+- Yahoo: 209 pts, 4th of 14; final 1st 219, 2nd 217, 3rd 213. Still 12 points dropped for him, the same as on Dec 8, so his total hasn't changed since the season ended.
+
+**Differences (judged on pre-kickoff information)**
+- None. No picks on either side.
+
+**Process vs outcome**
+- Decisions: none to judge this week. BTO hadn't posted its games by the Thursday run, so the card said "not posted" and gave no picks, which was right.
+- Card vs entries: nothing to compare.
+- Lesson: no change to how picks are made. Two fixes to the card builder, found by a trial build on the new slate: it couldn't find bowl games (8 of the 16 games, including the required Big Game), so Wednesday's draft would have failed; and it would have counted 1 BTO week left instead of 2, which feeds the bet sizing. Both are fixed and tested.
+
+**Next: BTO week 15 (Dec 17-21)**
+- 16 games are posted and due Fri Dec 18, 8:00pm CT. SF @ LAC locks Thu 7:15pm, before Thursday night's final card, so Wednesday's draft is the last card before that game locks.
