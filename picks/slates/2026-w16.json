@@ -1,10 +1,10 @@
 {
  "cfbd_week": 16,
  "label": "CFBD week 16 (BTO week 15)",
- "read_at": "2026-12-15T20:15:00-06:00",
+ "read_at": "2026-12-16T21:16:06-06:00",
  "yahoo": null,
  "bto": {
-  "status": "Week 15 is open: 16 games (8 bowl/playoff, 8 NFL), due Fri 12/18 8:00pm CT. SF@LAC locks Thu 7:15pm; UConn, Cincinnati and Indiana games lock Friday at kickoff (first 10am).",
+  "status": "Read Wed 12/16 ~9:20pm (Chrome, signed in, read-only): 16 games open, nothing saved. Due Fri 12/18 8:00pm CT; SF@LAC locks Thu 7:15pm; UConn, Cincinnati and Indiana games lock Friday at kickoff (first 10am).",
   "deadline": "2026-12-18T20:00:00-06:00",
   "mode": "three",
   "balance": 7360,
@@ -40,7 +40,7 @@
    2300,
    1860
   ],
-  "field_note": "Leaderboard balances above 0 excluding Michael, read Tue 12/15 ~8:10pm (24 players; #12 $6,790, #13 $6,500).",
+  "field_note": "Leaderboard balances above 0 excluding Michael, re-read Wed 12/16 ~9:20pm, unchanged from Tue.",
   "games": [
    {
     "league": "CFB",
@@ -123,7 +123,22 @@
     "kick": "Thu 12/17 7:15 PM CT",
     "locked": false,
     "nfl_week": 15,
-    "market_home_spread": 10.5
+    "market_home_spread": 10.5,
+    "adj_home_pts": 0,
+    "why": [
+     {
+      "reason": "Pool +11.5 vs market +10.5; 3 line points reach +14.5",
+      "source": "https://www.espn.com/nfl/scoreboard/_/week/15/year/2026/seasontype/2"
+     },
+     {
+      "reason": "SF CB Lenoir out; WR Evans, Samuel questionable (priced)",
+      "source": "https://www.49ers.com/news/lenoir-ruled-out-four-questionable-vs-chargers-practice-report-sfvslac"
+     },
+     {
+      "reason": "LAC LB Henley, RB Vidal out (priced)",
+      "source": "https://www.49erswebzone.com/articles/206241-chargers-injury-report-deommodore-thursday/"
+     }
+    ]
    },
    {
     "league": "NFL",
@@ -134,7 +149,18 @@
     "kick": "Sat 12/19 4:00 PM CT",
     "locked": false,
     "nfl_week": 15,
-    "market_home_spread": 11.5
+    "market_home_spread": 11.5,
+    "adj_home_pts": 0,
+    "why": [
+     {
+      "reason": "PHI starts Joe Milton; Hurts out for season (priced)",
+      "source": "https://www.phillyvoice.com/eagles-seahawks-week-15-injury-report-analysis-2026/"
+     },
+     {
+      "reason": "SEA S Okada out, G Nelson missed practice (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     }
+    ]
    },
    {
     "league": "NFL",
@@ -145,7 +171,18 @@
     "kick": "Sat 12/19 7:20 PM CT",
     "locked": false,
     "nfl_week": 15,
-    "market_home_spread": -2.5
+    "market_home_spread": -3.0,
+    "adj_home_pts": 0,
+    "why": [
+     {
+      "reason": "CHI TE Loveland out; CB Lewis doubtful (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     },
+     {
+      "reason": "Gusts near 28 mph forecast",
+      "source": "https://open-meteo.com/"
+     }
+    ]
    },
    {
     "league": "NFL",
@@ -156,7 +193,18 @@
     "kick": "Sun 12/20 12:00 PM CT",
     "locked": false,
     "nfl_week": 15,
-    "market_home_spread": -3.0
+    "market_home_spread": -3.0,
+    "adj_home_pts": 0,
+    "why": [
+     {
+      "reason": "NYG QB McCarthy starts, Dart on IR; C Hudson doubtful (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     },
+     {
+      "reason": "CLE RB Judkins, WR Boston missed Wednesday practice (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     }
+    ]
    },
    {
     "league": "NFL",
@@ -167,7 +215,18 @@
     "kick": "Sun 12/20 12:00 PM CT",
     "locked": false,
     "nfl_week": 15,
-    "market_home_spread": -2.5
+    "market_home_spread": -2.5,
+    "adj_home_pts": 0,
+    "why": [
+     {
+      "reason": "BAL QB Brissett starts, Lamar Jackson on IR (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     },
+     {
+      "reason": "PIT QB Rudolph starts; C Frazier doubtful (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     }
+    ]
    },
    {
     "league": "NFL",
@@ -178,7 +237,14 @@
     "kick": "Sun 12/20 12:00 PM CT",
     "locked": false,
     "nfl_week": 15,
-    "market_home_spread": 3.5
+    "market_home_spread": 3.5,
+    "adj_home_pts": 0,
+    "why": [
+     {
+      "reason": "CAR LB Lloyd, LT Ekwonu out (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     }
+    ]
    },
    {
     "league": "NFL",
@@ -189,7 +255,18 @@
     "kick": "Sun 12/20 7:20 PM CT",
     "locked": false,
     "nfl_week": 15,
-    "market_home_spread": -4.5
+    "market_home_spread": -4.5,
+    "adj_home_pts": 0,
+    "why": [
+     {
+      "reason": "DET tackles Sewell, Miller, Cochran out; line moved to MIN -4.5 (priced)",
+      "source": "https://sports.yahoo.com/nfl/articles/lions-o-line-rough-shape-142141718.html"
+     },
+     {
+      "reason": "DET RB Gibbs limited, ankle (priced)",
+      "source": "https://detroitlions.com/news/lions-at-vikings-practice-report-dec-16-gibbs-miller-vaki"
+     }
+    ]
    },
    {
     "league": "NFL",
@@ -200,14 +277,29 @@
     "kick": "Mon 12/21 7:15 PM CT",
     "locked": false,
     "nfl_week": 15,
-    "market_home_spread": -10.5
+    "market_home_spread": -10.5,
+    "adj_home_pts": 0,
+    "why": [
+     {
+      "reason": "NE QB Maye out; DeVito (ribs) says he plays (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     },
+     {
+      "reason": "Gusts near 40 mph forecast Monday night",
+      "source": "https://open-meteo.com/"
+     }
+    ]
    }
   ],
   "saved": {
-   "read": "2026-12-15T20:15:00-06:00",
+   "read": "2026-12-16T21:16:06-06:00",
    "bets": []
   },
   "week_note": "BTO had no games in CFBD week 15 (Dec 8-14), so BTO week 15 = CFBD week 16 and BTO week 16 = CFBD week 17. Two weeks left (organizer email Dec 15); pp.pools counts this.",
-  "market_note": "market_home_spread = ESPN line Tue 12/15 ~8:30pm; re-read before building."
+  "market_note": "market_home_spread = ESPN (DraftKings) line Wed 12/16 ~9:15pm."
+ },
+ "decisions": {
+  "read": "2026-12-16T21:16:06-06:00",
+  "differs": []
  }
 }
