@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-17T20:57:01Z",
+ "last_run": "2026-12-17T21:07:00Z",
  "dry_run": false,
  "week": 15,
  "next_kickoff": "2026-12-18T00:00:00Z",
@@ -43,10 +43,12 @@
   }
  ],
  "actions": [],
- "errors": [],
+ "errors": [
+  "3-Ball FB: HTTPError: 403 Client Error: Forbidden for url: https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leagues/1829431?view=mRoster&view=mTeam&view=mSettings&view=mMatchup"
+ ],
  "notes": [
   "darko: no reading today (no players in the page data (the page may have changed))"
  ],
  "pushes": 0,
- "ok": true
+ "ok": false
 }
