@@ -38,10 +38,10 @@
  "me": {
   "cut_risk_next_week": 0.204,
   "expected_weeks_left": 1.4,
-  "win_odds": 0.138,
-  "top2_odds": 0.449,
-  "goal_odds": 0.294,
-  "projected_next_week": 165.3
+  "win_odds": 0.137,
+  "top2_odds": 0.443,
+  "goal_odds": 0.29,
+  "projected_next_week": 165.2
  },
  "cut_risks": [
   {
@@ -49,33 +49,33 @@
    "me": false,
    "faab": 0,
    "boldest_bid_pct": 100,
-   "projected_next_week": 153,
-   "cut_risk_next_week": 0.405,
+   "projected_next_week": 152.6,
+   "cut_risk_next_week": 0.411,
    "expected_weeks_left": 1,
    "win_odds": 0.097,
-   "top2_odds": 0.334
+   "top2_odds": 0.329
   },
   {
    "team": "robert8063",
    "me": false,
    "faab": 0,
    "boldest_bid_pct": 100,
-   "projected_next_week": 158.3,
-   "cut_risk_next_week": 0.308,
+   "projected_next_week": 158.5,
+   "cut_risk_next_week": 0.303,
    "expected_weeks_left": 1.2,
-   "win_odds": 0.109,
-   "top2_odds": 0.41
+   "win_odds": 0.114,
+   "top2_odds": 0.425
   },
   {
    "team": "michaelbryan",
    "me": true,
    "faab": 7,
    "boldest_bid_pct": 58,
-   "projected_next_week": 165.3,
+   "projected_next_week": 165.2,
    "cut_risk_next_week": 0.204,
    "expected_weeks_left": 1.4,
-   "win_odds": 0.138,
-   "top2_odds": 0.449
+   "win_odds": 0.137,
+   "top2_odds": 0.443
   },
   {
    "team": "damonhawk1",
@@ -83,10 +83,10 @@
    "faab": 5,
    "boldest_bid_pct": 42,
    "projected_next_week": 179.2,
-   "cut_risk_next_week": 0.083,
+   "cut_risk_next_week": 0.082,
    "expected_weeks_left": 2.4,
-   "win_odds": 0.655,
-   "top2_odds": 0.807
+   "win_odds": 0.653,
+   "top2_odds": 0.804
   }
  ],
  "freed_players": [],
@@ -179,7 +179,7 @@
    "ir": false,
    "season_avg": 13.1,
    "last3_avg": 12.6,
-   "proj_next_week": 12.7,
+   "proj_next_week": 12.6,
    "bye_week": null
   },
   {
@@ -305,7 +305,7 @@
    "drop": "Jordan Love",
    "drop_id": "6804",
    "extra_weeks_alive": 0.04,
-   "extra_win_odds": 0.02,
+   "extra_win_odds": 0.021,
    "est_price": 0,
    "price_80": 0,
    "value": 0,
@@ -317,7 +317,7 @@
    "handcuff_check": null,
    "call": "Add free",
    "why": "free agent",
-   "why_line": "starts for you 2 of the next 3 weeks; +2.0 pts of goal odds (1st + half of 2nd) (projected 0 in week 15 with no injury tag: check news)",
+   "why_line": "starts for you 2 of the next 3 weeks; +2.1 pts of goal odds (1st + half of 2nd) (projected 0 in week 15 with no injury tag: check news)",
    "chain_drop": null,
    "chain_order": null,
    "fires_if": null,
@@ -339,11 +339,11 @@
    "bye_week": null,
    "source": "free agent",
    "gain_next_week": 0,
-   "gain_rest_of_season": 1.1,
+   "gain_rest_of_season": 1,
    "drop": "Jordan Love",
    "drop_id": "6804",
    "extra_weeks_alive": 0.01,
-   "extra_win_odds": 0.006,
+   "extra_win_odds": 0.007,
    "est_price": 0,
    "price_80": 0,
    "value": 0,
@@ -355,7 +355,7 @@
    "handcuff_check": null,
    "call": "Add free",
    "why": "free agent",
-   "why_line": "starts for you 1 of the next 3 weeks; +0.6 pts of goal odds (1st + half of 2nd)",
+   "why_line": "starts for you 1 of the next 3 weeks; +0.7 pts of goal odds (1st + half of 2nd)",
    "chain_drop": null,
    "chain_order": null,
    "fires_if": null,
@@ -2678,11 +2678,6 @@
    "CJ Daniels",
    "WR",
    "LAR"
-  ],
-  "13272": [
-   "Carson Beck",
-   "QB",
-   "ARI"
   ],
   "13273": [
    "Josh Cuevas",
