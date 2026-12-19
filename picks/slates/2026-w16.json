@@ -4,7 +4,7 @@
  "read_at": "2026-12-16T21:16:06-06:00",
  "yahoo": null,
  "bto": {
-  "status": "Read Wed 12/16 ~9:20pm (Chrome, signed in, read-only): 16 games open, nothing saved. Due Fri 12/18 8:00pm CT; SF@LAC locks Thu 7:15pm; UConn, Cincinnati and Indiana games lock Friday at kickoff (first 10am).",
+  "status": "Fri 12/18 5:50pm rerun (Michael didn't save Thursday): SF@LAC (Thu 7:15pm), UConn@FAU (10am) and Cincinnati@Alabama (1:30pm) already locked. Indiana@BYU locks 7:00pm; the rest lock at kickoff; bets due by 8:00pm CT. Pool lines from Wed's read (Chrome not connected today).",
   "deadline": "2026-12-18T20:00:00-06:00",
   "mode": "three",
   "balance": 7360,
@@ -49,7 +49,7 @@
     "home_spread": 2.5,
     "big": false,
     "kick": "Fri 12/18 10:00 AM CT",
-    "locked": false
+    "locked": true
    },
    {
     "league": "CFB",
@@ -58,7 +58,7 @@
     "home_spread": -13.5,
     "big": false,
     "kick": "Fri 12/18 1:30 PM CT",
-    "locked": false
+    "locked": true
    },
    {
     "league": "CFB",
@@ -121,7 +121,7 @@
     "home_spread": 11.5,
     "big": false,
     "kick": "Thu 12/17 7:15 PM CT",
-    "locked": false,
+    "locked": true,
     "nfl_week": 15,
     "market_home_spread": 10.5,
     "adj_home_pts": 0,
@@ -292,8 +292,7 @@
    }
   ],
   "saved": {
-   "read": "2026-12-16T21:16:06-06:00",
-   "bets": []
+   "unread": "Chrome extension not connected Fri 5:50pm; pool lines and saved bets not re-read today"
   },
   "week_note": "BTO had no games in CFBD week 15 (Dec 8-14), so BTO week 15 = CFBD week 16 and BTO week 16 = CFBD week 17. Two weeks left (organizer email Dec 15); pp.pools counts this.",
   "market_note": "market_home_spread = ESPN (DraftKings) line Wed 12/16 ~9:15pm."

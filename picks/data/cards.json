@@ -1,22 +1,22 @@
 {
  "meta": {
-  "stage": "draft",
-  "stage_label": "DRAFT",
+  "stage": "refresh",
+  "stage_label": "FRI RERUN",
   "week_label": "CFBD week 16 (BTO week 15)",
   "week": 16,
-  "generated": "Wed Dec 16, 09:17 PM CT",
-  "generated_iso": "2026-12-17T03:17:37.454714+00:00",
+  "generated": "Fri Dec 18, 05:41 PM CT",
+  "generated_iso": "2026-12-18T23:41:39.874558+00:00",
   "calibration": [
    "This season, your Yahoo games (weeks 10-14, 109 graded): market favorite won 69%, stats pick 69%; when they disagreed (8): market right 4, stats 4; close games (40-60%, 26): market 14, stats 14.",
    "Preseason test, all college games wks 1-8 (run Oct 31, 444 games): picks rated 60-70% hit 65%, 70-80% hit 70%, 80-90% hit 83%, 90%+ hit 86%; winners picked: stats 70%, market favorite 75%.",
-   "Market lines: ESPN DraftKings Wed 09:17 PM CT for 8 games; CFBD consensus for the rest."
+   "Market lines: ESPN DraftKings Fri 05:41 PM CT for 6 games; CFBD consensus for the rest."
   ],
   "alerts": [],
-  "breakdowns": "Wed 09:19 PM CT",
+  "breakdowns": "Fri 06:29 PM CT",
   "checked": {
-   "text": "Checked: BTO format and Three Bet rules, lock times, wagers, line points, decisions log, saved picks, numbers; Alabama line move unexplained, recheck Thu",
-   "stage": "draft",
-   "at": "Wed 09:19 PM CT",
+   "text": "Checked: format, Three Bet count, Big Game, 2x rule, line points, no locked game; not fixed: saved bets and pool lines not re-read (Chrome not connected)",
+   "stage": "refresh",
+   "at": "Fri 06:28 PM CT",
    "auto_passed": 10,
    "auto_total": 10,
    "auto_fails": []
@@ -26,61 +26,55 @@
   {
    "id": "bto",
    "title": "BTO Beat the Odds",
-   "deadline": "Save by Thu 7:15pm CT (SF@LAC kickoff; each game locks at kickoff)",
+   "deadline": "Save by Fri 7:00pm CT (Indiana@BYU kickoff; each game locks at kickoff)",
    "rows": [
+    {
+     "game": "Indiana @ BYU",
+     "pick": "BYU +2.5 (LP 1)",
+     "model": 0.6048,
+     "market": 0.5,
+     "wager": "$1,470",
+     "why": "Pool +1.5 vs market -1.5; cover 60% after line points",
+     "source": "https://www.espn.com/college-football/game/_/gameId/401874295",
+     "key": "Indiana@BYU",
+     "pick_team": "BYU",
+     "changed": true,
+     "was": "not on last card; dropped Alabama -13.5, LAC +14.5 (LP 3)",
+     "bd": "bd-401874295"
+    },
+    {
+     "game": "App State @ Middle Tennessee",
+     "pick": "App State -3.5 (LP 2)",
+     "model": 0.6246,
+     "market": 0.5,
+     "wager": "$2,940",
+     "why": "Pool -5.5 vs market -7; cover 62% after line points",
+     "source": "https://www.espn.com/college-football/game/_/gameId/401874407",
+     "key": "App State@Middle Tennessee",
+     "pick_team": "App State",
+     "changed": true,
+     "was": "not on last card; dropped Alabama -13.5, LAC +14.5 (LP 3)",
+     "bd": "bd-401874407"
+    },
     {
      "game": "Iowa @ Tennessee \u2605",
      "pick": "Tennessee -3.5 (LP 1)",
-     "model": 0.5442,
+     "model": 0.5444,
      "market": 0.5,
      "wager": "$1,470",
-     "why": "Required Big Game; covers 54% with 1 line point",
+     "why": "Pool -4.5 vs market -4; cover 54% after line points",
      "source": "https://www.espn.com/college-football/game/_/gameId/401874296",
      "key": "Iowa@Tennessee",
      "pick_team": "Tennessee",
      "changed": false,
      "bd": "bd-401874296"
-    },
-    {
-     "game": "Cincinnati @ Alabama",
-     "pick": "Alabama -13.5",
-     "model": 0.595,
-     "market": 0.5,
-     "wager": "$1,470",
-     "why": "Pool -13.5 vs market -16.5; cover 60%",
-     "source": "https://www.espn.com/college-football/game/_/gameId/401874406",
-     "key": "Cincinnati@Alabama",
-     "pick_team": "Alabama",
-     "changed": false,
-     "bd": "bd-401874406"
-    },
-    {
-     "game": "SF @ LAC",
-     "pick": "LAC +14.5 (LP 3)",
-     "model": 0.6516,
-     "market": 0.5,
-     "wager": "$2,940",
-     "why": "Pool +11.5 vs market +10.5; 3 line points reach +14.5",
-     "source": "https://www.espn.com/nfl/scoreboard/_/week/15/year/2026/seasontype/2",
-     "key": "SF@LAC",
-     "pick_team": "LAC",
-     "changed": false,
-     "bd": "bd-nfl-SF-LAC"
     }
    ],
    "notes": [
     "Goal: prize money. BTO pays the top 3 (4th gets the buy-in back) and the top-12 playoffs pay too (rules page).",
-    "Sizing sim (2 weeks left, $3,675 pot): 80% of $7,360, lean split, then cautious in later weeks \u2192 expected prize $67. P(top 12) 54%, P(top 4) 9%.",
-    "Not all-in without your yes: betting all $7,360 this week is worth about $89 in expected prize vs $67 at 80% (both careful next week), with P(top 12) 56% vs 54%; if all three bets lose, your season ends. Going all-in both weeks: about $176, P(top 12) 50%. Tell Claude yes and the card switches, for this week only.",
-    "Alabama moved from -11.5 to -16.5 while missing 10-12 starter types; no report explains the move. Recheck before Friday 1:30pm."
+    "Sizing sim (2 weeks left, $3,675 pot): 80% of $7,360, lean split, then cautious in later weeks \u2192 expected prize $65. P(top 12) 53%, P(top 4) 9%.",
+    "Not all-in without your yes: betting all $7,360 this week and every week after would be worth about $170 in expected prize vs $65 at 80%, with P(top 12) 49% vs 53%; if every bet loses, your season ends. Tell Claude yes and the card switches, for this week only."
    ]
-  },
-  {
-   "id": "survivor",
-   "title": "Guhy NFL survivor",
-   "deadline": "",
-   "status": "Eliminated in Week 7 (NYJ). No picks needed.",
-   "rows": []
   }
  ],
  "game_stats": {
@@ -90,35 +84,35 @@
    "teams": {
     "SF": {
      "o_epa": [
-      0.1731,
+      0.1705,
       1
      ],
      "d_epa": [
-      -0.0083,
-      11
+      -0.0096,
+      10
      ],
      "o_sr": [
-      0.5185,
+      0.5195,
       1
      ],
      "d_sr": [
-      0.4413,
+      0.4407,
       14
      ],
      "o_pass": [
-      0.2891,
+      0.2856,
       1
      ],
      "d_pass": [
-      0.0315,
+      0.0294,
       13
      ],
      "o_rush": [
-      0.0199,
+      0.0187,
       2
      ],
      "d_rush": [
-      -0.0722,
+      -0.072,
       10
      ],
      "o_expl": [
@@ -149,15 +143,15 @@
     },
     "LAC": {
      "o_epa": [
-      -0.0574,
-      28
+      -0.0567,
+      29
      ],
      "d_epa": [
-      0.0311,
+      0.0331,
       18
      ],
      "o_sr": [
-      0.4163,
+      0.4165,
       30
      ],
      "d_sr": [
@@ -165,19 +159,19 @@
       15
      ],
      "o_pass": [
-      -0.0331,
+      -0.0324,
       28
      ],
      "d_pass": [
-      0.0804,
+      0.0823,
       18
      ],
      "o_rush": [
-      -0.1029,
+      -0.1028,
       25
      ],
      "d_rush": [
-      -0.0292,
+      -0.0268,
       27
      ],
      "o_expl": [
@@ -289,15 +283,15 @@
      ],
      "o_havoc": [
       0.132,
-      29
+      30
      ],
      "d_havoc": [
       0.144,
-      99
+      101
      ],
      "sp": [
       -0.4,
-      73
+      74
      ],
      "talent": [
       652.56,
@@ -497,7 +491,7 @@
      ],
      "d_havoc": [
       0.15,
-      81
+      83
      ],
      "sp": [
       -2.2,
@@ -509,7 +503,7 @@
      ],
      "pace": [
       60.4167,
-      78
+      80
      ],
      "runrate": [
       0.5696,
@@ -599,7 +593,7 @@
      ],
      "sp": [
       23.8,
-      6
+      7
      ],
      "talent": [
       973.53,
@@ -697,11 +691,11 @@
      ],
      "o_havoc": [
       0.132,
-      30
+      29
      ],
      "d_havoc": [
       0.191,
-      14
+      13
      ],
      "sp": [
       22.9,
@@ -811,7 +805,7 @@
      ],
      "pace": [
       60.75,
-      74
+      75
      ],
      "runrate": [
       0.5345,
@@ -917,7 +911,7 @@
      ],
      "pace": [
       57.5833,
-      112
+      111
      ],
      "runrate": [
       0.535,
@@ -999,7 +993,7 @@
      ],
      "o_havoc": [
       0.147,
-      57
+      55
      ],
      "d_havoc": [
       0.221,
@@ -1203,7 +1197,7 @@
      ],
      "o_havoc": [
       0.191,
-      133
+      134
      ],
      "d_havoc": [
       0.182,
@@ -1235,35 +1229,35 @@
    "teams": {
     "SEA": {
      "o_epa": [
-      0.0191,
+      0.0182,
       15
      ],
      "d_epa": [
-      -0.0862,
+      -0.0828,
       2
      ],
      "o_sr": [
-      0.4509,
+      0.4511,
       12
      ],
      "d_sr": [
-      0.3918,
+      0.3916,
       1
      ],
      "o_pass": [
-      0.1441,
+      0.1418,
       7
      ],
      "d_pass": [
-      -0.064,
+      -0.0599,
       2
      ],
      "o_rush": [
-      -0.1102,
+      -0.11,
       26
      ],
      "d_rush": [
-      -0.1264,
+      -0.1233,
       2
      ],
      "o_expl": [
@@ -1294,35 +1288,35 @@
     },
     "PHI": {
      "o_epa": [
-      -0.0777,
+      -0.077,
       32
      ],
      "d_epa": [
-      0.0418,
-      21
+      0.044,
+      22
      ],
      "o_sr": [
-      0.3873,
+      0.3874,
       32
      ],
      "d_sr": [
-      0.4373,
+      0.4375,
       11
      ],
      "o_pass": [
-      -0.0666,
+      -0.0664,
       31
      ],
      "d_pass": [
-      0.1088,
+      0.111,
       23
      ],
      "o_rush": [
-      -0.1116,
+      -0.1106,
       27
      ],
      "d_rush": [
-      -0.0513,
+      -0.0487,
       19
      ],
      "o_expl": [
@@ -1352,7 +1346,7 @@
      "games": 13
     }
    },
-   "stats_home_margin": -8.2
+   "stats_home_margin": -8.1
   },
   "bd-401874298": {
    "source": "CFBD game advanced stats, opponent-adjusted; SP+ and talent via CFBD",
@@ -1536,7 +1530,7 @@
      ],
      "d_havoc": [
       0.15,
-      83
+      82
      ],
      "sp": [
       24.7,
@@ -1564,35 +1558,35 @@
    "teams": {
     "CHI": {
      "o_epa": [
-      0.0464,
+      0.045,
       10
      ],
      "d_epa": [
-      -0.0121,
+      -0.0128,
       8
      ],
      "o_sr": [
-      0.4579,
+      0.4583,
       9
      ],
      "d_sr": [
-      0.4366,
+      0.4369,
       10
      ],
      "o_pass": [
-      0.1047,
+      0.1034,
       12
      ],
      "d_pass": [
-      -0.014,
-      6
+      -0.0139,
+      7
      ],
      "o_rush": [
-      -0.0196,
+      -0.0209,
       10
      ],
      "d_rush": [
-      -0.0227,
+      -0.0246,
       29
      ],
      "o_expl": [
@@ -1623,35 +1617,35 @@
     },
     "BUF": {
      "o_epa": [
-      0.1137,
+      0.1112,
       2
      ],
      "d_epa": [
-      0.0015,
+      0.002,
       12
      ],
      "o_sr": [
-      0.4827,
+      0.4835,
       6
      ],
      "d_sr": [
-      0.4598,
+      0.4595,
       24
      ],
      "o_pass": [
-      0.1554,
+      0.1526,
       6
      ],
      "d_pass": [
-      0.0066,
+      0.0084,
       9
      ],
      "o_rush": [
-      0.0246,
+      0.0222,
       1
      ],
      "d_rush": [
-      -0.0053,
+      -0.0066,
       31
      ],
      "o_expl": [
@@ -1689,35 +1683,35 @@
    "teams": {
     "CLE": {
      "o_epa": [
-      -0.0353,
+      -0.031,
       25
      ],
      "d_epa": [
-      -0.0088,
-      10
+      -0.008,
+      11
      ],
      "o_sr": [
-      0.4267,
+      0.4274,
       23
      ],
      "d_sr": [
-      0.4255,
+      0.4251,
       7
      ],
      "o_pass": [
-      0.0172,
-      22
+      0.0237,
+      21
      ],
      "d_pass": [
-      0.0267,
+      0.0287,
       12
      ],
      "o_rush": [
-      -0.1276,
+      -0.1275,
       28
      ],
      "d_rush": [
-      -0.0798,
+      -0.0796,
       9
      ],
      "o_expl": [
@@ -1748,15 +1742,15 @@
     },
     "NYG": {
      "o_epa": [
-      0.016,
+      0.0148,
       16
      ],
      "d_epa": [
-      0.0494,
+      0.0479,
       23
      ],
      "o_sr": [
-      0.4346,
+      0.4345,
       19
      ],
      "d_sr": [
@@ -1764,20 +1758,20 @@
       17
      ],
      "o_pass": [
-      0.0638,
+      0.0633,
       17
      ],
      "d_pass": [
-      0.1264,
+      0.1258,
       25
      ],
      "o_rush": [
-      -0.0691,
+      -0.071,
       19
      ],
      "d_rush": [
-      -0.0361,
-      24
+      -0.0398,
+      22
      ],
      "o_expl": [
       0.08,
@@ -1806,7 +1800,7 @@
      "games": 13
     }
    },
-   "stats_home_margin": 1.8
+   "stats_home_margin": 1.7
   },
   "bd-nfl-BAL-PIT": {
    "source": "nflverse play-by-play",
@@ -1814,11 +1808,11 @@
    "teams": {
     "BAL": {
      "o_epa": [
-      -0.0014,
+      -0.0021,
       18
      ],
      "d_epa": [
-      0.0394,
+      0.0378,
       20
      ],
      "o_sr": [
@@ -1826,23 +1820,23 @@
       16
      ],
      "d_sr": [
-      0.458,
+      0.4577,
       21
      ],
      "o_pass": [
-      0.0366,
+      0.0357,
       18
      ],
      "d_pass": [
-      0.0976,
+      0.0951,
       21
      ],
      "o_rush": [
-      -0.0454,
+      -0.0469,
       15
      ],
      "d_rush": [
-      -0.0483,
+      -0.0475,
       20
      ],
      "o_expl": [
@@ -1873,11 +1867,11 @@
     },
     "PIT": {
      "o_epa": [
-      -0.0095,
-      19
+      -0.0098,
+      20
      ],
      "d_epa": [
-      -0.0104,
+      -0.0113,
       9
      ],
      "o_sr": [
@@ -1885,24 +1879,24 @@
       27
      ],
      "d_sr": [
-      0.4396,
+      0.4403,
       13
      ],
      "o_pass": [
       0.0204,
-      21
+      22
      ],
      "d_pass": [
-      0.023,
+      0.022,
       11
      ],
      "o_rush": [
-      -0.0237,
+      -0.0252,
       11
      ],
      "d_rush": [
-      -0.0903,
-      5
+      -0.0907,
+      4
      ],
      "o_expl": [
       0.083,
@@ -1939,36 +1933,36 @@
    "teams": {
     "CIN": {
      "o_epa": [
-      0.0991,
+      0.099,
       5
      ],
      "d_epa": [
-      0.043,
-      22
+      0.0401,
+      21
      ],
      "o_sr": [
-      0.4877,
+      0.4872,
       3
      ],
      "d_sr": [
-      0.4687,
+      0.4681,
       27
      ],
      "o_pass": [
-      0.1798,
+      0.1813,
       2
      ],
      "d_pass": [
-      0.0858,
+      0.0828,
       19
      ],
      "o_rush": [
-      -0.0695,
+      -0.0717,
       20
      ],
      "d_rush": [
-      -0.0379,
-      22
+      -0.0405,
+      21
      ],
      "o_expl": [
       0.0848,
@@ -1998,35 +1992,35 @@
     },
     "CAR": {
      "o_epa": [
-      0.0613,
+      0.0614,
       7
      ],
      "d_epa": [
-      0.0667,
+      0.0645,
       28
      ],
      "o_sr": [
-      0.4526,
+      0.4524,
       11
      ],
      "d_sr": [
-      0.4569,
+      0.4573,
       20
      ],
      "o_pass": [
-      0.1027,
+      0.1033,
       13
      ],
      "d_pass": [
-      0.1327,
+      0.131,
       26
      ],
      "o_rush": [
-      0.0025,
+      0.0018,
       4
      ],
      "d_rush": [
-      -0.0129,
+      -0.0157,
       30
      ],
      "o_expl": [
@@ -2064,15 +2058,15 @@
    "teams": {
     "DET": {
      "o_epa": [
-      0.1017,
-      4
+      0.1019,
+      3
      ],
      "d_epa": [
-      0.0522,
+      0.0526,
       25
      ],
      "o_sr": [
-      0.4871,
+      0.4855,
       4
      ],
      "d_sr": [
@@ -2080,19 +2074,19 @@
       26
      ],
      "o_pass": [
-      0.1743,
+      0.1732,
       3
      ],
      "d_pass": [
-      0.1037,
+      0.1046,
       22
      ],
      "o_rush": [
-      -0.0116,
+      -0.0096,
       8
      ],
      "d_rush": [
-      -0.0525,
+      -0.0529,
       17
      ],
      "o_expl": [
@@ -2123,36 +2117,36 @@
     },
     "MIN": {
      "o_epa": [
-      -0.0607,
-      31
+      -0.0572,
+      30
      ],
      "d_epa": [
-      -0.0883,
+      -0.0849,
       1
      ],
      "o_sr": [
-      0.4185,
+      0.4193,
       29
      ],
      "d_sr": [
-      0.4035,
+      0.405,
       2
      ],
      "o_pass": [
-      -0.0309,
+      -0.0261,
       26
      ],
      "d_pass": [
-      -0.1034,
+      -0.098,
       1
      ],
      "o_rush": [
-      -0.0907,
+      -0.0878,
       23
      ],
      "d_rush": [
-      -0.0908,
-      4
+      -0.0904,
+      5
      ],
      "o_expl": [
       0.0845,
@@ -2267,7 +2261,7 @@
      ],
      "d_havoc": [
       0.146,
-      91
+      90
      ],
      "sp": [
       -4.8,
@@ -2361,7 +2355,7 @@
      ],
      "o_havoc": [
       0.148,
-      59
+      58
      ],
      "d_havoc": [
       0.108,
@@ -2471,7 +2465,7 @@
      ],
      "d_havoc": [
       0.145,
-      93
+      96
      ],
      "sp": [
       2.7,
@@ -2565,7 +2559,7 @@
      ],
      "o_havoc": [
       0.126,
-      21
+      23
      ],
      "d_havoc": [
       0.141,
@@ -2597,35 +2591,35 @@
    "teams": {
     "NE": {
      "o_epa": [
-      0.0443,
+      0.0415,
       11
      ],
      "d_epa": [
-      0.0121,
+      0.0118,
       15
      ],
      "o_sr": [
-      0.4554,
+      0.4538,
       10
      ],
      "d_sr": [
-      0.4449,
+      0.4445,
       16
      ],
      "o_pass": [
-      0.1278,
-      10
+      0.123,
+      11
      ],
      "d_pass": [
-      0.0759,
+      0.0758,
       17
      ],
      "o_rush": [
-      -0.0788,
+      -0.0782,
       22
      ],
      "d_rush": [
-      -0.0824,
+      -0.083,
       8
      ],
      "o_expl": [
@@ -2656,7 +2650,7 @@
     },
     "KC": {
      "o_epa": [
-      0.0812,
+      0.0801,
       6
      ],
      "d_epa": [
@@ -2664,28 +2658,28 @@
       5
      ],
      "o_sr": [
-      0.4761,
+      0.4765,
       7
      ],
      "d_sr": [
-      0.4265,
+      0.4267,
       8
      ],
      "o_pass": [
-      0.1339,
+      0.1338,
       8
      ],
      "d_pass": [
-      -0.0177,
+      -0.0176,
       5
      ],
      "o_rush": [
-      -0.0057,
+      -0.0079,
       7
      ],
      "d_rush": [
-      -0.0888,
-      6
+      -0.0883,
+      7
      ],
      "o_expl": [
       0.0914,
@@ -2714,7 +2708,7 @@
      "games": 13
     }
    },
-   "stats_home_margin": 6.6
+   "stats_home_margin": 6.7
   }
  }
 }
