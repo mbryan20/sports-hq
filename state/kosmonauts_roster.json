@@ -1,5 +1,5 @@
 {
- "captured": "2026-12-17T13:34:47Z",
+ "captured": "2026-12-19T00:35:11Z",
  "players": [
   {
    "slot": "QB",
@@ -35,7 +35,7 @@
    "eligible": [
     "RB"
    ],
-   "status": "Questionable"
+   "status": null
   },
   {
    "slot": "WR",
@@ -71,7 +71,7 @@
    "eligible": [
     "TE"
    ],
-   "status": "Questionable"
+   "status": null
   },
   {
    "slot": "BN",
@@ -119,7 +119,7 @@
    "eligible": [
     "WR"
    ],
-   "status": "Questionable"
+   "status": null
   },
   {
    "slot": "K",
@@ -197,10 +197,10 @@
   },
   {
    "slot": "FA",
-   "name": "Fernando Mendoza",
-   "yahoo_id": "42623",
+   "name": "Baker Mayfield",
+   "yahoo_id": "30971",
    "key": null,
-   "team": "LV",
+   "team": "TB",
    "pos": "QB",
    "eligible": [
     "QB"
@@ -209,10 +209,10 @@
   },
   {
    "slot": "FA",
-   "name": "Baker Mayfield",
-   "yahoo_id": "30971",
+   "name": "Fernando Mendoza",
+   "yahoo_id": "42623",
    "key": null,
-   "team": "TB",
+   "team": "LV",
    "pos": "QB",
    "eligible": [
     "QB"
@@ -337,7 +337,7 @@
    "eligible": [
     "RB"
    ],
-   "status": "Questionable"
+   "status": "Out"
   },
   {
    "slot": "FA",
@@ -409,7 +409,7 @@
    "eligible": [
     "RB"
    ],
-   "status": null
+   "status": "Questionable"
   },
   {
    "slot": "FA",
@@ -425,10 +425,10 @@
   },
   {
    "slot": "FA",
-   "name": "Chris Rodriguez Jr.",
-   "yahoo_id": "40231",
+   "name": "Kaelon Black",
+   "yahoo_id": "42712",
    "key": null,
-   "team": "JAX",
+   "team": "SF",
    "pos": "RB",
    "eligible": [
     "RB"
@@ -437,10 +437,10 @@
   },
   {
    "slot": "FA",
-   "name": "Kaelon Black",
-   "yahoo_id": "42712",
+   "name": "Chris Rodriguez Jr.",
+   "yahoo_id": "40231",
    "key": null,
-   "team": "SF",
+   "team": "JAX",
    "pos": "RB",
    "eligible": [
     "RB"
@@ -469,19 +469,7 @@
    "eligible": [
     "RB"
    ],
-   "status": "Questionable"
-  },
-  {
-   "slot": "FA",
-   "name": "Sione Vaki",
-   "yahoo_id": "41006",
-   "key": null,
-   "team": "DET",
-   "pos": "RB",
-   "eligible": [
-    "RB"
-   ],
-   "status": "Questionable"
+   "status": null
   },
   {
    "slot": "FA",
@@ -494,6 +482,18 @@
     "RB"
    ],
    "status": null
+  },
+  {
+   "slot": "FA",
+   "name": "Sione Vaki",
+   "yahoo_id": "41006",
+   "key": null,
+   "team": "DET",
+   "pos": "RB",
+   "eligible": [
+    "RB"
+   ],
+   "status": "Out"
   },
   {
    "slot": "FA",
@@ -569,18 +569,6 @@
   },
   {
    "slot": "FA",
-   "name": "Keenan Allen",
-   "yahoo_id": "26699",
-   "key": null,
-   "team": "SF",
-   "pos": "WR",
-   "eligible": [
-    "WR"
-   ],
-   "status": null
-  },
-  {
-   "slot": "FA",
    "name": "Tre Tucker",
    "yahoo_id": "40114",
    "key": null,
@@ -593,10 +581,10 @@
   },
   {
    "slot": "FA",
-   "name": "Makai Lemon",
-   "yahoo_id": "42642",
+   "name": "Keenan Allen",
+   "yahoo_id": "26699",
    "key": null,
-   "team": "PHI",
+   "team": "SF",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -609,6 +597,18 @@
    "yahoo_id": "30197",
    "key": null,
    "team": "TB",
+   "pos": "WR",
+   "eligible": [
+    "WR"
+   ],
+   "status": null
+  },
+  {
+   "slot": "FA",
+   "name": "Makai Lemon",
+   "yahoo_id": "42642",
+   "key": null,
+   "team": "PHI",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -673,14 +673,14 @@
    "eligible": [
     "WR"
    ],
-   "status": "Questionable"
+   "status": null
   },
   {
    "slot": "FA",
-   "name": "Ryan Flournoy",
-   "yahoo_id": "41087",
+   "name": "Omar Cooper Jr.",
+   "yahoo_id": "42652",
    "key": null,
-   "team": "DAL",
+   "team": "NYJ",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -721,14 +721,14 @@
    "eligible": [
     "TE"
    ],
-   "status": "Questionable"
+   "status": "Out"
   },
   {
    "slot": "FA",
-   "name": "Mark Andrews",
-   "yahoo_id": "31056",
+   "name": "Pat Freiermuth",
+   "yahoo_id": "33443",
    "key": null,
-   "team": "BAL",
+   "team": "PIT",
    "pos": "TE",
    "eligible": [
     "TE"
@@ -737,10 +737,10 @@
   },
   {
    "slot": "FA",
-   "name": "Pat Freiermuth",
-   "yahoo_id": "33443",
+   "name": "Mark Andrews",
+   "yahoo_id": "31056",
    "key": null,
-   "team": "PIT",
+   "team": "BAL",
    "pos": "TE",
    "eligible": [
     "TE"
@@ -773,10 +773,10 @@
   },
   {
    "slot": "FA",
-   "name": "AJ Barner",
-   "yahoo_id": "41001",
+   "name": "Tyler Higbee",
+   "yahoo_id": "29344",
    "key": null,
-   "team": "SEA",
+   "team": "LAR",
    "pos": "TE",
    "eligible": [
     "TE"
@@ -785,10 +785,10 @@
   },
   {
    "slot": "FA",
-   "name": "Tyler Higbee",
-   "yahoo_id": "29344",
+   "name": "AJ Barner",
+   "yahoo_id": "41001",
    "key": null,
-   "team": "LAR",
+   "team": "SEA",
    "pos": "TE",
    "eligible": [
     "TE"
@@ -817,7 +817,19 @@
    "eligible": [
     "TE"
    ],
-   "status": "Questionable"
+   "status": "Doubtful"
+  },
+  {
+   "slot": "FA",
+   "name": "Tommy Tremble",
+   "yahoo_id": "33471",
+   "key": null,
+   "team": "CAR",
+   "pos": "TE",
+   "eligible": [
+    "TE"
+   ],
+   "status": null
   },
   {
    "slot": "FA",
@@ -833,10 +845,10 @@
   },
   {
    "slot": "FA",
-   "name": "Tommy Tremble",
-   "yahoo_id": "33471",
+   "name": "Greg Dulcich",
+   "yahoo_id": "34036",
    "key": null,
-   "team": "CAR",
+   "team": "MIA",
    "pos": "TE",
    "eligible": [
     "TE"
@@ -854,18 +866,6 @@
     "TE"
    ],
    "status": null
-  },
-  {
-   "slot": "FA",
-   "name": "Greg Dulcich",
-   "yahoo_id": "34036",
-   "key": null,
-   "team": "MIA",
-   "pos": "TE",
-   "eligible": [
-    "TE"
-   ],
-   "status": "Questionable"
   },
   {
    "slot": "FA",
@@ -893,10 +893,10 @@
   },
   {
    "slot": "FA",
-   "name": "Matt Gay",
-   "yahoo_id": "31977",
+   "name": "Wil Lutz",
+   "yahoo_id": "29754",
    "key": null,
-   "team": "LV",
+   "team": "DEN",
    "pos": "K",
    "eligible": [
     "K"
@@ -905,10 +905,10 @@
   },
   {
    "slot": "FA",
-   "name": "Wil Lutz",
-   "yahoo_id": "29754",
+   "name": "Matt Gay",
+   "yahoo_id": "31977",
    "key": null,
-   "team": "DEN",
+   "team": "LV",
    "pos": "K",
    "eligible": [
     "K"
@@ -977,10 +977,10 @@
   },
   {
    "slot": "FA",
-   "name": "Dominic Zvada",
-   "yahoo_id": "43171",
+   "name": "Ryan Fitzgerald",
+   "yahoo_id": "42262",
    "key": null,
-   "team": "NYG",
+   "team": "CAR",
    "pos": "K",
    "eligible": [
     "K"
@@ -989,10 +989,10 @@
   },
   {
    "slot": "FA",
-   "name": "Ryan Fitzgerald",
-   "yahoo_id": "42262",
+   "name": "Dominic Zvada",
+   "yahoo_id": "43171",
    "key": null,
-   "team": "CAR",
+   "team": "NYG",
    "pos": "K",
    "eligible": [
     "K"
@@ -1228,5 +1228,5 @@
    "status": null
   }
  ],
- "fa_captured": "2026-12-17T13:34:47Z"
+ "fa_captured": "2026-12-19T00:35:11Z"
 }
