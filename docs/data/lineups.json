@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T14:02:47Z",
+ "updated": "2026-12-19T15:02:30Z",
  "week": 15,
  "leagues": {
   "Kosmonauts": {
@@ -13,7 +13,7 @@
    "opponent": "Allen\u2019s All-Stars",
    "opp_proj": null,
    "roster_synced": null,
-   "proj": 97.7,
+   "proj": 97.6,
    "starters": [
     {
      "slot": "QB",
@@ -53,7 +53,7 @@
      "opp": "@HOU",
      "kickoff": "2026-12-20T18:00:00Z",
      "started": false,
-     "proj": 12.8,
+     "proj": 12.7,
      "status": null,
      "why": "",
      "flags": [],
@@ -203,7 +203,7 @@
     }
    ],
    "advice": {
-    "matchup": "97.7 projected vs Allen\u2019s All-Stars",
+    "matchup": "97.6 projected vs Allen\u2019s All-Stars",
     "draft": null,
     "danger": false,
     "fixes": [],
@@ -211,7 +211,7 @@
      "Start Matthew Stafford (20.5) over Anthony Richardson Sr. (19.3) at QB, +1.2"
     ],
     "adds": [
-     "Add Fernando Mendoza (QB, LV, 21.4/gm, value 504) for Matthew Stafford (QB, your QB2, 17.2/gm): starts at QB over Anthony Richardson Sr., lineup +3.8/gm, +8 pts over the next 3 weeks"
+     "Add Fernando Mendoza (QB, LV, 21.4/gm, value 513) for Matthew Stafford (QB, your QB2, 17.2/gm): starts at QB over Anthony Richardson Sr., lineup +3.8/gm, +8 pts over the next 3 weeks"
     ],
     "trades": {
      "lines": [
@@ -246,7 +246,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sat 8:02a",
+    "built": "Sat 9:02a",
     "skipped": []
    },
    "app": {
@@ -266,22 +266,21 @@
    "opponent": "JefferSon of a Bitch",
    "opp_proj": 118.7,
    "roster_synced": null,
-   "proj": 27.9,
+   "proj": 110.9,
    "starters": [
     {
      "slot": "QB",
-     "name": "Empty",
-     "team": null,
-     "pos": "",
-     "opp": null,
-     "kickoff": null,
+     "name": "Caleb Williams",
+     "team": "CHI",
+     "pos": "QB",
+     "opp": "@BUF",
+     "kickoff": "2026-12-20T01:20:00Z",
      "started": false,
-     "proj": 0.0,
+     "proj": 18.0,
      "status": null,
      "why": "",
-     "flags": [
-      "EMPTY"
-     ],
+     "flags": [],
+     "exp": "QB8 this week, QB7 lately",
      "news": null
     },
     {
@@ -301,48 +300,47 @@
     },
     {
      "slot": "RB",
-     "name": "Empty",
-     "team": null,
-     "pos": "",
-     "opp": null,
-     "kickoff": null,
-     "started": false,
-     "proj": 0.0,
-     "status": null,
-     "why": "",
-     "flags": [
-      "EMPTY"
-     ],
-     "news": null
-    },
-    {
-     "slot": "WR",
-     "name": "Jalen Nailor",
-     "team": "LV",
-     "pos": "WR",
-     "opp": "vs DEN",
-     "kickoff": "2026-12-20T21:25:00Z",
-     "started": false,
-     "proj": 3.0,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "exp": "WR93 this week, WR55 lately",
-     "news": null
-    },
-    {
-     "slot": "WR",
-     "name": "Ja'Kobi Lane",
-     "team": "BAL",
-     "pos": "WR",
-     "opp": "@PIT",
+     "name": "Bhayshul Tuten",
+     "team": "JAX",
+     "pos": "RB",
+     "opp": "@HOU",
      "kickoff": "2026-12-20T18:00:00Z",
      "started": false,
-     "proj": 4.3,
+     "proj": 13.6,
      "status": null,
      "why": "",
      "flags": [],
-     "exp": "WR105 this week, WR63 lately",
+     "exp": "RB14 this week, RB10 lately",
+     "news": null
+    },
+    {
+     "slot": "WR",
+     "name": "Garrett Wilson",
+     "team": "NYJ",
+     "pos": "WR",
+     "opp": "@ARI",
+     "kickoff": "2026-12-20T21:05:00Z",
+     "started": false,
+     "proj": 14.7,
+     "status": null,
+     "why": "",
+     "flags": [],
+     "exp": "WR19 this week, WR11 lately",
+     "news": null
+    },
+    {
+     "slot": "WR",
+     "name": "Tetairoa McMillan",
+     "team": "CAR",
+     "pos": "WR",
+     "opp": "vs CIN",
+     "kickoff": "2026-12-20T18:00:00Z",
+     "started": false,
+     "proj": 16.4,
+     "status": null,
+     "why": "",
+     "flags": [],
+     "exp": "WR11 this week",
      "news": null
     },
     {
@@ -362,64 +360,72 @@
     },
     {
      "slot": "FLEX",
-     "name": "Mike Gesicki",
-     "team": "CIN",
-     "pos": "TE",
-     "opp": "@CAR",
-     "kickoff": "2026-12-20T18:00:00Z",
+     "name": "Zach Charbonnet",
+     "team": "SEA",
+     "pos": "RB",
+     "opp": "@PHI",
+     "kickoff": "2026-12-19T22:00:00Z",
      "started": false,
-     "proj": 8.3,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "exp": "TE22 this week, TE16 lately",
-     "news": null
+     "proj": 14.4,
+     "status": "Q",
+     "why": "Sleeper: Questionable",
+     "flags": [
+      "Q"
+     ],
+     "exp": "RB9 this week, RB12 lately",
+     "news": {
+      "note": "Head coach Mike Macdonald said Thursday that Charbonnet officially is listed as questionable for Saturday's game at Philadelphia after the running back came out of Week 14 action with a \"not-major\" knee injury, but he's expected to play, Gregg Bell of The Tacoma News Tribune reports.",
+      "at": "2026-12-17T21:42:00Z",
+      "url": "https://www.espn.com/nfl/player/_/id/4426385/zach-charbonnet"
+     }
     },
     {
      "slot": "SUPER_FLEX",
-     "name": "Jaylen Wright",
-     "team": "MIA",
+     "name": "Rhamondre Stevenson",
+     "team": "NE",
      "pos": "RB",
-     "opp": "@GB",
-     "kickoff": "2026-12-20T18:00:00Z",
+     "opp": "@KC",
+     "kickoff": "2026-12-22T01:15:00Z",
      "started": false,
-     "proj": 2.6,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "exp": "RB54 this week, RB37 lately",
-     "news": null
+     "proj": 13.0,
+     "status": "Q",
+     "why": "Sleeper: Questionable",
+     "flags": [
+      "Q"
+     ],
+     "exp": "RB22 this week, RB16 lately",
+     "news": {
+      "note": "Stevenson (knee) remained a limited participant on Friday's injury report, according to Matt McMullen of the Chiefs' official site.",
+      "at": "2026-12-18T21:33:00Z",
+      "url": "https://www.espn.com/nfl/player/_/id/4569173/rhamondre-stevenson"
+     }
     },
     {
      "slot": "K",
-     "name": "Empty",
-     "team": null,
-     "pos": "",
-     "opp": null,
-     "kickoff": null,
+     "name": "Jake Elliott",
+     "team": "PHI",
+     "pos": "K",
+     "opp": "vs SEA",
+     "kickoff": "2026-12-19T22:00:00Z",
      "started": false,
-     "proj": 0.0,
+     "proj": 5.8,
      "status": null,
      "why": "",
-     "flags": [
-      "EMPTY"
-     ],
+     "flags": [],
      "news": null
     },
     {
      "slot": "DEF",
-     "name": "Empty",
-     "team": null,
-     "pos": "",
-     "opp": null,
-     "kickoff": null,
+     "name": "Philadelphia Eagles",
+     "team": "PHI",
+     "pos": "DEF",
+     "opp": "vs SEA",
+     "kickoff": "2026-12-19T22:00:00Z",
      "started": false,
-     "proj": 0.0,
+     "proj": 5.3,
      "status": null,
      "why": "",
-     "flags": [
-      "EMPTY"
-     ],
+     "flags": [],
      "news": null
     }
    ],
@@ -456,21 +462,6 @@
     },
     {
      "slot": "BN",
-     "name": "Caleb Williams",
-     "team": "CHI",
-     "pos": "QB",
-     "opp": "@BUF",
-     "kickoff": "2026-12-20T01:20:00Z",
-     "started": false,
-     "proj": 18.0,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "exp": "QB8 this week, QB7 lately",
-     "news": null
-    },
-    {
-     "slot": "BN",
      "name": "Will Shipley",
      "team": "PHI",
      "pos": "RB",
@@ -501,6 +492,21 @@
     },
     {
      "slot": "BN",
+     "name": "Jaylen Wright",
+     "team": "MIA",
+     "pos": "RB",
+     "opp": "@GB",
+     "kickoff": "2026-12-20T18:00:00Z",
+     "started": false,
+     "proj": 2.6,
+     "status": null,
+     "why": "",
+     "flags": [],
+     "exp": "RB54 this week, RB37 lately",
+     "news": null
+    },
+    {
+     "slot": "BN",
      "name": "Devaughn Vele",
      "team": "NO",
      "pos": "WR",
@@ -512,36 +518,6 @@
      "why": "",
      "flags": [],
      "exp": "WR54 this week, WR37 lately",
-     "news": null
-    },
-    {
-     "slot": "BN",
-     "name": "Bhayshul Tuten",
-     "team": "JAX",
-     "pos": "RB",
-     "opp": "@HOU",
-     "kickoff": "2026-12-20T18:00:00Z",
-     "started": false,
-     "proj": 13.7,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "exp": "RB14 this week, RB10 lately",
-     "news": null
-    },
-    {
-     "slot": "BN",
-     "name": "Tetairoa McMillan",
-     "team": "CAR",
-     "pos": "WR",
-     "opp": "vs CIN",
-     "kickoff": "2026-12-20T18:00:00Z",
-     "started": false,
-     "proj": 16.4,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "exp": "WR11 this week",
      "news": null
     },
     {
@@ -578,6 +554,21 @@
      "why": "",
      "flags": [],
      "exp": "WR48 this week, WR38 lately",
+     "news": null
+    },
+    {
+     "slot": "BN",
+     "name": "Ja'Kobi Lane",
+     "team": "BAL",
+     "pos": "WR",
+     "opp": "@PIT",
+     "kickoff": "2026-12-20T18:00:00Z",
+     "started": false,
+     "proj": 4.3,
+     "status": null,
+     "why": "",
+     "flags": [],
+     "exp": "WR105 this week, WR63 lately",
      "news": null
     },
     {
@@ -646,74 +637,33 @@
     },
     {
      "slot": "BN",
-     "name": "Jake Elliott",
-     "team": "PHI",
-     "pos": "K",
-     "opp": "vs SEA",
-     "kickoff": "2026-12-19T22:00:00Z",
+     "name": "Mike Gesicki",
+     "team": "CIN",
+     "pos": "TE",
+     "opp": "@CAR",
+     "kickoff": "2026-12-20T18:00:00Z",
      "started": false,
-     "proj": 5.8,
+     "proj": 8.3,
      "status": null,
      "why": "",
      "flags": [],
+     "exp": "TE22 this week, TE16 lately",
      "news": null
     },
     {
      "slot": "BN",
-     "name": "Rhamondre Stevenson",
-     "team": "NE",
-     "pos": "RB",
-     "opp": "@KC",
-     "kickoff": "2026-12-22T01:15:00Z",
-     "started": false,
-     "proj": 13.0,
-     "status": "Q",
-     "why": "Sleeper: Questionable",
-     "flags": [
-      "Q"
-     ],
-     "exp": "RB22 this week, RB16 lately",
-     "news": {
-      "note": "Stevenson (knee) remained a limited participant on Friday's injury report, according to Matt McMullen of the Chiefs' official site.",
-      "at": "2026-12-18T21:33:00Z",
-      "url": "https://www.espn.com/nfl/player/_/id/4569173/rhamondre-stevenson"
-     }
-    },
-    {
-     "slot": "BN",
-     "name": "Garrett Wilson",
-     "team": "NYJ",
+     "name": "Jalen Nailor",
+     "team": "LV",
      "pos": "WR",
-     "opp": "@ARI",
-     "kickoff": "2026-12-20T21:05:00Z",
+     "opp": "vs DEN",
+     "kickoff": "2026-12-20T21:25:00Z",
      "started": false,
-     "proj": 14.7,
+     "proj": 3.0,
      "status": null,
      "why": "",
      "flags": [],
-     "exp": "WR19 this week, WR11 lately",
+     "exp": "WR93 this week, WR55 lately",
      "news": null
-    },
-    {
-     "slot": "BN",
-     "name": "Zach Charbonnet",
-     "team": "SEA",
-     "pos": "RB",
-     "opp": "@PHI",
-     "kickoff": "2026-12-19T22:00:00Z",
-     "started": false,
-     "proj": 14.4,
-     "status": "Q",
-     "why": "Sleeper: Questionable",
-     "flags": [
-      "Q"
-     ],
-     "exp": "RB9 this week, RB12 lately",
-     "news": {
-      "note": "Head coach Mike Macdonald said Thursday that Charbonnet officially is listed as questionable for Saturday's game at Philadelphia after the running back came out of Week 14 action with a \"not-major\" knee injury, but he's expected to play, Gregg Bell of The Tacoma News Tribune reports.",
-      "at": "2026-12-17T21:42:00Z",
-      "url": "https://www.espn.com/nfl/player/_/id/4426385/zach-charbonnet"
-     }
     },
     {
      "slot": "BN",
@@ -728,24 +678,10 @@
      "why": "",
      "flags": [],
      "news": null
-    },
-    {
-     "slot": "BN",
-     "name": "Philadelphia Eagles",
-     "team": "PHI",
-     "pos": "DEF",
-     "opp": "vs SEA",
-     "kickoff": "2026-12-19T22:00:00Z",
-     "started": false,
-     "proj": 5.3,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "news": null
     }
    ],
    "advice": {
-    "matchup": "27.9 vs 118.7 (JefferSon of a Bitch): projected to lose by 90.8 \u00b7 Out of the playoff race: draft pick #3 now",
+    "matchup": "110.9 vs 118.7 (JefferSon of a Bitch): projected to lose by 7.8 \u00b7 Out of the playoff race: draft pick #3 now",
     "draft": {
      "out": true,
      "eliminated": true,
@@ -758,19 +694,13 @@
      "text": "Out of the playoff race (4-10, can't make the playoffs). Draft-pick mode: worst record picks first, fewer points breaks a tie. Normal lineups stay; small start/sit swaps and points-only pickups are left out (rule 17)."
     },
     "danger": false,
-    "fixes": [
-     "QB (QB) empty slot \u2192 start Caleb Williams (18.0 proj)",
-     "RB (RB) empty slot \u2192 start Bhayshul Tuten (13.7 proj)",
-     "K (K) empty slot \u2192 start Wil Lutz (8.4 proj)",
-     "DEF (DEF) empty slot \u2192 start Detroit Lions (5.6 proj)"
-    ],
+    "fixes": [],
     "moves": [
-     "Start Tetairoa McMillan (16.4) over Jaylen Wright (2.6) at SUPER_FLEX, +13.8",
-     "Start Garrett Wilson (14.7) over Jalen Nailor (3.0) at WR, +11.7"
+     "Start Mike Gesicki (8.3) over Kenyon Sadiq (4.6) at TE, +3.7"
     ],
     "adds": [
-     "Add Kedon Slovis (QB, ARI, 15.0/gm, value 1,174) for Evan Engram (TE, your TE2, 5.5/gm): starts at SUPER_FLEX over Stefon Diggs, lineup +2.9/gm, +9.4 pts over the next 3 weeks. Dynasty: value 1,174 vs Evan Engram 274 (+900): you gain long-term value too",
-     "Add Andy Dalton (QB, ATL, 12.7/gm, value 861) for Will Shipley (RB, your RB5, 3.1/gm): better backup QB, +4.5 pts over the next 3 weeks. Dynasty: value 861 vs Will Shipley 350 (+511): you gain long-term value too"
+     "Add Kedon Slovis (QB, ARI, 15.0/gm, value 1,170) for Jalen Nailor (WR, your WR9, 3.4/gm): starts at SUPER_FLEX over Stefon Diggs, lineup +2.9/gm, +9.6 pts over the next 3 weeks. Dynasty: value 1,170 vs Jalen Nailor 136 (+1,034): you gain long-term value too",
+     "Add Andy Dalton (QB, ATL, 12.7/gm, value 861) for Evan Engram (TE, your TE2, 5.5/gm): better backup QB, +4.4 pts over the next 3 weeks. Dynasty: value 861 vs Evan Engram 268 (+593): you gain long-term value too"
     ],
     "trades": {
      "lines": [
@@ -780,19 +710,21 @@
     },
     "values": {
      "lines": [
-      "Buy: Jaxon Smith-Njigba (CoachChrisSports): market 10,205, ours 13,570 (+33%). Target share 38%, 25.9 pts/g this season. Track record: beat the market in 4 of the last 4 seasons; live record: too new to score.",
-      "Buy: Brock Purdy (Buttered Toast!): market 7,065, ours 9,100 (+29%). EPA per dropback +0.34, 22.8 pts/g this season. Track record: beat the market in 3 of the last 4 seasons; live record: too new to score.",
+      "Buy: Jaxon Smith-Njigba (CoachChrisSports): market 10,256, ours 13,640 (+33%). Target share 38%, 25.9 pts/g this season. Track record: beat the market in 4 of the last 4 seasons; live record: too new to score.",
+      "Buy: Brock Purdy (Buttered Toast!): market 7,068, ours 9,100 (+29%). EPA per dropback +0.34, 22.8 pts/g this season. Track record: beat the market in 3 of the last 4 seasons; live record: too new to score.",
       "Buy: CeeDee Lamb (JefferSon of a Bitch): market 7,267, ours 8,840 (+22%). Target share 33%, 22.6 pts/g this season. Track record: beat the market in 4 of the last 4 seasons; live record: too new to score.",
-      "Sell: Ja'Kobi Lane: market 1,333, ours 1,030 (-23%). Target share 12%, 5.4 pts/g this season. Track record: beat the market in 4 of the last 4 seasons; live record: too new to score.",
-      "Sell: Malachi Fields: market 1,479, ours 1,210 (-18%). Target share 16%, 7.4 pts/g this season. Track record: beat the market in 4 of the last 4 seasons; live record: too new to score.",
-      "Sell: Devaughn Vele: market 1,043, ours 920 (-12%). Target share 17%, 10.6 pts/g this season. Track record: beat the market in 4 of the last 4 seasons; live record: too new to score.",
-      "Your picks (FantasyCalc market, 20,828 in all): 2027 1st (early) 5,193 \u00b7 2027 1st via Free Higgins 2,904 \u00b7 2027 2nd (early) 2,211 \u00b7 2027 3rd (early) 1,335 \u00b7 2028 1st 2,359 \u00b7 2028 2nd 1,491 \u00b7 2028 3rd 1,007 \u00b7 2029 1st 1,992 \u00b7 2029 2nd 1,368 \u00b7 2029 3rd 968. Class read (label only, not proven): 2027 normal; 2028 normal so far (final read mid-January 2027); 2029 too early to tell (first read January 2028)."
+      "Sell: Ja'Kobi Lane: market 1,332, ours 1,030 (-23%). Target share 12%, 5.4 pts/g this season. Track record: beat the market in 4 of the last 4 seasons; live record: too new to score.",
+      "Sell: Malachi Fields: market 1,480, ours 1,220 (-18%). Target share 16%, 7.4 pts/g this season. Track record: beat the market in 4 of the last 4 seasons; live record: too new to score.",
+      "Sell: Devaughn Vele: market 1,041, ours 910 (-12%). Target share 17%, 10.6 pts/g this season. Track record: beat the market in 4 of the last 4 seasons; live record: too new to score.",
+      "Your picks (FantasyCalc market, 20,850 in all): 2027 1st (early) 5,201 \u00b7 2027 1st via Free Higgins 2,908 \u00b7 2027 2nd (early) 2,209 \u00b7 2027 3rd (early) 1,335 \u00b7 2028 1st 2,365 \u00b7 2028 2nd 1,493 \u00b7 2028 3rd 1,008 \u00b7 2029 1st 1,995 \u00b7 2029 2nd 1,369 \u00b7 2029 3rd 967. Class read (label only, not proven): 2027 normal; 2028 normal so far (final read mid-January 2027); 2029 too early to tell (first read January 2028)."
      ],
      "basis": "Ours = FantasyCalc's value moved by signals that beat it on past seasons the model never saw; one call moves it 35% at most. Live now: in-season QB, in-season WR. Other positions show the market. Trade offers stay fair by the market, since that's what the other owner sees. Rookie picks: market values; early class reads haven't passed a test yet, so they're labels and picks aren't adjusted."
     },
     "notes": [
      "Out of the playoff race (4-10, can't make the playoffs). Draft-pick mode: worst record picks first, fewer points breaks a tie. Normal lineups stay; small start/sit swaps and points-only pickups are left out (rule 17).",
-     "Draft pick if the season ended now: #3 of 12 (mattschadegg (4-10, 1381.1 pts) holds #2; Free Higgins (5-9, 1855.5 pts) is #4)"
+     "Draft pick if the season ended now: #3 of 12 (mattschadegg (4-10, 1381.1 pts) holds #2; Free Higgins (5-9, 1855.5 pts) is #4)",
+     "Zach Charbonnet (FLEX) is Questionable, plays Sat 4:00p [ESPN, Dec 17 3:42p: Head coach Mike Macdonald said Thursday that Charbonnet officially is listed as questionable for Saturday's game at Philadelphia after the running back came\u2026]",
+     "4 starters play today, first locks Sat 4:00p"
     ],
     "cats": null,
     "radar": null,
@@ -802,27 +734,27 @@
      "week": 15,
      "published": true,
      "names": {
+      "Caleb Williams": "QB8 this week, QB7 lately",
       "Kaelon Black": "not ranked to play this week, RB35 lately",
-      "Jalen Nailor": "WR93 this week, WR55 lately",
-      "Ja'Kobi Lane": "WR105 this week, WR63 lately",
+      "Bhayshul Tuten": "RB14 this week, RB10 lately",
+      "Garrett Wilson": "WR19 this week, WR11 lately",
+      "Tetairoa McMillan": "WR11 this week",
       "Kenyon Sadiq": "TE39 this week, TE26 lately",
-      "Mike Gesicki": "TE22 this week, TE16 lately",
-      "Jaylen Wright": "RB54 this week, RB37 lately",
+      "Zach Charbonnet": "RB9 this week, RB12 lately",
+      "Rhamondre Stevenson": "RB22 this week, RB16 lately",
       "Tre Tucker": "WR64 this week, WR38 lately",
       "Chris Rodriguez Jr.": "not ranked to play this week, RB21 lately",
-      "Caleb Williams": "QB8 this week, QB7 lately",
       "Will Shipley": "RB62 this week, RB49 lately",
       "Keon Coleman": "WR92 this week, WR51 lately",
+      "Jaylen Wright": "RB54 this week, RB37 lately",
       "Devaughn Vele": "WR54 this week, WR37 lately",
-      "Bhayshul Tuten": "RB14 this week, RB10 lately",
-      "Tetairoa McMillan": "WR11 this week",
       "Tyler Shough": "not ranked to play this week, QB13 lately",
       "Malachi Fields": "WR48 this week, WR38 lately",
+      "Ja'Kobi Lane": "WR105 this week, WR63 lately",
       "Stefon Diggs": "WR29 this week, WR15 lately",
       "Evan Engram": "TE32 this week, TE23 lately",
-      "Rhamondre Stevenson": "RB22 this week, RB16 lately",
-      "Garrett Wilson": "WR19 this week, WR11 lately",
-      "Zach Charbonnet": "RB9 this week, RB12 lately",
+      "Mike Gesicki": "TE22 this week, TE16 lately",
+      "Jalen Nailor": "WR93 this week, WR55 lately",
       "Kedon Slovis": "QB23 this week, QB24 lately",
       "Andy Dalton": "QB26 this week, QB29 lately"
      },
@@ -831,7 +763,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sat 8:02a",
+    "built": "Sat 9:02a",
     "skipped": []
    },
    "app": {
@@ -1080,7 +1012,7 @@
     }
    ],
    "advice": {
-    "matchup": "Projected 2 of 4 this week, +14.8 pts vs the lowest other team, 21% chance of being cut \u2014 DANGER ZONE, check the War Room",
+    "matchup": "Projected 2 of 4 this week, +14.9 pts vs the lowest other team, 21% chance of being cut \u2014 DANGER ZONE, check the War Room",
     "draft": null,
     "danger": true,
     "fixes": [],
@@ -1124,17 +1056,17 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sat 8:02a",
+    "built": "Sat 9:02a",
     "skipped": [],
     "guillotine": {
      "week": 15,
      "sims": 5000,
      "n": 4,
      "rank": 2,
-     "gap": 14.8,
+     "gap": 14.9,
      "proj": 166.7,
-     "cut": 0.212,
-     "survive": 0.788,
+     "cut": 0.211,
+     "survive": 0.789,
      "faab": 7,
      "reserve": 5,
      "waivers": "Wed 2:15a",
@@ -1192,7 +1124,7 @@
          "team": "IND",
          "proj": 17.9,
          "gain": 4.6,
-         "cut_with": 0.167,
+         "cut_with": 0.166,
          "freed_from": "robert8063",
          "price": 0,
          "max": 1,
@@ -1239,7 +1171,7 @@
      "teams": [
       {
        "name": "robert8063",
-       "proj": 151.9,
+       "proj": 151.8,
        "cut": 0.424,
        "faab": 0,
        "bold": 1.0,
@@ -1256,7 +1188,7 @@
       {
        "name": "michaelbryan",
        "proj": 166.7,
-       "cut": 0.212,
+       "cut": 0.211,
        "faab": 7,
        "bold": 0.58,
        "me": true
@@ -1687,13 +1619,13 @@
     },
     "values": {
      "lines": [
-      "Buy: Jaxon Smith-Njigba (Deep in The Muff): market 10,146, ours 13,490 (+33%). Target share 38%, 25.9 pts/g this season. Track record: beat the market in 4 of the last 4 seasons; live record: too new to score.",
-      "Buy: Brock Purdy (Country Roads): market 6,839, ours 8,810 (+29%). EPA per dropback +0.34, 22.8 pts/g this season. Track record: beat the market in 3 of the last 4 seasons; live record: too new to score.",
+      "Buy: Jaxon Smith-Njigba (Deep in The Muff): market 10,197, ours 13,560 (+33%). Target share 38%, 25.9 pts/g this season. Track record: beat the market in 4 of the last 4 seasons; live record: too new to score.",
+      "Buy: Brock Purdy (Country Roads): market 6,842, ours 8,810 (+29%). EPA per dropback +0.34, 22.8 pts/g this season. Track record: beat the market in 3 of the last 4 seasons; live record: too new to score.",
       "Buy: CeeDee Lamb (Deep in The Muff): market 7,225, ours 8,790 (+22%). Target share 33%, 22.6 pts/g this season. Track record: beat the market in 4 of the last 4 seasons; live record: too new to score.",
-      "Sell: Mason Rudolph: market 1,055, ours 750 (-29%). EPA per dropback -0.03, 5.4 pts/g this season. Track record: beat the market in 3 of the last 4 seasons; live record: too new to score.",
-      "Sell: Fernando Mendoza: market 4,371, ours 3,540 (-19%). EPA per dropback -0.08, 12.3 pts/g this season. Track record: beat the market in 3 of the last 4 seasons; live record: too new to score.",
-      "Sell: Xavier Worthy: market 1,148, ours 930 (-19%). Target share 15%, 6.7 pts/g this season. Track record: beat the market in 4 of the last 4 seasons; live record: too new to score.",
-      "Your picks (FantasyCalc market, 9,355 in all): 2027 2nd 1,735 \u00b7 2027 3rd 1,109 \u00b7 2027 4th 822 \u00b7 2028 1st 2,366 \u00b7 2028 2nd 1,495 \u00b7 2028 3rd 1,010 \u00b7 2028 4th 818. Class read (label only, not proven): 2027 normal; 2028 normal so far (final read mid-January 2027)."
+      "Sell: Mason Rudolph: market 1,049, ours 740 (-29%). EPA per dropback -0.03, 5.4 pts/g this season. Track record: beat the market in 3 of the last 4 seasons; live record: too new to score.",
+      "Sell: Fernando Mendoza: market 4,395, ours 3,560 (-19%). EPA per dropback -0.08, 12.3 pts/g this season. Track record: beat the market in 3 of the last 4 seasons; live record: too new to score.",
+      "Sell: Xavier Worthy: market 1,149, ours 930 (-19%). Target share 15%, 6.7 pts/g this season. Track record: beat the market in 4 of the last 4 seasons; live record: too new to score.",
+      "Your picks (FantasyCalc market, 9,363 in all): 2027 2nd 1,731 \u00b7 2027 3rd 1,110 \u00b7 2027 4th 823 \u00b7 2028 1st 2,372 \u00b7 2028 2nd 1,497 \u00b7 2028 3rd 1,011 \u00b7 2028 4th 819. Class read (label only, not proven): 2027 normal; 2028 normal so far (final read mid-January 2027)."
      ],
      "basis": "Ours = FantasyCalc's value moved by signals that beat it on past seasons the model never saw; one call moves it 35% at most. Live now: in-season QB, in-season WR. Other positions show the market. Trade offers stay fair by the market, since that's what the other owner sees. Rookie picks: market values; early class reads haven't passed a test yet, so they're labels and picks aren't adjusted."
     },
@@ -1744,7 +1676,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sat 8:02a",
+    "built": "Sat 9:02a",
     "skipped": []
    },
    "app": {
@@ -2066,9 +1998,9 @@
      "Start Zay Flowers (14) over Rome Odunze (12.8) at FLEX, +1.2"
     ],
     "adds": [
-     "Add Sam Darnold (QB, SEA, 18.1/gm, value 3,088) for David Montgomery (RB, your RB7, 0.0/gm): better backup QB, +6.5 pts over the next 3 weeks",
+     "Add Sam Darnold (QB, SEA, 18.2/gm, value 3,089) for David Montgomery (RB, your RB7, 0.0/gm): better backup QB, +6.5 pts over the next 3 weeks",
      "Add Jason Sanders (K, NYJ, 13.2 proj this week), drop Cam Little (9.7 proj)",
-     "Add Justin Herbert (QB, LAC, 16.5/gm, value 1,367) for Emmett Johnson (RB, your RB6, 7.1/gm): better backup QB, +2.7 pts over the next 3 weeks"
+     "Add Justin Herbert (QB, LAC, 16.4/gm, value 1,371) for Emmett Johnson (RB, your RB6, 7.1/gm): better backup QB, +2.7 pts over the next 3 weeks"
     ],
     "trades": {
      "lines": [
@@ -2110,7 +2042,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sat 8:02a",
+    "built": "Sat 9:02a",
     "skipped": []
    },
    "app": {
@@ -2388,8 +2320,8 @@
      "Start KC Concepcion (13.6) over Nico Collins (12.1) at WR, +1.5"
     ],
     "adds": [
-     "Add Fernando Mendoza (QB, LV, 17.7/gm, value 504) for Sione Vaki (RB, your RB5, 1.8/gm): better backup QB, +3.2 pts over the next 3 weeks",
-     "Add Tre Tucker (WR, LV, 10.0/gm, value 265) for Brian Thomas Jr. (WR, your WR6, 3.5/gm): better backup WR, +1.2 pts over the next 3 weeks"
+     "Add Fernando Mendoza (QB, LV, 17.7/gm, value 513) for Sione Vaki (RB, your RB5, 1.8/gm): better backup QB, +3.2 pts over the next 3 weeks",
+     "Add Tre Tucker (WR, LV, 10.0/gm, value 259) for Brian Thomas Jr. (WR, your WR6, 3.5/gm): better backup WR, +1.2 pts over the next 3 weeks"
     ],
     "trades": {
      "lines": [
@@ -2427,7 +2359,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sat 8:02a",
+    "built": "Sat 9:02a",
     "skipped": []
    },
    "app": {
@@ -2961,7 +2893,7 @@
        "verdict": "worth a start on his next game day (no game today; his value +1.9/g beats your weakest starter, Kingston Flemings, at -4.6/g)"
       },
       {
-       "text": "Goga Bitadze (C, ORL), free agent, rostered 5% (+2.7% in 3 days): minutes 18 \u2192 31 in his last 3 games (Dec 14\u2013Dec 18) vs 17 before, played 16 of them, since Franz Wagner went out [ESPN Dec 13: Out, Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI revealed no major\u2026]. Fits FG% (close). 1 game left this week, 4 next week (back-to-back Sat\u2013Sun).",
+       "text": "Goga Bitadze (C, ORL), free agent, rostered 5% (+2.8% in 3 days): minutes 18 \u2192 31 in his last 3 games (Dec 14\u2013Dec 18) vs 17 before, played 16 of them, since Franz Wagner went out [ESPN Dec 13: Out, Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI revealed no major\u2026]. Fits FG% (close). 1 game left this week, 4 next week (back-to-back Sat\u2013Sun).",
        "short": "Goga Bitadze (ORL, FA 5%): minutes 18 \u2192 31; fits FG% (ESPN game logs through Dec 18)",
        "links": [
         [
@@ -3024,7 +2956,7 @@
        "fade_clause": ""
       },
       {
-       "text": "Christian Anderson (PG, CHA), free agent, rostered 1% (+0.5% in 3 days): minutes 17 \u2192 20 in his last 3 games (Dec 14\u2013Dec 18) vs 17 before, played 16 of them, usage 19% \u2192 24%, since Kon Knueppel went out [ESPN Dec 10: Out, Knueppel (hamstring) remains without a timetable for a return, Owen O'Connor of SI.com\u2026]. Fits FG% (close). 1 game left this week, 4 next week (back-to-back Sat\u2013Sun).",
+       "text": "Christian Anderson (PG, CHA), free agent, rostered 1% (+0.6% in 3 days): minutes 17 \u2192 20 in his last 3 games (Dec 14\u2013Dec 18) vs 17 before, played 16 of them, usage 19% \u2192 24%, since Kon Knueppel went out [ESPN Dec 10: Out, Knueppel (hamstring) remains without a timetable for a return, Owen O'Connor of SI.com\u2026]. Fits FG% (close). 1 game left this week, 4 next week (back-to-back Sat\u2013Sun).",
        "short": "Christian Anderson (CHA, FA 1%): minutes 17 \u2192 20, usage 19% \u2192 24%; fits FG% (ESPN game logs through Dec 18)",
        "links": [
         [
@@ -3086,11 +3018,11 @@
        ]
       },
       {
-       "text": "Cameron Boozer (MEM) is out [ESPN Nov 23: Out, Boozer (ankle) will be re-evaluated in four weeks, Brett Siegel of ClutchPoints.com\u2026]. In 14 games without him: Kris Murray (FA) 5 \u2192 25 min, usage 13% \u2192 11%; Isaiah Stewart (FA) 10 \u2192 17 min, usage 21% \u2192 23%.",
+       "text": "Kyrie Irving (DAL) is out [ESPN Dec 18: Out, Irving (knee) has been ruled out for Saturday's game against the Bulls.]. In 5 games without him: Marcus Sasser (FA) 2 \u2192 9 min, usage 18% \u2192 14%; Caleb Martin (FA) 18 \u2192 24 min, usage 11% \u2192 12%.",
        "links": [
         [
-         "ESPN Nov 23",
-         "https://www.espn.com/nba/player/_/id/5041935/cameron-boozer"
+         "ESPN Dec 18",
+         "https://www.espn.com/nba/player/_/id/6442/kyrie-irving"
         ]
        ]
       }
@@ -3253,7 +3185,7 @@
      "source": "3-Ball league sheet: picks updated 3/19/26, minors log through 8/20/26; read 2026-10-30"
     },
     "experts": null,
-    "built": "Sat 8:02a",
+    "built": "Sat 9:02a",
     "skipped": []
    },
    "app": {
@@ -3261,7 +3193,7 @@
     "lineup": "https://fantasy.espn.com/basketball/team?leagueId=184031&teamId=7",
     "add": "https://fantasy.espn.com/basketball/players/add?leagueId=184031&teamId=7"
    },
-   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (7:45am CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
+   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (8:45am CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
   },
   "Ball is Life": {
    "name": "Ball is Life",
@@ -3748,7 +3680,7 @@
        "verdict": "worth a start on his next game day (no game today; his value -3.0/g beats your weakest starter, Brice Sensabaugh, at -4.0/g)"
       },
       {
-       "text": "Isaiah Joe (SG, DET), free agent, rostered 24% (-4.9% in 3 days): minutes 18 \u2192 33 in his last 3 games (Dec 13\u2013Dec 18) vs 16 before, played 10 of them, usage 23% \u2192 19%, started 3 of 3 (5 of 16 before), since Cade Cunningham went out [ESPN Dec 10: Out, Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN.]. Fits STL (close), FT% (losing), PTS (close). 1 game left this week, 4 next week (back-to-back Tue\u2013Wed).",
+       "text": "Isaiah Joe (SG, DET), free agent, rostered 24% (-5.0% in 3 days): minutes 18 \u2192 33 in his last 3 games (Dec 13\u2013Dec 18) vs 16 before, played 10 of them, usage 23% \u2192 19%, started 3 of 3 (5 of 16 before), since Cade Cunningham went out [ESPN Dec 10: Out, Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN.]. Fits STL (close), FT% (losing), PTS (close). 1 game left this week, 4 next week (back-to-back Tue\u2013Wed).",
        "short": "Isaiah Joe (DET, FA 24%): minutes 18 \u2192 33, now starting; fits STL, FT% (ESPN game logs through Dec 18)",
        "links": [
         [
@@ -3769,7 +3701,7 @@
        "fade_clause": ""
       },
       {
-       "text": "Goga Bitadze (C, ORL), free agent, rostered 5% (+2.7% in 3 days): minutes 18 \u2192 31 in his last 3 games (Dec 14\u2013Dec 18) vs 17 before, played 16 of them, since Franz Wagner went out [ESPN Dec 13: Out, Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI revealed no major\u2026]. Fits REB (close), FG% (close). 1 game left this week, 4 next week (back-to-back Sat\u2013Sun).",
+       "text": "Goga Bitadze (C, ORL), free agent, rostered 5% (+2.8% in 3 days): minutes 18 \u2192 31 in his last 3 games (Dec 14\u2013Dec 18) vs 17 before, played 16 of them, since Franz Wagner went out [ESPN Dec 13: Out, Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI revealed no major\u2026]. Fits REB (close), FG% (close). 1 game left this week, 4 next week (back-to-back Sat\u2013Sun).",
        "short": "Goga Bitadze (ORL, FA 5%): minutes 18 \u2192 31; fits REB, FG% (ESPN game logs through Dec 18)",
        "links": [
         [
@@ -3811,7 +3743,7 @@
        "fade_clause": ""
       },
       {
-       "text": "Kris Murray (PF, MEM), free agent, rostered 2% (-0.5% in 3 days): minutes 17 \u2192 27 in his last 3 games (Dec 14\u2013Dec 18) vs 18 before, played 16 of them, usage 11% \u2192 8%, since Ty Jerome went out [ESPN Dec 10: Out, Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA\u2026]. Fits STL (close), FG% (close). 1 game left this week, 4 next week (back-to-back Sun\u2013Mon).",
+       "text": "Kris Murray (PF, MEM), free agent, rostered 2% (-0.6% in 3 days): minutes 17 \u2192 27 in his last 3 games (Dec 14\u2013Dec 18) vs 18 before, played 16 of them, usage 11% \u2192 8%, since Ty Jerome went out [ESPN Dec 10: Out, Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA\u2026]. Fits STL (close), FG% (close). 1 game left this week, 4 next week (back-to-back Sun\u2013Mon).",
        "short": "Kris Murray (MEM, FA 2%): minutes 17 \u2192 27; fits STL, FG% (ESPN game logs through Dec 18)",
        "links": [
         [
@@ -3873,11 +3805,11 @@
        ]
       },
       {
-       "text": "Cameron Boozer (MEM) is out [ESPN Nov 23: Out, Boozer (ankle) will be re-evaluated in four weeks, Brett Siegel of ClutchPoints.com\u2026]. In 14 games without him: Kris Murray (FA) 5 \u2192 25 min, usage 13% \u2192 11%; Isaiah Stewart (FA) 10 \u2192 17 min, usage 21% \u2192 23%.",
+       "text": "Kyrie Irving (DAL) is out [ESPN Dec 18: Out, Irving (knee) has been ruled out for Saturday's game against the Bulls.]. In 5 games without him: Marcus Sasser (FA) 2 \u2192 9 min, usage 18% \u2192 14%; Caleb Martin (FA) 18 \u2192 24 min, usage 11% \u2192 12%.",
        "links": [
         [
-         "ESPN Nov 23",
-         "https://www.espn.com/nba/player/_/id/5041935/cameron-boozer"
+         "ESPN Dec 18",
+         "https://www.espn.com/nba/player/_/id/6442/kyrie-irving"
         ]
        ]
       }
@@ -4035,7 +3967,7 @@
     },
     "assets": null,
     "experts": null,
-    "built": "Sat 8:02a",
+    "built": "Sat 9:02a",
     "skipped": []
    },
    "app": {
@@ -4043,7 +3975,7 @@
     "lineup": "https://fantasy.espn.com/basketball/team?leagueId=190278&teamId=5",
     "add": "https://fantasy.espn.com/basketball/players/add?leagueId=190278&teamId=5"
    },
-   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (7:45am CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
+   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (8:45am CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
   }
  }
 }
