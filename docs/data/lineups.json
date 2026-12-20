@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T19:27:00Z",
+ "updated": "2026-12-20T19:37:00Z",
  "week": 15,
  "leagues": {
   "Kosmonauts": {
@@ -243,7 +243,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 1:27p",
+    "built": "Sun 1:37p",
     "skipped": []
    },
    "app": {
@@ -497,14 +497,14 @@
      "started": true,
      "proj": 5.7,
      "status": "Q",
-     "why": "ESPN: Questionable",
+     "why": "Sleeper: Questionable",
      "flags": [
       "Q"
      ],
      "exp": "RB33 this week, RB37 lately",
      "news": {
-      "note": "Ollie Gordon (ankle) is inactive for Sunday's game against the Packers, which leaves Wright and Allen as the Dolphins' top options out of the backfield, Marcel Louis-Jacques of ESPN.com reports.",
-      "at": "2026-12-20T16:50:00Z",
+      "note": "Wright (shoulder) is questionable to return to Sunday's game against the Packers.",
+      "at": "2026-12-20T19:17:00Z",
       "url": "https://www.espn.com/nfl/player/_/id/4682745/jaylen-wright"
      }
     },
@@ -763,7 +763,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 1:27p",
+    "built": "Sun 1:37p",
     "skipped": []
    },
    "app": {
@@ -1018,7 +1018,7 @@
     }
    ],
    "advice": {
-    "matchup": "Projected 3 of 4 this week, +21.2 pts vs the lowest other team, 19% chance of being cut \u2014 DANGER ZONE, check the War Room",
+    "matchup": "Projected 3 of 4 this week, +23.0 pts vs the lowest other team, 17% chance of being cut \u2014 DANGER ZONE, check the War Room",
     "draft": null,
     "danger": true,
     "fixes": [],
@@ -1062,17 +1062,17 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 1:27p",
+    "built": "Sun 1:37p",
     "skipped": [],
     "guillotine": {
      "week": 15,
      "sims": 5000,
      "n": 4,
      "rank": 3,
-     "gap": 21.2,
-     "proj": 169.1,
-     "cut": 0.187,
-     "survive": 0.813,
+     "gap": 23.0,
+     "proj": 170.9,
+     "cut": 0.169,
+     "survive": 0.831,
      "faab": 7,
      "reserve": 5,
      "waivers": "Wed 2:15a",
@@ -1091,7 +1091,7 @@
         "team": "KC",
         "proj": 11.9,
         "gain": 3.5,
-        "cut_with": 0.15,
+        "cut_with": 0.133,
         "freed_from": null,
         "price": 0,
         "max": 0,
@@ -1102,7 +1102,7 @@
       ],
       "freed": {
        "team": "robert8063",
-       "cut": 0.752,
+       "cut": 0.767,
        "players": []
       }
      },
@@ -1130,15 +1130,15 @@
       {
        "name": "robert8063",
        "proj": 147.9,
-       "cut": 0.752,
+       "cut": 0.767,
        "faab": 0,
        "bold": 1.0,
        "me": false
       },
       {
        "name": "michaelbryan",
-       "proj": 169.1,
-       "cut": 0.187,
+       "proj": 170.9,
+       "cut": 0.169,
        "faab": 7,
        "bold": 0.58,
        "me": true
@@ -1146,7 +1146,7 @@
       {
        "name": "JHED1979",
        "proj": 176.1,
-       "cut": 0.048,
+       "cut": 0.05,
        "faab": 0,
        "bold": 1.0,
        "me": false
@@ -1154,7 +1154,7 @@
       {
        "name": "Off with his head (damonhawk1)",
        "proj": 196.5,
-       "cut": 0.013,
+       "cut": 0.014,
        "faab": 5,
        "bold": 0.42,
        "me": false
@@ -1528,8 +1528,8 @@
      ],
      "exp": "RB33 this week, RB37 lately",
      "news": {
-      "note": "Ollie Gordon (ankle) is inactive for Sunday's game against the Packers, which leaves Wright and Allen as the Dolphins' top options out of the backfield, Marcel Louis-Jacques of ESPN.com reports.",
-      "at": "2026-12-20T16:50:00Z",
+      "note": "Wright (shoulder) is questionable to return to Sunday's game against the Packers.",
+      "at": "2026-12-20T19:17:00Z",
       "url": "https://www.espn.com/nfl/player/_/id/4682745/jaylen-wright"
      }
     }
@@ -1609,7 +1609,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 1:27p",
+    "built": "Sun 1:37p",
     "skipped": []
    },
    "app": {
@@ -1968,7 +1968,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 1:27p",
+    "built": "Sun 1:37p",
     "skipped": []
    },
    "app": {
@@ -2291,7 +2291,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sun 1:27p",
+    "built": "Sun 1:37p",
     "skipped": []
    },
    "app": {
@@ -2830,7 +2830,7 @@
        "verdict": "keep him on the bench for now (no game today; his season value -3.7/g doesn't beat your weakest starter, Kingston Flemings, at -4.5/g, by 1+)"
       },
       {
-       "text": "Goga Bitadze (C, ORL), free agent, rostered 4% (+1.6% in 3 days): minutes 20 \u2192 30 in his last 3 games (Dec 16\u2013Dec 19) vs 17 before, since Franz Wagner went out [ESPN Dec 13: Out, Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI revealed no major\u2026]. Fits FG% (close). 0 games left this week, 4 next week (back-to-back Sat\u2013Sun).",
+       "text": "Goga Bitadze (C, ORL), free agent, rostered 4% (+1.5% in 3 days): minutes 20 \u2192 30 in his last 3 games (Dec 16\u2013Dec 19) vs 17 before, since Franz Wagner went out [ESPN Dec 13: Out, Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI revealed no major\u2026]. Fits FG% (close). 0 games left this week, 4 next week (back-to-back Sat\u2013Sun).",
        "short": "Goga Bitadze (ORL, FA 4%): minutes 20 \u2192 30; fits FG% (ESPN game logs through Dec 19)",
        "links": [
         [
@@ -2872,7 +2872,7 @@
        "fade_clause": ""
       },
       {
-       "text": "Santi Aldama (PF, DAL), free agent, rostered 6% (+2.1% in 3 days): minutes 13 \u2192 26 in his last 3 games (Dec 16\u2013Dec 19) vs 17 before, played 15 of them, since P.J. Washington went out [ESPN Dec 16: Out, Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News\u2026]. Fits FG% (close). 0 games left this week, 3 next week (back-to-back Tue\u2013Wed).",
+       "text": "Santi Aldama (PF, DAL), free agent, rostered 6% (+2.0% in 3 days): minutes 13 \u2192 26 in his last 3 games (Dec 16\u2013Dec 19) vs 17 before, played 15 of them, since P.J. Washington went out [ESPN Dec 16: Out, Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News\u2026]. Fits FG% (close). 0 games left this week, 3 next week (back-to-back Tue\u2013Wed).",
        "short": "Santi Aldama (DAL, FA 6%): minutes 13 \u2192 26; fits FG% (ESPN game logs through Dec 19)",
        "links": [
         [
@@ -3117,7 +3117,7 @@
      "source": "3-Ball league sheet: picks updated 3/19/26, minors log through 8/20/26; read 2026-10-30"
     },
     "experts": null,
-    "built": "Sun 1:27p",
+    "built": "Sun 1:37p",
     "skipped": []
    },
    "app": {
@@ -3614,7 +3614,7 @@
        "verdict": "worth a start on his next game day (no game today; his value +4.1/g beats your weakest starter, Corey Kispert, at -6.4/g)"
       },
       {
-       "text": "Nikola Vucevic (C, ORL), free agent, rostered 29% (+0.1% in 3 days): minutes 11 \u2192 25 in his last 3 games (Dec 16\u2013Dec 19) vs 17 before, played 14 of them, since Franz Wagner went out [ESPN Dec 13: Out, Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI revealed no major\u2026]. Fits REB (close), FT% (losing). 0 games left this week, 4 next week (back-to-back Sat\u2013Sun).",
+       "text": "Nikola Vucevic (C, ORL), free agent, rostered 29% (+0.0% in 3 days): minutes 11 \u2192 25 in his last 3 games (Dec 16\u2013Dec 19) vs 17 before, played 14 of them, since Franz Wagner went out [ESPN Dec 13: Out, Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI revealed no major\u2026]. Fits REB (close), FT% (losing). 0 games left this week, 4 next week (back-to-back Sat\u2013Sun).",
        "short": "Nikola Vucevic (ORL, FA 29%): minutes 11 \u2192 25; fits REB, FT% (ESPN game logs through Dec 19)",
        "links": [
         [
@@ -3677,7 +3677,7 @@
        "fade_clause": ""
       },
       {
-       "text": "Santi Aldama (PF, DAL), free agent, rostered 6% (+2.1% in 3 days): minutes 13 \u2192 26 in his last 3 games (Dec 16\u2013Dec 19) vs 17 before, played 15 of them, since P.J. Washington went out [ESPN Dec 16: Out, Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News\u2026]. Doesn't add much in the categories you need this week. 0 games left this week, 3 next week (back-to-back Tue\u2013Wed).",
+       "text": "Santi Aldama (PF, DAL), free agent, rostered 6% (+2.0% in 3 days): minutes 13 \u2192 26 in his last 3 games (Dec 16\u2013Dec 19) vs 17 before, played 15 of them, since P.J. Washington went out [ESPN Dec 16: Out, Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News\u2026]. Doesn't add much in the categories you need this week. 0 games left this week, 3 next week (back-to-back Tue\u2013Wed).",
        "short": "Santi Aldama (DAL, FA 6%): minutes 13 \u2192 26 (ESPN game logs through Dec 19)",
        "links": [
         [
@@ -3879,7 +3879,7 @@
     },
     "assets": null,
     "experts": null,
-    "built": "Sun 1:27p",
+    "built": "Sun 1:37p",
     "skipped": []
    },
    "app": {
