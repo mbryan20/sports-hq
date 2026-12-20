@@ -43,6 +43,7 @@ Measure (the health.json check that should move), Design, Decision.
   contradiction to check. Stays shipped.
   Dec 6 (lineups.json 09:01Z): 0 lines with "day-to-day (ESPN:"; nothing new to check. Stays shipped.
   Dec 13 (lineups.json 08:16Z): 0 lines with "day-to-day (ESPN:"; nothing new to check. Stays shipped.
+  Dec 20 (lineups.json 09:44Z): 0 lines with "day-to-day (ESPN:"; nothing new to check. Stays shipped.
 - **Expected impact:** one answer per player on an NBA tab. A rising player of mine isn't a drop unless the radar says his
   rise may fade; "Keep in the lineup" names only current starters who aren't shrinking; "start him today" only when Lineup
   moves starts him, otherwise "worth a start on his next game day (no game today)", "worth a start next game (today's game
@@ -167,6 +168,8 @@ Measure (the health.json check that should move), Design, Decision.
   lines are not in today's data, so the one-off still can't be closed.
   Dec 6 (lineups.json 09:01Z): 0 lines with "day-to-day (ESPN:"; the Reaves and Stewart lines are not in today's data,
   so the one-off still can't be closed.
+  Dec 20 (lineups.json 09:44Z): 0 lines with "day-to-day (ESPN:"; Reaves is in Ball is Life's PG slot, so no Reaves
+  fix line; the Stewart line is not in today's data. The one-off still can't be closed.
 - **Expected impact:** one answer per player and per action on the NBA tabs. (1) An IR slot ESPN won't allow is the first,
   urgent Fix now line in every league ("...; do this before any add or drop"), and the NBA add list starts "First move
   Austin Reaves out of IR (Fix now): ...; your roster is full, so that takes a drop too: X; then drop ..."; the Fix now
@@ -189,79 +192,6 @@ Measure (the health.json check that should move), Design, Decision.
 - **Design:** see Area. Tests: `tests/test_nba_pass3.py` (one class per item, fixtures only; the core.js feed/tile check
   runs under Node, a source check runs everywhere). Undo: `git revert` the commit.
 - **Decision:** requested by Michael via Claude Ops, Nov 10
-
-### Q-052 · Expert consensus ranks on every football decision (instead of checking FantasyPros)
-- **Status:** shipped (ffb2854)
-- **Area:** `shq/experts.py` (new: fetch + 3h cache, consensus and "lately" ranks, cross-platform player match, league
-  block, "where we disagree", pairs backtest), `shq/advice.py` (`expert_ranks`, `expert_block`, `advice["experts"]`),
-  `shq/run.py` (guillotine bid names), `shq/leagues.py` (roster row `exp`), `shq/nfl_players.py` (`exp_wk`,
-  `exp_lately`, `exp_range`), `shq/health.py` (section `experts`, checks `exp.*`), `docs/lib/core.js` (tags under each
-  line, disagree section, roster rows, Today, Weekly), `docs/players/index.html` (Experts + Exp lately columns),
-  `tests/test_experts.py`
-- **Rank:** —
-- **Added:** 2026-11-10 by a Sports HQ build session (via Claude Ops)
-- **Evidence:** Michael, Nov 10 7pm: "I find myself going to FantasyPros regularly still because i trust it to be more
-  reliable for certain things." FantasyPros checked first: robots.txt allows its ranking pages, but its Terms of Use
-  (fantasypros.com/about/legal/) allow only "a single copy made for personal use" and forbid republishing; Sports HQ
-  is a public repo and site. Its API (fantasypros.com/api-data/) needs a key: free tier "non-production use" only,
-  personal use = $8.99/mo Premium or a HOF member's personal key; no account was created. ESPN's analysts' weekly PPR
-  ranks (8 experts, ~330 players a week) come free from the public ESPN fantasy API the 3-Ball leagues already use.
-  ESPN has no in-season NBA expert ranks and no rest-of-season football ranks in that feed.
-  Nov 11 (health run 08:55Z): section `experts` ok; `exp.calls_right` 0.5 (n=2) and `exp.calls_vs_experts` 1.0 (n=1)
-  still waiting; `exp.blend_edge` +0.0043 (n=15,973), under the 1% switch rule.
-  Nov 13 (health run 08:55Z): unchanged; `exp.last_week_edge` +0.0026 (n=1,761).
-  Nov 14 (health run 08:55Z): unchanged (`exp.calls_right` 0.5 n=2, `exp.blend_edge` +0.0043, `exp.last_week_edge`
-  +0.0026); week 10's numbers arrive after Monday's game.
-  Nov 15 (health run 08:55Z): unchanged (`exp.calls_right` 0.5 n=2, `exp.blend_edge` +0.0043, `exp.last_week_edge`
-  +0.0026); week 10 arrives after Monday's game.
-  Nov 17 (health run 08:55Z): week 10 is in. `exp.blend_edge` +0.0036 (n=17,639; was +0.0043), blend better than
-  Sleeper in 5 of 10 weeks; `exp.last_week_edge` −0.0033 (n=1,666), the first negative week; `exp.calls_right` 0.5
-  (2 of 4, waiting) and `exp.calls_vs_experts` 0.5 (n=2). Far from the switch rule (1%+, 70%+ of weeks): display only
-  stays right.
-  Nov 18 (health run 08:55Z): unchanged from Nov 17 (`exp.blend_edge` +0.0036 n=17,639, `exp.last_week_edge` −0.0033,
-  `exp.calls_right` 0.5 n=4 waiting); week 11 arrives after Monday Nov 23.
-  Nov 19 (health run 08:55Z): unchanged (`exp.blend_edge` +0.0036 n=17,639, `exp.last_week_edge` −0.0033,
-  `exp.calls_right` 0.5 n=4 waiting); week 11 arrives after Monday Nov 23.
-  Nov 20 (health run 08:55Z): unchanged (`exp.blend_edge` +0.0036 n=17,639, blend better in 6 of 10 weeks,
-  `exp.last_week_edge` −0.0033, `exp.calls_right` 0.5 n=4 waiting); week 11 arrives after Monday Nov 23.
-  Nov 22 (health run 08:55Z): unchanged (`exp.blend_edge` +0.0036 n=17,639, `exp.last_week_edge` −0.0033,
-  `exp.calls_right` 0.5 n=4 waiting); week 11 arrives after Monday Nov 23.
-  Nov 23 (health run 08:55Z): unchanged (`exp.blend_edge` +0.0036 n=17,639, `exp.last_week_edge` −0.0033,
-  `exp.calls_right` 0.5 n=4 waiting); week 11 arrives after Monday Nov 23.
-  Nov 24 (health run 08:55Z): week 11 arrived: `exp.blend_edge` +0.0029 (n=19,322; was +0.0036 n=17,639),
-  `exp.last_week_edge` −0.005 (n=1,683); the blend beat Sleeper in 5 of 11 weeks, still short of the switch bar (1%+
-  better in 70%+ of weeks). `exp.calls_right` 0.5 (n=4) and `exp.calls_vs_experts` 0.5 (n=2) still waiting.
-  Nov 25 (health run 08:55Z): unchanged (`exp.blend_edge` +0.003, n=19,316; `exp.last_week_edge` −0.0044, n=1,683;
-  blend beat Sleeper in 5 of 11 weeks; `exp.calls_right` 0.5 n=4, `exp.calls_vs_experts` 0.5 n=2, waiting). Week 12
-  arrives after Mon Nov 30.
-  Nov 26 (health run 08:55Z): unchanged (`exp.blend_edge` +0.003, n=19,316; `exp.last_week_edge` −0.0044, n=1,683;
-  `exp.calls_right` 0.5 n=4, `exp.calls_vs_experts` 0.5 n=2, waiting). Week 12 arrives after Mon Nov 30.
-  Nov 27 (health run 08:55Z): unchanged (`exp.blend_edge` +0.003, n=19,316; `exp.last_week_edge` −0.0044, n=1,683;
-  `exp.calls_right` 0.5 n=4, `exp.calls_vs_experts` 0.5 n=2, waiting). Week 12 arrives after Mon Nov 30.
-  Nov 29 (health run 08:55Z): unchanged (`exp.blend_edge` +0.003, n=19,316; `exp.last_week_edge` −0.0044, n=1,683;
-  `exp.calls_right` 0.5 n=4, `exp.calls_vs_experts` 0.5 n=2, waiting). Week 12 arrives after Mon Nov 30.
-  Dec 6 (health run 08:55Z): week 12 is in. `exp.blend_edge` +0.0031 (n=20,937; the blend beat Sleeper in 6 of 12
-  weeks, the switch needs 1%+ and 70%+), `exp.last_week_edge` +0.0043 (n=1,621); `exp.calls_right` 0.5 (n=6),
-  `exp.calls_vs_experts` 0.667 (n=3), both still waiting. No switch due.
-  Dec 13 (health run 08:55Z): week 13 is in. `exp.blend_edge` +0.0016 (n=22,709; the blend beat Sleeper in 6 of 13
-  weeks; the switch needs 1%+ in 70%+), `exp.last_week_edge` −0.0153 (n=1,772); `exp.calls_right` 0.625 (n=8),
-  `exp.calls_vs_experts` 0.75 (n=4), both still waiting. No switch due.
-- **Expected impact:** every football fix, lineup move, waiver add and guillotine bid shows "ESPN experts: <player>
-  WR18 this week, WR22 lately"; roster rows, Today and Weekly too; the Players page gets sortable Experts / Exp lately
-  columns (green/red where they differ from our week rank by 10+ spots, 6+ at QB/TE); each league page lists "Where we
-  disagree with the experts" (both numbers). Backtest, weeks 1-9 2026, 15,973 start/sit pairs (same position, within 12
-  expert ranks, both played, half PPR): Sleeper 57.5%, experts 56.8%, 50/50 blend 57.9%, blend better in 5 of 9 weeks.
-  Not a clear win, so start/sit and adds still run on Sleeper's projections (display only).
-- **Effort:** M
-- **Risk:** Low (display + a nightly check; the lineup model is unchanged; an ESPN outage leaves the last cache or no
-  tags, never a failed run). Players parked at the bottom of the experts' lists (bye, ruled out) show as "not ranked to
-  play this week", and their "lately" skips those weeks.
-- **Measure:** health.json section `experts`: `exp.blend_edge` and `exp.last_week_edge` (switch start/sit to the blend
-  when it is 1%+ better and wins 70%+ of weeks; the section's note says so), `exp.calls_right` (our "Start X over Y"
-  calls that outscored, baseline-tracked), `exp.calls_vs_experts`.
-- **Design:** `shq/experts.py` docstring. Weekly ranks are read at most every 3h (`.cache/espn_experts.json`, generic
-  User-Agent, nothing personal); this week's rank appears once ESPN publishes it (usually Tue-Wed).
-- **Decision:** requested by Michael via Claude Ops, Nov 10 (FantasyPros itself not used: terms; paid key would be his call)
 
 ### Q-027 · B2: no way to sift NBA players inside HQ (still done on FantasyPros)
 - **Status:** shipped (02451dc)
@@ -345,6 +275,8 @@ Measure (the health.json check that should move), Design, Decision.
   still can't be told without Q-015's log.
   Dec 13 (state/alerts.json): `nba-lineup:` keys for Dec 10 (none Nov 30-Dec 9 besides that), so the pre-tip push
   fired at least on Thu Dec 10. Whether one was due on the other days still can't be told without Q-015's log.
+  Dec 20 (state/alerts.json): `nba-lineup:` keys for Dec 14, Dec 16 and Dec 18, so the pre-tip push fired on those
+  days. Whether one was due on the other days still can't be told without Q-015's log.
 - **Expected impact:** one phone push on days a basketball lineup change is needed, before it locks; nothing on other days.
 - **Effort:** S
 - **Risk:** Low (read-only; at most one push a day)
@@ -389,6 +321,8 @@ Measure (the health.json check that should move), Design, Decision.
   on watch (target 0.5), `cov80` 0.80. Still waits on Q-064.
   Dec 13 (health run 08:55Z): `wr.price_est_mae` $7.1 (n=292, was $7.2 n=271), `wr.ladder_cov50` 0.64 on watch,
   `cov80` 0.80. Still waits on Q-064.
+  Dec 20 (health run 08:55Z): new claims scored: `wr.price_est_mae` $6.7 (n=302, was $7.1 n=292), `wr.ladder_cov50`
+  0.64 on watch (target 0.5), `cov80` 0.80. Still waits on Q-064.
 - **Expected impact:** better price estimates when a known big spender needs the player.
 - **Effort:** M
 - **Risk:** Med (about 10 claims per rival: easy to overfit)
@@ -488,6 +422,8 @@ Measure (the health.json check that should move), Design, Decision.
   only reaches 6 wins").
   Dec 6 (lineups.json 09:01Z): Domo "Out of the playoff race: draft pick #2 now" (3-9; was pick #3 at 3-8 on Nov 29).
   Dec 13 (lineups.json 08:16Z): Domo "Out of the playoff race: draft pick #3 now" (4-9; was pick #2 at 3-9 on Dec 6).
+  Dec 20 (lineups.json 09:44Z): Domo "Out of the playoff race: draft pick #3 now" (4-10; was pick #3 at 4-9 on Dec
+  13).
 - **Expected impact:** Domo's page stops asking for small weekly moves that only cost draft position, and its adds are
   dynasty upgrades, while an OUT, bye or empty starter is still fixed (no tanking).
 - **Effort:** S
@@ -517,6 +453,7 @@ Measure (the health.json check that should move), Design, Decision.
   lineup still to play. Replay weeks 1-13: the real cut team was the top pick 6 of 13 times pregame, 11 of 13 on
   Monday morning. warroom/README.md "Known limits" (line 148) still says mid-week projections ignore games played: a
   stale doc line. The Measure (a Sunday-morning `gd.v2_skill`) isn't built, so it stays shipped.
+  Dec 20: no new evidence; the Sunday-morning `gd.v2_skill` still isn't built. Stays shipped.
 - **Expected impact:** live cut risk on game days from the same model as the bids; a prerequisite for Q-011 (one model).
 - **Effort:** M (lock started players at their real points, zero swing for finished games, like `guillotine.entry`)
 - **Risk:** Low
@@ -524,11 +461,36 @@ Measure (the health.json check that should move), Design, Decision.
 - **Design:** `ops/designs/Q-002.md`
 - **Decision:** —
 
+### Q-082 · The swaps health check can't read the "rest of the season" swap lines, so it has judged none since mid-November
+- **Status:** designed
+- **Area:** `shq/nba_advice_backtest.py` (`parse_swap`, the swap judging and summary), `shq/health.py` (`swaps_checks`,
+  `swaps_notes`), `tests/test_nba_advice_backtest.py`
+- **Rank:** 1
+- **Added:** 2026-12-20 by the nightly pass, own finding from health.json `sections.swaps` (flag `swap.gain`, weak)
+- **Evidence:** health.json (08:55Z Dec 20, `sections.swaps`): `swap.gain` −0.44 z per game (n=21) vs floor 0, weak;
+  `swap.est_bias` −8.11, `swap.est_err` 13.32; the same numbers on n=21 since Nov 16. Notes: "Week ending 2026-11-22:
+  0 swaps", and the same for the weeks ending Nov 29, Dec 6 and Dec 13; 24 shown swaps or pairs "waiting". Yet the tabs
+  showed swaps: morning copies of docs/data/lineups.json (git, checked tonight) for 3-Ball BB and Ball is Life had 2
+  "Drop … add …" lines on Nov 12, 2 on Nov 18, 2 on Nov 24, 2 on Nov 30, 4 on Dec 5, 0 on Dec 10 and 2 on Dec 16, every
+  one the upgrade form ("Drop Corey Kispert (value -6.4/g, 16 min/g), add Isaiah Joe (SG, DET, value -1.3/g, 26 min/g,
+  24% rostered): +5.2/g for the rest of the season (helps STL, PTS, 3PM)."), and `parse_swap` parsed 0 of them: it only
+  matches "+N this week" / "+N next week". The upgrade form is `shq/nba_swaps.py` `upgrade_line` (Michael's Nov 12 swap
+  rules). So the `swap.gain` flag describes only the 21 old-style swaps of Nov 6-15, and the Measure of Q-073 and Q-065
+  can't move. Not confirmed: whether the `sources` replay matches upgrades (its notes say it "reproduces 9% of the swaps
+  shown").
+- **Expected impact:** a real verdict on the swaps the basketball tabs show now (rest-of-season upgrades), in their own
+  per-game units, and a working Measure for the value-source switch (Q-073) and the "+N" accuracy item (Q-065).
+- **Effort:** S
+- **Risk:** Low (health job only; advice and pages unchanged)
+- **Measure:** new `up.gain`, `up.hit`, `up.bias` (judged at 20+ upgrades); `swap.*` for Nov 6-15 unchanged
+- **Design:** `ops/designs/Q-082.md`
+- **Decision:** —
+
 ### Q-073 · NBA value switch: both trial sources now pass the rule, which checks swaps only; DARKO minutes loses on streamers
 - **Status:** designed
 - **Area:** `shq/nba_advice_backtest.py` (`ready_sources`), `shq/health.py` (`trial_notes`), `shq/config.py`
   (`NBA_VALUE_SOURCE`), `tests/test_darko.py`
-- **Rank:** 1
+- **Rank:** 2
 - **Added:** 2026-11-23 by the nightly improvement pass (own finding from health.json `sections.sources`, and Q-060's
   Verify line: "when the note says ready, tell Michael, then set the line")
 - **Evidence:** health.json 2026-11-23 08:55Z, `sections.sources`: "Ready to switch on: darko_minutes, shrunk" (3
@@ -558,6 +520,11 @@ Measure (the health.json check that should move), Design, Decision.
   +1.38/g vs the site's +0.46, miss 10.05 vs 10.32, still the only source marked ready. DARKO minutes: 102 swaps,
   +1.35/g but miss 11.11 vs 10.32 (fails the miss half). The site showed 0 swaps for the third week running (only
   streamers; week ending Dec 6: 22 pairs, −1.24/g). Stays 1.
+  Dec 20 (health run 08:55Z): `sections.sources`, week ending Dec 13 judged; 6 complete weeks. DARKO minutes: 124
+  swaps, gain +1.35/g vs the site's +0.33, miss 10.72 vs 10.19 (still fails the miss half). Shrunk: 102 swaps,
+  +0.93/g, miss 10.07 vs 10.19, "ready" (passes both halves). Week ending Dec 13 alone: site −0.31/g (n=19), DARKO
+  +1.38/g (n=22), shrunk −0.78/g (n=21). This item's own Measure (`swap.gain`) can't move until Q-082: the swaps check
+  has judged no swap shown since Nov 15. Ranked 2 (was 1): Q-082 added at 1.
 - **Expected impact:** the switch Michael pre-approved on Nov 12 (via Q-060) goes to the source that helps both
   streamers and swaps in both basketball leagues, instead of whichever passes a swaps-only rule first; the "+N"
   over-promise (Q-065, `swap.est_bias` −8.11) likely shrinks with it.
@@ -572,7 +539,7 @@ Measure (the health.json check that should move), Design, Decision.
 - **Status:** designed
 - **Area:** README.md, ROADMAP.md, the laptop daily-sync prompt, `shq/leagues.py` (`YahooLeague` matchup), `shq/wrapup.py`
   (Kosmonauts scores), `docs/data/status.json` job list
-- **Rank:** 2
+- **Rank:** 3
 - **Added:** 2026-12-06 by the nightly pass, from reviews/2026-12.md "Ranked improvements" #1 and IDEAS.md "Proposed by
   monthly review"
 - **Evidence:** reviews/2026-12.md (Dec 1) Health summary #2: "the Yahoo API went live Nov 25 (`access-live` alert sent
@@ -581,6 +548,8 @@ Measure (the health.json check that should move), Design, Decision.
   #3 waits "once the Yahoo API is approved"; status.json (09:01Z) still lists "Kosmonauts roster (laptop, daily)", last
   22:34Z Dec 5; lineups.json (09:01Z) Kosmonauts has `roster_synced` empty (so the API path is in use) but `opp_proj`
   null.
+  Dec 20: no new evidence; the laptop still commits "Kosmonauts roster sync from Yahoo website" (202a9fda, Dec 19).
+  Ranked 3 (was 2).
 - **Expected impact:** one fewer laptop browser job a day; Kosmonauts gets the opponent's projection and real scores and
   W/L in the wrap-up; the docs match what runs; the way opens for Kosmonauts trade ideas.
 - **Effort:** S-M
@@ -588,82 +557,6 @@ Measure (the health.json check that should move), Design, Decision.
 - **Measure:** — (one-off: Kosmonauts `opp_proj` filled; the wrap-up shows Yahoo's score and W/L; status.json has no
   laptop Yahoo read on days the API answers)
 - **Design:** `ops/designs/Q-077.md`
-- **Decision:** —
-
-### Q-065 · NBA waiver swaps promise about 5 more than they deliver ("+N this week")
-- **Status:** designed
-- **Area:** `shq/nba_swaps.py` (the "+N this week" estimate), `shq/nba_values.py` (per-game values of fringe players);
-  health.json sections `swaps` and `sources`
-- **Rank:** 3
-- **Added:** 2026-11-13 by the nightly pass (own finding from health.json `sections.swaps` and `sections.sources`, and
-  `reviews/2026-11-12-nba-swaps-backtest.md` "Findings")
-- **Evidence:** Week ending Nov 8, 8 swaps judged: the site showed +4.62 on average and the result came out 5.35 lower
-  (`swap.est_bias` −5.35, `swap.est_err` 7.73); the add beat the drop in 4 of 8 (`swap.hit` 0.5) for +0.10 z per add
-  game (`swap.gain`). The review: adds valued +1.80 a game produced −0.82 while playing every expected game; drops valued
-  −2.74 produced −0.34. That is regression to the mean on fringe players, not missed games. Provisional week through
-  Nov 11: −1.64 per add game, 5 of 11 ahead. Streamer order is fine (`stream.order` 0.83, n=12). Q-060's trial
-  (`sections.sources`) tests the likeliest fix: DARKO minutes miss 5.87 vs the site's 7.73 (n=9), gain +3.06/g; shrunk
-  values miss 9.19 (n=6). All info: one complete week, under 20 judged swaps. Enough data: 20 swaps about Nov 22-29
-  (the health note); the trial's switch rule needs 2+ complete weeks. Related: ee072a4 (Nov 12) added rules after
-  Michael rejected several swaps (Bey→Reed, Toppin→Goodwin).
-  Nov 14 (health run 08:55Z): unchanged; still one complete week (ending Nov 8): `swap.est_bias` −5.35, `swap.est_err`
-  7.73, n=8; `src.darko_err` −1.86 (n=9). The week ending Nov 15 adds with the first run after it. Stays 8.
-  Nov 15 (health run 08:55Z): unchanged: one complete week (ending Nov 8), `swap.est_bias` −5.35, `swap.est_err` 7.73
-  (n=8); `src.darko_err` −1.86 (n=9). The week ending Nov 15 is judged by the first health run after it. Stays 8.
-  Nov 16 (health run Nov 15 15:54Z): unchanged (`swap.est_bias` −5.35, n=8); 42 shown swaps or streamer pairs now
-  wait for their week to finish (38 the night before). Week ending Nov 15 is judged by the next health run.
-  Nov 17 (health run 08:55Z): two complete weeks in, 21 swaps judged: `swap.est_bias` −8.11 (shown +7.63, result
-  −0.48), `swap.est_err` 13.32, `swap.gain` −0.44 z per add game (weak, floor 0; baseline set Nov 16), `swap.hit` 0.52.
-  Week ending Nov 15 alone: 13 swaps, bias −9.82, −0.78/g. Tonight's read of `details.swaps`: adds played 48 of 49
-  expected games, drops 37 of 39, so it isn't missed games; adds were valued +2.40 z/g and produced −0.57, drops −1.03
-  and produced +0.21 (about 80% of the miss is the add). By league: 3-Ball BB bias −16.69, 2 of 10 ahead, −4.33/g;
-  Ball is Life −0.32, 9 of 11 ahead, +3.09/g (n=10-11 each). The source trial (`sections.sources`, gate): DARKO minutes
-  +3.83/g vs the site's +0.89 but misses 10.55 vs 9.52 (n=36, not ready); shrunk +0.45/g (n=21). The measuring
-  condition (20 swaps, 2 weeks) is met and Q-060's switch doesn't close the gap, so this moves to designed. Ranked 2
-  (was 9).
-  Nov 18 (health run 08:55Z): unchanged: 21 swaps, `swap.gain` −0.44 (weak), `swap.est_bias` −8.11, `swap.est_err`
-  13.32; 8 shown swaps or streamer pairs wait for the week ending Nov 22. Source trial: DARKO minutes +3.83/g vs the
-  site's +0.89 but misses 10.55 vs 9.52 (n=36), still not ready. Stays 2.
-  Nov 20 (health run 08:55Z): unchanged: 21 swaps, `swap.gain` −0.44 (weak), `swap.est_bias` −8.11, `swap.est_err`
-  13.32; 16 shown swaps or streamer pairs wait for the week ending Nov 22. Source trial unchanged (DARKO minutes +3.83/g
-  vs the site's +0.89, miss 10.55 vs 9.52, n=36, not ready). Stays 2.
-  Nov 21 (health run 08:55Z): unchanged: 21 swaps, `swap.gain` −0.44 (weak), `swap.est_bias` −8.11, `swap.est_err`
-  13.32; 20 shown swaps or streamer pairs wait for the week ending Nov 22 (was 16), so the Nov 23 health run adds a
-  third week. Source trial unchanged (DARKO minutes +3.83/g vs the site's +0.89, miss 10.55 vs 9.52, n=36). Stays 2.
-  Nov 22 (health run 08:55Z): unchanged: 21 swaps, `swap.gain` −0.44 (weak), `swap.est_bias` −8.11, `swap.est_err`
-  13.32; 24 shown swaps or streamer pairs wait for the week ending Nov 22 (was 20), judged by the Nov 23 health run.
-  Source trial unchanged (DARKO minutes +3.83/g vs the site's +0.89, miss 10.55 vs 9.52, n=36). Stays 2.
-  Nov 23 (health run 08:55Z): the week ending Nov 22 judged 0 of the site's shown swaps (the 24 waiting were 26
-  streamer pairs), so `swap.gain` −0.44, `swap.est_bias` −8.11 and `swap.est_err` 13.32 stay on n=21. The source trial
-  (`sections.sources`) added that week, out of sample for this design: replayed site swaps −1.36/g, bias −11.92, miss
-  15.20 (n=21); shrunk values +3.79/g, bias +1.07, miss 11.20 (n=22). That is the shrink this design proposes for adds,
-  and on the held-out week it met the design's bias bar (within ±3) and came close on the miss (11.20 vs under 11). Both trial sources now pass
-  the switch rule; which one to switch to is Q-073, which may make this item's add-only shrink unnecessary. Stays 2.
-  Nov 24 (health run 08:55Z): unchanged (`swap.gain` −0.44, `swap.est_bias` −8.11, `swap.est_err` 13.32, n=21);
-  4 shown swaps or streamer pairs wait for the week ending Nov 29. Stays 2.
-  Nov 25 (health run 08:55Z): unchanged (`swap.gain` −0.44, `swap.est_bias` −8.11, `swap.est_err` 13.32, n=21; the
-  week ending Nov 22 judged 0 swaps and 26 streamer pairs, +0.77/g); 8 shown swaps or pairs wait for Nov 29. Stays 2.
-  Nov 26 (health run 08:55Z): unchanged (`swap.gain` −0.44 weak vs floor 0, `swap.est_bias` −8.11, `swap.est_err`
-  13.32, n=21); 12 shown swaps or pairs now wait for the week ending Nov 29 (was 8). Stays 2.
-  Nov 27 (health run 08:55Z): unchanged (`swap.gain` −0.44 weak vs floor 0, `swap.est_bias` −8.11, `swap.est_err`
-  13.32, n=21); 16 shown swaps or pairs now wait for the week ending Nov 29 (was 12). Stays 2.
-  Nov 29 (health run 08:55Z): unchanged (`swap.gain` −0.44 weak vs floor 0, `swap.est_bias` −8.11, `swap.est_err`
-  13.32, n=21); 24 shown swaps or pairs wait for the week ending Nov 29 (was 16). Stays 2.
-  Dec 6 (health run 08:55Z): unchanged (`swap.gain` −0.44 weak vs floor 0, `swap.est_bias` −8.11, `swap.est_err` 13.32,
-  n=21): the weeks ending Nov 22 and Nov 29 judged 0 swaps (only streamer pairs: +0.77/g, −0.53/g). reviews/2026-12.md
-  "Ranked improvements" #3 (Dec 1): label the swaps "experimental" on the page while `swap.gain` is weak. Ranked 3 (was
-  2): Q-077 added at 2.
-  Dec 13 (health run 08:55Z): `swap.gain` −0.44, `swap.est_bias` −8.11, `swap.est_err` 13.32 unchanged (n=21): the
-  week ending Dec 6 judged 0 swaps again (third week with none). Streamers: `stream.edge` −0.10 z per game (n=112),
-  weak vs floor 0; that week's 22 pairs −1.24/g; over all pairs the list promised +1.12 over the week and it came out
-  −0.27. Stays 3.
-- **Expected impact:** a "+N this week" that means what it says, so a swap shown as +5 is worth the roster move, and
-  fewer churn moves between fringe players.
-- **Effort:** S (if Q-060's switch closes the gap, one config line; otherwise shrink the shown estimate by the
-  measured bias)
-- **Risk:** Low
-- **Measure:** `swap.est_bias` (toward 0), `swap.est_err`, `swap.gain`; `src.darko_err`, `src.shrunk_err`
-- **Design:** `ops/designs/Q-065.md`
 - **Decision:** —
 
 ### Q-036 · NBA radar flags now trail the old suggestions (`radar.held` drift, `radar.edge` weak)
@@ -772,6 +665,8 @@ Measure (the health.json check that should move), Design, Decision.
   Dec 13 (health run 08:55Z): `radar.edge` −4.01 z per game (n=59; was −4.05 n=60), weak vs floor 0; shown flags alone
   +0.16 (n=8; was −2.1 n=11); `radar.held` 0.88 (n=8) now waiting (under its minimum n); `radar.held_all` 0.66 (n=59).
   Stays 4.
+  Dec 20 (health run 08:55Z): `radar.edge` −3.6 z per game (n=47; was −4.01 n=59), weak vs floor 0; shown flags alone
+  −1.78 (n=10); `radar.held` 0.60 (n=10) on watch vs 0.70; every flag held 0.74 (n=47). Ranked 4 (unchanged).
 - **Expected impact:** fewer, better radar lines and pushes in both basketball leagues: a rising free agent is shown only
   when his new role is worth a roster spot in this league's categories, and the check compares him with what the site
   actually suggests now.
@@ -815,6 +710,7 @@ Measure (the health.json check that should move), Design, Decision.
   Dec 6 (git log since Dec 5 20:47Z, the clone's depth): data commits 22:07:08Z/22:07:14Z Dec 5 (6 s) and
   01:37:06Z/01:37:29Z Dec 6 (23 s), a third Saturday-evening overlap. reviews/2026-12.md "Ranked improvements" #5 (Dec
   1) asks for the same fix. Ranked 5 (was 4).
+  Dec 20: no new evidence. Ranked 5 (unchanged).
 - **Expected impact:** one loop at a time on game days: no duplicate pushes from overlapping loops, half the API reads
   and data commits in those windows.
 - **Effort:** S
@@ -825,10 +721,38 @@ Measure (the health.json check that should move), Design, Decision.
 - **Design:** `ops/designs/Q-074.md`
 - **Decision:** —
 
+### Q-080 · War Room v2's team-score projections slipped (`wr.proj_mae` and `wr.proj_edge` on watch)
+- **Status:** designed
+- **Area:** `shq/health.py` (War Room projection checks), `warroom/model.py` (`sleeper_projections`)
+- **Rank:** 6
+- **Added:** 2026-12-06 by the nightly pass, from health.json flags `wr.proj_mae` and `wr.proj_edge`
+- **Evidence:** health.json (08:55Z Dec 6, `sections.warroom`): `wr.proj_mae` 17.9 pts (n=115 team-weeks, weeks 3-12)
+  vs baseline 16.6 (set Nov 3), tolerance 2.0, status watch; `wr.proj_edge` (Sleeper's edge over the old season/last-3
+  blend) 2.0 pts vs baseline 3.1, tolerance 2.0, watch; `wr.blend_mae` 19.9; Sleeper bias −0.6. Both are inside their
+  tolerance, and the details give only the pooled number, so it can't be told whether late weeks got worse or the early
+  baseline was lucky. The page's own 1-week-ahead miss is 23.8 (n=34, `swing.by_weeks_ahead`).
+  Dec 13 (health run 08:55Z): `wr.proj_mae` 18.6 (n=121, weeks 3-13; was 17.9 n=115), watch vs 16.6; `wr.proj_edge`
+  2.7, back to ok (was 2.0); Sleeper bias −1.5 (was −0.6). From the two pooled numbers, week 13's 6 team-weeks missed
+  about 32 pts each (±2 from rounding) against about 17 for weeks 3-12. The page's own 1-week-ahead miss is 24.9
+  (n=40). Designed tonight. Ranked 17 (was 19).
+  Dec 20 (health run 08:55Z): `wr.proj_mae` 19.3 (n=126, weeks 3-14; was 18.6 n=121) is now drift vs 16.6 (tolerance
+  2.0); `wr.proj_edge` 2.5, ok; Sleeper bias −1.2. From the two pooled numbers, week 14's 5 team-weeks missed about 36
+  pts each (±2 from rounding), after week 13's about 32, against about 17 for weeks 3-12: two bad weeks in a row. The
+  page's own 1-week-ahead miss is 27.3 (n=45, was 24.9 n=40). Ranked 6 (was 17): drift, and the guillotine bids run on
+  these projections.
+- **Expected impact:** know whether the projections behind every guillotine bid are getting worse before the last
+  weeks, without changing them yet: add a per-week miss and edge to the details (like the experts section's `weeks`).
+  If weeks 10-13 alone miss 2+ pts more than weeks 3-9, that becomes a model item.
+- **Effort:** S
+- **Risk:** Low (health job only)
+- **Measure:** `wr.proj_mae`, `wr.proj_edge` (with a by-week split in `sections.warroom.details.projection`)
+- **Design:** `ops/designs/Q-080.md`
+- **Decision:** —
+
 ### Q-005 · Far-week Sleeper projections aren't backtested yet
 - **Status:** designed
 - **Area:** War Room v2 (`model.py` `SD_GROWTH`, `model.js` `swing`)
-- **Rank:** 6
+- **Rank:** 7
 - **Added:** 2026-11-03 (Nov 3 slider audit)
 - **Evidence:** The 1.25-pt-per-week swing growth was measured on the old blend (misses 23 → 27 from 1 to 4 weeks ahead);
   Sleeper's stored past projections are its latest, not what it showed weeks earlier. The page has carried Sleeper's projection
@@ -875,6 +799,8 @@ Measure (the health.json check that should move), Design, Decision.
   Dec 13 (health run 08:55Z, `sections.warroom` note): 1 week ahead 24.9 pts (n=40), 2 weeks 28.3 (n=30), 3 weeks 32.4
   (n=21), 4 weeks 36.8 (n=13): +3.4, +7.5, +11.9 over one week ahead, about 4 pts a week against `SD_GROWTH` 1.25 (was
   about 3.4 a week on Dec 6). Few guillotine weeks are left for it to matter this season. Stays 6.
+  Dec 20 (health run 08:55Z): far-week misses as shown on the page: 1 week ahead 27.3 pts (n=45), 2 weeks 30.3 (n=35),
+  3 weeks 34.8 (n=26), 4 weeks 38.4 (n=18). Ranked 7 (was 6).
 - **Expected impact:** the right rest-of-season uncertainty, which drives win odds and so every value.
 - **Effort:** S (change `SD_GROWTH` once measured)
 - **Risk:** Low
@@ -885,7 +811,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-078 · Picks jobs keep running after CFP and BTO end, and Tuesday bye fixes are "urgent" five days early
 - **Status:** designed
 - **Area:** `picks/pp/backup.py`, `.github/workflows/picks-backup.yml`, the laptop Picks task prompts, `shq/digest.py`
-- **Rank:** 7 (was 8)
+- **Rank:** 8
 - **Added:** 2026-12-06 by the nightly pass, from reviews/2026-12.md "Ranked improvements" #9 and IDEAS.md "Proposed by
   monthly review"
 - **Evidence:** reviews/2026-12.md (Dec 1): "when CFP (wk 14) and BTO (wk 16) end, pause the Picks laptop tasks and the
@@ -900,6 +826,10 @@ Measure (the health.json check that should move), Design, Decision.
   check (the backup built a card Dec 12, 3fa1d2d2, which is right while BTO runs through week 16), and the digest's
   bye-fix urgency was not re-read tonight. The backup check matters from the week after BTO's week 16. Ranked 7 (was
   8).
+  Dec 20: the backup half was done outside the queue: ece13e7c (Dec 19, "Picks backup: stand down quietly when there
+  is nothing to build from": with no pool week open it exits with no commit and no alert, after three failed runs and
+  failure alerts Dec 18-19 while the CFP pool was over). Still open: `shq/digest.py:209` still marks every football
+  starter fix urgent, byes included. Ranked 8 (was 7).
 - **Expected impact:** no backup cards or failure pushes for finished pools; the morning "urgent" count means "act today".
 - **Effort:** S
 - **Risk:** Low-Med (a wrong end week skips a live pool's backup; the laptop still posts the real card)
@@ -917,7 +847,7 @@ Measure (the health.json check that should move), Design, Decision.
 - **Area:** `ops/kick.ps1` (new), Windows Task Scheduler `\SportsHQ\Kick run` and `\SportsHQ\Kick model health` (user level),
   `.github/workflows/run.yml` (concurrency, one-pass rule, `actions: read`), `shq/run.py` (`origin_digest`, `digest_due`,
   digest `push_once`), `ops/designs/Q-014.md` ("As built", exact commands and removal)
-- **Rank:** 8 (was 10)
+- **Rank:** 9
 - **Added:** 2026-11-05 from the claude-audit proposal (item R1); evidence in Q-014
 - **Evidence:** Q-014: the 8am digest built at 11:06am Nov 4; model health ran 7.5 hours late; manual dispatches dropped.
   Nov 5 evening, while building this: a dispatch made at 5:48pm CT sat "pending" behind a game-day loop that started at
@@ -998,6 +928,7 @@ Measure (the health.json check that should move), Design, Decision.
   fifth weekday since the reopen (fix not built). Dispatch list not read tonight. Stays 7.
   Dec 6: not re-read tonight; the Dec 1 review found no daytime gap since Nov 9 (see Q-014, verified). Ranked 10 (was
   7).
+  Dec 20: no new evidence. Ranked 9 (was 8).
 - **Expected impact:** the digest out by about 8:05am CT and data at most about an hour old whenever the laptop is on.
 - **Effort:** S
 - **Risk:** Low (two loops at once could double a swap push in the same minute; a run only loops when no other run has
@@ -1011,11 +942,93 @@ Measure (the health.json check that should move), Design, Decision.
   laptop kick covers a game night GitHub skipped; health kicked at 2:55am.
 - **Decision:** — (reopen fix, Nov 21; the first build was approved 2026-11-05 by Michael via Claude Ops)
 
+### Q-065 · NBA waiver swaps promise about 5 more than they deliver ("+N this week")
+- **Status:** designed
+- **Area:** `shq/nba_swaps.py` (the "+N this week" estimate), `shq/nba_values.py` (per-game values of fringe players);
+  health.json sections `swaps` and `sources`
+- **Rank:** 10
+- **Added:** 2026-11-13 by the nightly pass (own finding from health.json `sections.swaps` and `sections.sources`, and
+  `reviews/2026-11-12-nba-swaps-backtest.md` "Findings")
+- **Evidence:** Week ending Nov 8, 8 swaps judged: the site showed +4.62 on average and the result came out 5.35 lower
+  (`swap.est_bias` −5.35, `swap.est_err` 7.73); the add beat the drop in 4 of 8 (`swap.hit` 0.5) for +0.10 z per add
+  game (`swap.gain`). The review: adds valued +1.80 a game produced −0.82 while playing every expected game; drops valued
+  −2.74 produced −0.34. That is regression to the mean on fringe players, not missed games. Provisional week through
+  Nov 11: −1.64 per add game, 5 of 11 ahead. Streamer order is fine (`stream.order` 0.83, n=12). Q-060's trial
+  (`sections.sources`) tests the likeliest fix: DARKO minutes miss 5.87 vs the site's 7.73 (n=9), gain +3.06/g; shrunk
+  values miss 9.19 (n=6). All info: one complete week, under 20 judged swaps. Enough data: 20 swaps about Nov 22-29
+  (the health note); the trial's switch rule needs 2+ complete weeks. Related: ee072a4 (Nov 12) added rules after
+  Michael rejected several swaps (Bey→Reed, Toppin→Goodwin).
+  Nov 14 (health run 08:55Z): unchanged; still one complete week (ending Nov 8): `swap.est_bias` −5.35, `swap.est_err`
+  7.73, n=8; `src.darko_err` −1.86 (n=9). The week ending Nov 15 adds with the first run after it. Stays 8.
+  Nov 15 (health run 08:55Z): unchanged: one complete week (ending Nov 8), `swap.est_bias` −5.35, `swap.est_err` 7.73
+  (n=8); `src.darko_err` −1.86 (n=9). The week ending Nov 15 is judged by the first health run after it. Stays 8.
+  Nov 16 (health run Nov 15 15:54Z): unchanged (`swap.est_bias` −5.35, n=8); 42 shown swaps or streamer pairs now
+  wait for their week to finish (38 the night before). Week ending Nov 15 is judged by the next health run.
+  Nov 17 (health run 08:55Z): two complete weeks in, 21 swaps judged: `swap.est_bias` −8.11 (shown +7.63, result
+  −0.48), `swap.est_err` 13.32, `swap.gain` −0.44 z per add game (weak, floor 0; baseline set Nov 16), `swap.hit` 0.52.
+  Week ending Nov 15 alone: 13 swaps, bias −9.82, −0.78/g. Tonight's read of `details.swaps`: adds played 48 of 49
+  expected games, drops 37 of 39, so it isn't missed games; adds were valued +2.40 z/g and produced −0.57, drops −1.03
+  and produced +0.21 (about 80% of the miss is the add). By league: 3-Ball BB bias −16.69, 2 of 10 ahead, −4.33/g;
+  Ball is Life −0.32, 9 of 11 ahead, +3.09/g (n=10-11 each). The source trial (`sections.sources`, gate): DARKO minutes
+  +3.83/g vs the site's +0.89 but misses 10.55 vs 9.52 (n=36, not ready); shrunk +0.45/g (n=21). The measuring
+  condition (20 swaps, 2 weeks) is met and Q-060's switch doesn't close the gap, so this moves to designed. Ranked 2
+  (was 9).
+  Nov 18 (health run 08:55Z): unchanged: 21 swaps, `swap.gain` −0.44 (weak), `swap.est_bias` −8.11, `swap.est_err`
+  13.32; 8 shown swaps or streamer pairs wait for the week ending Nov 22. Source trial: DARKO minutes +3.83/g vs the
+  site's +0.89 but misses 10.55 vs 9.52 (n=36), still not ready. Stays 2.
+  Nov 20 (health run 08:55Z): unchanged: 21 swaps, `swap.gain` −0.44 (weak), `swap.est_bias` −8.11, `swap.est_err`
+  13.32; 16 shown swaps or streamer pairs wait for the week ending Nov 22. Source trial unchanged (DARKO minutes +3.83/g
+  vs the site's +0.89, miss 10.55 vs 9.52, n=36, not ready). Stays 2.
+  Nov 21 (health run 08:55Z): unchanged: 21 swaps, `swap.gain` −0.44 (weak), `swap.est_bias` −8.11, `swap.est_err`
+  13.32; 20 shown swaps or streamer pairs wait for the week ending Nov 22 (was 16), so the Nov 23 health run adds a
+  third week. Source trial unchanged (DARKO minutes +3.83/g vs the site's +0.89, miss 10.55 vs 9.52, n=36). Stays 2.
+  Nov 22 (health run 08:55Z): unchanged: 21 swaps, `swap.gain` −0.44 (weak), `swap.est_bias` −8.11, `swap.est_err`
+  13.32; 24 shown swaps or streamer pairs wait for the week ending Nov 22 (was 20), judged by the Nov 23 health run.
+  Source trial unchanged (DARKO minutes +3.83/g vs the site's +0.89, miss 10.55 vs 9.52, n=36). Stays 2.
+  Nov 23 (health run 08:55Z): the week ending Nov 22 judged 0 of the site's shown swaps (the 24 waiting were 26
+  streamer pairs), so `swap.gain` −0.44, `swap.est_bias` −8.11 and `swap.est_err` 13.32 stay on n=21. The source trial
+  (`sections.sources`) added that week, out of sample for this design: replayed site swaps −1.36/g, bias −11.92, miss
+  15.20 (n=21); shrunk values +3.79/g, bias +1.07, miss 11.20 (n=22). That is the shrink this design proposes for adds,
+  and on the held-out week it met the design's bias bar (within ±3) and came close on the miss (11.20 vs under 11). Both trial sources now pass
+  the switch rule; which one to switch to is Q-073, which may make this item's add-only shrink unnecessary. Stays 2.
+  Nov 24 (health run 08:55Z): unchanged (`swap.gain` −0.44, `swap.est_bias` −8.11, `swap.est_err` 13.32, n=21);
+  4 shown swaps or streamer pairs wait for the week ending Nov 29. Stays 2.
+  Nov 25 (health run 08:55Z): unchanged (`swap.gain` −0.44, `swap.est_bias` −8.11, `swap.est_err` 13.32, n=21; the
+  week ending Nov 22 judged 0 swaps and 26 streamer pairs, +0.77/g); 8 shown swaps or pairs wait for Nov 29. Stays 2.
+  Nov 26 (health run 08:55Z): unchanged (`swap.gain` −0.44 weak vs floor 0, `swap.est_bias` −8.11, `swap.est_err`
+  13.32, n=21); 12 shown swaps or pairs now wait for the week ending Nov 29 (was 8). Stays 2.
+  Nov 27 (health run 08:55Z): unchanged (`swap.gain` −0.44 weak vs floor 0, `swap.est_bias` −8.11, `swap.est_err`
+  13.32, n=21); 16 shown swaps or pairs now wait for the week ending Nov 29 (was 12). Stays 2.
+  Nov 29 (health run 08:55Z): unchanged (`swap.gain` −0.44 weak vs floor 0, `swap.est_bias` −8.11, `swap.est_err`
+  13.32, n=21); 24 shown swaps or pairs wait for the week ending Nov 29 (was 16). Stays 2.
+  Dec 6 (health run 08:55Z): unchanged (`swap.gain` −0.44 weak vs floor 0, `swap.est_bias` −8.11, `swap.est_err` 13.32,
+  n=21): the weeks ending Nov 22 and Nov 29 judged 0 swaps (only streamer pairs: +0.77/g, −0.53/g). reviews/2026-12.md
+  "Ranked improvements" #3 (Dec 1): label the swaps "experimental" on the page while `swap.gain` is weak. Ranked 3 (was
+  2): Q-077 added at 2.
+  Dec 13 (health run 08:55Z): `swap.gain` −0.44, `swap.est_bias` −8.11, `swap.est_err` 13.32 unchanged (n=21): the
+  week ending Dec 6 judged 0 swaps again (third week with none). Streamers: `stream.edge` −0.10 z per game (n=112),
+  weak vs floor 0; that week's 22 pairs −1.24/g; over all pairs the list promised +1.12 over the week and it came out
+  −0.27. Stays 3.
+  Dec 20 (health run 08:55Z): `swap.gain` −0.44, `swap.est_bias` −8.11, `swap.est_err` 13.32 unchanged (n=21); the
+  week ending Dec 13 judged 0 swaps (fourth week with none). Cause found tonight (Q-082): since Michael's Nov 12 rules
+  most swaps shown are upgrades, "+N/g for the rest of the season", which the check can't read; morning copies of
+  lineups.json Nov 12-Dec 16 had 2, 2, 2, 2, 4, 0 and 2 such lines and no "+N this week" swap. So the "+N this week"
+  overpromise this item is about now shows only on stream and dead-spot swaps, and whether the "+N/g" lines
+  overpromise isn't measured yet. Re-judge after Q-082. Ranked 10 (was 3).
+- **Expected impact:** a "+N this week" that means what it says, so a swap shown as +5 is worth the roster move, and
+  fewer churn moves between fringe players.
+- **Effort:** S (if Q-060's switch closes the gap, one config line; otherwise shrink the shown estimate by the
+  measured bias)
+- **Risk:** Low
+- **Measure:** `swap.est_bias` (toward 0), `swap.est_err`, `swap.gain`; `src.darko_err`, `src.shrunk_err`
+- **Design:** `ops/designs/Q-065.md`
+- **Decision:** —
+
 ### Q-064 · Model health still scores the old price ladder, not the rival-by-rival chances behind every bid since Nov 12
 - **Status:** designed
 - **Area:** `shq/health.py` (`ladder_backtest`, `warroom_prices`, checks `wr.*`), `warroom/build.py` (`rival_model`),
   `warroom/export.js` (a scoring mode), `warroom/model.js` (`rivalWin`, `priceFor`)
-- **Rank:** 9 (was 11)
+- **Rank:** 11
 - **Added:** 2026-11-13 by the nightly pass (own finding from health.json `sections.warroom` and `sections.recs`, the
   code, and Q-062's replay numbers in warroom/README.md "Nov 12 revamp")
 - **Evidence:** Since 4fef2c7 (Nov 12) War Room v2 prices every claim rival by rival (`winChance` uses `rivalWin`
@@ -1068,6 +1081,8 @@ Measure (the health.json check that should move), Design, Decision.
   Dec 13 (health run 08:55Z): new claims scored: `wr.ladder_cov50` 0.64 (n=292, was 0.62 n=271) on watch vs target
   0.5; `wr.ladder_cov80` 0.80; `wr.price_est_mae` $7.1; `rec.win_brier` 0.17 (n=17, was 0.164 n=15) on watch vs 0.125.
   Ranked 9 (was 11).
+  Dec 20 (health run 08:55Z): `wr.ladder_cov50` 0.64 (n=302, was 0.64 n=292) on watch vs target 0.5; `rec.win_brier`
+  0.173 (n=22, was 0.17 n=17) on watch vs 0.125. Ranked 11 (was 9).
 - **Expected impact:** a nightly, out-of-sample answer to "when War Room says 50%, do we win half?" for the model that
   sets every Tuesday bid, claim order and backup, split by position and season stage, so a miscalibration shows within a
   week or two. FAAB is $10 ($5 spendable), so this season's stakes are mostly $0-5 claims and which backups fire.
@@ -1082,7 +1097,7 @@ Measure (the health.json check that should move), Design, Decision.
 - **Status:** designed
 - **Area:** `tests/test_push_dedupe.py`, `shq/notify.py` (`origin_state`), `tests/test_nba_one_answer.py`, `requirements.txt` /
   a new dev requirements file, `.github/workflows/test.yml`
-- **Rank:** 10 (was 14)
+- **Rank:** 12
 - **Added:** 2026-12-06 by the nightly pass, from reviews/2026-12.md "Ranked improvements" #7 and IDEAS.md "Proposed by
   monthly review"
 - **Evidence:** reviews/2026-12.md (Dec 1, Reliability): in a clean cloud checkout "774 tests run … two modules aren't
@@ -1097,6 +1112,7 @@ Measure (the health.json check that should move), Design, Decision.
   `tests/test_nba_swaps.py` stubs and this file doesn't) and was cut off at 170 s; run as `python -m unittest
   tests.test_nba_one_answer` it fails at import (`test_categories`). requirements.txt still has no numpy. Designed
   tonight. Ranked 10 (was 14).
+  Dec 20: no new evidence. Ranked 12 (was 10).
 - **Expected impact:** any session (cloud or laptop) can trust a red test; fewer false alarms before a ship.
 - **Effort:** S
 - **Risk:** Low (tests and a requirements file only)
@@ -1107,7 +1123,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-017 · Four git steps still rebase (rule: merge, never rebase)
 - **Status:** designed
 - **Area:** `.github/commit_data.sh`, `.github/workflows/picks-backup.yml`, `war-room-v2.yml`, `yahoo-reauth.yml`
-- **Rank:** 11 (was 15)
+- **Rank:** 13
 - **Added:** 2026-11-04 by the nightly pass, from `reviews/2026-11.md` "Rule breaks" #1 and "Ranked improvements" #6
 - **Evidence:** The review listed 5 rebase spots. On Nov 4 `git grep rebase` still finds 4: `commit_data.sh:8`
   (`git pull -q --rebase -X theirs`), `picks-backup.yml:67` (`git pull --rebase`), `war-room-v2.yml:48` (`--rebase -X theirs`),
@@ -1126,6 +1142,7 @@ Measure (the health.json check that should move), Design, Decision.
   Dec 6 (`git grep rebase .github tests`): still `git pull --rebase` in picks-backup.yml:62, `--rebase -X theirs` in
   war-room-v2.yml:73 and yahoo-reauth.yml:41, and tests/test_decisions.py:141 asserts "git pull -q --rebase".
   reviews/2026-12.md "Rule breaks" #1 and "Ranked improvements" #4 (Dec 1). Ranked 15 (was 21).
+  Dec 20: no new evidence. Ranked 13 (was 11).
 - **Expected impact:** the repo follows its own rule; no rewritten history when the data loop and a session push at once.
 - **Effort:** S
 - **Risk:** Low (the data loops keep this pass's data on a conflict, as today, via `-X ours`)
@@ -1136,7 +1153,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-020 · Laptop jobs that fail still show "succeeded"
 - **Status:** designed
 - **Area:** laptop task prompts (daily sync, picks, guillotine checks), `shq/run.py` `job_health`, `docs/lib/core.js` `footHTML`
-- **Rank:** 12 (was 16)
+- **Rank:** 14
 - **Added:** 2026-11-04 by the nightly pass, from `reviews/2026-11.md` "Ranked improvements" #9 and IDEAS.md "Proposed by monthly review"
 - **Evidence:** `reviews/2026-11.md` (Freshness): 4 of 17 laptop daily syncs did nothing but are marked "succeeded" (Oct 25 and
   Oct 30: Chrome not connected; Oct 26 and Oct 28 7:30am: signed out of the built-in browser). The site only sees the last
@@ -1159,6 +1176,7 @@ Measure (the health.json check that should move), Design, Decision.
   Nov 25: no change seen (no `FAILED:` handling added since Nov 18). Ranked 10 (was 8).
   Nov 29: no new evidence. Ranked 11 (was 10): Q-076 added at 10.
   Dec 6: no new evidence. Ranked 16 (was 11).
+  Dec 20: no new evidence. Ranked 14 (was 12).
 - **Expected impact:** a failed morning sync is visible (and pushed) within one cloud pass, with its reason, instead of a stale
   roster being used for lineups until the next day's alert.
 - **Effort:** S
@@ -1170,7 +1188,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-015 · No record of which pushes went out
 - **Status:** designed
 - **Area:** `shq/notify.py` `push`, `picks/pp/publish.py`, `shq/run.py` (status.json), `docs/lib/core.js` (footer)
-- **Rank:** 13 (was 17)
+- **Rank:** 15
 - **Added:** 2026-11-04 by the nightly pass, from `reviews/2026-11.md` "Ranked improvements" #4 and IDEAS.md "Proposed by monthly review"
 - **Evidence:** `reviews/2026-11.md` (Usefulness): only `push_once` keys reach `state/alerts.json`, pruned after 21 days
   (`shq/notify.py:36`); digest, "lineup fixed" and weekly pushes use plain `push()` (`shq/run.py:120`, `:308`, `:321`) and leave
@@ -1195,6 +1213,7 @@ Measure (the health.json check that should move), Design, Decision.
   Nov 29: no new evidence. Ranked 12 (was 11): Q-076 added at 10.
   Dec 6: reviews/2026-12.md "Ranked improvements" #8 (Dec 1): "the only way to answer 'were injured starters caught
   before lock?' (0 football swap keys recorded since Nov 10)". Ranked 17 (was 12).
+  Dec 20: no new evidence. Ranked 15 (was 13).
 - **Expected impact:** "did we catch it before lock?" becomes answerable; a "Recent alerts" list on the site.
 - **Effort:** S
 - **Risk:** Low (the test must prove the ntfy topic never lands in the log; the repo is public)
@@ -1206,7 +1225,7 @@ Measure (the health.json check that should move), Design, Decision.
 - **Status:** designed
 - **Area:** `picks/pp/cards.py` (`build_cfp_slate`, `build_bto_slate`, `mark_changes`, `saved_vs_card`),
   `picks/pp/push.py` (the CHANGE line text), `picks/data/published/*.json` (what was last posted)
-- **Rank:** 14 (was 7)
+- **Rank:** 16
 - **Added:** 2026-11-25 by the nightly improvement pass (docs/picks/history.md "Week 12", Lesson and "Differences";
   `picks/data/card_versions.json`)
 - **Evidence:** docs/picks/history.md, Week 12 (graded Tue Nov 24): "the CFP card changed its pair in all four runs
@@ -1234,6 +1253,8 @@ Measure (the health.json check that should move), Design, Decision.
   Dec 13: the CFP and Yahoo cards are no longer built (`picks/pp/cards.py` `SEASON_OVER`); BTO runs to week 16
   (`picks/pp/pools.py` `SEASON_END`), so about two more cards this season. Not re-read tonight. Ranked 14 (was 7):
   little of this season left; worth deciding before next season.
+  Dec 20: CFP is over; BTO runs through week 16, so its card changes are the only ones left this season. Ranked 16
+  (was 14).
 - **Expected impact:** fewer, clearer CHANGE pushes in BTO and CFP: a card only moves off its posted pick (or his saved
   one) for a clear gain, and each CHANGE line says "must switch" or "marginal", so the ones that matter get acted on.
 - **Effort:** S-M
@@ -1248,7 +1269,7 @@ Measure (the health.json check that should move), Design, Decision.
 - **Status:** designed
 - **Area:** `shq/health.py` `picks_health` (reads `picks/data/postmortem/*.json` `pools.*.differences`, written by
   `picks/pp/grade.py`); `shq/wrapup.py` shows only the count of differences
-- **Rank:** 15 (was 12)
+- **Rank:** 17
 - **Added:** 2026-11-19 by the nightly improvement pass (own finding from health.json `sections.picks.details` and the
   postmortems)
 - **Evidence:** health.json (08:55Z Nov 19) `sections.picks.details`: card 57-30 (`picks.card_ats` 0.655, n=87, weeks
@@ -1278,6 +1299,8 @@ Measure (the health.json check that should move), Design, Decision.
   Dec 13 (health run 08:55Z): week 14 graded: `picks.card_ats` 0.686 (n=159), so the card is 109-50 (was 100-48), 9-2
   for the newly graded picks. Entered picks not re-read tonight. With Yahoo and CFP finished (`SEASON_OVER`), few
   overrides are left to score this season. Ranked 15 (was 12).
+  Dec 20 (health run 08:55Z): graded weeks now 8-15, but the card is still 109-50 (`picks.card_ats` 0.686, n=159), so
+  week 15 added no graded card picks. Ranked 17 (was 15).
 - **Expected impact:** Michael sees, week by week, whether his changes to the card win more or less than the card's
   side, before deciding to override it again; `entered_rate` stops mixing in weeks with no card.
 - **Effort:** S
@@ -1291,7 +1314,7 @@ Measure (the health.json check that should move), Design, Decision.
 - **Status:** designed
 - **Area:** `picks/pp/cards.py` (`season_adopt`, `keep_saved_picks`, the card row's `why`), `picks/pp/grade.py`
   (postmortem), `shq/health.py` `picks_health`
-- **Rank:** 16 (was 13)
+- **Rank:** 18
 - **Added:** 2026-11-29 by the nightly improvement pass (own finding from commit d0e3316f and the week 13 card files)
 - **Evidence:** d0e3316f (Sat Nov 28 18:50 CT, "Yahoo picks: score switches by chance of 1st (only 1st pays), not
   finishing place"): Michael, Nov 28: "Only 1st place in yahoo pool wins anything." The commit says the Nov 27
@@ -1308,6 +1331,7 @@ Measure (the health.json check that should move), Design, Decision.
   Dec 13: Yahoo's season ended Dec 5 (`picks/pp/cards.py` `SEASON_OVER`), so the season-flip rule makes no more Yahoo
   picks this year; the 3 flips are still not counted anywhere. Worth building before next season, not now. Ranked 16
   (was 13).
+  Dec 20: no new evidence (Yahoo's season ended Dec 5). Ranked 18 (was 16).
 - **Expected impact:** each week Michael and any session see "season flips: W-L, and the chance of 1st they were
   worth", so a rule change rests on a running record rather than the last Saturday.
 - **Effort:** S
@@ -1317,33 +1341,10 @@ Measure (the health.json check that should move), Design, Decision.
 - **Design:** `ops/designs/Q-076.md`
 - **Decision:** —
 
-### Q-080 · War Room v2's team-score projections slipped (`wr.proj_mae` and `wr.proj_edge` on watch)
-- **Status:** designed
-- **Area:** `shq/health.py` (War Room projection checks), `warroom/model.py` (`sleeper_projections`)
-- **Rank:** 17 (was 19)
-- **Added:** 2026-12-06 by the nightly pass, from health.json flags `wr.proj_mae` and `wr.proj_edge`
-- **Evidence:** health.json (08:55Z Dec 6, `sections.warroom`): `wr.proj_mae` 17.9 pts (n=115 team-weeks, weeks 3-12)
-  vs baseline 16.6 (set Nov 3), tolerance 2.0, status watch; `wr.proj_edge` (Sleeper's edge over the old season/last-3
-  blend) 2.0 pts vs baseline 3.1, tolerance 2.0, watch; `wr.blend_mae` 19.9; Sleeper bias −0.6. Both are inside their
-  tolerance, and the details give only the pooled number, so it can't be told whether late weeks got worse or the early
-  baseline was lucky. The page's own 1-week-ahead miss is 23.8 (n=34, `swing.by_weeks_ahead`).
-  Dec 13 (health run 08:55Z): `wr.proj_mae` 18.6 (n=121, weeks 3-13; was 17.9 n=115), watch vs 16.6; `wr.proj_edge`
-  2.7, back to ok (was 2.0); Sleeper bias −1.5 (was −0.6). From the two pooled numbers, week 13's 6 team-weeks missed
-  about 32 pts each (±2 from rounding) against about 17 for weeks 3-12. The page's own 1-week-ahead miss is 24.9
-  (n=40). Designed tonight. Ranked 17 (was 19).
-- **Expected impact:** know whether the projections behind every guillotine bid are getting worse before the last
-  weeks, without changing them yet: add a per-week miss and edge to the details (like the experts section's `weeks`).
-  If weeks 10-13 alone miss 2+ pts more than weeks 3-9, that becomes a model item.
-- **Effort:** S
-- **Risk:** Low (health job only)
-- **Measure:** `wr.proj_mae`, `wr.proj_edge` (with a by-week split in `sections.warroom.details.projection`)
-- **Design:** `ops/designs/Q-080.md`
-- **Decision:** —
-
 ### Q-024 · The picks health check scores Yahoo straight-up picks against a spread break-even
 - **Status:** designed
 - **Area:** `shq/health.py` `picks_health` and the `picks.card_ats` floor (line 71); `picks/data/postmortem/*.json`
-- **Rank:** 18
+- **Rank:** 19
 - **Added:** 2026-11-05 by the nightly pass (own finding from health.json `sections.picks` and
   `picks/data/postmortem/2026-w09.json`)
 - **Evidence:** `picks.card_ats` = 0.733 (22-8, n=30, baseline set Nov 4) is labelled "Posted card picks that won against the
@@ -1392,6 +1393,7 @@ Measure (the health.json check that should move), Design, Decision.
   Dec 13 (health run 08:55Z): `picks.card_ats` 0.686 (n=159, was 0.676 n=148), on watch vs 0.733; still Yahoo
   straight-up and spread in one number. Yahoo and CFP are finished for Michael (`SEASON_OVER`), so only BTO adds picks
   until week 16. Stays 18.
+  Dec 20 (health run 08:55Z): `picks.card_ats` 0.686 (n=159) unchanged, on watch vs 0.733. Ranked 19 (was 18).
 - **Expected impact:** a picks score that means something: BTO and CFP spread picks against 52.4%, Yahoo against the
   market favourite's straight-up record on the same games. Feeds Q-013's scorecard and Q-023's decision.
 - **Effort:** S
@@ -1403,7 +1405,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-018 · The What to do card contradicts itself
 - **Status:** designed
 - **Area:** `shq/waivers.py` (drop protection), `shq/advice.py` (What to do card), IR-slot lines
-- **Rank:** 19 (was 20)
+- **Rank:** 20
 - **Added:** 2026-11-04 by the nightly pass, from `reviews/2026-11.md` "Ranked improvements" #7 and IDEAS.md "Proposed by monthly review"
 - **Evidence:** `reviews/2026-11.md` (Usefulness, Nov 1, Guillotine page at 375px): Bids said "No free agent adds a point to your
   lineup" while Waiver adds said "Add Bryce Young … lineup +2.0/gm"; that add dropped J.K. Dobbins, whom Lineup moves said to
@@ -1434,6 +1436,7 @@ Measure (the health.json check that should move), Design, Decision.
   Nov 15: `waivers.py` changed Nov 14 (db6712f) for the handcuff rule only (`cuff_check`); `adds` still protects the
   rest-of-season best lineup (`lineup(slots, roster)`, waivers.py:217), not this week's lineup-move starts. Stays 7.
   Nov 29: no new evidence. Ranked 15 (was 14): Q-076 added at 10.
+  Dec 20: no new evidence. Ranked 20 (was 19).
 - **Expected impact:** one consistent set of moves per league; no drop of a player the card says to start.
 - **Effort:** S-M
 - **Risk:** Low
@@ -1444,7 +1447,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-013 · Model health scorecard on the site
 - **Status:** designed
 - **Area:** site (`docs/lib/`, owned by the dashboard redesign session)
-- **Rank:** 20 (was 21)
+- **Rank:** 21
 - **Added:** 2026-11-03
 - **Evidence:** health.json is published at `/data/health.json` but nothing shows it. Michael only learned about the Nov 3
   War Room findings because he asked. Nov 5: `docs/lib/core.js` still loads only lineups, weekly, status, digest and
@@ -1479,6 +1482,7 @@ Measure (the health.json check that should move), Design, Decision.
   Nov 26: the run is 17 ok, 2 watch, 1 drift, 3 weak, 5 waiting, 19 info, 0 errors (Nov 25: 18 ok, 0 drift; the
   change is `radar.held`). `docs/lib/core.js` and `docs/index.html` still never load health.json. Stays 15.
   Nov 29: no new evidence. Ranked 16 (was 15): Q-076 added at 10.
+  Dec 20: no new evidence. Ranked 21 (was 20).
 - **Expected impact:** a glance at which models are trustworthy this week (ok / watch / drift / weak per model, tap for the checks).
 - **Effort:** S
 - **Risk:** Low
@@ -1489,7 +1493,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-011 · One guillotine model: the dashboard and War Room v2 still give different numbers
 - **Status:** designed
 - **Area:** `shq/guillotine.py` (dashboard, Today tab, cut-risk push) vs `warroom/` (War Room v2, bids.json, Tuesday checks)
-- **Rank:** 21 (was 22)
+- **Rank:** 22
 - **Added:** 2026-11-03 (claude-audit item 1, option 4)
 - **Evidence:** On Nov 3 the two models disagree for the same week 9: MoneyManChas cut risk 17.0% (dashboard) vs 21.5% (v2),
   robert8063 14.3% vs 12.6%, my projection 119.1 vs 118.8. They use different swings (dashboard per-player position SDs,
@@ -1545,6 +1549,8 @@ Measure (the health.json check that should move), Design, Decision.
   Dec 13 (health run 08:55Z, `sections.guillotine`): same weeks, War Room v2 log-loss 1.534 vs the dashboard's 1.984
   (coin toss 2.119); `gd.v2_skill` 0.257 (n=5), `gd.dash_skill` 0.064 (n=6). Since Dec 12 (2f9eaa20) v2 counts games
   already played (Q-002), the prerequisite this item named. Ranked 21 (was 22).
+  Dec 20 (health run 08:55Z): `sections.guillotine`, same weeks: War Room v2 log-loss 1.527 vs the dashboard's 1.925
+  (coin toss 2.046); `gd.v2_skill` 0.232 (n=6), `gd.dash_skill` 0.059 (n=7). Ranked 22 (was 21).
 - **Expected impact:** one answer everywhere (site, push, AI write-up); fixes found in one model reach every screen.
 - **Effort:** M (dashboard reads bids.json for odds and bids; keeps its live Sunday locking until Q-002 lands)
 - **Risk:** Med (the cut-risk push and Today tab change source)
@@ -1555,7 +1561,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-012 · Cut odds are no better than a coin toss
 - **Status:** designed
 - **Area:** War Room v2 (`warroom/model.js` `simulate`), dashboard (`shq/guillotine.py`)
-- **Rank:** 22 (was 23)
+- **Rank:** 23
 - **Added:** 2026-11-03 by the first model-health run
 - **Evidence:** Rebuilding each of the 8 past weeks from Sleeper's projections, the team actually cut ranked 14th, 11th, 9th,
   1st, 1st, 11th, 1st and 10th by predicted risk (average 7th). At the measured 22-pt swing the cut odds score a log-loss of
@@ -1604,6 +1610,8 @@ Measure (the health.json check that should move), Design, Decision.
   (in-sample). 2f9eaa20 (Dec 12) replayed weeks 1-13: the team really cut was v2's top pick 6 of 13 times before
   kickoff and 11 of 13 on Monday morning; pregame log loss 2.28 vs 2.43 for a blind guess (warroom/README.md). Ranked
   22 (was 23).
+  Dec 20 (health run 08:55Z): `wr.cut_skill` +0.05 (n=14; was +0.051 n=13), ok vs −0.017; `wr.best_sd` 32. Ranked 23
+  (was 22).
 - **Expected impact:** cut risk and win odds drive every bid value. If cuts are mostly upsets, both models are too sure who is
   safe, so win-odds gains (and bids) are spread too wide between players. Better-calibrated odds = better $ values.
 - **Effort:** S to test, M to change
@@ -1615,7 +1623,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-019 · The picks backup has never worked for real
 - **Status:** designed
 - **Area:** `.github/workflows/picks-backup.yml`, `.github/workflows/run.yml`, `picks/pp/http.py`, GitHub secret `CFBD_API_KEY`
-- **Rank:** 23 (was 24)
+- **Rank:** 24
 - **Added:** 2026-11-04 by the nightly pass, from `reviews/2026-11.md` "Ranked improvements" #8 and IDEAS.md "Proposed by monthly review"
 - **Evidence:** `reviews/2026-11.md` (Reliability): the backup's crons ran 4-7h late every time (Wed 9:45pm slot at 5:25am Thu;
   Sat 8:45am at 1:45pm, after CFP's 11am lock), and `pp/http.py:48` raises on any uncached CFBD call without a key. Nov 4:
@@ -1641,6 +1649,9 @@ Measure (the health.json check that should move), Design, Decision.
   backup card (none since Oct 30), so it skipped behind the laptop's card (posted Nov 12 8:19pm CT); Q-055's keyless
   build is still unproven. `gh secret list`: 6 secrets, no `CFBD_API_KEY`. Stays 10.
   Nov 29: no new evidence. Ranked 19 (was 18): Q-076 added at 10.
+  Dec 20: 74e9b2b4 (Dec 19) saved the bowl games copy so the GitHub backup can build cards, and ece13e7c makes it
+  stand down when there is nothing to build. Not confirmed: a forced backup run building a card (this item's one-off).
+  Ranked 24 (was 23).
 - **Expected impact:** a real fallback card when a laptop picks run is missed.
 - **Effort:** M (plus one manual step for Michael: add the secret)
 - **Risk:** Low
@@ -1651,7 +1662,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-021 · Hygiene pass: line endings, public CFBD files, worktrees, browser rule
 - **Status:** designed
 - **Area:** `picks/pp/grade.py`, `picks/pp/model.py`, `picks/cache/cfbd/`, `.claude/worktrees/`, ROADMAP.md, laptop prompts
-- **Rank:** 24 (was 25)
+- **Rank:** 25
 - **Added:** 2026-11-04 by the nightly pass, from `reviews/2026-11.md` "Rule breaks" #2-4 and "Ranked improvements" #10, and
   IDEAS.md "Proposed by monthly review" (last two lines)
 - **Evidence:** Still true Nov 4: `git ls-files --eol` shows `i/crlf` for `picks/pp/grade.py` and `picks/pp/model.py`; 17 files
@@ -1675,6 +1686,7 @@ Measure (the health.json check that should move), Design, Decision.
   Dec 6: reviews/2026-12.md "Ranked improvements" #10 (Dec 1) adds two parts: move the two Oct 31 FEEDBACK.md Inbox
   lines to Handled (still in Inbox tonight) and refresh the known-open list in `ops/tasks/monthly-review.md`. Ranked 25
   (was 20).
+  Dec 20: no new evidence. Ranked 25 (was 24).
 - **Expected impact:** the repo follows its own rules; nothing raw from CFBD stays public; less clutter.
 - **Effort:** S
 - **Risk:** Low
@@ -1685,7 +1697,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-009 · The 0.3-point win-odds noise floor is a guess
 - **Status:** designed
 - **Area:** War Room v2 (`model.js` `MIN_WIN`)
-- **Rank:** 25 (was 26)
+- **Rank:** 26
 - **Added:** 2026-11-03 (Nov 3 slider audit)
 - **Evidence:** Moves adding under 0.3 points of win odds are skipped as noise, but the real noise of `gains()` (10,000 seasons,
   same seed for both sides) has not been measured.
@@ -1701,6 +1713,7 @@ Measure (the health.json check that should move), Design, Decision.
   run Wed Nov 18). Ranked 13 (was 16).
   Nov 14: `MIN_WIN` still 0.003 (`model.js:30`; last `model.js` change e5b703c, the reserve rule). Stays 13.
   Nov 29: no new evidence. Ranked 22 (was 21): Q-076 added at 10.
+  Dec 20: no new evidence. Ranked 26 (was 25).
 - **Expected impact:** small free adds stop being dropped (or noise stops being recommended).
 - **Effort:** S (rerun `gains` with several seeds, set the floor at about 2 standard errors)
 - **Risk:** Low
@@ -1712,7 +1725,7 @@ Measure (the health.json check that should move), Design, Decision.
 - **Status:** proposed
 - **Area:** outside the repo: claude.ai routines "Fantasy football helper", "Fantasy basketball helper", "Guillotine strategy
   review", "Football pools picks"; Sports HQ rules (ROADMAP "Rules that must not break", `status.confirm`)
-- **Rank:** 26 (was 27)
+- **Rank:** 27
 - **Added:** 2026-11-04 by the nightly pass, from `reviews/2026-11.md` "Ranked improvements" #2 and IDEAS.md "Open decisions"
 - **Evidence:** `reviews/2026-11.md` (Coverage vs goals): the football helper (Sun/Mon/Tue/Thu/Sat, 4×/day) and basketball
   helper (9am/5pm) still auto-swap lineups through Chrome, outside `status.confirm`; "Guillotine strategy review" (daily
@@ -1742,6 +1755,7 @@ Measure (the health.json check that should move), Design, Decision.
   Nov 11: ranked 17 (was 12): what is left is ROADMAP wording about the laptop guards' swaps.
   Nov 13: unchanged. Ranked 14 (was 17).
   Nov 29: no new evidence. Ranked 23 (was 22): Q-076 added at 10.
+  Dec 20: no new evidence. Ranked 27 (was 26).
 - **Expected impact:** one source of lineup and bid advice; no auto-swap that skips Sports HQ's injury confirmation; fewer pushes.
 - **Effort:** S (a decision; the routine changes are a claude-audit batch)
 - **Risk:** Med (turning off auto-swaps means Sports HQ's pushes are the only safety net for inactive starters; see Q-016)
@@ -1752,7 +1766,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-007 · Free-agent candidates are capped (3 per position, 24 total)
 - **Status:** designed
 - **Area:** War Room v2 (`model.js` `candidates`)
-- **Rank:** 27 (was 28)
+- **Rank:** 28
 - **Added:** 2026-11-03 (Nov 3 slider audit)
 - **Evidence:** Only the top 60 free agents by projected points are tried, then at most 3 per position and 24 overall. The old
   cap of 2 per position hid Bo Nix (audit). A bye-week fill-in or a K/DEF stream can rank 4th at its position and vanish.
@@ -1763,6 +1777,7 @@ Measure (the health.json check that should move), Design, Decision.
   Nov 13: caps unchanged after the revamp (`model.js:252` top 60 by projection, `:266` at most 3 free agents per
   position, 24 total). Ranked 16 (was 19).
   Nov 29: no new evidence. Ranked 24 (was 23): Q-076 added at 10.
+  Dec 20: no new evidence. Ranked 28 (was 27).
 - **Expected impact:** no useful free add silently missing.
 - **Effort:** S (raise the caps; check build time)
 - **Risk:** Low (slower build)
@@ -1773,7 +1788,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-016 · "Likely out" news doesn't trigger a push while ESPN still says Questionable
 - **Status:** designed
 - **Area:** injury watch (`shq/run.py` swap pushes, `status.confirm`), ROADMAP injury rule
-- **Rank:** 28 (was 29)
+- **Rank:** 29
 - **Added:** 2026-11-04 by the nightly pass, from `reviews/2026-11.md` "Ranked improvements" #5 and IDEAS.md "Proposed by monthly review"
 - **Evidence:** `reviews/2026-11.md` (Usefulness, Sun Nov 1): Breece Hall (Guillotine FLEX) was still Questionable on ESPN while
   its 8:07am note said he "isn't expected to play"; the rule keeps him at Q, so no push. The site did show "Start J.K. Dobbins
@@ -1787,6 +1802,7 @@ Measure (the health.json check that should move), Design, Decision.
   "Sleeper: Out, but ESPN says Questionable: unconfirmed" while ESPN's note said he wasn't expected to practice (second
   case after Breece Hall). The review adds: rewrite the written injury rule to cover the NBA official report too ("Rule
   breaks" #4: `shq/nba_status.py:291-292` trusts it when newer than ESPN, per Q-058). Ranked 29 (was 25).
+  Dec 20: no new evidence. Ranked 29 (was 28).
 - **Expected impact:** in the guillotine league a likely zero is the alert that matters most; a labelled "likely out
   (unconfirmed)" swap push with the citation, when a starter's note says "not expected to play" / "won't play" or his
   projection drops to 0 within 90 minutes of lock.
@@ -1799,7 +1815,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-023 · College ATS cards still tilt 10% toward a stats model the backtest says to drop
 - **Status:** designed
 - **Area:** Pool Picks (`picks/pp/cards.py` `MODEL_W`, `fair_margins`)
-- **Rank:** 29 (was 31)
+- **Rank:** 30
 - **Added:** 2026-11-04 by the nightly pass (own finding from health.json `sections.picks` and `picks/backtest/2026_w1-8.json`)
 - **Evidence:** health.json `picks.brier_gap` = 0.028 (model Brier 0.195 vs market 0.168, n=444 college games). In the backtest
   file's `model_weight` report, the walk-forward choice was weight 0 in all 6 weeks scored (3-8): total RMSE 14.059 at 0
@@ -1826,6 +1842,7 @@ Measure (the health.json check that should move), Design, Decision.
   n=444); `picks.card_ats` 0.692 (n=117) still mixes Yahoo and spread picks (Q-024). Ranked 26 (was 25).
   Nov 29: backtest file still `2026_w1-8.json` (`picks.brier_gap` 0.028, n=444); `picks.card_ats` 0.692 (n=117).
   Ranked 27 (was 26).
+  Dec 20: no new evidence. Ranked 30 (was 29).
 - **Expected impact:** small: college card centers move by a tenth of the model-market gap (a 5-pt gap = 0.5 pt), which
   only matters near a pool line's half point.
 - **Effort:** S
@@ -1837,7 +1854,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-025 · War Room v2's budget step drops a claim instead of fitting it
 - **Status:** designed
 - **Area:** War Room v2 (`warroom/model.js` `decideAll`, lines 222-233; `bidOptions`)
-- **Rank:** 30 (was 32)
+- **Rank:** 31
 - **Added:** 2026-11-05 by the nightly pass (own finding from health.json `sections.recs` and bids.json as committed
   before the Nov 4 waiver run, `dd398c1`)
 - **Evidence:** health.json `recs.notes`: "Week 8: Parker Washington went for $21 (JHED1979) although his value to you was $31
@@ -1876,6 +1893,8 @@ Measure (the health.json check that should move), Design, Decision.
   32 (was 28).
   Dec 13: `rec.win_brier` 0.17 (n=17) on watch vs 0.125; `bargains_skipped` still only week 8's Parker Washington.
   Ranked 30 (was 32).
+  Dec 20 (health run 08:55Z): `rec.win_brier` 0.173 (n=22) on watch vs 0.125; `rec.would_win` 0.14 (n=22);
+  `bargains_skipped` still only week 8's Parker Washington. Ranked 31 (was 30).
 - **Expected impact:** the claims that share the budget are chosen together for the best total expected surplus, instead of
   first-come; fewer budgets spread thin over 40% coin flips.
 - **Effort:** S (a small knapsack over each claim's bid options, which `bidOptions` already lists)
@@ -1887,7 +1906,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-010 · Automatic $ per win-point assumes every future crop looks like this week's
 - **Status:** designed
 - **Area:** War Room v2 (`model.js` `autoDpp`)
-- **Rank:** 31 (was 33)
+- **Rank:** 32
 - **Added:** 2026-11-03 (Nov 3 slider audit)
 - **Evidence:** `autoDpp` lines up this week's freed players by win odds per $, assumes a similar crop at every waiver run you're
   expected to see, and takes the rate where FAAB runs out. Crops vary a lot: the top winning bids per run were $150 (wk 1),
@@ -1901,6 +1920,7 @@ Measure (the health.json check that should move), Design, Decision.
   Nov 13: Q-062 now sets the rate at the 50% price (at the 80% price the honest prices inflated it and the replay spent
   $205); the one-crop assumption in `autoDpp` (`model.js:303`) is unchanged. Ranked 22 (was 26).
   Nov 29: no new evidence. Ranked 29 (was 28): Q-076 added at 10.
+  Dec 20: no new evidence. Ranked 32 (was 31).
 - **Expected impact:** steadier bid values week to week; less risk of overspending on a weak crop or hoarding before a strong one.
 - **Effort:** M (estimate future crops from the remaining rosters: who is likely cut next and what they hold)
 - **Risk:** Med (changes every value)
@@ -1911,7 +1931,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-003 · Price ladder isn't split by position or season stage
 - **Status:** designed
 - **Area:** War Room v2 (`warroom/build.py` `ladder`, `model.js` `winChance`)
-- **Rank:** 32 (was 34)
+- **Rank:** 33
 - **Added:** 2026-11-03 (Nov 3 slider audit); evidence from the first model-health run the same day
 - **Evidence:** The ladder splits past claims only by estimate size ($10+ vs under). Overall it is well calibrated
   (leave one waiver run out, 165 claims: a bid at its 50% price would have won 55%, at its 80% price 82%), but not by position:
@@ -1968,6 +1988,9 @@ Measure (the health.json check that should move), Design, Decision.
   Dec 13 (health run 08:55Z, `prices.by`, n=292): RB cov50 0.40 / cov80 0.72 (n=57, miss $13.5) is still the only
   position under 0.5 at the 50% price; WR 0.59 / 0.69 (n=93); legs 1-6 0.54 / 0.71 (n=140) vs 7-13 0.74 / 0.88
   (n=152); estimates $10+ 0.51 / 0.79 (n=67, miss $17.9). Ranked 32 (was 34).
+  Dec 20 (health run 08:55Z): `prices.by`, n=302: WR cov80 0.69 (n=96, miss $6.8) is now the furthest below 0.8 at the
+  80% price; RB cov50 0.41 / cov80 0.76 (n=59, miss $12.2) is still the only position under 0.5 at the 50% price; legs
+  1-7 0.55 / 0.72 (n=161) vs 8-14 0.74 / 0.89 (n=141). Ranked 33 (was 32).
 - **Expected impact:** RB claims (the most expensive position) won at the stated odds instead of lost; no overbidding on K/DEF.
 - **Effort:** S
 - **Risk:** Low-Med (splits get thin: keep the "at least 12 claims or merge" rule; test leave-one-run-out before shipping)
@@ -1978,7 +2001,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-006 · The page runs 6,000 seasons, bids.json 20,000
 - **Status:** designed
 - **Area:** War Room v2 (`model.js` `S.sims`, `export.js`)
-- **Rank:** 33 (was 35)
+- **Rank:** 34
 - **Added:** 2026-11-03 (Nov 3 slider audit)
 - **Evidence:** The page uses 6,000 so the sliders respond quickly; bids.json, the Tuesday push and the AI write-up use 20,000.
   The audit measured ±0.3-0.7 pts of noise at 2,000. Near a call boundary (0.3-pt noise floor, Bid vs Coin flip at 50%)
@@ -1991,6 +2014,7 @@ Measure (the health.json check that should move), Design, Decision.
   `claim_list` (the 20,000-season build) and says when it shows the page's own numbers. Left: the per-player rows and
   Try a move still compare at 3,000 seasons (`model.js:255`, `:283`, `:555`). Ranked 24 (was 22).
   Nov 29: no new evidence. Ranked 31 (was 30): Q-076 added at 10.
+  Dec 20: no new evidence. Ranked 34 (was 33).
 - **Expected impact:** the page always matches the push at default settings.
 - **Effort:** S (inline bids.json's default-setting results in the page and recompute only when a slider moves)
 - **Risk:** Low
@@ -2001,7 +2025,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-008 · Rivals' adds ignore their drops
 - **Status:** designed
 - **Area:** War Room v2 (`model.js` `rivalGain`, `threats`, `rivalInputs`; `build.py` `rival_model`)
-- **Rank:** 34 (was 36)
+- **Rank:** 35
 - **Added:** 2026-11-03 (Nov 3 slider audit)
 - **Evidence:** My adds are valued net of my best drop, but a rival's gain (which sets his predicted bid) assumes he adds without
   dropping anyone. Rosters are full, so a rival with no bench to spare gains less than modeled.
@@ -2010,6 +2034,7 @@ Measure (the health.json check that should move), Design, Decision.
   and the claim chances are fitted on those same inputs, so a bias that is the same every run is partly learned away.
   Size not measured; the design measures it first. Ranked 25 (was 27).
   Nov 29: no new evidence. Ranked 32 (was 31): Q-076 added at 10.
+  Dec 20 (health run 08:55Z): `wr.price_est_mae` $6.7 (n=302). Ranked 35 (was 34).
 - **Expected impact:** small: slightly lower price estimates for players only thin-benched rivals need.
 - **Effort:** S
 - **Risk:** Low
@@ -2020,13 +2045,14 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-001 · Simulation doesn't hand freed stars to rivals (denial value)
 - **Status:** designed
 - **Area:** War Room v2 (`model.js` `simulate`, `gains`)
-- **Rank:** 35 (was 37)
+- **Rank:** 36
 - **Added:** 2026-11-03 (Nov 3 slider audit; warroom/README.md "Known limits")
 - **Evidence:** The sim keeps current rosters, so a freed star you don't claim never strengthens a rival. In a winner-take-all
   league, a star going to the strongest rival lowers your win odds even if you survive. Not yet measured.
   Nov 13: still in warroom/README.md "Known limits" after the Nov 12 revamp. Designed tonight as measure-first (a
   one-off what-if on weeks 1-9's top freed players), build only if the drops clear the noise floor. Ranked 26 (was 29).
   Nov 29: no new evidence. Ranked 33 (was 32): Q-076 added at 10.
+  Dec 20: no new evidence. Ranked 36 (was 35).
 - **Expected impact:** higher values for stars the top rivals need; possibly worth bidding on players who add little to your
   own lineup. Size unknown: first step is to measure how much a rival's win odds move when he wins the top freed player.
 - **Effort:** M-L (in each sim, give each unclaimed freed player to his likeliest winner at the estimated price)
@@ -2038,7 +2064,7 @@ Measure (the health.json check that should move), Design, Decision.
 ### Q-068 · The moved-players check is on watch from one 30-point game, and it reports n=134 for an average over 52
 - **Status:** designed
 - **Area:** `shq/health.py` (`moved_week`'s `err` and `mae_n`, `moved_checks`, `MIN_N` for `moved.*`, `CHECKS["moved.mae_gap"]`)
-- **Rank:** 36 (was 38)
+- **Rank:** 37
 - **Added:** 2026-11-18 by the nightly pass, from health.json flag `moved.mae_gap` (watch) and `sections.moved.details.weeks`
 - **Evidence:** health.json 08:55Z Nov 18, week 10 (the first after the trade deadline): `moved.mae_gap` +0.4 pts vs baseline −0.4
   (set Nov 12), tolerance 1.5, status watch (0.8 worse, over half the tolerance), n=134. Section note: "Week 10: 134
@@ -2069,6 +2095,8 @@ Measure (the health.json check that should move), Design, Decision.
   for everyone else), watch again vs −0.4. The check reports n=145, but `details.weeks.13.mae_n` is 64: the same n
   problem this item fixes. Week 12 read −1.1 (3.1 vs 4.2). `moved.zeroed` 2 is a separate problem, queued as Q-081.
   Ranked 36 (was 38).
+  Dec 20 (health run 08:55Z): week 14 replaced week 13: `moved.mae_gap` +0.8 (4.8 pts for them vs 4.0 for everyone
+  else, n=130), on watch vs −0.4 (tolerance 1.5). Ranked 37 (was 36).
 - **Expected impact:** a `moved.mae_gap` flag that means hurt or traded players are projected worse than everyone else
   (pooled over recent weeks, judged on the players actually averaged), so the scorecard doesn't send a session after
   one boom game; the zeroed and inactive checks are unchanged.
@@ -2083,7 +2111,7 @@ Measure (the health.json check that should move), Design, Decision.
 - **Status:** designed
 - **Area:** `shq/nfl_players.py` (this-week `proj` for the Sleeper-sourced leagues: Guillotine, Domo, Kosmonauts), the
   lineup and waiver code that reads the same number, `shq/health.py` (`moved_week` details)
-- **Rank:** 37
+- **Rank:** 38
 - **Added:** 2026-12-13 by the nightly pass, from health.json flag `moved.zeroed` (watch)
 - **Evidence:** health.json 08:55Z Dec 13, `sections.moved`, week 13: `moved.zeroed` 2 (n=145) vs baseline 0 (set
   Nov 12), tolerance 2, status watch. Section notes: "Mack Hollins (NE, tagged Q): we projected 0, he scored 9.2";
@@ -2093,6 +2121,9 @@ Measure (the health.json check that should move), Design, Decision.
   Sleeper's next-4-weeks list had week 13 at 0.0 for both. Guillotine and Kosmonauts read the same Sleeper number.
   n=2 in 5 weeks, both free agents in a league that is out of the race. Not confirmed: whether Sleeper showed 0 all
   week (Sleeper's API is blocked from the cloud job).
+  Dec 20 (health run 08:55Z): week 14: `moved.zeroed` 0 (n=130), back to its baseline without a change; week 13's two
+  (Hollins, Winston) are still the only cases in weeks 9-14. Ranked 38 (was 37): the Measure is met on its own; worth
+  holding unless it recurs.
 - **Expected impact:** a Questionable player Sleeper zeroes but ESPN projects isn't ranked as a 0 in Guillotine,
   Kosmonauts and Domo waiver and lineup advice; the health check says which source projected him.
 - **Effort:** S
@@ -2105,6 +2136,83 @@ Measure (the health.json check that should move), Design, Decision.
 ## Done
 
 (Items move here when verified, newest first, with the commit and the health.json numbers that confirmed them.)
+
+### Q-052 · Expert consensus ranks on every football decision (instead of checking FantasyPros)
+- **Status:** verified (ffb2854; Dec 20)
+- **Area:** `shq/experts.py` (new: fetch + 3h cache, consensus and "lately" ranks, cross-platform player match, league
+  block, "where we disagree", pairs backtest), `shq/advice.py` (`expert_ranks`, `expert_block`, `advice["experts"]`),
+  `shq/run.py` (guillotine bid names), `shq/leagues.py` (roster row `exp`), `shq/nfl_players.py` (`exp_wk`,
+  `exp_lately`, `exp_range`), `shq/health.py` (section `experts`, checks `exp.*`), `docs/lib/core.js` (tags under each
+  line, disagree section, roster rows, Today, Weekly), `docs/players/index.html` (Experts + Exp lately columns),
+  `tests/test_experts.py`
+- **Rank:** —
+- **Added:** 2026-11-10 by a Sports HQ build session (via Claude Ops)
+- **Evidence:** Michael, Nov 10 7pm: "I find myself going to FantasyPros regularly still because i trust it to be more
+  reliable for certain things." FantasyPros checked first: robots.txt allows its ranking pages, but its Terms of Use
+  (fantasypros.com/about/legal/) allow only "a single copy made for personal use" and forbid republishing; Sports HQ
+  is a public repo and site. Its API (fantasypros.com/api-data/) needs a key: free tier "non-production use" only,
+  personal use = $8.99/mo Premium or a HOF member's personal key; no account was created. ESPN's analysts' weekly PPR
+  ranks (8 experts, ~330 players a week) come free from the public ESPN fantasy API the 3-Ball leagues already use.
+  ESPN has no in-season NBA expert ranks and no rest-of-season football ranks in that feed.
+  Nov 11 (health run 08:55Z): section `experts` ok; `exp.calls_right` 0.5 (n=2) and `exp.calls_vs_experts` 1.0 (n=1)
+  still waiting; `exp.blend_edge` +0.0043 (n=15,973), under the 1% switch rule.
+  Nov 13 (health run 08:55Z): unchanged; `exp.last_week_edge` +0.0026 (n=1,761).
+  Nov 14 (health run 08:55Z): unchanged (`exp.calls_right` 0.5 n=2, `exp.blend_edge` +0.0043, `exp.last_week_edge`
+  +0.0026); week 10's numbers arrive after Monday's game.
+  Nov 15 (health run 08:55Z): unchanged (`exp.calls_right` 0.5 n=2, `exp.blend_edge` +0.0043, `exp.last_week_edge`
+  +0.0026); week 10 arrives after Monday's game.
+  Nov 17 (health run 08:55Z): week 10 is in. `exp.blend_edge` +0.0036 (n=17,639; was +0.0043), blend better than
+  Sleeper in 5 of 10 weeks; `exp.last_week_edge` −0.0033 (n=1,666), the first negative week; `exp.calls_right` 0.5
+  (2 of 4, waiting) and `exp.calls_vs_experts` 0.5 (n=2). Far from the switch rule (1%+, 70%+ of weeks): display only
+  stays right.
+  Nov 18 (health run 08:55Z): unchanged from Nov 17 (`exp.blend_edge` +0.0036 n=17,639, `exp.last_week_edge` −0.0033,
+  `exp.calls_right` 0.5 n=4 waiting); week 11 arrives after Monday Nov 23.
+  Nov 19 (health run 08:55Z): unchanged (`exp.blend_edge` +0.0036 n=17,639, `exp.last_week_edge` −0.0033,
+  `exp.calls_right` 0.5 n=4 waiting); week 11 arrives after Monday Nov 23.
+  Nov 20 (health run 08:55Z): unchanged (`exp.blend_edge` +0.0036 n=17,639, blend better in 6 of 10 weeks,
+  `exp.last_week_edge` −0.0033, `exp.calls_right` 0.5 n=4 waiting); week 11 arrives after Monday Nov 23.
+  Nov 22 (health run 08:55Z): unchanged (`exp.blend_edge` +0.0036 n=17,639, `exp.last_week_edge` −0.0033,
+  `exp.calls_right` 0.5 n=4 waiting); week 11 arrives after Monday Nov 23.
+  Nov 23 (health run 08:55Z): unchanged (`exp.blend_edge` +0.0036 n=17,639, `exp.last_week_edge` −0.0033,
+  `exp.calls_right` 0.5 n=4 waiting); week 11 arrives after Monday Nov 23.
+  Nov 24 (health run 08:55Z): week 11 arrived: `exp.blend_edge` +0.0029 (n=19,322; was +0.0036 n=17,639),
+  `exp.last_week_edge` −0.005 (n=1,683); the blend beat Sleeper in 5 of 11 weeks, still short of the switch bar (1%+
+  better in 70%+ of weeks). `exp.calls_right` 0.5 (n=4) and `exp.calls_vs_experts` 0.5 (n=2) still waiting.
+  Nov 25 (health run 08:55Z): unchanged (`exp.blend_edge` +0.003, n=19,316; `exp.last_week_edge` −0.0044, n=1,683;
+  blend beat Sleeper in 5 of 11 weeks; `exp.calls_right` 0.5 n=4, `exp.calls_vs_experts` 0.5 n=2, waiting). Week 12
+  arrives after Mon Nov 30.
+  Nov 26 (health run 08:55Z): unchanged (`exp.blend_edge` +0.003, n=19,316; `exp.last_week_edge` −0.0044, n=1,683;
+  `exp.calls_right` 0.5 n=4, `exp.calls_vs_experts` 0.5 n=2, waiting). Week 12 arrives after Mon Nov 30.
+  Nov 27 (health run 08:55Z): unchanged (`exp.blend_edge` +0.003, n=19,316; `exp.last_week_edge` −0.0044, n=1,683;
+  `exp.calls_right` 0.5 n=4, `exp.calls_vs_experts` 0.5 n=2, waiting). Week 12 arrives after Mon Nov 30.
+  Nov 29 (health run 08:55Z): unchanged (`exp.blend_edge` +0.003, n=19,316; `exp.last_week_edge` −0.0044, n=1,683;
+  `exp.calls_right` 0.5 n=4, `exp.calls_vs_experts` 0.5 n=2, waiting). Week 12 arrives after Mon Nov 30.
+  Dec 6 (health run 08:55Z): week 12 is in. `exp.blend_edge` +0.0031 (n=20,937; the blend beat Sleeper in 6 of 12
+  weeks, the switch needs 1%+ and 70%+), `exp.last_week_edge` +0.0043 (n=1,621); `exp.calls_right` 0.5 (n=6),
+  `exp.calls_vs_experts` 0.667 (n=3), both still waiting. No switch due.
+  Dec 13 (health run 08:55Z): week 13 is in. `exp.blend_edge` +0.0016 (n=22,709; the blend beat Sleeper in 6 of 13
+  weeks; the switch needs 1%+ in 70%+), `exp.last_week_edge` −0.0153 (n=1,772); `exp.calls_right` 0.625 (n=8),
+  `exp.calls_vs_experts` 0.75 (n=4), both still waiting. No switch due.
+  Dec 20 (health run 08:55Z): week 14 is in. 24,511 pairs: Sleeper 58.0%, experts 57.1%, blend 58.2%; the blend beat
+  Sleeper in 7 of 14 weeks (`exp.blend_edge` +0.0016; the switch needs 1%+ in 70%+), so start/sit stays on Sleeper as
+  designed. `exp.calls_right` 0.643 (9 of 14) is now judged, ok; `exp.calls_vs_experts` 0.6 (n=5). The expert tags and
+  the nightly checks work as Expected impact said: verified Dec 20.
+- **Expected impact:** every football fix, lineup move, waiver add and guillotine bid shows "ESPN experts: <player>
+  WR18 this week, WR22 lately"; roster rows, Today and Weekly too; the Players page gets sortable Experts / Exp lately
+  columns (green/red where they differ from our week rank by 10+ spots, 6+ at QB/TE); each league page lists "Where we
+  disagree with the experts" (both numbers). Backtest, weeks 1-9 2026, 15,973 start/sit pairs (same position, within 12
+  expert ranks, both played, half PPR): Sleeper 57.5%, experts 56.8%, 50/50 blend 57.9%, blend better in 5 of 9 weeks.
+  Not a clear win, so start/sit and adds still run on Sleeper's projections (display only).
+- **Effort:** M
+- **Risk:** Low (display + a nightly check; the lineup model is unchanged; an ESPN outage leaves the last cache or no
+  tags, never a failed run). Players parked at the bottom of the experts' lists (bye, ruled out) show as "not ranked to
+  play this week", and their "lately" skips those weeks.
+- **Measure:** health.json section `experts`: `exp.blend_edge` and `exp.last_week_edge` (switch start/sit to the blend
+  when it is 1%+ better and wins 70%+ of weeks; the section's note says so), `exp.calls_right` (our "Start X over Y"
+  calls that outscored, baseline-tracked), `exp.calls_vs_experts`.
+- **Design:** `shq/experts.py` docstring. Weekly ranks are read at most every 3h (`.cache/espn_experts.json`, generic
+  User-Agent, nothing personal); this week's rank appears once ESPN publishes it (usually Tue-Wed).
+- **Decision:** requested by Michael via Claude Ops, Nov 10 (FantasyPros itself not used: terms; paid key would be his call)
 
 ### Q-072 · Dynasty add lines show the add's value but not the drop's, so the dynasty trade-off is invisible
 - **Status:** verified 2026-12-13 (built Nov 29 outside the queue, FEEDBACK.md Handled #8)
