@@ -3,6 +3,7 @@
   python -m pp.backup decide --cron "<schedule>" [--stage S]   -> stage=, fresh=, slot= lines for $GITHUB_OUTPUT
   python -m pp.backup fresh --cron "<schedule>" --cards FILE   -> prints 1 if that cards.json is the slot's card
   python -m pp.backup fail --cron "<schedule>" [--stage S] [--log FILE]   -> the failure push text (Q-055)
+  python -m pp.backup skip --log FILE   -> a plain reason when the failed build had nothing to build from, else ""
 
 Fresh = the laptop posted after this slot opened (2h before the cron time), measured from the slot, not from now:
 GitHub can run a schedule hours late (Oct 30: 9h; Nov 12: 8h) and an age rule then overwrote a researched card.
@@ -72,13 +73,29 @@ def reason(log_text, outcomes=None):
     return "GitHub's setup steps failed (tap for the log)"
 
 
+def skip_reason(log_text):
+    """Plain reason when a failed build had nothing to build from, so the backup should stand down quietly (exit 0,
+    no push) instead of failing: CFBD can't be called and no copy is saved (Dec 18-19: three failed runs and alerts
+    in bowl week while the CFP pool was already over), or no pool week is open (no slate saved). "" = a real failure."""
+    lines = [l.strip() for l in (log_text or "").splitlines() if l.strip()]
+    hit = next((m for m in (ERR.match(l) for l in reversed(lines)) if m), None)
+    if not hit:
+        return ""
+    cls, msg = hit.groups()
+    if cls in ("CFBDUnavailable", "LinesUnavailable") and "no saved copy" in msg:
+        return msg
+    if cls == "FileNotFoundError" and "slates" in msg:
+        return "no pool week is open (this week's pool slate isn't saved)"
+    return ""
+
+
 def failure_text(slot_label, why):
     return f"No picks card reached the site for the {slot_label} slot, and the backup couldn't build one: {why.rstrip('.')}."
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["decide", "fresh", "fail"])
+    ap.add_argument("cmd", choices=["decide", "fresh", "fail", "skip"])
     ap.add_argument("--cron", default="")
     ap.add_argument("--stage", default="")
     ap.add_argument("--cards", default="data/cards.json")
@@ -95,6 +112,9 @@ def main(argv=None):
     if a.log and os.path.exists(a.log):
         with open(a.log, encoding="utf-8", errors="replace") as f:
             log = f.read()
+    if a.cmd == "skip":
+        print(skip_reason(log))
+        return
     outcomes = {k: os.environ.get(f"OUTCOME_{k.upper()}", "") for k in ("decide", "build", "push")}
     print(failure_text(label, reason(log, outcomes)))
 

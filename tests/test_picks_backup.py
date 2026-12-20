@@ -249,10 +249,27 @@ class Fresh(unittest.TestCase):
     def test_workflow_stays_quiet_when_fresh(self):
         wf = (ROOT / ".github/workflows/picks-backup.yml").read_text(encoding="utf-8")
         self.assertIn("if: failure() && (steps.s.outputs.fresh != '1' || github.event_name == 'workflow_dispatch')", wf)
-        self.assertEqual(wf.count("if: steps.s.outputs.fresh == '0' || github.event_name == 'workflow_dispatch'"), 2)
+        self.assertEqual(wf.count("if: steps.s.outputs.fresh == '0' || github.event_name == 'workflow_dispatch'"), 1)
+        self.assertIn("if: (steps.s.outputs.fresh == '0' || github.event_name == 'workflow_dispatch') && steps.build.outputs.skipped != '1'", wf)
+        self.assertIn('why=$(python -m pp.backup skip --log "$RUNNER_TEMP/build.log")', wf)
         self.assertIn('-d "Laptop run missed; model-only card (no fresh injury research)."', wf)
         self.assertNotIn("Backup card build failed. Tap for logs.", wf)
 
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BackupSkip(unittest.TestCase):
+    """Dec 19: nothing to build from -> stand down quietly; a real crash still fails and alerts."""
+    def test_cfbd_down_no_copy_skips(self):
+        log = "Traceback ...\npp.http.CFBDUnavailable: CFBD /games unavailable (no CFBD API key is set) and no saved copy\n"
+        self.assertIn("/games", B.skip_reason(log))
+
+    def test_no_slate_skips(self):
+        log = "FileNotFoundError: [Errno 2] No such file or directory: 'slates/2026-w17.json'\n"
+        self.assertIn("no pool week", B.skip_reason(log))
+
+    def test_real_crash_does_not_skip(self):
+        self.assertEqual(B.skip_reason("KeyError: 'spread'\n"), "")
+        self.assertEqual(B.skip_reason(""), "")

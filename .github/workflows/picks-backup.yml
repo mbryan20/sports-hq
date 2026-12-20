@@ -42,12 +42,23 @@ jobs:
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
           BACKUP: "1"
+        # Nothing to build from (CFBD down and no saved copy, or no pool week open): stand down quietly, exit 0, no
+        # alert, no commit. The run still shows a warning in GitHub. Dec 18-19: three failed runs + alerts in bowl week.
         run: |
           set -o pipefail
-          python -m pp.cards --stage ${{ steps.s.outputs.stage }} 2>&1 | tee "$RUNNER_TEMP/build.log"
+          if python -m pp.cards --stage ${{ steps.s.outputs.stage }} 2>&1 | tee "$RUNNER_TEMP/build.log"; then
+            echo "skipped=0" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          why=$(python -m pp.backup skip --log "$RUNNER_TEMP/build.log")
+          if [ -n "$why" ]; then
+            echo "::warning title=Picks backup skipped::$why"
+            echo "Picks backup skipped: $why" >> "$GITHUB_STEP_SUMMARY"
+            echo "skipped=1" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          exit 1
       - name: Commit, push, notify
         id: push
-        if: steps.s.outputs.fresh == '0' || github.event_name == 'workflow_dispatch'
+        if: (steps.s.outputs.fresh == '0' || github.event_name == 'workflow_dispatch') && steps.build.outputs.skipped != '1'
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           SLOT: ${{ github.event.schedule }}
