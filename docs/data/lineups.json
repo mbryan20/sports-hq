@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T07:12:31Z",
+ "updated": "2026-12-22T08:07:12Z",
  "week": 16,
  "leagues": {
   "Kosmonauts": {
@@ -10,7 +10,7 @@
    "format": null,
    "snapshot": null,
    "league": null,
-   "opponent": null,
+   "opponent": "No Longer Playoff Bound",
    "opp_proj": null,
    "roster_synced": null,
    "proj": 93.9,
@@ -215,7 +215,7 @@
     }
    ],
    "advice": {
-    "matchup": "93.9 projected",
+    "matchup": "93.9 projected vs No Longer Playoff Bound",
     "draft": null,
     "danger": false,
     "fixes": [],
@@ -264,7 +264,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 1:12a",
+    "built": "Tue 2:07a",
     "skipped": []
    },
    "app": {
@@ -784,7 +784,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 1:12a",
+    "built": "Tue 2:07a",
     "skipped": []
    },
    "app": {
@@ -1101,7 +1101,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 1:12a",
+    "built": "Tue 2:07a",
     "skipped": [],
     "guillotine": {
      "week": 16,
@@ -1474,17 +1474,17 @@
    "opponent": "Fighting Turkeys",
    "opp_proj": null,
    "roster_synced": null,
-   "proj": 145.9,
+   "proj": 144.3,
    "starters": [
     {
      "slot": "OP",
      "name": "Fernando Mendoza",
      "team": "LV",
      "pos": "QB/OP",
-     "opp": "vs DEN",
-     "kickoff": "2026-12-20T21:25:00Z",
-     "started": true,
-     "proj": 14.4,
+     "opp": "vs TEN",
+     "kickoff": "2026-12-27T21:05:00Z",
+     "started": false,
+     "proj": 21.2,
      "status": null,
      "why": "",
      "flags": [],
@@ -1496,10 +1496,10 @@
      "name": "Parker Washington",
      "team": "JAX",
      "pos": "WR/FLEX",
-     "opp": "@HOU",
-     "kickoff": "2026-12-20T18:00:00Z",
-     "started": true,
-     "proj": 13.6,
+     "opp": "@DAL",
+     "kickoff": "2026-12-28T01:20:00Z",
+     "started": false,
+     "proj": 16.7,
      "status": null,
      "why": "",
      "flags": [],
@@ -1511,10 +1511,10 @@
      "name": "Jayden Daniels",
      "team": "WSH",
      "pos": "QB/OP",
-     "opp": "vs ATL",
-     "kickoff": "2026-12-20T18:00:00Z",
-     "started": true,
-     "proj": 18.9,
+     "opp": "@MIN",
+     "kickoff": "2026-12-27T01:00:00Z",
+     "started": false,
+     "proj": 13.7,
      "status": null,
      "why": "",
      "flags": [],
@@ -1526,10 +1526,10 @@
      "name": "Kenneth Walker III",
      "team": "KC",
      "pos": "RB/FLEX",
-     "opp": "vs NE",
-     "kickoff": "2026-12-22T01:15:00Z",
-     "started": true,
-     "proj": 22.6,
+     "opp": "vs SF",
+     "kickoff": "2026-12-27T21:25:00Z",
+     "started": false,
+     "proj": 19.6,
      "status": null,
      "why": "",
      "flags": [],
@@ -1541,10 +1541,10 @@
      "name": "Christian McCaffrey",
      "team": "SF",
      "pos": "RB/FLEX",
-     "opp": "@LAC",
-     "kickoff": "2026-12-18T01:15:00Z",
-     "started": true,
-     "proj": 21.4,
+     "opp": "@KC",
+     "kickoff": "2026-12-27T21:25:00Z",
+     "started": false,
+     "proj": 19.0,
      "status": null,
      "why": "",
      "flags": [],
@@ -1556,9 +1556,9 @@
      "name": "Cam Skattebo",
      "team": "NYG",
      "pos": "RB/FLEX",
-     "opp": "vs CLE",
-     "kickoff": "2026-12-20T18:00:00Z",
-     "started": true,
+     "opp": "@DET",
+     "kickoff": "2026-12-29T01:15:00Z",
+     "started": false,
      "proj": 9.9,
      "status": null,
      "why": "",
@@ -1571,10 +1571,10 @@
      "name": "Denzel Boston",
      "team": "CLE",
      "pos": "WR/FLEX",
-     "opp": "@NYG",
-     "kickoff": "2026-12-20T18:00:00Z",
-     "started": true,
-     "proj": 10.7,
+     "opp": "@BAL",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "started": false,
+     "proj": 11.6,
      "status": null,
      "why": "",
      "flags": [],
@@ -1586,10 +1586,10 @@
      "name": "Christian Watson",
      "team": "GB",
      "pos": "WR/FLEX",
-     "opp": "vs MIA",
-     "kickoff": "2026-12-20T18:00:00Z",
-     "started": true,
-     "proj": 16.6,
+     "opp": "@CHI",
+     "kickoff": "2026-12-25T18:00:00Z",
+     "started": false,
+     "proj": 16.3,
      "status": null,
      "why": "",
      "flags": [],
@@ -1601,10 +1601,10 @@
      "name": "Chig Okonkwo",
      "team": "WSH",
      "pos": "TE/FLEX",
-     "opp": "vs ATL",
-     "kickoff": "2026-12-20T18:00:00Z",
-     "started": true,
-     "proj": 9.2,
+     "opp": "@MIN",
+     "kickoff": "2026-12-27T01:00:00Z",
+     "started": false,
+     "proj": 6.8,
      "status": null,
      "why": "",
      "flags": [],
@@ -1616,10 +1616,10 @@
      "name": "Xavier Hutchinson",
      "team": "HOU",
      "pos": "WR/FLEX",
-     "opp": "vs JAX",
-     "kickoff": "2026-12-20T18:00:00Z",
-     "started": true,
-     "proj": 8.6,
+     "opp": "@PHI",
+     "kickoff": "2026-12-25T01:15:00Z",
+     "started": false,
+     "proj": 9.5,
      "status": "Q",
      "why": "ESPN: QUESTIONABLE",
      "flags": [
@@ -1639,9 +1639,9 @@
      "name": "Daniel Jones",
      "team": "ATL",
      "pos": "QB/OP",
-     "opp": "@WSH",
-     "kickoff": "2026-12-20T18:00:00Z",
-     "started": true,
+     "opp": "vs TB",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "started": false,
      "proj": 0.0,
      "status": null,
      "why": "",
@@ -1654,10 +1654,10 @@
      "name": "Makai Lemon",
      "team": "PHI",
      "pos": "WR/FLEX",
-     "opp": "vs SEA",
-     "kickoff": "2026-12-19T22:00:00Z",
-     "started": true,
-     "proj": 7.7,
+     "opp": "vs HOU",
+     "kickoff": "2026-12-25T01:15:00Z",
+     "started": false,
+     "proj": 7.5,
      "status": null,
      "why": "",
      "flags": [],
@@ -1669,10 +1669,10 @@
      "name": "Kenyon Sadiq",
      "team": "NYJ",
      "pos": "TE/FLEX",
-     "opp": "@ARI",
-     "kickoff": "2026-12-20T21:05:00Z",
-     "started": true,
-     "proj": 4.6,
+     "opp": "vs NE",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "started": false,
+     "proj": 5.7,
      "status": null,
      "why": "",
      "flags": [],
@@ -1684,10 +1684,10 @@
      "name": "Dallas Goedert",
      "team": "PHI",
      "pos": "TE/FLEX",
-     "opp": "vs SEA",
-     "kickoff": "2026-12-19T22:00:00Z",
-     "started": true,
-     "proj": 0.0,
+     "opp": "vs HOU",
+     "kickoff": "2026-12-25T01:15:00Z",
+     "started": false,
+     "proj": 7.5,
      "status": "Q",
      "why": "ESPN: OUT, but ESPN's Out is from last week: unconfirmed",
      "flags": [
@@ -1705,10 +1705,10 @@
      "name": "Tre Tucker",
      "team": "LV",
      "pos": "WR/FLEX",
-     "opp": "vs DEN",
-     "kickoff": "2026-12-20T21:25:00Z",
-     "started": true,
-     "proj": 7.3,
+     "opp": "vs TEN",
+     "kickoff": "2026-12-27T21:05:00Z",
+     "started": false,
+     "proj": 9.0,
      "status": null,
      "why": "",
      "flags": [],
@@ -1720,10 +1720,10 @@
      "name": "Rico Dowdle",
      "team": "PIT",
      "pos": "RB/FLEX",
-     "opp": "vs BAL",
-     "kickoff": "2026-12-20T18:00:00Z",
-     "started": true,
-     "proj": 7.8,
+     "opp": "vs CAR",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "started": false,
+     "proj": 9.7,
      "status": null,
      "why": "",
      "flags": [],
@@ -1735,10 +1735,10 @@
      "name": "Xavier Worthy",
      "team": "KC",
      "pos": "WR/FLEX",
-     "opp": "vs NE",
-     "kickoff": "2026-12-22T01:15:00Z",
-     "started": true,
-     "proj": 5.3,
+     "opp": "vs SF",
+     "kickoff": "2026-12-27T21:25:00Z",
+     "started": false,
+     "proj": 5.2,
      "status": null,
      "why": "",
      "flags": [],
@@ -1750,10 +1750,10 @@
      "name": "Ollie Gordon II",
      "team": "MIA",
      "pos": "RB/FLEX",
-     "opp": "@GB",
-     "kickoff": "2026-12-20T18:00:00Z",
-     "started": true,
-     "proj": 0.0,
+     "opp": "vs LAC",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "started": false,
+     "proj": 13.3,
      "status": "Q",
      "why": "ESPN: OUT, but ESPN's Out is from last week: unconfirmed",
      "flags": [
@@ -1771,10 +1771,10 @@
      "name": "Chris Rodriguez Jr.",
      "team": "JAX",
      "pos": "RB/FLEX",
-     "opp": "@HOU",
-     "kickoff": "2026-12-20T18:00:00Z",
-     "started": true,
-     "proj": 0.0,
+     "opp": "@DAL",
+     "kickoff": "2026-12-28T01:20:00Z",
+     "started": false,
+     "proj": 1.8,
      "status": null,
      "why": "",
      "flags": [],
@@ -1786,10 +1786,10 @@
      "name": "Mason Rudolph",
      "team": "PIT",
      "pos": "QB/OP",
-     "opp": "vs BAL",
-     "kickoff": "2026-12-20T18:00:00Z",
-     "started": true,
-     "proj": 13.8,
+     "opp": "vs CAR",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "started": false,
+     "proj": 0.0,
      "status": "Q",
      "why": "ESPN: OUT, but ESPN's Out is from last week: unconfirmed",
      "flags": [
@@ -1807,10 +1807,10 @@
      "name": "Jaylen Wright",
      "team": "MIA",
      "pos": "RB/FLEX",
-     "opp": "@GB",
-     "kickoff": "2026-12-20T18:00:00Z",
-     "started": true,
-     "proj": 8.1,
+     "opp": "vs LAC",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "started": false,
+     "proj": 3.5,
      "status": "Q",
      "why": "ESPN: QUESTIONABLE",
      "flags": [
@@ -1825,7 +1825,7 @@
     }
    ],
    "advice": {
-    "matchup": "145.9 projected vs Fighting Turkeys",
+    "matchup": "144.3 projected vs Fighting Turkeys",
     "draft": null,
     "danger": false,
     "fixes": [],
@@ -1893,10 +1893,12 @@
       "Mason Rudolph": "QB25 this week, QB19 lately",
       "Jaylen Wright": "RB60 this week, RB33 lately"
      },
-     "disagree": [],
+     "disagree": [
+      "Free agent Cade Otton (TB) is TE10 with the experts this week, ahead of your starter Chig Okonkwo (TE24); we project 8.3 vs 6.8."
+     ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 1:12a",
+    "built": "Tue 2:07a",
     "skipped": []
    },
    "app": {
@@ -2265,7 +2267,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 1:12a",
+    "built": "Tue 2:07a",
     "skipped": []
    },
    "app": {
@@ -2564,7 +2566,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 1:12a",
+    "built": "Tue 2:07a",
     "skipped": []
    },
    "app": {
@@ -2591,208 +2593,6 @@
      "name": "Saddiq Bey",
      "team": "NO",
      "pos": "SF/PF",
-     "opp": "vs MEM",
-     "kickoff": "2026-12-22T01:00:00Z",
-     "started": true,
-     "proj": 0.0,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "cv": {
-      "v": -3.33,
-      "rk": 159,
-      "wk": 0.7,
-      "src": "31 g"
-     },
-     "news": null
-    },
-    {
-     "slot": "SF",
-     "name": "Mikal Bridges",
-     "team": "NY",
-     "pos": "SG/SF",
-     "opp": "@CLE",
-     "kickoff": "2026-12-22T00:00:00Z",
-     "started": true,
-     "proj": 0.0,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "cv": {
-      "v": -2.79,
-      "rk": 144,
-      "wk": 1.8,
-      "src": "29 g"
-     },
-     "news": null
-    },
-    {
-     "slot": "G",
-     "name": "Devin Booker",
-     "team": "PHX",
-     "pos": "PG/SG",
-     "opp": "@MIN",
-     "kickoff": "2026-12-22T01:00:00Z",
-     "started": true,
-     "proj": 0.0,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "cv": {
-      "v": 2.3,
-      "rk": 31,
-      "wk": 12.0,
-      "src": "29 g"
-     },
-     "news": null
-    },
-    {
-     "slot": "UT",
-     "name": "Jalen Suggs",
-     "team": "ORL",
-     "pos": "PG/SG",
-     "opp": "vs SAC",
-     "kickoff": "2026-12-22T00:00:00Z",
-     "started": true,
-     "proj": 0.0,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "cv": {
-      "v": -0.92,
-      "rk": 94,
-      "wk": 5.5,
-      "src": "20 g"
-     },
-     "news": null
-    },
-    {
-     "slot": "PG",
-     "name": "Josh Giddey",
-     "team": "CHI",
-     "pos": "PG/SG",
-     "opp": "@MIA",
-     "kickoff": "2026-12-22T00:30:00Z",
-     "started": true,
-     "proj": 0.0,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "cv": {
-      "v": -1.56,
-      "rk": 113,
-      "wk": 4.3,
-      "src": "27 g"
-     },
-     "news": null
-    },
-    {
-     "slot": "F",
-     "name": "Matas Buzelis",
-     "team": "CHI",
-     "pos": "SF/PF",
-     "opp": "@MIA",
-     "kickoff": "2026-12-22T00:30:00Z",
-     "started": true,
-     "proj": 0.0,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "cv": {
-      "v": -0.9,
-      "rk": 93,
-      "wk": 5.6,
-      "src": "29 g"
-     },
-     "news": null
-    },
-    {
-     "slot": "UT",
-     "name": "Walker Kessler",
-     "team": "LAL",
-     "pos": "C/PF/C",
-     "opp": "vs IND",
-     "kickoff": "2026-12-22T03:00:00Z",
-     "started": true,
-     "proj": 0.0,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "cv": {
-      "v": 1.77,
-      "rk": 39,
-      "wk": 10.9,
-      "src": "28 g"
-     },
-     "news": null
-    },
-    {
-     "slot": "SG",
-     "name": "Ayo Dosunmu",
-     "team": "MIN",
-     "pos": "PG/SG",
-     "opp": "vs PHX",
-     "kickoff": "2026-12-22T01:00:00Z",
-     "started": true,
-     "proj": 0.0,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "cv": {
-      "v": 0.96,
-      "rk": 50,
-      "wk": 9.3,
-      "src": "30 g"
-     },
-     "news": null
-    },
-    {
-     "slot": "C",
-     "name": "Jarrett Allen",
-     "team": "CLE",
-     "pos": "C/PF/C",
-     "opp": "vs NY",
-     "kickoff": "2026-12-22T00:00:00Z",
-     "started": true,
-     "proj": 0.0,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "cv": {
-      "v": -1.23,
-      "rk": 104,
-      "wk": 2.5,
-      "src": "27 g"
-     },
-     "news": null
-    },
-    {
-     "slot": "UT",
-     "name": "Cameron Johnson",
-     "team": "DEN",
-     "pos": "SF/PF",
-     "opp": "@LAC",
-     "kickoff": "2026-12-22T03:30:00Z",
-     "started": true,
-     "proj": 0.0,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "cv": {
-      "v": -2.88,
-      "rk": 148,
-      "wk": 1.6,
-      "src": "24 g"
-     },
-     "news": null
-    }
-   ],
-   "bench": [
-    {
-     "slot": "BN",
-     "name": "Shai Gilgeous-Alexander",
-     "team": "OKC",
-     "pos": "PG/G",
      "opp": null,
      "kickoff": null,
      "started": false,
@@ -2803,10 +2603,226 @@
       "NO GAME"
      ],
      "cv": {
+      "v": -3.33,
+      "rk": 159,
+      "wk": 0.7,
+      "src": "31 g"
+     },
+     "news": null
+    },
+    {
+     "slot": "F",
+     "name": "Mikal Bridges",
+     "team": "NY",
+     "pos": "SG/SF",
+     "opp": null,
+     "kickoff": null,
+     "started": false,
+     "proj": 0.0,
+     "status": null,
+     "why": "",
+     "flags": [
+      "NO GAME"
+     ],
+     "cv": {
+      "v": -2.79,
+      "rk": 144,
+      "wk": 2.7,
+      "src": "29 g"
+     },
+     "news": null
+    },
+    {
+     "slot": "UT",
+     "name": "Devin Booker",
+     "team": "PHX",
+     "pos": "PG/SG",
+     "opp": null,
+     "kickoff": null,
+     "started": false,
+     "proj": 0.0,
+     "status": null,
+     "why": "",
+     "flags": [
+      "NO GAME"
+     ],
+     "cv": {
+      "v": 2.3,
+      "rk": 31,
+      "wk": 12.0,
+      "src": "29 g"
+     },
+     "news": null
+    },
+    {
+     "slot": "PG",
+     "name": "Shai Gilgeous-Alexander",
+     "team": "OKC",
+     "pos": "PG/G",
+     "opp": "vs DET",
+     "kickoff": "2026-12-23T01:00:00Z",
+     "started": false,
+     "proj": 0.0,
+     "status": null,
+     "why": "",
+     "flags": [],
+     "cv": {
       "v": 3.98,
       "rk": 14,
-      "wk": 23.0,
+      "wk": 30.7,
       "src": "27 g"
+     },
+     "news": null
+    },
+    {
+     "slot": "SF",
+     "name": "Matas Buzelis",
+     "team": "CHI",
+     "pos": "SF/PF",
+     "opp": null,
+     "kickoff": null,
+     "started": false,
+     "proj": 0.0,
+     "status": null,
+     "why": "",
+     "flags": [
+      "NO GAME"
+     ],
+     "cv": {
+      "v": -0.9,
+      "rk": 93,
+      "wk": 5.6,
+      "src": "29 g"
+     },
+     "news": null
+    },
+    {
+     "slot": "C",
+     "name": "Walker Kessler",
+     "team": "LAL",
+     "pos": "C/PF/C",
+     "opp": null,
+     "kickoff": null,
+     "started": false,
+     "proj": 0.0,
+     "status": null,
+     "why": "",
+     "flags": [
+      "NO GAME"
+     ],
+     "cv": {
+      "v": 1.77,
+      "rk": 39,
+      "wk": 16.4,
+      "src": "28 g"
+     },
+     "news": null
+    },
+    {
+     "slot": "UT",
+     "name": "Ayo Dosunmu",
+     "team": "MIN",
+     "pos": "PG/SG",
+     "opp": null,
+     "kickoff": null,
+     "started": false,
+     "proj": 0.0,
+     "status": null,
+     "why": "",
+     "flags": [
+      "NO GAME"
+     ],
+     "cv": {
+      "v": 0.96,
+      "rk": 50,
+      "wk": 13.9,
+      "src": "30 g"
+     },
+     "news": null
+    },
+    {
+     "slot": "UT",
+     "name": "Jarrett Allen",
+     "team": "CLE",
+     "pos": "C/PF/C",
+     "opp": null,
+     "kickoff": null,
+     "started": false,
+     "proj": 0.0,
+     "status": null,
+     "why": "",
+     "flags": [
+      "NO GAME"
+     ],
+     "cv": {
+      "v": -1.23,
+      "rk": 104,
+      "wk": 4.9,
+      "src": "27 g"
+     },
+     "news": null
+    },
+    {
+     "slot": "G",
+     "name": "Brandin Podziemski",
+     "team": "GS",
+     "pos": "PG/SG",
+     "opp": "vs DAL",
+     "kickoff": "2026-12-23T03:30:00Z",
+     "started": false,
+     "proj": 0.0,
+     "status": null,
+     "why": "",
+     "flags": [],
+     "cv": {
+      "v": -0.84,
+      "rk": 90,
+      "wk": 11.4,
+      "src": "26 g"
+     },
+     "news": null
+    },
+    {
+     "slot": "SG",
+     "name": "Isaiah Joe",
+     "team": "DET",
+     "pos": "SG/G",
+     "opp": "@OKC",
+     "kickoff": "2026-12-23T01:00:00Z",
+     "started": false,
+     "proj": 0.0,
+     "status": null,
+     "why": "",
+     "flags": [],
+     "cv": {
+      "v": -1.77,
+      "rk": 118,
+      "wk": 7.7,
+      "src": "17 g"
+     },
+     "news": null
+    }
+   ],
+   "bench": [
+    {
+     "slot": "BN",
+     "name": "Jalen Suggs",
+     "team": "ORL",
+     "pos": "PG/SG",
+     "opp": null,
+     "kickoff": null,
+     "started": false,
+     "proj": 0.0,
+     "status": null,
+     "why": "",
+     "flags": [
+      "NO GAME"
+     ],
+     "cv": {
+      "v": -0.93,
+      "rk": 94,
+      "wk": 8.3,
+      "src": "20 g"
      },
      "news": null
     },
@@ -2827,8 +2843,30 @@
      "cv": {
       "v": -4.35,
       "rk": 198,
-      "wk": -1.3,
+      "wk": -2.0,
       "src": "24 g"
+     },
+     "news": null
+    },
+    {
+     "slot": "BN",
+     "name": "Josh Giddey",
+     "team": "CHI",
+     "pos": "PG/SG",
+     "opp": null,
+     "kickoff": null,
+     "started": false,
+     "proj": 0.0,
+     "status": null,
+     "why": "",
+     "flags": [
+      "NO GAME"
+     ],
+     "cv": {
+      "v": -1.56,
+      "rk": 113,
+      "wk": 4.3,
+      "src": "27 g"
      },
      "news": null
     },
@@ -2837,62 +2875,20 @@
      "name": "Jonathan Kuminga",
      "team": "MIN",
      "pos": "SF/PF",
-     "opp": "vs PHX",
-     "kickoff": "2026-12-22T01:00:00Z",
-     "started": true,
+     "opp": null,
+     "kickoff": null,
+     "started": false,
      "proj": 0.0,
      "status": null,
      "why": "",
-     "flags": [],
+     "flags": [
+      "NO GAME"
+     ],
      "cv": {
       "v": -3.96,
       "rk": 184,
-      "wk": -0.5,
+      "wk": -0.8,
       "src": "29 g"
-     },
-     "news": null
-    },
-    {
-     "slot": "BN",
-     "name": "Brandin Podziemski",
-     "team": "GS",
-     "pos": "PG/SG",
-     "opp": null,
-     "kickoff": null,
-     "started": false,
-     "proj": 0.0,
-     "status": null,
-     "why": "",
-     "flags": [
-      "NO GAME"
-     ],
-     "cv": {
-      "v": -0.83,
-      "rk": 90,
-      "wk": 8.6,
-      "src": "26 g"
-     },
-     "news": null
-    },
-    {
-     "slot": "BN",
-     "name": "Isaiah Joe",
-     "team": "DET",
-     "pos": "SG/G",
-     "opp": null,
-     "kickoff": null,
-     "started": false,
-     "proj": 0.0,
-     "status": null,
-     "why": "",
-     "flags": [
-      "NO GAME"
-     ],
-     "cv": {
-      "v": -1.77,
-      "rk": 118,
-      "wk": 5.8,
-      "src": "17 g"
      },
      "news": null
     },
@@ -2901,18 +2897,42 @@
      "name": "Jordan Poole",
      "team": "BKN",
      "pos": "PG/SG",
-     "opp": "vs POR",
-     "kickoff": "2026-12-22T00:30:00Z",
-     "started": true,
+     "opp": null,
+     "kickoff": null,
+     "started": false,
      "proj": 0.0,
      "status": null,
      "why": "",
-     "flags": [],
+     "flags": [
+      "NO GAME"
+     ],
      "cv": {
       "v": -4.43,
       "rk": 200,
-      "wk": -1.5,
+      "wk": -2.2,
       "src": "25 g"
+     },
+     "news": null
+    },
+    {
+     "slot": "BN",
+     "name": "Cameron Johnson",
+     "team": "DEN",
+     "pos": "SF/PF",
+     "opp": null,
+     "kickoff": null,
+     "started": false,
+     "proj": 0.0,
+     "status": null,
+     "why": "",
+     "flags": [
+      "NO GAME"
+     ],
+     "cv": {
+      "v": -2.88,
+      "rk": 148,
+      "wk": 2.4,
+      "src": "24 g"
      },
      "news": null
     }
@@ -2928,132 +2948,88 @@
     ],
     "trades": null,
     "values": null,
-    "notes": [],
+    "notes": [
+     "3 of 10 starters play tonight"
+    ],
     "cats": {
      "rows": [
       {
        "cat": "FT%",
-       "me": ".000",
+       "me": ".868",
        "opp": ".000",
-       "now": "T",
+       "now": "W",
        "outlook": "close"
       },
       {
        "cat": "REB",
-       "me": "0",
-       "opp": "0",
-       "now": "T",
-       "outlook": "lose"
-      },
-      {
-       "cat": "PTS",
-       "me": "0",
-       "opp": "0",
-       "now": "T",
+       "me": "70",
+       "opp": "9",
+       "now": "W",
        "outlook": "close"
       },
       {
+       "cat": "PTS",
+       "me": "164",
+       "opp": "20",
+       "now": "W",
+       "outlook": "win"
+      },
+      {
        "cat": "BLK",
-       "me": "0",
-       "opp": "0",
-       "now": "T",
+       "me": "6",
+       "opp": "1",
+       "now": "W",
        "outlook": "win"
       },
       {
        "cat": "3PM",
-       "me": "0",
-       "opp": "0",
-       "now": "T",
-       "outlook": "close"
+       "me": "17",
+       "opp": "4",
+       "now": "W",
+       "outlook": "win"
       },
       {
        "cat": "STL",
-       "me": "0",
-       "opp": "0",
-       "now": "T",
+       "me": "9",
+       "opp": "2",
+       "now": "W",
        "outlook": "win"
       },
       {
        "cat": "AST",
-       "me": "0",
-       "opp": "0",
-       "now": "T",
-       "outlook": "close"
+       "me": "52",
+       "opp": "1",
+       "now": "W",
+       "outlook": "win"
       },
       {
        "cat": "FG%",
-       "me": ".000",
-       "opp": ".000",
-       "now": "T",
+       "me": ".463",
+       "opp": ".500",
+       "now": "L",
        "outlook": "lose"
       }
      ],
-     "now": "0-0-8",
-     "proj": "2-2",
-     "close": 4,
+     "now": "7-1-0",
+     "proj": "5-1",
+     "close": 2,
      "games_left": [
-      28,
-      27
+      38,
+      36
      ],
      "chase": [
-      "PTS is close. Keep in the lineup: Devin Booker (2 games, 26.5/g) and Ayo Dosunmu (2 games, 18.1/g).",
-      "AST is close. Keep in the lineup: Devin Booker (2 games, 5.1/g) and Jalen Suggs (2 games, 5.0/g).",
-      "FT% is close. Keep in the lineup: Devin Booker (2 games, .887 on 7.9 FTA/g) and Matas Buzelis (2 games, .896 on 3.7 FTA/g)."
+      "FT% is close. Keep in the lineup: Shai Gilgeous-Alexander (4 games, .850 on 8.1 FTA/g) and Devin Booker (2 games, .887 on 7.9 FTA/g).",
+      "REB is close. Keep in the lineup: Walker Kessler (3 games, 11.4/g) and Brandin Podziemski (4 games, 4.9/g)."
      ],
      "adds": [
-      "For PTS: Ja'Kobe Walter (SG, TOR), 3 games left, 11.5/g",
-      "For AST: Naji Marshall (SF/PF, DAL), 3 games left, 2.9/g",
-      "For FT%: Aaron Nesmith (SG/SF, IND), 2 games left, .835 on 3.3 FTA/g"
+      "For FT%: Malik Monk (PG/SG, SAC), 2 games left, .924 on 1.7 FTA/g",
+      "For REB: Paul Reed (PF/C, DET), 4 games left, 6.8/g"
      ]
     },
     "radar": {
      "rising": [
       {
-       "text": "Isaiah Joe (SG, DET), on your bench, worth a start on his next game day (no game today; his value -1.8/g beats your weakest starter, Saddiq Bey, at -3.3/g): minutes 20 \u2192 31 in his last 3 games (Dec 14\u2013Dec 20) vs 16 before, played 11 of them, usage 22% \u2192 18%, since Cade Cunningham went out [ESPN Dec 10: Out, Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN.]. Fits 3PM (close), FT% (close), PTS (close). 3 games left this week, 3 next week (back-to-back Tue\u2013Wed).",
-       "short": "Isaiah Joe (DET, your bench): minutes 20 \u2192 31; fits 3PM, FT% (ESPN game logs through Dec 20)",
-       "links": [
-        [
-         "ESPN game log through Dec 20",
-         "https://www.espn.com/nba/player/gamelog/_/id/4395702"
-        ],
-        [
-         "ESPN Dec 10",
-         "https://www.espn.com/nba/player/_/id/4432166/cade-cunningham"
-        ]
-       ],
-       "where": "bench",
-       "push": false,
-       "id": "4395702",
-       "name": "Isaiah Joe",
-       "fade": false,
-       "fade_why": null,
-       "fade_clause": "",
-       "verdict": "worth a start on his next game day (no game today; his value -1.8/g beats your weakest starter, Saddiq Bey, at -3.3/g)"
-      },
-      {
-       "text": "Kingston Flemings (SG, ATL), on your bench, keep him on the bench for now (no game today; his season value -4.3/g doesn't beat your weakest starter, Saddiq Bey, at -3.3/g, by 1+): minutes 22 \u2192 35 in his last 3 games (Dec 17\u2013Dec 20) vs 17 before, played 14 of them, usage 15% \u2192 18%, since Jalen Johnson went out [ESPN Dec 14: Out, Johnson will be re-evaluated in approximately 10-14 days due to a sprained left ankle,\u2026]. Fits AST (close), FT% (close). 2 games left this week, 4 next week (back-to-back Sat\u2013Sun).",
-       "short": "Kingston Flemings (ATL, your bench): minutes 22 \u2192 35, usage 15% \u2192 18%; fits AST, FT% (ESPN game logs through Dec 20)",
-       "links": [
-        [
-         "ESPN game log through Dec 20",
-         "https://www.espn.com/nba/player/gamelog/_/id/5149077"
-        ],
-        [
-         "ESPN Dec 14",
-         "https://www.espn.com/nba/player/_/id/4701230/jalen-johnson"
-        ]
-       ],
-       "where": "bench",
-       "push": false,
-       "id": "5149077",
-       "name": "Kingston Flemings",
-       "fade": false,
-       "fade_why": null,
-       "fade_clause": "",
-       "verdict": "keep him on the bench for now (no game today; his season value -4.3/g doesn't beat your weakest starter, Saddiq Bey, at -3.3/g, by 1+)"
-      },
-      {
-       "text": "Jordan Poole (SG, BKN), on your bench, keep him on the bench for now (no game today; his season value -4.4/g doesn't beat your weakest starter, Saddiq Bey, at -3.3/g, by 1+): minutes 16 \u2192 18 in his last 3 games (Dec 18\u2013Dec 21) vs 3 before, usage 23% \u2192 28%, since Nolan Traore went out [ESPN Nov 23: Out, Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain,\u2026]. Fits FT% (close). 2 games left this week, 4 next week (back-to-back Sat\u2013Sun).",
+       "text": "Jordan Poole (SG, BKN), on your bench, keep him on the bench for now (no game today; his season value -4.4/g doesn't beat your weakest starter, Saddiq Bey, at -3.3/g, by 1+): minutes 16 \u2192 18 in his last 3 games (Dec 18\u2013Dec 21) vs 3 before, usage 23% \u2192 28%, since Nolan Traore went out [ESPN Nov 23: Out, Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain,\u2026]. Fits FT% (close). 3 games left this week, 3 next week (back-to-back Sat\u2013Sun).",
        "short": "Jordan Poole (BKN, your bench): minutes 16 \u2192 18, usage 23% \u2192 28%; fits FT% (ESPN game logs through Dec 21)",
        "links": [
         [
@@ -3075,43 +3051,73 @@
        "verdict": "keep him on the bench for now (no game today; his season value -4.4/g doesn't beat your weakest starter, Saddiq Bey, at -3.3/g, by 1+)"
       },
       {
-       "text": "Shai Gilgeous-Alexander (PG, OKC), on your bench, worth a start on his next game day (no game today; his value +4.0/g beats your weakest starter, Saddiq Bey, at -3.3/g): minutes 26 \u2192 34 in his last 3 games (Dec 16\u2013Dec 20) vs 21 before, played 16 of them. Fits PTS (close), FT% (close), AST (close). 3 games left this week, 4 next week (back-to-back Tue\u2013Wed).",
-       "short": "Shai Gilgeous-Alexander (OKC, your bench): minutes 26 \u2192 34; fits PTS, FT% (ESPN game logs through Dec 20)",
+       "text": "Josh Giddey (PG, CHI), on your bench, worth a start on his next game day (no game today; his value -1.6/g beats your weakest starter, Saddiq Bey, at -3.3/g): minutes 20 \u2192 31 in his last 3 games (Dec 18\u2013Dec 21) vs 22 before, played 15 of them, since Caleb Wilson went out [ESPN Dec 16: Out, Wilson (hand) has been cleared for controlled contact and will be re-evaluated in\u2026]. Fits REB (close). 2 games left this week, 3 next week (back-to-back Tue\u2013Wed).",
+       "short": "Josh Giddey (CHI, your bench): minutes 20 \u2192 31; fits REB (ESPN game logs through Dec 21)",
        "links": [
         [
-         "ESPN game log through Dec 20",
-         "https://www.espn.com/nba/player/gamelog/_/id/4278073"
+         "ESPN game log through Dec 21",
+         "https://www.espn.com/nba/player/gamelog/_/id/4871145"
+        ],
+        [
+         "ESPN Dec 16",
+         "https://www.espn.com/nba/player/_/id/5095151/caleb-wilson"
         ]
        ],
        "where": "bench",
        "push": false,
-       "id": "4278073",
-       "name": "Shai Gilgeous-Alexander",
+       "id": "4871145",
+       "name": "Josh Giddey",
        "fade": false,
        "fade_why": null,
        "fade_clause": "",
-       "verdict": "worth a start on his next game day (no game today; his value +4.0/g beats your weakest starter, Saddiq Bey, at -3.3/g)"
+       "verdict": "worth a start on his next game day (no game today; his value -1.6/g beats your weakest starter, Saddiq Bey, at -3.3/g)"
       },
       {
-       "text": "Brandin Podziemski (SG, GS), on your bench, worth a start on his next game day (no game today; his value -0.8/g beats your weakest starter, Saddiq Bey, at -3.3/g): minutes 31 \u2192 34 in his last 3 games (Dec 16\u2013Dec 20) vs 18 before, played 17 of them, usage 19% \u2192 23%; no teammate's injury behind it and it hasn't lasted 4 straight games yet, so this may fade. Fits 3PM (close), PTS (close), FG% (losing). 3 games left this week, 4 next week (back-to-back Tue\u2013Wed).",
-       "short": "Brandin Podziemski (GS, your bench): minutes 31 \u2192 34, usage 19% \u2192 23%; fits 3PM, PTS; may fade (ESPN game logs through Dec 20)",
+       "text": "Jalen Suggs (PG, ORL), on your bench, worth a start on his next game day (no game today; his value -0.9/g beats your weakest starter, Saddiq Bey, at -3.3/g): minutes 22 \u2192 31 in his last 3 games (Dec 18\u2013Dec 21) vs 17 before, played 14 of them, usage 23% \u2192 36%, since Franz Wagner went out [ESPN Dec 21: Out, Wagner (ankle) has been ruled out for Monday's game against Sacramento.]. Fits REB (close). 3 games left this week, 4 next week (back-to-back Sat\u2013Sun).",
+       "short": "Jalen Suggs (ORL, your bench): minutes 22 \u2192 31, usage 23% \u2192 36%; fits REB (ESPN game logs through Dec 21)",
        "links": [
         [
-         "ESPN game log through Dec 20",
-         "https://www.espn.com/nba/player/gamelog/_/id/4709138"
+         "ESPN game log through Dec 21",
+         "https://www.espn.com/nba/player/gamelog/_/id/4432165"
+        ],
+        [
+         "ESPN Dec 21",
+         "https://www.espn.com/nba/player/_/id/4566434/franz-wagner"
         ]
        ],
        "where": "bench",
        "push": false,
-       "id": "4709138",
-       "name": "Brandin Podziemski",
-       "fade": true,
-       "fade_why": "no teammate's injury behind it",
-       "fade_clause": "; no teammate's injury behind it and it hasn't lasted 4 straight games yet, so this may fade",
-       "verdict": "worth a start on his next game day (no game today; his value -0.8/g beats your weakest starter, Saddiq Bey, at -3.3/g)"
+       "id": "4432165",
+       "name": "Jalen Suggs",
+       "fade": false,
+       "fade_why": null,
+       "fade_clause": "",
+       "verdict": "worth a start on his next game day (no game today; his value -0.9/g beats your weakest starter, Saddiq Bey, at -3.3/g)"
       },
       {
-       "text": "Jonathan Kuminga (PF, MIN), on your bench, keep him on the bench for now (no game today; his season value -4.0/g doesn't beat your weakest starter, Saddiq Bey, at -3.3/g, by 1+): minutes 27 \u2192 33 in his last 3 games (Dec 16\u2013Dec 21) vs 19 before, played 16 of them, usage 21% \u2192 19%; no teammate's injury behind it and it hasn't lasted 4 straight games yet, so this may fade. Doesn't add much in the categories you need this week. 2 games left this week, 4 next week (back-to-back Sun\u2013Mon).",
+       "text": "Kingston Flemings (SG, ATL), on your bench, keep him on the bench for now (no game today; his season value -4.3/g doesn't beat your weakest starter, Saddiq Bey, at -3.3/g, by 1+): minutes 22 \u2192 35 in his last 3 games (Dec 17\u2013Dec 20) vs 17 before, played 14 of them, usage 15% \u2192 18%, since Jalen Johnson went out [ESPN Dec 14: Out, Johnson will be re-evaluated in approximately 10-14 days due to a sprained left ankle,\u2026]. Fits FT% (close). 3 games left this week, 3 next week (back-to-back Sat\u2013Sun).",
+       "short": "Kingston Flemings (ATL, your bench): minutes 22 \u2192 35, usage 15% \u2192 18%; fits FT% (ESPN game logs through Dec 20)",
+       "links": [
+        [
+         "ESPN game log through Dec 20",
+         "https://www.espn.com/nba/player/gamelog/_/id/5149077"
+        ],
+        [
+         "ESPN Dec 14",
+         "https://www.espn.com/nba/player/_/id/4701230/jalen-johnson"
+        ]
+       ],
+       "where": "bench",
+       "push": false,
+       "id": "5149077",
+       "name": "Kingston Flemings",
+       "fade": false,
+       "fade_why": null,
+       "fade_clause": "",
+       "verdict": "keep him on the bench for now (no game today; his season value -4.3/g doesn't beat your weakest starter, Saddiq Bey, at -3.3/g, by 1+)"
+      },
+      {
+       "text": "Jonathan Kuminga (PF, MIN), on your bench, keep him on the bench for now (no game today; his season value -4.0/g doesn't beat your weakest starter, Saddiq Bey, at -3.3/g, by 1+): minutes 27 \u2192 33 in his last 3 games (Dec 16\u2013Dec 21) vs 19 before, played 16 of them, usage 21% \u2192 19%; no teammate's injury behind it and it hasn't lasted 4 straight games yet, so this may fade. Doesn't add much in the categories you need this week. 3 games left this week, 4 next week (back-to-back Sun\u2013Mon).",
        "short": "Jonathan Kuminga (MIN, your bench): minutes 27 \u2192 33; may fade (ESPN game logs through Dec 21)",
        "links": [
         [
@@ -3129,28 +3135,7 @@
        "verdict": "keep him on the bench for now (no game today; his season value -4.0/g doesn't beat your weakest starter, Saddiq Bey, at -3.3/g, by 1+)"
       },
       {
-       "text": "Khaman Maluach (C, PHX), free agent, rostered 6% (+2.1% in 3 days): minutes 20 \u2192 25 in his last 3 games (Dec 18\u2013Dec 21) vs 17 before, usage 15% \u2192 13%, since Collin Gillespie went out [ESPN Dec 21: Out, Gillespie (ankle) has been ruled out for Monday's game against the Timberwolves.]. Fits FG% (losing), REB (losing). 2 games left this week, 4 next week (back-to-back Wed\u2013Thu).",
-       "short": "Khaman Maluach (PHX, FA 6%): minutes 20 \u2192 25; fits FG%, REB (ESPN game logs through Dec 21)",
-       "links": [
-        [
-         "ESPN game log through Dec 21",
-         "https://www.espn.com/nba/player/gamelog/_/id/5203685"
-        ],
-        [
-         "ESPN Dec 21",
-         "https://www.espn.com/nba/player/_/id/4278585/collin-gillespie"
-        ]
-       ],
-       "where": "fa",
-       "push": false,
-       "id": "5203685",
-       "name": "Khaman Maluach",
-       "fade": false,
-       "fade_why": null,
-       "fade_clause": ""
-      },
-      {
-       "text": "Ryan Kalkbrenner (C, CHA), free agent, rostered 2% (+0.5% in 3 days): minutes 17 \u2192 23 in his last 3 games (Dec 18\u2013Dec 21) vs 17 before, played 16 of them, usage 10% \u2192 15%, since Kon Knueppel went out [ESPN Dec 20: Out, Knueppel (hamstring) is listed as out for Monday's game against the 76ers.]. Fits FG% (losing), REB (losing). 2 games left this week, 4 next week (back-to-back Sat\u2013Sun).",
+       "text": "Ryan Kalkbrenner (C, CHA), free agent, rostered 2% (+0.5% in 3 days): minutes 17 \u2192 23 in his last 3 games (Dec 18\u2013Dec 21) vs 17 before, played 16 of them, usage 10% \u2192 15%, since Kon Knueppel went out [ESPN Dec 20: Out, Knueppel (hamstring) is listed as out for Monday's game against the 76ers.]. Fits FG% (losing), REB (close). 3 games left this week, 4 next week (back-to-back Sat\u2013Sun).",
        "short": "Ryan Kalkbrenner (CHA, FA 2%): minutes 17 \u2192 23, usage 10% \u2192 15%; fits FG%, REB (ESPN game logs through Dec 21)",
        "links": [
         [
@@ -3171,7 +3156,7 @@
        "fade_clause": ""
       },
       {
-       "text": "Jaxson Hayes (C, UTAH), free agent, rostered 9% (-0.9% in 3 days): minutes 15 \u2192 21 in his last 3 games (Dec 16\u2013Dec 20) vs 21 before, played 14 of them, since Darryn Peterson went out [ESPN Dec 15: Out, Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of\u2026]. Fits FG% (losing), REB (losing). 2 games left this week, 4 next week (back-to-back Sat\u2013Sun).",
+       "text": "Jaxson Hayes (C, UTAH), free agent, rostered 9% (-0.9% in 3 days): minutes 15 \u2192 21 in his last 3 games (Dec 16\u2013Dec 20) vs 21 before, played 14 of them, since Darryn Peterson went out [ESPN Dec 15: Out, Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of\u2026]. Fits FG% (losing), REB (close). 3 games left this week, 3 next week (back-to-back Sat\u2013Sun).",
        "short": "Jaxson Hayes (UTAH, FA 9%): minutes 15 \u2192 21; fits FG%, REB (ESPN game logs through Dec 20)",
        "links": [
         [
@@ -3192,7 +3177,7 @@
        "fade_clause": ""
       },
       {
-       "text": "Nikola Vucevic (C, ORL), free agent, rostered 31% (+2.3% in 3 days): minutes 12 \u2192 30 in his last 3 games (Dec 18\u2013Dec 21) vs 17 before, played 14 of them, started 2 of 3 (0 of 17 before), since Franz Wagner went out [ESPN Dec 21: Out, Wagner (ankle) has been ruled out for Monday's game against Sacramento.]. Fits REB (losing), FT% (close). 2 games left this week, 4 next week (back-to-back Sat\u2013Sun).",
+       "text": "Nikola Vucevic (C, ORL), free agent, rostered 31% (+2.3% in 3 days): minutes 12 \u2192 30 in his last 3 games (Dec 18\u2013Dec 21) vs 17 before, played 14 of them, started 2 of 3 (0 of 17 before), since Franz Wagner went out [ESPN Dec 21: Out, Wagner (ankle) has been ruled out for Monday's game against Sacramento.]. Fits REB (close), FT% (close). 3 games left this week, 4 next week (back-to-back Sat\u2013Sun).",
        "short": "Nikola Vucevic (ORL, FA 31%): minutes 12 \u2192 30, now starting; fits REB, FT% (ESPN game logs through Dec 21)",
        "links": [
         [
@@ -3208,6 +3193,27 @@
        "push": false,
        "id": "6478",
        "name": "Nikola Vucevic",
+       "fade": false,
+       "fade_why": null,
+       "fade_clause": ""
+      },
+      {
+       "text": "Khaman Maluach (C, PHX), free agent, rostered 6% (+2.0% in 3 days): minutes 20 \u2192 25 in his last 3 games (Dec 18\u2013Dec 21) vs 17 before, usage 15% \u2192 13%, since Collin Gillespie went out [ESPN Dec 21: Out, Gillespie (ankle) has been ruled out for Monday's game against the Timberwolves.]. Fits FG% (losing), REB (close). 2 games left this week, 4 next week (back-to-back Wed\u2013Thu).",
+       "short": "Khaman Maluach (PHX, FA 6%): minutes 20 \u2192 25; fits FG%, REB (ESPN game logs through Dec 21)",
+       "links": [
+        [
+         "ESPN game log through Dec 21",
+         "https://www.espn.com/nba/player/gamelog/_/id/5203685"
+        ],
+        [
+         "ESPN Dec 21",
+         "https://www.espn.com/nba/player/_/id/4278585/collin-gillespie"
+        ]
+       ],
+       "where": "fa",
+       "push": false,
+       "id": "5203685",
+       "name": "Khaman Maluach",
        "fade": false,
        "fade_why": null,
        "fade_clause": ""
@@ -3265,8 +3271,8 @@
      ],
      "keep": [
       "4277956",
-      "4278073",
-      "4395702",
+      "4432165",
+      "4871145",
       "5149077"
      ],
      "shrink_ids": [
@@ -3274,37 +3280,31 @@
      ],
      "need": [
       "FT% (close)",
-      "REB (losing)",
-      "PTS (close)",
-      "3PM (close)",
-      "AST (close)",
+      "REB (close)",
       "FG% (losing)"
      ],
      "basis": "ESPN game logs through Dec 21; last 3 games vs his earlier games this season (a missed game counts as 0 min); usage % from ESPN box scores; injuries from ESPN's injury report. Ideas only: nothing is sent."
     },
     "games": {
      "now": {
-      "span": "Mon Dec 21\u2013Sat Dec 26",
+      "span": "Tue Dec 22\u2013Sun Dec 27",
       "groups": [
        [
-        3,
+        4,
         [
-         "DAL",
          "DET",
          "GS",
          "OKC",
-         "TOR",
          "WSH"
         ]
        ],
        [
-        2,
+        3,
         [
          "ATL",
          "BKN",
-         "BOS",
          "CHA",
-         "CHI",
+         "DAL",
          "DEN",
          "IND",
          "LAC",
@@ -3312,113 +3312,128 @@
          "MEM",
          "MIA",
          "MIN",
-         "NO",
          "NY",
          "ORL",
          "PHI",
-         "PHX",
          "POR",
          "SA",
+         "TOR",
          "UTAH"
         ]
        ],
        [
-        1,
+        2,
         [
+         "BOS",
+         "CHI",
          "CLE",
          "HOU",
          "MIL",
+         "NO",
+         "PHX",
          "SAC"
         ]
        ]
       ],
       "b2b": [
+       "ATL",
+       "BKN",
+       "CHA",
        "DAL",
        "DET",
        "GS",
+       "IND",
+       "LAC",
+       "MEM",
        "OKC",
+       "ORL",
+       "POR",
        "TOR",
+       "UTAH",
        "WSH"
       ]
      },
      "next": {
-      "span": "Sun Dec 27\u2013Sat Jan 2",
+      "span": "Mon Dec 28\u2013Sun Jan 3",
       "groups": [
        [
         4,
         [
-         "ATL",
-         "BKN",
          "BOS",
          "CHA",
          "CLE",
          "DEN",
-         "GS",
          "HOU",
-         "IND",
          "LAC",
          "LAL",
-         "MIA",
          "MIL",
          "MIN",
          "NO",
-         "NY",
          "OKC",
          "ORL",
-         "PHI",
          "PHX",
          "SA",
          "SAC",
-         "UTAH"
+         "TOR"
         ]
        ],
        [
         3,
         [
+         "ATL",
+         "BKN",
          "CHI",
          "DAL",
          "DET",
-         "POR",
-         "TOR",
+         "GS",
+         "IND",
+         "MIA",
+         "NY",
+         "PHI",
+         "UTAH",
          "WSH"
         ]
        ],
        [
         2,
         [
-         "MEM"
+         "MEM",
+         "POR"
         ]
        ]
       ],
       "b2b": [
        "BOS",
+       "CHA",
        "CHI",
        "CLE",
        "DAL",
        "DEN",
-       "GS",
        "HOU",
        "LAC",
+       "LAL",
        "MIL",
        "MIN",
        "NO",
        "NY",
+       "OKC",
        "ORL",
        "PHI",
        "PHX",
        "SA",
+       "SAC",
        "UTAH"
       ]
      },
      "mine": {
-      "now": 28,
-      "opp": 27,
-      "next": 53
+      "now": 38,
+      "opp": 36,
+      "next": 51
      },
      "streamers": [
-      "Aaron Nesmith (SG/SF, IND, 12% rostered): 2 games this week (We/Sa), +1.7 this week",
-      "Buddy Hield (SG/SF, CHI, 5% rostered): 2 games this week (We/Sa), +1.1 this week, helps 3PM",
-      "De'Andre Hunter (SF/PF, SAC, 15% rostered): 1 game this week (We), +0.4 this week, helps 3PM"
+      "Paul Reed (PF/C, DET, 24% rostered): 4 games this week (Tu/We/Sa/Su, back-to-back), +10.0 this week, helps FG%, REB, STL",
+      "Charles Bassey (C, GS, 6% rostered): 4 games this week (Tu/We/Fr/Su, back-to-back), +4.2 this week, helps FG%, REB",
+      "Kris Dunn (PG/SG, DEN, 14% rostered): 3 games this week (We/Fr/Su), +3.3 this week, helps STL"
      ],
      "basis": "Games from ESPN's NBA schedule; yours and theirs count a game only when a starting spot is free that day. Streamers: free agents worth the most over those games, on the categories you need this week (the Players page \"Wk\", need-weighted)."
     },
@@ -3435,7 +3450,7 @@
      "source": "3-Ball league sheet: picks updated 3/19/26, minors log through 8/20/26; read 2026-10-30"
     },
     "experts": null,
-    "built": "Tue 1:12a",
+    "built": "Tue 2:07a",
     "skipped": []
    },
    "app": {
@@ -3443,7 +3458,7 @@
     "lineup": "https://fantasy.espn.com/basketball/team?leagueId=184031&teamId=7",
     "add": "https://fantasy.espn.com/basketball/players/add?leagueId=184031&teamId=7"
    },
-   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (1:00am CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
+   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (2:00am CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
   },
   "Ball is Life": {
    "name": "Ball is Life",
@@ -3473,7 +3488,7 @@
       "NO GAME"
      ],
      "cv": {
-      "v": 3.6,
+      "v": 3.59,
       "rk": 18,
       "wk": 21.8,
       "src": "27 g"
@@ -3563,7 +3578,7 @@
      "cv": {
       "v": 0.29,
       "rk": 58,
-      "wk": 11.9,
+      "wk": 11.8,
       "src": "28 g"
      },
      "news": null
@@ -4152,7 +4167,7 @@
     },
     "assets": null,
     "experts": null,
-    "built": "Tue 1:12a",
+    "built": "Tue 2:07a",
     "skipped": []
    },
    "app": {
@@ -4160,7 +4175,7 @@
     "lineup": "https://fantasy.espn.com/basketball/team?leagueId=190278&teamId=5",
     "add": "https://fantasy.espn.com/basketball/players/add?leagueId=190278&teamId=5"
    },
-   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (1:00am CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
+   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (2:00am CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
   }
  }
 }
