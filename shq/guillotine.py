@@ -237,6 +237,22 @@ def v2_rows(v2, names=None, teams=None):
     return rows
 
 
+def still_open(v2, rosters, my_roster_id):
+    """`v2` without the free adds that can't be made any more, by this run's live rosters: the player has joined a
+    team, or the drop has left mine. bids.json is built a few times a day (Dec 23: "Add Jonathan Taylor now" 15 minutes
+    after a rival added him, and Ashton Jeanty 70 minutes after). Waiver claims stay: those players may still show
+    on a roster until the cut goes through."""
+    owned = {str(p) for r in rosters or [] for p in r.get("players") or []}
+    mine = {str(p) for r in rosters or [] if r.get("roster_id") == my_roster_id for p in r.get("players") or []}
+    if not mine:   # no live roster to check against: leave v2's list alone
+        return v2
+
+    def gone(x):
+        return x.get("source") == "free agent" and (
+            str(x.get("sleeper_id")) in owned or bool(x.get("drop_id") and str(x["drop_id"]) not in mine))
+    return {**v2, "bids": [x for x in v2.get("bids") or [] if not gone(x)]}
+
+
 def live_teams(v2, ctx, league):
     """{Sleeper id: NFL team} for War Room v2's players from this run's Sleeper data (shq/leagues.make_player: live
     projections' team first); best-effort, {} on any error."""
@@ -338,7 +354,10 @@ def analyze(league, ctx, now, sims=SIMS, past=None, v2=None):
 
     source, model = {"name": "dashboard model"}, None
     try:
-        rows = v2_rows(v2, labels(league.users), live_teams(v2, ctx, league)) if v2_current(v2, ctx.week, now) else None
+        rows = None
+        if v2_current(v2, ctx.week, now):
+            v2 = still_open(v2, league.rosters, league.my_roster_id)
+            rows = v2_rows(v2, labels(league.users), live_teams(v2, ctx, league))
     except (TypeError, ValueError, AttributeError):   # a malformed bids.json: keep the model's own bids
         rows = None
     if rows is not None:

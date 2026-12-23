@@ -255,6 +255,19 @@ class WarRoomV2(unittest.TestCase):
         self.assertEqual(g.on_waivers([chop, run], NOW), set())
         self.assertEqual(g.on_waivers([chop], NOW + dt.timedelta(days=8)), set())   # its Wednesday run is long past
 
+    def test_free_adds_a_rival_took_are_left_out(self):
+        """Dec 23: Taylor joined a rival at 12:39pm; the 12:55pm run still said "add Jonathan Taylor now"."""
+        rosters = [{"roster_id": 1, "players": ["6813"]}, {"roster_id": 14, "players": ["4983", "9506"]}]
+        row = {"call": "Add free", "source": "free agent", "drop_id": "4983"}
+        v2 = {"week": 16, "bids": [{**row, "sleeper_id": "6813", "name": "Taken"}, {**row, "sleeper_id": "3294", "name": "Open"},
+                                   {**row, "sleeper_id": "1", "name": "Drop gone", "drop_id": "77"},
+                                   {**row, "sleeper_id": "2", "name": "Open spot", "drop_id": None},
+                                   {**row, "sleeper_id": "6813", "name": "Claim", "source": "waivers", "call": "Bid"}]}
+        self.assertEqual([x["name"] for x in g.still_open(v2, rosters, 14)["bids"]], ["Open", "Open spot", "Claim"])
+        self.assertEqual(len(v2["bids"]), 5)                          # the file's own list is untouched
+        self.assertIs(g.still_open(v2, [], 14), v2)                   # rosters unread: nothing is hidden
+        self.assertIs(g.still_open(v2, [{"roster_id": 14, "players": None}], 14), v2)
+
     def test_load_v2_and_reserve(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "bids.json"
