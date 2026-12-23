@@ -213,3 +213,30 @@ Nothing to grade: no pool had games this week. All three sites were read read-on
 
 **Next: BTO week 15 (Dec 17-21)**
 - 16 games are posted and due Fri Dec 18, 8:00pm CT. SF @ LAC locks Thu 7:15pm, before Thursday night's final card, so Wednesday's draft is the last card before that game locks.
+
+## Week 16 (CFBD 16, BTO's own "Week 15", Dec 17-21) — graded Wed Dec 23, 2026
+The Tuesday 8pm run started late, Wed 9:00am. All three sites were read read-only in Michael's Chrome and all were signed in. Only BTO had games. The card graded is the last one posted, the Friday Dec 18 rerun (6:29pm).
+
+**Records (card vs entered)**
+- BTO card: 2-1, net +$2,940. BYU +2.5 ($1,470) won 31-21 over Indiana, App State -3.5 ($2,940) won 45-10, Tennessee -3.5 ($1,470) lost 24-25 to Iowa.
+- BTO entered: 1-2, net -$1,470. App State -4.5 ($1,740) won, Tennessee -2.5 ($1,470) lost, Cleveland +3.5 ($1,740) lost 13-21 to the Giants.
+- CFP and Yahoo: no games; both seasons are over.
+
+**Standings**
+- BTO: $5,890, #14 of 49 (was #11), now One Bet mode. Playoff line: #12 has $7,270, #13 $6,220. Leader $25,900.
+- CFP: 0 pts, out. The leaderboard is unchanged; final leader 94,000.
+- Yahoo: 209 pts, 4th of 14, final. 1st 219, 2nd 217, 3rd 213. Still 12 points dropped.
+
+**Differences (judged on pre-kickoff information)**
+- Third bet, card BYU +2.5 vs entered Cleveland +3.5: the card was better. BYU was a 1.5-point market favorite and the pool was giving it 1.5 points; the card had it at 60% to cover. The card's page had Cleveland at 46% at the pool line, before line points; one line point crosses 3, which makes it roughly a coin flip (my estimate, not a card number). The result agreed, and this swap was $3,210 of the $4,410 gap. BYU also locked at 7:00pm Friday, 31 minutes after the card was posted. Not confirmed: whether he saw it in time.
+- App State stake and line points, card $2,940 with 2 line points vs entered $1,740 with 1: the card was better if its 62% was right, because the 2x rule lets the biggest bet go on the best number. It cost $1,200 of the gap. The line points didn't matter in a 35-point win.
+- Tennessee line points, card 1 vs entered 2: no real difference. It was the required Big Game and close to a coin flip (54% on the card). It lost outright, so no number of line points would have saved it.
+
+**Process vs outcome**
+- Good decision that won: BYU. The pool line was 3 points off the market, and that gap was visible before kickoff. Tennessee was a near coin flip that the rules required, and it lost by 1.
+- Card vs entries: his two changes (Cleveland for BYU, a flatter stake on App State) cost $4,410 against the card. With the card he'd have $10,300 and be about #7. It's one week and three bets, so it's thin evidence about his judgment. What repeats is the method: a pool line well off the market beats a line that matches it.
+- Lesson: post the card well before the first game it uses locks. The Wednesday card's Alabama and Chargers bets had already locked when Friday's rerun went up, and the new BYU pick left him 31 minutes to act. No change to how picks are made.
+
+**Next: BTO week 16 (Dec 24-28), the last regular-season week**
+- 16 games are posted and saved for tonight's draft; nothing was picked on the site when read. Bets are due Fri Dec 25, 8:00pm CT, but two games lock Thursday (San Diego State @ UNLV 6:00pm, Texans @ Eagles 7:15pm) and three lock Friday from noon.
+- One Bet mode: the site requires one bet of the whole $5,890 with 4 line points. The top 12 make the playoffs; a win puts him at $11,780, a loss at $0.
