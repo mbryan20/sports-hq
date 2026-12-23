@@ -1,0 +1,51 @@
+name: Guillotine bid fallback
+
+# Tuesday only: when the laptop's 7:11am bid check hasn't pushed by 9:05am CT, send Michael the War Room's claim list
+# (shq/bid_fallback.py). Dec 22: the laptop was offline, so neither the check nor the evening safety net ran.
+# No schedule of its own: GitHub runs its clock hours late (Dec 22: the 8:10am slot started at 12:13pm). It starts after
+# every War Room v2 build instead (six Tuesday morning slots plus the laptop's kicks). The first one after 3:20am waits
+# here until 9:05, so one early slot firing is enough. A later run sees the push already went out and stops.
+on:
+  workflow_run:
+    workflows: ["War Room v2"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      dry_run: {description: "Print the push, don't send it (any day)", type: boolean, default: true}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guillotine-bid-fallback
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - name: Wait for 9:05am CT on a Tuesday morning
+        if: github.event_name != 'workflow_dispatch'
+        run: python -u -m shq.bid_fallback --wait
+      - name: Send the War Room list if no bid check went out
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: |
+          git pull -q --ff-only origin main || echo "couldn't refresh the War Room data: using this copy"
+          python -m shq.bid_fallback ${{ inputs.dry_run && '--force' || '' }}
+      - name: Push alert on failure
+        if: failure()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          [ "$(TZ=America/Chicago date +%u)" = 2 ] || exit 0
+          curl -s -o /dev/null -H "Title: Guillotine bid fallback failed" -H "Priority: 4" -H "Tags: x" \
+            -H "Click: https://mbryan20.github.io/sports-hq/war-room-v2/" \
+            -d "Couldn't tell whether today's bid check ran. Tap for the War Room's bids. Waivers run Wed ~2:15am CT." "https://ntfy.sh/$NTFY_TOPIC"
