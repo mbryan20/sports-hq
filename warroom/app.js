@@ -171,9 +171,10 @@ function drawBids() {
       + (r.freed ? `<div class="opts">${opts(r)}</div><div class="sub">Rivals: ${rivals(r)}</div>` : '')
       + `${why(r)}<div class="foot"><span class="sub">Call ${qx('call')}</span>${btn(r)}</div></details>`;
   }
-  $('cand').innerHTML = html + '</tbody>';
-  $('cards').innerHTML = cards || '<p class="sub">No players match.</p>';
-  $('bidcount').textContent = `${out.length} of ${rows.length} players`;
+  const none = rows.length ? 'No players match.' : 'No free player adds even half a point to your lineup over the weeks left, so there is nobody to add for points.';
+  $('cand').innerHTML = out.length ? html + '</tbody>' : `<tbody><tr><td class="wrap">${none}</td></tr></tbody>`;
+  $('cards').innerHTML = cards || `<p class="sub">${none}</p>`;
+  $('bidcount').textContent = rows.length ? `${out.length} of ${rows.length} players` : '';
   document.querySelectorAll('#cand button.add, #cards button.add').forEach(b => b.onclick = () => { const s = b.dataset.s; S.adds.has(s) ? S.adds.delete(s) : S.adds.add(s); rerender(); });
   document.querySelectorAll('#bidbar .chip').forEach(b => b.onclick = () => { VIEW.pos = b.dataset.pos; saveView(); drawBids(); });
   $('bshow').onchange = e => { VIEW.show = e.target.value; saveView(); drawBids(); };
@@ -307,8 +308,10 @@ function planHtml() {
   // "Reversed: why" (job rule 3d): how this list changed since it was first posted for this waiver run
   const changes = (fromJson ? D.changes || [] : []).slice(-6);
   const when = open && D.waivers ? `before waivers run (${esc(D.waivers)})` : 'this week (nothing on waivers until the next cut)';
+  const cover = thinSpots().map(x => `<p><b>No cover at ${x.pos}:</b> ${esc(D.P[x.starter].n)} is ${x.tag.toLowerCase()} and your only ${x.pos}. Best healthy free ${x.pos}: <b>${esc(D.P[x.cover].n)}</b> (${fmt(x.pts)} projected in week ${W0}).</p>`).join('');
   return `<div class="plan"><p><b>Your moves ${when}:</b></p>`
-    + (li.length ? `<ol>${li.join('')}</ol>` : '<p>Nothing worth claiming or adding this week.</p>')
+    + (li.length ? `<ol>${li.join('')}</ol>` : `<p>${cover ? 'Nobody to add for points this week, but one spot needs cover.' : 'Nothing worth claiming or adding this week.'}</p>`)
+    + cover
     + (changes.length ? (() => { const news = changes.filter(c => c.news), n = changes.length;
       return `<details class="sub" id="changed"><summary><b>${n} change${n === 1 ? '' : 's'} since this week's first list.</b> `
         + (news.length ? `News is behind ${news.length === n ? (n === 1 ? 'it' : 'all of them') : news.length}: ${news.map(c => esc(c.name)).join(', ')}.` : 'No news behind them: keep the claims you have.')

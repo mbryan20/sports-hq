@@ -282,6 +282,20 @@ class BidRules(unittest.TestCase):
         D["rules"] = {"rival_free_adds": 0}                             # 0 = today's rosters, as before
         self.assertEqual(self.run_js(D, "teamProj('2')[9]"), 0)
 
+    def test_only_hurt_quarterback_names_the_best_free_cover(self):
+        # Dec 23: Burrow (Questionable) was his only QB and the bid table was just blank
+        players = {"q": {"p": "QB", "own": 1, "si": "Questionable", "pw": [20] * 4}, "r": {"p": "QB", "own": 2, "pw": [30] * 4},
+                   "a": {"p": "QB", "pw": [18] * 4}, "b": {"p": "QB", "pw": [23] * 4}, "h": {"p": "QB", "si": "Questionable", "pw": [25] * 4}, "t": {"p": "TE", "own": 1, "pw": [9] * 4}}
+        D = self.league(None, roster=["q", "t"], players=players)
+        D["teams"]["2"]["roster"] = ["r"]
+        self.assertEqual(self.run_js(D, "thinSpots()"), [{"pos": "QB", "starter": "q", "tag": "Questionable", "cover": "b", "pts": 23}])
+        D["P"]["q"]["si"] = ""
+        self.assertEqual(self.run_js(D, "thinSpots()"), [])                   # healthy: nothing to say
+        D["P"]["q"]["si"] = "Questionable"
+        D["P"]["a"]["own"] = 1
+        D["teams"]["1"]["roster"].append("a")
+        self.assertEqual(self.run_js(D, "thinSpots()"), [])                   # already covered
+
     def test_played_games_count_their_real_scores(self):
         # Dec 12: cut odds kept pregame projections all weekend. A finished starter keeps his slot and his points, a benched
         # player whose game is over can't be swapped in, and nobody can pick up a free agent whose game is over.

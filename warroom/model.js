@@ -423,6 +423,20 @@ function freedPlayers() {
   return D.teams[CUT].roster.filter(s => D.P[s] && !owned.has(s));
 }
 
+// one-deep spots (Dec 23): your only QB or TE carries an injury tag and nobody on your bench covers him, so name the
+// best healthy free player at the spot. The bid table can't show this: cover adds nothing while the starter plays.
+function thinSpots() {
+  const owned = new Set(); for (const t of ALIVE) D.teams[t].roster.forEach(s => owned.add(s));
+  return ['QB', 'TE'].flatMap(pos => {
+    const mine = roster(ME).filter(s => D.P[s] && D.P[s].p === pos);
+    const tag = mine.length === 1 && [D.P[mine[0]].inj, D.P[mine[0]].si].find(x => ['Questionable', 'Doubtful', 'Out'].includes(x));
+    if (!tag) return [];
+    const best = Object.keys(D.P).filter(s => D.P[s].p === pos && D.P[s].own === 0 && !owned.has(s) && !D.P[s].inj && !D.P[s].si && proj(s, W0) > 0)
+      .sort((a, b) => proj(b, W0) - proj(a, W0))[0];
+    return best ? [{ pos, starter: mine[0], tag, cover: best, pts: proj(best, W0) }] : [];
+  });
+}
+
 function candidates() {
   const freed = freedPlayers();
   const owned = new Set(); for (const t of ALIVE) D.teams[t].roster.forEach(s => owned.add(s));
