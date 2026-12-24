@@ -1,7 +1,7 @@
 {
  "league": "Damon’s Guillotine League 2026",
- "data_as_of": "Week 15 final; robert8063 cut in week 15 (confirmed); moves through Wed 12:39p CT",
- "last_sleeper_move": "2026-12-23T18:39:55Z",
+ "data_as_of": "Week 15 final; robert8063 cut in week 15 (confirmed); moves through Thu 8:45a CT",
+ "last_sleeper_move": "2026-12-24T14:45:22Z",
  "week": 16,
  "last_week": 17,
  "cut": {
@@ -21,7 +21,7 @@
   "recommended_bids_total": 0,
   "dollars_per_win_point": null,
   "reserve_released": false,
-  "my_cut_risk": 0.231
+  "my_cut_risk": 0.239
  },
  "settings": {
   "projections": "Sleeper weekly",
@@ -36,12 +36,12 @@
   "price_model": "rival by rival (fitted on 3028 rival-player chances)"
  },
  "me": {
-  "cut_risk_next_week": 0.231,
+  "cut_risk_next_week": 0.239,
   "expected_weeks_left": 1,
-  "win_odds": 0.245,
-  "top2_odds": 0.769,
-  "goal_odds": 0.507,
-  "projected_next_week": 173
+  "win_odds": 0.248,
+  "top2_odds": 0.761,
+  "goal_odds": 0.505,
+  "projected_next_week": 172.6
  },
  "cut_risks": [
   {
@@ -50,32 +50,32 @@
    "faab": 0,
    "boldest_bid_pct": 100,
    "projected_next_week": 154.4,
-   "cut_risk_next_week": 0.609,
+   "cut_risk_next_week": 0.612,
    "expected_weeks_left": 0.5,
-   "win_odds": 0.131,
-   "top2_odds": 0.391
+   "win_odds": 0.125,
+   "top2_odds": 0.388
   },
   {
    "team": "michaelbryan",
    "me": true,
    "faab": 1,
    "boldest_bid_pct": 86,
-   "projected_next_week": 173,
-   "cut_risk_next_week": 0.231,
+   "projected_next_week": 172.6,
+   "cut_risk_next_week": 0.239,
    "expected_weeks_left": 1,
-   "win_odds": 0.245,
-   "top2_odds": 0.769
+   "win_odds": 0.248,
+   "top2_odds": 0.761
   },
   {
    "team": "damonhawk1",
    "me": false,
    "faab": 5,
    "boldest_bid_pct": 100,
-   "projected_next_week": 179.4,
-   "cut_risk_next_week": 0.16,
+   "projected_next_week": 180.6,
+   "cut_risk_next_week": 0.15,
    "expected_weeks_left": 1.5,
-   "win_odds": 0.623,
-   "top2_odds": 0.84
+   "win_odds": 0.627,
+   "top2_odds": 0.85
   }
  ],
  "freed_players": [],
@@ -129,7 +129,7 @@
    "ir": false,
    "season_avg": 21.8,
    "last3_avg": 19.3,
-   "proj_next_week": 19.8,
+   "proj_next_week": 19.5,
    "bye_week": null
   },
   {
@@ -173,28 +173,28 @@
   },
   {
    "slot": "K",
-   "sleeper_id": "7839",
-   "name": "Evan McPherson",
+   "sleeper_id": "11786",
+   "name": "Cam Little",
    "pos": "K",
-   "team": "CIN",
+   "team": "JAX",
    "injury": null,
    "ir": false,
-   "season_avg": 9.4,
-   "last3_avg": 10,
-   "proj_next_week": 8.9,
+   "season_avg": 10.5,
+   "last3_avg": 7.7,
+   "proj_next_week": 8.1,
    "bye_week": null
   },
   {
    "slot": "DEF",
-   "sleeper_id": "CAR",
-   "name": "CAR DEF",
+   "sleeper_id": "NO",
+   "name": "NO DEF",
    "pos": "DEF",
-   "team": "CAR",
+   "team": "NO",
    "injury": null,
    "ir": false,
-   "season_avg": 5.4,
-   "last3_avg": 3.3,
-   "proj_next_week": 7.6,
+   "season_avg": 4.4,
+   "last3_avg": 5,
+   "proj_next_week": 8.3,
    "bye_week": null
   },
   {
@@ -233,7 +233,7 @@
    "ir": false,
    "season_avg": 13,
    "last3_avg": 15.3,
-   "proj_next_week": 13.2,
+   "proj_next_week": 13.1,
    "bye_week": null
   },
   {
@@ -857,11 +857,6 @@
    "Justin Herbert",
    "QB",
    "LAC"
-  ],
-  "6798": [
-   "Jalen Reagor",
-   "WR",
-   "MIA"
   ],
   "6801": [
    "Tee Higgins",
@@ -3078,7 +3073,7 @@
  "worst_case_spend": 0,
  "rules": {
   "reserve": 5,
-  "reserve_rule": "keeps $5 while your cut risk this week is under 25%; at 25% or more, a claim that lowers it by 2+ pts may use it (now 23%: kept)",
+  "reserve_rule": "keeps $5 while your cut risk this week is under 25%; at 25% or more, a claim that lowers it by 2+ pts may use it (now 24%: kept)",
   "league_winners": [],
   "big_bid_cap": 3,
   "marginal": "K, DEF and adds worth under 2 lineup pts a week go in at $0",
