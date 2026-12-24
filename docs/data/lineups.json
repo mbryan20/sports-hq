@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T21:02:22Z",
+ "updated": "2026-12-24T21:07:00Z",
  "week": 16,
  "leagues": {
   "Kosmonauts": {
@@ -260,11 +260,11 @@
       "J.J. McCarthy": "QB22 this week, QB21 lately"
      },
      "disagree": [
-      "Free agent Juwan Johnson (NO) is TE11 with the experts this week, ahead of your starter Tommy Tremble (TE24); we project 6.7 vs 7.3."
+      "Free agent Gunnar Helm (TEN) is TE10 with the experts this week, ahead of your starter Tommy Tremble (TE24); we project 5.8 vs 7.3."
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Thu 3:02p",
+    "built": "Thu 3:07p",
     "skipped": []
    },
    "app": {
@@ -284,7 +284,7 @@
    "opponent": "Free Higgins",
    "opp_proj": 137.7,
    "roster_synced": null,
-   "proj": 112.0,
+   "proj": 100.3,
    "starters": [
     {
      "slot": "QB",
@@ -313,7 +313,7 @@
      "status": null,
      "why": "",
      "flags": [],
-     "exp": "RB55 this week, RB35 lately",
+     "exp": "RB54 this week, RB35 lately",
      "news": null
     },
     {
@@ -379,7 +379,7 @@
      "status": null,
      "why": "",
      "flags": [],
-     "exp": "TE34 this week, TE26 lately",
+     "exp": "TE35 this week, TE26 lately",
      "news": null
     },
     {
@@ -391,12 +391,12 @@
      "kickoff": "2026-12-26T01:15:00Z",
      "started": false,
      "proj": 11.7,
-     "status": "Q",
-     "why": "Sleeper: Questionable",
+     "status": "OUT",
+     "why": "ESPN: Out",
      "flags": [
-      "Q"
+      "OUT"
      ],
-     "exp": "RB53 this week, RB12 lately",
+     "exp": "RB86 this week, RB12 lately",
      "news": {
       "note": "Charbonnet (concussion) didn't practice Wednesday, Bob Condotta of The Seattle Times reports.",
       "at": "2026-12-23T22:13:00Z",
@@ -483,7 +483,7 @@
      "flags": [
       "Q"
      ],
-     "exp": "RB74 this week, RB21 lately",
+     "exp": "RB71 this week, RB21 lately",
      "news": {
       "note": "Rodriguez (neck) was a limited participant in Wednesday's practice.",
       "at": "2026-12-23T21:37:00Z",
@@ -523,7 +523,7 @@
      "status": null,
      "why": "",
      "flags": [],
-     "exp": "WR82 this week, WR51 lately",
+     "exp": "WR81 this week, WR51 lately",
      "news": null
     },
     {
@@ -540,7 +540,7 @@
      "flags": [
       "Q"
      ],
-     "exp": "RB61 this week, RB33 lately",
+     "exp": "RB59 this week, RB33 lately",
      "news": {
       "note": "Dolphins head coach Jeff Hafley said that Wright (shoulder) will be a limited participant in Thursday's practice, Marcel Louis-Jacques of ESPN.com reports.",
       "at": "2026-12-24T15:59:00Z",
@@ -683,7 +683,7 @@
      "status": null,
      "why": "",
      "flags": [],
-     "exp": "RB52 this week",
+     "exp": "RB51 this week",
      "news": null
     },
     {
@@ -698,7 +698,7 @@
      "status": null,
      "why": "",
      "flags": [],
-     "exp": "WR90 this week, WR55 lately",
+     "exp": "WR89 this week, WR55 lately",
      "news": null
     },
     {
@@ -717,7 +717,7 @@
     }
    ],
    "advice": {
-    "matchup": "112.0 vs 137.7 (Free Higgins): projected to lose by 25.7 \u00b7 Out of the playoff race: draft pick #3 now",
+    "matchup": "100.3 vs 137.7 (Free Higgins): projected to lose by 37.4 \u00b7 Out of the playoff race: draft pick #3 now",
     "draft": {
      "out": true,
      "eliminated": true,
@@ -730,7 +730,9 @@
      "text": "Out of the playoff race (4-10, can't make the playoffs). Draft-pick mode: worst record picks first, fewer points breaks a tie. Normal lineups stay; small start/sit swaps and points-only pickups are left out (rule 17)."
     },
     "danger": false,
-    "fixes": [],
+    "fixes": [
+     "Zach Charbonnet (FLEX) OUT (ESPN: Out) \u2192 start Tre Tucker (9.9 proj) [ESPN, Dec 23 4:13p: Charbonnet (concussion) didn't practice Wednesday, Bob Condotta of The Seattle Times reports.]"
+    ],
     "moves": [
      "Start Mike Gesicki (8.0) over Kenyon Sadiq (5.0) at TE, +3.0"
     ],
@@ -769,34 +771,34 @@
      "published": true,
      "names": {
       "Caleb Williams": "QB7 this week",
-      "Kaelon Black": "RB55 this week, RB35 lately",
+      "Kaelon Black": "RB54 this week, RB35 lately",
       "Bhayshul Tuten": "RB8 this week, RB10 lately",
       "Garrett Wilson": "WR22 this week, WR17 lately",
       "Tetairoa McMillan": "WR16 this week, WR10 lately",
-      "Kenyon Sadiq": "TE34 this week, TE26 lately",
-      "Zach Charbonnet": "RB53 this week, RB12 lately",
+      "Kenyon Sadiq": "TE35 this week, TE26 lately",
+      "Zach Charbonnet": "RB86 this week, RB12 lately",
       "Rhamondre Stevenson": "RB16 this week",
       "Tre Tucker": "WR42 this week, WR43 lately",
-      "Chris Rodriguez Jr.": "RB74 this week, RB21 lately",
+      "Chris Rodriguez Jr.": "RB71 this week, RB21 lately",
       "Will Shipley": "RB56 this week, RB49 lately",
-      "Keon Coleman": "WR82 this week, WR51 lately",
-      "Jaylen Wright": "RB61 this week, RB33 lately",
+      "Keon Coleman": "WR81 this week, WR51 lately",
+      "Jaylen Wright": "RB59 this week, RB33 lately",
       "Devaughn Vele": "WR62 this week, WR39 lately",
       "Malachi Fields": "WR60 this week, WR38 lately",
       "Ja'Kobi Lane": "WR75 this week, WR63 lately",
       "Stefon Diggs": "WR38 this week, WR23 lately",
       "Evan Engram": "TE42 this week, TE25 lately",
       "Mike Gesicki": "TE29 this week, TE19 lately",
-      "Brian Robinson Jr.": "RB52 this week",
-      "Jalen Nailor": "WR90 this week, WR55 lately",
+      "Brian Robinson Jr.": "RB51 this week",
+      "Jalen Nailor": "WR89 this week, WR55 lately",
       "Tanner McKee": "QB31 this week, QB35 lately"
      },
      "disagree": [
-      "Free agent Colby Parkinson (LAR) is TE17 with the experts this week, ahead of your starter Kenyon Sadiq (TE34); we project 6.5 vs 5.0."
+      "Free agent Colby Parkinson (LAR) is TE16 with the experts this week, ahead of your starter Kenyon Sadiq (TE35); we project 6.5 vs 5.0."
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Thu 3:02p",
+    "built": "Thu 3:07p",
     "skipped": []
    },
    "app": {
@@ -1096,7 +1098,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Thu 3:02p",
+    "built": "Thu 3:07p",
     "skipped": [],
     "guillotine": {
      "week": 16,
@@ -1306,7 +1308,7 @@
      "status": null,
      "why": "",
      "flags": [],
-     "exp": "RB29 this week, RB28 lately",
+     "exp": "RB31 this week, RB28 lately",
      "news": null
     },
     {
@@ -1353,7 +1355,7 @@
      "flags": [
       "Q"
      ],
-     "exp": "RB23 this week, RB15 lately",
+     "exp": "RB24 this week, RB15 lately",
      "news": {
       "note": "Head coach Jeff Hafley said that Gordon (ankle) will remain a limited participant in Thursday's practice, but the running back is \"hopeful\" to play Sunday versus the Chargers, Marcel Louis-Jacques of ESPN.com reports.",
       "at": "2026-12-24T15:46:00Z",
@@ -1404,7 +1406,7 @@
      "status": null,
      "why": "",
      "flags": [],
-     "exp": "TE34 this week, TE26 lately",
+     "exp": "TE35 this week, TE26 lately",
      "news": null
     },
     {
@@ -1434,7 +1436,7 @@
      "status": null,
      "why": "",
      "flags": [],
-     "exp": "RB36 this week, RB34 lately",
+     "exp": "RB37 this week, RB34 lately",
      "news": null
     },
     {
@@ -1449,7 +1451,7 @@
      "status": null,
      "why": "",
      "flags": [],
-     "exp": "WR87 this week, WR68 lately",
+     "exp": "WR86 this week, WR68 lately",
      "news": null
     },
     {
@@ -1466,7 +1468,7 @@
      "flags": [
       "Q"
      ],
-     "exp": "RB74 this week, RB21 lately",
+     "exp": "RB71 this week, RB21 lately",
      "news": {
       "note": "Rodriguez (neck) was a limited participant in Wednesday's practice.",
       "at": "2026-12-23T21:37:00Z",
@@ -1521,7 +1523,7 @@
      "status": null,
      "why": "",
      "flags": [],
-     "exp": "WR45 this week, WR42 lately",
+     "exp": "WR46 this week, WR42 lately",
      "news": null
     },
     {
@@ -1538,7 +1540,7 @@
      "flags": [
       "Q"
      ],
-     "exp": "RB61 this week, RB33 lately",
+     "exp": "RB59 this week, RB33 lately",
      "news": {
       "note": "Dolphins head coach Jeff Hafley said that Wright (shoulder) will be a limited participant in Thursday's practice, Marcel Louis-Jacques of ESPN.com reports.",
       "at": "2026-12-24T15:59:00Z",
@@ -1601,29 +1603,29 @@
       "Kenneth Walker III": "RB4 this week, RB2 lately",
       "Christian McCaffrey": "RB3 this week",
       "Dallas Goedert": "TE23 this week, TE12 lately",
-      "Cam Skattebo": "RB29 this week, RB28 lately",
+      "Cam Skattebo": "RB31 this week, RB28 lately",
       "Denzel Boston": "WR31 this week, WR28 lately",
       "Christian Watson": "WR8 this week, WR9 lately",
-      "Ollie Gordon II": "RB23 this week, RB15 lately",
+      "Ollie Gordon II": "RB24 this week, RB15 lately",
       "Daniel Jones": "not ranked to play this week, QB22 lately",
       "Makai Lemon": "WR69 this week, WR47 lately",
-      "Kenyon Sadiq": "TE34 this week, TE26 lately",
+      "Kenyon Sadiq": "TE35 this week, TE26 lately",
       "Tre Tucker": "WR42 this week, WR43 lately",
-      "Rico Dowdle": "RB36 this week, RB34 lately",
-      "Xavier Worthy": "WR87 this week, WR68 lately",
-      "Chris Rodriguez Jr.": "RB74 this week, RB21 lately",
+      "Rico Dowdle": "RB37 this week, RB34 lately",
+      "Xavier Worthy": "WR86 this week, WR68 lately",
+      "Chris Rodriguez Jr.": "RB71 this week, RB21 lately",
       "Chig Okonkwo": "TE28 this week, TE8 lately",
       "Mason Rudolph": "QB29 this week, QB19 lately",
-      "Xavier Hutchinson": "WR45 this week, WR42 lately",
-      "Jaylen Wright": "RB61 this week, RB33 lately",
+      "Xavier Hutchinson": "WR46 this week, WR42 lately",
+      "Jaylen Wright": "RB59 this week, RB33 lately",
       "Malik Willis": "QB23 this week, QB28 lately"
      },
      "disagree": [
-      "Free agent Gunnar Helm (TEN) is TE12 with the experts this week, ahead of your starter Dallas Goedert (TE23); we project 9.9 vs 7.2."
+      "Free agent Gunnar Helm (TEN) is TE10 with the experts this week, ahead of your starter Dallas Goedert (TE23); we project 9.9 vs 7.2."
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Thu 3:02p",
+    "built": "Thu 3:07p",
     "skipped": []
    },
    "app": {
@@ -1780,7 +1782,7 @@
      "status": null,
      "why": "",
      "flags": [],
-     "exp": "TE18 this week, TE10 lately",
+     "exp": "TE19 this week, TE10 lately",
      "news": null
     },
     {
@@ -1910,7 +1912,7 @@
      "flags": [
       "Q"
      ],
-     "exp": "RB23 this week, RB15 lately",
+     "exp": "RB24 this week, RB15 lately",
      "news": {
       "note": "Head coach Jeff Hafley said that Gordon (ankle) will remain a limited participant in Thursday's practice, but the running back is \"hopeful\" to play Sunday versus the Chargers, Marcel Louis-Jacques of ESPN.com reports.",
       "at": "2026-12-24T15:46:00Z",
@@ -1984,25 +1986,25 @@
       "Caleb Williams": "QB7 this week",
       "Javonte Williams": "RB12 this week, RB10 lately",
       "Christian Watson": "WR8 this week, WR9 lately",
-      "Dalton Kincaid": "TE18 this week, TE10 lately",
+      "Dalton Kincaid": "TE19 this week, TE10 lately",
       "Rome Odunze": "WR19 this week, WR22 lately",
       "Zay Flowers": "WR15 this week, WR10 lately",
       "David Montgomery": "not ranked to play this week, RB24 lately",
       "Jaylen Waddle": "WR44 this week, WR33 lately",
       "Rhamondre Stevenson": "RB16 this week",
-      "Ollie Gordon II": "RB23 this week, RB15 lately",
+      "Ollie Gordon II": "RB24 this week, RB15 lately",
       "Emmett Johnson": "RB50 this week, RB40 lately",
       "Dallas Goedert": "TE23 this week, TE12 lately",
       "Sam Darnold": "QB27 this week, QB17 lately",
-      "Colston Loveland": "TE10 this week, TE5 lately",
+      "Colston Loveland": "TE11 this week, TE5 lately",
       "Bucky Irving": "not ranked to play this week, RB2 lately"
      },
      "disagree": [
-      "Free agent Colston Loveland (CHI) is TE10 with the experts this week, ahead of your starter Dalton Kincaid (TE18); we project 9.9 vs 7.7."
+      "Free agent Colston Loveland (CHI) is TE11 with the experts this week, ahead of your starter Dalton Kincaid (TE19); we project 9.9 vs 7.7."
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Thu 3:02p",
+    "built": "Thu 3:07p",
     "skipped": []
    },
    "app": {
@@ -2153,7 +2155,7 @@
      "status": null,
      "why": "",
      "flags": [],
-     "exp": "RB26 this week, RB25 lately",
+     "exp": "RB27 this week, RB25 lately",
      "news": null
     },
     {
@@ -2198,7 +2200,7 @@
      "status": null,
      "why": "",
      "flags": [],
-     "exp": "RB39 this week, RB26 lately",
+     "exp": "RB40 this week, RB26 lately",
      "news": null
     },
     {
@@ -2215,7 +2217,7 @@
      "flags": [
       "Q"
      ],
-     "exp": "RB30 this week, RB24 lately",
+     "exp": "RB32 this week, RB24 lately",
      "news": null
     },
     {
@@ -2266,7 +2268,7 @@
      "status": null,
      "why": "",
      "flags": [],
-     "exp": "WR85 this week, WR47 lately",
+     "exp": "WR84 this week, WR47 lately",
      "news": null
     }
    ],
@@ -2309,20 +2311,20 @@
       "Jaylen Warren": "RB22 this week, RB14 lately",
       "Joe Burrow": "QB2 this week, QB3 lately",
       "Travis Kelce": "TE7 this week, TE6 lately",
-      "RJ Harvey": "RB26 this week, RB25 lately",
-      "Jordan Mason": "RB39 this week, RB26 lately",
-      "Aaron Jones Sr.": "RB30 this week, RB24 lately",
+      "RJ Harvey": "RB27 this week, RB25 lately",
+      "Jordan Mason": "RB40 this week, RB26 lately",
+      "Aaron Jones Sr.": "RB32 this week, RB24 lately",
       "KC Concepcion": "WR30 this week, WR24 lately",
       "Brenton Strange": "TE21 this week, TE13 lately",
-      "Brian Thomas Jr.": "WR85 this week, WR47 lately",
-      "Sione Vaki": "RB71 this week, RB45 lately",
+      "Brian Thomas Jr.": "WR84 this week, WR47 lately",
+      "Sione Vaki": "RB67 this week, RB45 lately",
       "Fernando Mendoza": "QB3 this week, QB17 lately",
       "Keenan Allen": "WR77 this week, WR43 lately"
      },
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Thu 3:02p",
+    "built": "Thu 3:07p",
     "skipped": []
    },
    "app": {
@@ -3213,7 +3215,7 @@
      "source": "3-Ball league sheet: picks updated 3/19/26, minors log through 8/20/26; read 2026-10-30"
     },
     "experts": null,
-    "built": "Thu 3:02p",
+    "built": "Thu 3:07p",
     "skipped": []
    },
    "app": {
@@ -3969,7 +3971,7 @@
     },
     "assets": null,
     "experts": null,
-    "built": "Thu 3:02p",
+    "built": "Thu 3:07p",
     "skipped": []
    },
    "app": {
