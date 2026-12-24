@@ -1,7 +1,7 @@
 {
  "cfbd_week": 17,
  "label": "CFBD week 17 (BTO week 16)",
- "read_at": "2026-12-23T09:05:00-06:00",
+ "read_at": "2026-12-23T21:16:44-06:00",
  "yahoo": null,
  "bto": {
   "status": "Week 16 (last regular-season week) is open: 16 games (8 bowl, 8 NFL), due Fri 12/25 8:00pm CT. SDSU@UNLV locks Thu 6:00pm, HOU@PHI Thu 7:15pm; three NFL games lock Friday at kickoff (first noon).",
@@ -35,7 +35,7 @@
    200,
    40
   ],
-  "field_note": "Leaderboard balances above 0 excluding Michael, read Wed 12/23 ~9:05am (#12 $7,270, #13 $6,220).",
+  "field_note": "Leaderboard balances above 0 excluding Michael, re-read Wed 12/23 ~9:15pm, unchanged from the morning.",
   "games": [
    {
     "league": "CFB",
@@ -118,7 +118,18 @@
     "kick": "Thu 12/24 7:15 PM CT",
     "locked": false,
     "nfl_week": 16,
-    "market_home_spread": 7.0
+    "market_home_spread": 7.0,
+    "adj_home_pts": 0,
+    "why": [
+     {
+      "reason": "PHI starts Tanner McKee; Milton, Barkley out for season (priced)",
+      "source": "https://www.bleedinggreennation.com/philadelphia-eagles-injuries/194869/eagles-texans-final-injury-report-saquon-barkley-among-6-players-ruled-out"
+     },
+     {
+      "reason": "HOU G Ingram, LB To'oTo'o, DT Togiai out (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     }
+    ]
    },
    {
     "league": "NFL",
@@ -129,7 +140,18 @@
     "kick": "Fri 12/25 12:00 PM CT",
     "locked": false,
     "nfl_week": 16,
-    "market_home_spread": -3.5
+    "market_home_spread": -3.5,
+    "adj_home_pts": 0,
+    "why": [
+     {
+      "reason": "CHI CB Gordon and S Hicks doubtful (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     },
+     {
+      "reason": "GB RB Jacobs, WR Watson limited Wednesday (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     }
+    ]
    },
    {
     "league": "NFL",
@@ -140,7 +162,18 @@
     "kick": "Fri 12/25 3:30 PM CT",
     "locked": false,
     "nfl_week": 16,
-    "market_home_spread": 3.0
+    "market_home_spread": 3.0,
+    "adj_home_pts": 0,
+    "why": [
+     {
+      "reason": "DEN RT McGlinchey, LB Singleton questionable (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     },
+     {
+      "reason": "BUF LB Rousseau questionable, limited (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     }
+    ]
    },
    {
     "league": "NFL",
@@ -151,7 +184,18 @@
     "kick": "Fri 12/25 7:15 PM CT",
     "locked": false,
     "nfl_week": 16,
-    "market_home_spread": -3.5
+    "market_home_spread": -3.5,
+    "adj_home_pts": 0,
+    "why": [
+     {
+      "reason": "LAR DE Garrett questionable, knee (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     },
+     {
+      "reason": "SEA RB Charbonnet missed Wednesday practice (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     }
+    ]
    },
    {
     "league": "NFL",
@@ -162,7 +206,18 @@
     "kick": "Sat 12/26 7:00 PM CT",
     "locked": false,
     "nfl_week": 16,
-    "market_home_spread": -7.0
+    "market_home_spread": -7.0,
+    "adj_home_pts": 0,
+    "why": [
+     {
+      "reason": "MIN LB Van Noy doubtful; Cousins starts (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     },
+     {
+      "reason": "WSH S Martin, WR Burks doubtful (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     }
+    ]
    },
    {
     "league": "NFL",
@@ -173,7 +228,14 @@
     "kick": "Sun 12/27 3:25 PM CT",
     "locked": false,
     "nfl_week": 16,
-    "market_home_spread": 3.0
+    "market_home_spread": 3.0,
+    "adj_home_pts": 0,
+    "why": [
+     {
+      "reason": "SF WRs Evans, Samuel missed Wednesday practice (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     }
+    ]
    },
    {
     "league": "NFL",
@@ -184,7 +246,14 @@
     "kick": "Sun 12/27 7:20 PM CT",
     "locked": false,
     "nfl_week": 16,
-    "market_home_spread": 3.5
+    "market_home_spread": 3.5,
+    "adj_home_pts": 0,
+    "why": [
+     {
+      "reason": "JAX QB Lawrence practiced fully, concussion protocol (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     }
+    ]
    },
    {
     "league": "NFL",
@@ -195,14 +264,40 @@
     "kick": "Mon 12/28 7:15 PM CT",
     "locked": false,
     "nfl_week": 16,
-    "market_home_spread": -5.5
+    "market_home_spread": -6.0,
+    "adj_home_pts": 0,
+    "why": [
+     {
+      "reason": "Market DET -6; line points cut it to -1.5, past 3",
+      "source": "https://www.espn.com/nfl/scoreboard/_/week/16/year/2026/seasontype/2"
+     },
+     {
+      "reason": "DET WR St. Brown (ribs) uncertain; NYG QB McCarthy starts (priced)",
+      "source": "https://sports.yahoo.com/nfl/breaking-news/article/amon-ra-st-brown-injury-update-lions-star-gets-good-news-but-still-in-danger-of-missing-week-16-151407649.html"
+     },
+     {
+      "reason": "DET tackles Sewell, Miller, Cochran out (priced)",
+      "source": "https://www.espn.com/nfl/injuries"
+     }
+    ]
    }
   ],
   "saved": {
-   "read": "2026-12-23T09:05:00-06:00",
+   "read": "2026-12-23T21:16:44-06:00",
    "bets": []
   },
   "week_note": "BTO week 16 = CFBD week 17, the last regular-season week. Top 12 make the playoffs.",
-  "market_note": "market_home_spread = ESPN (DraftKings) line Wed 12/23 ~9:05am."
+  "market_note": "market_home_spread = ESPN (DraftKings) line Wed 12/23 ~9:15pm."
+ },
+ "decisions": {
+  "read": "2026-12-23T21:16:44-06:00",
+  "differs": [
+   {
+    "date": "Nov 28",
+    "old": "never stake 100% of the balance without your typed yes",
+    "new": "one bet of the full $5,890",
+    "because": "One Bet mode requires 100%; entering it on the site is your yes, Claude won't enter it"
+   }
+  ]
  }
 }

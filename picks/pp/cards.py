@@ -844,7 +844,7 @@ def build_bto_slate(W, slate):
             seen.add(id(c["sg"]))
             team = c["sg"]["home"] if c["home"] else c["sg"]["away"]
             mine = {x["key"] for x in (b.get("saved") or {}).get("bets") or []}
-            alts.append(f"Also worth a look: {team} {c['line']+4:+g} (LP 4), cover {p1*100:.0f}%"
+            alts.append(f"Also worth a look: {team} {c['line']+4:+g} (LP 4), cover {p1*100:.0f}% (kicks off {c['sg'].get('kick', '?')})"
                         + (" (other side of your saved bet)" if f"{c['sg']['away']}@{c['sg']['home']}" in mine
                            and norm(team) not in {parse_pick(x["pick"])[0] for x in b["saved"]["bets"]} else ""))
             if len(alts) == 2:
@@ -872,7 +872,7 @@ def build_bto_slate(W, slate):
     for c, l, p, s in zip(pick, lp, probs, best["stakes"]):
         team = c["sg"]["home"] if c["home"] else c["sg"]["away"]
         rows.append({"game": f"{c['sg']['away']} @ {c['sg']['home']}" + (" ★" if c["sg"].get("big") else ""),
-                     "pick": f"{team} {c['line']+l:+g}" + (f" (LP {l:g})" if l else ""), "model": p, "market": 0.5,
+                     "pick": f"{team} {c['line']+l:+g}" + (f" (LP {l:g})" if l else ""), "model": p, "market": None,
                      "wager": f"${s:,}", "why": (short(f"{c['why'][0]['team']}: {c['why'][0]['reason']}") if "team" in c["why"][0] else short(c["why"][0]["reason"]))
                      if c["why"] else gap_why(c["line"], c["mkt_line"], p, l),
                      "source": c["src"], "key": f"{c['sg']['away']}@{c['sg']['home']}", "pick_team": team})
@@ -881,7 +881,7 @@ def build_bto_slate(W, slate):
             **({"saved_vs": vs} if vs else {}),
             "notes": [BTO_GOAL] + [n for c in pick for n in [books_note(c["sg"]["home"] if c["home"] else c["sg"]["away"],
                                                                          c["mkt_line"], c.get("books") or {})] if n]
-                     + ([f"Your saved bet differs. {vs[0].upper() + vs[1:]}."] if vs else []) + [f"Sizing sim ({wl} week{'s' if wl > 1 else ''} left, ${pot:,} pot): {best['frac']*100:.0f}% of ${b['balance']:,}{'' if len(rows) == 1 else ', ' + best['split'] + ' split'}"
+                     + ([f"Your saved bet differs. {vs[0].upper() + vs[1:]}."] if vs else []) + [f"Sizing sim ({wl} week{'s' if wl > 1 else ''} left, ${pot:,} pot if all {b.get('players', 49)} paid): {best['frac']*100:.0f}% of ${b['balance']:,}{'' if len(rows) == 1 else ', ' + best['split'] + ' split'}"
                  f"{', then ' + best['later'] + ' in later weeks' if wl > 1 else ''} → "
                  + sizing_note(best, safe_table, lambda r: f"{r['frac']*100:.0f}% ({r['split']})", lambda r: (r["frac"], r["split"]))
                  + f" P(top 12) {best['p_top12']*100:.0f}%, P(top 4) {best['p_top4']*100:.0f}%."]
