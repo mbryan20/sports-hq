@@ -21,7 +21,7 @@
   "recommended_bids_total": 0,
   "dollars_per_win_point": null,
   "reserve_released": false,
-  "my_cut_risk": 0.235
+  "my_cut_risk": 0.231
  },
  "settings": {
   "projections": "Sleeper weekly",
@@ -36,12 +36,12 @@
   "price_model": "rival by rival (fitted on 3028 rival-player chances)"
  },
  "me": {
-  "cut_risk_next_week": 0.235,
+  "cut_risk_next_week": 0.231,
   "expected_weeks_left": 1,
-  "win_odds": 0.242,
-  "top2_odds": 0.765,
-  "goal_odds": 0.504,
-  "projected_next_week": 172.6
+  "win_odds": 0.245,
+  "top2_odds": 0.769,
+  "goal_odds": 0.507,
+  "projected_next_week": 173
  },
  "cut_risks": [
   {
@@ -49,33 +49,33 @@
    "me": false,
    "faab": 0,
    "boldest_bid_pct": 100,
-   "projected_next_week": 154.3,
-   "cut_risk_next_week": 0.607,
+   "projected_next_week": 154.4,
+   "cut_risk_next_week": 0.609,
    "expected_weeks_left": 0.5,
    "win_odds": 0.131,
-   "top2_odds": 0.393
+   "top2_odds": 0.391
   },
   {
    "team": "michaelbryan",
    "me": true,
    "faab": 1,
    "boldest_bid_pct": 86,
-   "projected_next_week": 172.6,
-   "cut_risk_next_week": 0.235,
+   "projected_next_week": 173,
+   "cut_risk_next_week": 0.231,
    "expected_weeks_left": 1,
-   "win_odds": 0.242,
-   "top2_odds": 0.765
+   "win_odds": 0.245,
+   "top2_odds": 0.769
   },
   {
    "team": "damonhawk1",
    "me": false,
    "faab": 5,
    "boldest_bid_pct": 100,
-   "projected_next_week": 179.5,
-   "cut_risk_next_week": 0.158,
+   "projected_next_week": 179.4,
+   "cut_risk_next_week": 0.16,
    "expected_weeks_left": 1.5,
-   "win_odds": 0.627,
-   "top2_odds": 0.842
+   "win_odds": 0.623,
+   "top2_odds": 0.84
   }
  ],
  "freed_players": [],
@@ -90,7 +90,7 @@
    "ir": false,
    "season_avg": 22.9,
    "last3_avg": 14.4,
-   "proj_next_week": 28.5,
+   "proj_next_week": 28.6,
    "bye_week": null
   },
   {
@@ -103,7 +103,7 @@
    "ir": false,
    "season_avg": 22,
    "last3_avg": 24.7,
-   "proj_next_week": 17.3,
+   "proj_next_week": 17.8,
    "bye_week": null
   },
   {
@@ -155,7 +155,7 @@
    "ir": false,
    "season_avg": 14.6,
    "last3_avg": 17.5,
-   "proj_next_week": 15.2,
+   "proj_next_week": 15,
    "bye_week": null
   },
   {
@@ -207,7 +207,7 @@
    "ir": false,
    "season_avg": 5,
    "last3_avg": 7.9,
-   "proj_next_week": 16.5,
+   "proj_next_week": 16.4,
    "bye_week": null
   },
   {
@@ -220,7 +220,7 @@
    "ir": false,
    "season_avg": 15.1,
    "last3_avg": 12,
-   "proj_next_week": 14.7,
+   "proj_next_week": 14.8,
    "bye_week": null
   },
   {
@@ -233,7 +233,7 @@
    "ir": false,
    "season_avg": 13,
    "last3_avg": 15.3,
-   "proj_next_week": 13,
+   "proj_next_week": 13.2,
    "bye_week": null
   },
   {
@@ -246,7 +246,7 @@
    "ir": false,
    "season_avg": 14.3,
    "last3_avg": 9.9,
-   "proj_next_week": 13.4,
+   "proj_next_week": 13.5,
    "bye_week": null
   },
   {
@@ -362,6 +362,11 @@
    "Davante Adams",
    "WR",
    "LAR"
+  ],
+  "2197": [
+   "Brandin Cooks",
+   "WR",
+   "SF"
   ],
   "2216": [
    "Mike Evans",
@@ -591,7 +596,7 @@
   "4574": [
    "Cooper Rush",
    "QB",
-   "TB"
+   "PIT"
   ],
   "4663": [
    "Austin Ekeler",
@@ -803,11 +808,6 @@
    "RB",
    "NYG"
   ],
-  "6271": [
-   "Olamide Zaccheaus",
-   "WR",
-   "ATL"
-  ],
   "6427": [
    "Ashton Dulin",
    "WR",
@@ -887,6 +887,11 @@
    "Michael Pittman Jr.",
    "WR",
    "PIT"
+  ],
+  "6828": [
+   "A.J. Dillon",
+   "RB",
+   "PHI"
   ],
   "6847": [
    "Devin Duvernay",
@@ -1893,11 +1898,6 @@
    "RB",
    "NYJ"
   ],
-  "11577": [
-   "Will Shipley",
-   "RB",
-   "PHI"
-  ],
   "11579": [
    "Audric Estime",
    "RB",
@@ -2617,6 +2617,11 @@
    "Nicholas Singleton",
    "RB",
    "TEN"
+  ],
+  "13292": [
+   "Lake McRee",
+   "TE",
+   "ARI"
   ],
   "13293": [
    "Ja'Kobi Lane",
