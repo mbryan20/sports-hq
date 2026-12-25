@@ -33,6 +33,20 @@ class SavedVsCard(unittest.TestCase):
         self.assertIsNone(cards.saved_vs_card(CANDS, [{"key": "X@Y", "pick": "X -1", "wager": 1}], ROWS))
 
 
+class KeepSavedOneBet(unittest.TestCase):
+    BET = [{"key": "SF@DAL", "pick": "DAL +8.5", "wager": 5890}]
+
+    def test_small_edge_keeps_his_bet(self):
+        self.assertEqual(cards.keep_saved_one_bet([(0.66, 2), (0.63, 0)], CANDS, self.BET), 0)
+
+    def test_real_edge_switches(self):
+        self.assertEqual(cards.keep_saved_one_bet([(0.74, 2), (0.63, 0)], CANDS, self.BET), 2)
+
+    def test_nothing_saved_or_wrong_line_takes_the_best(self):
+        self.assertEqual(cards.keep_saved_one_bet([(0.66, 2), (0.63, 0)], CANDS, []), 2)
+        self.assertEqual(cards.keep_saved_one_bet([(0.66, 2), (0.63, 0)], CANDS, [{**self.BET[0], "pick": "DAL +4.5"}]), 2)
+
+
 class CfpLegalPlans(unittest.TestCase):
     T = [{"bets": 2, "frac": 0.9, "rebuy": False, "p_first": 0.060, "p_top3": 0.2},
          {"bets": 2, "frac": 1.0, "rebuy": False, "p_first": 0.059, "p_top3": 0.2},
