@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T08:55:42Z",
+ "generated": "2026-12-25T08:55:45Z",
  "summary": {
   "ok": 16,
   "watch": 3,
@@ -147,7 +147,7 @@
     {
      "id": "exp.sleeper_acc",
      "label": "Start/sit pairs Sleeper's projections called right (season so far)",
-     "value": 0.5813,
+     "value": 0.5814,
      "n": 26275,
      "unit": "%",
      "status": "info"
@@ -155,7 +155,7 @@
     {
      "id": "exp.experts_acc",
      "label": "Start/sit pairs ESPN's experts called right (season so far)",
-     "value": 0.5713,
+     "value": 0.5712,
      "n": 26275,
      "unit": "%",
      "status": "info"
@@ -267,9 +267,9 @@
        "n": 1683
       },
       "12": {
-       "sleeper": 0.6169,
-       "experts": 0.5984,
-       "blend": 0.6212,
+       "sleeper": 0.6181,
+       "experts": 0.5978,
+       "blend": 0.6225,
        "n": 1621
       },
       "13": {
@@ -291,9 +291,9 @@
        "n": 1764
       }
      },
-     "sleeper": 0.5813,
-     "experts": 0.5713,
-     "blend": 0.5825,
+     "sleeper": 0.5814,
+     "experts": 0.5712,
+     "blend": 0.5826,
      "edge": 0.0012,
      "blend_wins": 7
     },
@@ -343,7 +343,7 @@
     ]
    },
    "notes": [
-    "Weeks 1-15: 26275 pairs of players at a position ranked within 12 spots by the experts, both played, half-PPR. Sleeper 58.1%, experts 57.1%, blend 58.2%; the blend beat Sleeper in 7 of 15 weeks.",
+    "Weeks 1-15: 26275 pairs of players at a position ranked within 12 spots by the experts, both played, half-PPR. Sleeper 58.1%, experts 57.1%, blend 58.3%; the blend beat Sleeper in 7 of 15 weeks.",
     "Start/sit stays on Sleeper's projections; the experts are shown next to each call (switch when the blend is 1%+ better in 70%+ of weeks).",
     "Our lineup moves: 9 of 16 right; the experts disagreed on 6 and we were right on 3 of those."
    ]
@@ -10146,13 +10146,13 @@
        "n": 39,
        "cov50": 0.74,
        "cov80": 0.9,
-       "est_mae": 8.1
+       "est_mae": 8.2
       },
       "pos RB": {
        "n": 68,
        "cov50": 0.49,
        "cov80": 0.78,
-       "est_mae": 10.9
+       "est_mae": 11.0
       },
       "pos TE": {
        "n": 38,
@@ -13501,7 +13501,7 @@
      "edge": -3.56,
      "added_later": 13
     },
-    "every_value": -5.59
+    "every_value": -5.6
    },
    "notes": [
     "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 10 mornings (state/nba_owned.json starts Nov 3); shown flags alone -4.71 (n=16)."
@@ -18437,7 +18437,7 @@
       "hit": true
      }
     ],
-    "pending": 12,
+    "pending": 16,
     "lost": 0,
     "done": [
      "3-Ball BB|2026-11-06",
@@ -18822,7 +18822,7 @@
        }
       }
      },
-     "pending": 12,
+     "pending": 16,
      "lost": 0,
      "unmatched": []
     }
@@ -18837,7 +18837,7 @@
     "Week ending 2026-12-06: 0 swaps, gain n/a/g, add ahead in 0; 22 streamer pairs, edge -1.24/g.",
     "Week ending 2026-12-13: 0 swaps, gain n/a/g, add ahead in 0; 21 streamer pairs, edge +1.60/g.",
     "Week ending 2026-12-20: 0 swaps, gain n/a/g, add ahead in 0; 18 streamer pairs, edge +0.81/g.",
-    "Waiting for their week to finish: 12 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
+    "Waiting for their week to finish: 16 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
     "How: what the basketball tabs showed at the first data commit from 8am CT, judged over the rest of that fantasy week on ESPN's game logs, in the league's categories weighted by that morning's need, above a waiver-level player (the \"+N this week\" units); a missed game adds 0. A swap or pair shown on several mornings of a week counts once."
    ]
   },
