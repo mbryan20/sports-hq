@@ -835,9 +835,11 @@ def build_bto_slate(W, slate):
         # cover chance after the line points (Nov 11: the old loop always seeded the Big Game and only
         # checked the count after adding a second game, so it put all 16 games on the card).
         ranked = sorted(((P.allocate_line_points([c["margin"]], [c["line"]])[1][0], i) for i, c in enumerate(cands)), reverse=True)
-        pick = [cands[ranked[0][1]]]
+        top = keep_saved_one_bet(ranked, cands, (b.get("saved") or {}).get("bets"))
+        pick = [cands[top]]
+        kept = [] if top == ranked[0][1] else ["Your saved bet stays: no other side is a clear upgrade (60%+ and 10+ points better)."]
         alts, seen = [], {id(pick[0]["sg"])}
-        for p1, i in ranked[1:]:
+        for p1, i in ranked:
             c = cands[i]
             if id(c["sg"]) in seen:
                 continue
@@ -850,7 +852,7 @@ def build_bto_slate(W, slate):
             if len(alts) == 2:
                 break
     else:
-        alts = []
+        alts, kept = [], []
         big = max((c for c in cands if c["sg"].get("big")), key=lambda c: c["p"])
         others = sorted((c for c in cands if not c["sg"].get("big") and c["sg"] is not big["sg"]), key=lambda c: -c["p"])
         seen, pick = set(), [big]
@@ -885,7 +887,7 @@ def build_bto_slate(W, slate):
                  f"{', then ' + best['later'] + ' in later weeks' if wl > 1 else ''} → "
                  + sizing_note(best, safe_table, lambda r: f"{r['frac']*100:.0f}% ({r['split']})", lambda r: (r["frac"], r["split"]))
                  + f" P(top 12) {best['p_top12']*100:.0f}%, P(top 4) {best['p_top4']*100:.0f}%."]
-                 + all_in_note(best, table, b["balance"], b["mode"], allow) + alts}
+                 + all_in_note(best, table, b["balance"], b["mode"], allow) + kept + alts}
 
 
 # Every card shows its goal in one line (job-rules.md Every job rule 3e, Nov 28). Source: the live BTO rules page,
@@ -916,6 +918,25 @@ def all_in_note(best, table, balance, mode, allow):
     return [f"Not all-in without your yes: betting all ${balance:,}{every} would be worth about ${ai['ev']:,.0f} in expected prize "
             f"vs ${best['ev']:,.0f} at {best['frac']*100:.0f}%, with P(top 12) {ai['p_top12']*100:.0f}% vs {best['p_top12']*100:.0f}%; "
             f"if every bet loses, your season ends. Tell Claude yes and the card switches, for this week only."]
+
+
+def keep_saved_one_bet(ranked, cands, saved_bets):
+    """One Bet mode: index of the side to post. His saved bet stays unless the best side is >= 60% AND 10+ points
+    better (Michael, Nov 28: no switch on a toss-up; job-rules.md Pool Picks). Dec 24: a half-point market move put
+    James Madison (66%) over the DET -1.5 (63%) he had already saved from Wednesday's card.
+    ranked = [(cover chance with 4 line points, index)], best first."""
+    from .push import CHANGE_MARGIN, CHANGE_MIN
+    best_p, best_i = ranked[0]
+    if len(saved_bets or []) != 1:
+        return best_i
+    bet = saved_bets[0]
+    team, line = parse_pick(bet["pick"])
+    for p, i in ranked:
+        c = cands[i]
+        if (f"{c['sg']['away']}@{c['sg']['home']}" == bet["key"] and line == c["line"] + 4
+                and norm(c["sg"]["home"] if c["home"] else c["sg"]["away"]) == team):
+            return best_i if best_p >= CHANGE_MIN and best_p - p >= CHANGE_MARGIN else i
+    return best_i
 
 
 def saved_vs_card(cands, saved_bets, rows):

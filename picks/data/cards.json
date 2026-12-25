@@ -1,24 +1,24 @@
 {
  "meta": {
-  "stage": "draft",
-  "stage_label": "DRAFT",
+  "stage": "final",
+  "stage_label": "FINAL",
   "week_label": "CFBD week 17 (BTO week 16)",
   "week": 17,
-  "generated": "Wed Dec 23, 09:18 PM CT",
-  "generated_iso": "2026-12-24T03:18:59.162284+00:00",
+  "generated": "Thu Dec 24, 08:13 PM CT",
+  "generated_iso": "2026-12-25T02:13:38.911168+00:00",
   "calibration": [
    "This season, your Yahoo games (weeks 10-14, 109 graded): market favorite won 69%, stats pick 69%; when they disagreed (8): market right 4, stats 4; close games (40-60%, 26): market 14, stats 14.",
    "Preseason test, all college games wks 1-8 (run Oct 31, 444 games): picks rated 60-70% hit 65%, 70-80% hit 70%, 80-90% hit 83%, 90%+ hit 86%; winners picked: stats 70%, market favorite 75%.",
-   "Market lines: ESPN DraftKings Wed 09:18 PM CT for 9 games; CFBD consensus for the rest."
+   "Market lines: ESPN DraftKings Thu 08:13 PM CT for 7 games; CFBD consensus for the rest."
   ],
   "alerts": [
-   "Differs from your decision on Nov 28: never stake 100% of the balance without your typed yes \u2192 one bet of the full $5,890, because One Bet mode requires 100%; entering it on the site is your yes, Claude won't enter it"
+   "Differs from your decision on Nov 28: never stake 100% of the balance without your typed yes \u2192 one bet of the full $5,890, because One Bet mode requires 100%; you already saved this exact bet on the site"
   ],
-  "breakdowns": "Wed 09:19 PM CT",
+  "breakdowns": "Thu 08:14 PM CT",
   "checked": {
-   "text": "Checked: one bet of the full balance, 4 line points, deadline, no locked game, decisions, saved picks, numbers and Detroit news; near-tie with PHI and MIN",
-   "stage": "draft",
-   "at": "Wed 09:19 PM CT",
+   "text": "Checked: one bet of the full balance, 4 line points, deadline, no locked game, decisions, saved bet matches, numbers and current line",
+   "stage": "final",
+   "at": "Thu 08:14 PM CT",
    "auto_passed": 9,
    "auto_total": 9,
    "auto_fails": []
@@ -33,7 +33,7 @@
     {
      "game": "NYG @ DET",
      "pick": "DET -1.5 (LP 4)",
-     "model": 0.6489,
+     "model": 0.6347,
      "market": null,
      "wager": "$5,890",
      "why": "Market DET -6; line points cut it to -1.5, past 3",
@@ -46,10 +46,11 @@
    ],
    "notes": [
     "Goal: prize money. BTO pays the top 3 (4th gets the buy-in back) and the top-12 playoffs pay too (rules page).",
-    "Sizing sim (1 week left, $3,675 pot if all 49 paid): 100% of $5,890 \u2192 expected prize $48. P(top 12) 65%, P(top 4) 2%.",
+    "Sizing sim (1 week left, $3,675 pot if all 49 paid): 100% of $5,890 \u2192 expected prize $47. P(top 12) 64%, P(top 4) 2%.",
     "One Bet mode: the rules make you bet 100% on one game this week.",
-    "Also worth a look: PHI +11 (LP 4), cover 65% (kicks off Thu 12/24 7:15 PM CT)",
-    "Also worth a look: MIN -2.5 (LP 4), cover 64% (kicks off Sat 12/26 7:00 PM CT)"
+    "Your saved bet stays: no other side is a clear upgrade (60%+ and 10+ points better).",
+    "Also worth a look: James Madison -0.5 (LP 4), cover 66% (kicks off Sat 12/26 1:00 PM CT)",
+    "Also worth a look: GB +7.5 (LP 4), cover 65% (kicks off Fri 12/25 12:00 PM CT)"
    ]
   },
   {
@@ -141,7 +142,7 @@
      ],
      "o_havoc": [
       0.162,
-      92
+      91
      ],
      "d_havoc": [
       0.116,
@@ -157,7 +158,7 @@
      ],
      "pace": [
       58.0,
-      108
+      107
      ],
      "runrate": [
       0.5477,
@@ -243,7 +244,7 @@
      ],
      "d_havoc": [
       0.148,
-      88
+      87
      ],
      "sp": [
       0.6,
@@ -263,7 +264,7 @@
      ]
     }
    },
-   "stats_home_margin": 4.1
+   "stats_home_margin": 3.0
   },
   "bd-nfl-HOU-PHI": {
    "source": "nflverse play-by-play",
@@ -845,11 +846,11 @@
      ],
      "o_havoc": [
       0.122,
-      13
+      14
      ],
      "d_havoc": [
       0.168,
-      45
+      47
      ],
      "sp": [
       8.8,
@@ -943,7 +944,7 @@
      ],
      "o_havoc": [
       0.162,
-      93
+      92
      ],
      "d_havoc": [
       0.162,
@@ -959,7 +960,7 @@
      ],
      "pace": [
       62.1667,
-      51
+      52
      ],
      "runrate": [
       0.5357,
@@ -967,7 +968,7 @@
      ]
     }
    },
-   "stats_home_margin": 3.9
+   "stats_home_margin": 3.7
   },
   "bd-401874418": {
    "source": "CFBD game advanced stats, opponent-adjusted; SP+ and talent via CFBD",
@@ -1151,7 +1152,7 @@
      ],
      "d_havoc": [
       0.187,
-      17
+      19
      ],
      "sp": [
       3.6,
@@ -1163,7 +1164,7 @@
      ],
      "pace": [
       60.4167,
-      79
+      77
      ],
      "runrate": [
       0.5078,
@@ -1171,7 +1172,7 @@
      ]
     }
    },
-   "stats_home_margin": -5.5
+   "stats_home_margin": -7.4
   },
   "bd-401874419": {
    "source": "CFBD game advanced stats, opponent-adjusted; SP+ and talent via CFBD",
@@ -1351,7 +1352,7 @@
      ],
      "o_havoc": [
       0.143,
-      47
+      49
      ],
      "d_havoc": [
       0.117,
@@ -1359,15 +1360,15 @@
      ],
      "sp": [
       3.5,
-      54
+      55
      ],
      "talent": [
       767.89,
-      28
+      29
      ],
      "pace": [
       60.4167,
-      77
+      79
      ],
      "runrate": [
       0.4655,
@@ -1465,7 +1466,7 @@
      ],
      "sp": [
       -9.8,
-      107
+      108
      ],
      "talent": [
       594.71,
@@ -1473,7 +1474,7 @@
      ],
      "pace": [
       67.5833,
-      14
+      15
      ],
      "runrate": [
       0.5414,
@@ -1555,7 +1556,7 @@
      ],
      "o_havoc": [
       0.116,
-      11
+      12
      ],
      "d_havoc": [
       0.142,
@@ -1571,7 +1572,7 @@
      ],
      "pace": [
       56.5,
-      123
+      124
      ],
      "runrate": [
       0.6591,
@@ -1661,7 +1662,7 @@
      ],
      "o_havoc": [
       0.175,
-      117
+      115
      ],
      "d_havoc": [
       0.184,
@@ -1759,7 +1760,7 @@
      ],
      "o_havoc": [
       0.175,
-      116
+      114
      ],
      "d_havoc": [
       0.137,
@@ -1783,7 +1784,7 @@
      ]
     }
    },
-   "stats_home_margin": 5.6
+   "stats_home_margin": 6.1
   },
   "bd-nfl-WSH-MIN": {
    "source": "nflverse play-by-play",
@@ -2338,7 +2339,7 @@
      ],
      "o_havoc": [
       0.156,
-      79
+      80
      ],
      "d_havoc": [
       0.198,
@@ -2346,7 +2347,7 @@
      ],
      "sp": [
       -0.4,
-      73
+      74
      ],
      "talent": [
       769.12,
@@ -2362,7 +2363,7 @@
      ]
     }
    },
-   "stats_home_margin": -1.9
+   "stats_home_margin": -1.0
   },
   "bd-401915453": {
    "source": "CFBD game advanced stats, opponent-adjusted; SP+ and talent via CFBD",
@@ -2444,11 +2445,11 @@
      ],
      "o_havoc": [
       0.151,
-      70
+      67
      ],
      "d_havoc": [
       0.155,
-      69
+      67
      ],
      "sp": [
       6.6,
@@ -2460,7 +2461,7 @@
      ],
      "pace": [
       59.5833,
-      90
+      89
      ],
      "runrate": [
       0.4756,
@@ -2542,11 +2543,11 @@
      ],
      "o_havoc": [
       0.143,
-      48
+      47
      ],
      "d_havoc": [
       0.168,
-      48
+      45
      ],
      "sp": [
       17.8,
@@ -2558,7 +2559,7 @@
      ],
      "pace": [
       62.0,
-      55
+      54
      ],
      "runrate": [
       0.4236,
@@ -2566,7 +2567,7 @@
      ]
     }
    },
-   "stats_home_margin": 4.3
+   "stats_home_margin": 5.5
   },
   "bd-nfl-NYG-DET": {
    "source": "nflverse play-by-play",
