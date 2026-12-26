@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T20:07:01Z",
+ "updated": "2026-12-26T20:17:00Z",
  "week": 16,
  "leagues": {
   "Kosmonauts": {
@@ -13,7 +13,7 @@
    "opponent": "No Longer Playoff Bound",
    "opp_proj": null,
    "roster_synced": null,
-   "proj": 96.2,
+   "proj": 94.9,
    "starters": [
     {
      "slot": "QB",
@@ -32,27 +32,6 @@
     },
     {
      "slot": "RB",
-     "name": "Chase Brown",
-     "team": "CIN",
-     "pos": "RB",
-     "opp": "@IND",
-     "kickoff": "2026-12-26T21:30:00Z",
-     "started": false,
-     "proj": 12.9,
-     "status": "Q",
-     "why": "Yahoo: O, but ESPN says Questionable: unconfirmed",
-     "flags": [
-      "Q"
-     ],
-     "exp": "RB13 this week, RB16 lately",
-     "news": {
-      "note": "Brown (ankle) is expected to play Saturday against the Colts, Ian Rapoport of NFL Network reports.",
-      "at": "2026-12-26T19:10:00Z",
-      "url": "https://www.espn.com/nfl/player/_/id/4362238/chase-brown"
-     }
-    },
-    {
-     "slot": "RB",
      "name": "Bhayshul Tuten",
      "team": "JAX",
      "pos": "RB",
@@ -64,6 +43,21 @@
      "why": "",
      "flags": [],
      "exp": "RB7 this week, RB10 lately",
+     "news": null
+    },
+    {
+     "slot": "RB",
+     "name": "Travis Etienne Jr.",
+     "team": "NO",
+     "pos": "RB",
+     "opp": "vs ARI",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "started": false,
+     "proj": 11.6,
+     "status": null,
+     "why": "",
+     "flags": [],
+     "exp": "RB15 this week, RB23 lately",
      "news": null
     },
     {
@@ -149,6 +143,27 @@
    "bench": [
     {
      "slot": "BN",
+     "name": "Chase Brown",
+     "team": "CIN",
+     "pos": "RB",
+     "opp": "@IND",
+     "kickoff": "2026-12-26T21:30:00Z",
+     "started": false,
+     "proj": 0,
+     "status": "OUT",
+     "why": "Yahoo: O",
+     "flags": [
+      "OUT"
+     ],
+     "exp": "RB13 this week, RB16 lately",
+     "news": {
+      "note": "Brown (ankle) is inactive for Saturday's game against the Colts, Mike Petraglia of CLNSCincy.com reports.",
+      "at": "2026-12-26T20:08:00Z",
+      "url": "https://www.espn.com/nfl/player/_/id/4362238/chase-brown"
+     }
+    },
+    {
+     "slot": "BN",
      "name": "Carnell Tate",
      "team": "TEN",
      "pos": "WR",
@@ -197,25 +212,10 @@
      "flags": [],
      "exp": "TE21 this week, TE8 lately",
      "news": null
-    },
-    {
-     "slot": "BN",
-     "name": "Travis Etienne Jr.",
-     "team": "NO",
-     "pos": "RB",
-     "opp": "vs ARI",
-     "kickoff": "2026-12-27T18:00:00Z",
-     "started": false,
-     "proj": 11.6,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "exp": "RB15 this week, RB23 lately",
-     "news": null
     }
    ],
    "advice": {
-    "matchup": "96.2 projected vs No Longer Playoff Bound",
+    "matchup": "94.9 projected vs No Longer Playoff Bound",
     "draft": null,
     "danger": false,
     "fixes": [],
@@ -233,8 +233,7 @@
     },
     "values": null,
     "notes": [
-     "Chase Brown (RB): Yahoo: O, but ESPN says Questionable: unconfirmed. Check before benching [ESPN, Dec 26 1:10p: Brown (ankle) is expected to play Saturday against the Colts, Ian Rapoport of NFL Network reports.]",
-     "2 starters play today, first locks Sat 3:30p"
+     "1 starters play today, first locks Sat 3:30p"
     ],
     "cats": null,
     "radar": null,
@@ -245,15 +244,15 @@
      "published": true,
      "names": {
       "Anthony Richardson Sr.": "QB8 this week, QB14 lately",
-      "Chase Brown": "RB13 this week, RB16 lately",
       "Bhayshul Tuten": "RB7 this week, RB10 lately",
+      "Travis Etienne Jr.": "RB15 this week, RB23 lately",
       "Amon-Ra St. Brown": "WR4 this week",
       "Zay Flowers": "WR10 this week",
       "Tommy Tremble": "TE12 this week, TE20 lately",
+      "Chase Brown": "RB13 this week, RB16 lately",
       "Carnell Tate": "not ranked to play this week, WR6 lately",
       "Matthew Stafford": "not ranked to play this week, QB14 lately",
       "Chig Okonkwo": "TE21 this week, TE8 lately",
-      "Travis Etienne Jr.": "RB15 this week, RB23 lately",
       "Fernando Mendoza": "QB2 this week, QB17 lately"
      },
      "disagree": [
@@ -261,7 +260,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sat 2:07p",
+    "built": "Sat 2:17p",
     "skipped": []
    },
    "app": {
@@ -778,7 +777,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sat 2:07p",
+    "built": "Sat 2:17p",
     "skipped": []
    },
    "app": {
@@ -1083,7 +1082,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sat 2:07p",
+    "built": "Sat 2:17p",
     "skipped": [],
     "guillotine": {
      "week": 16,
@@ -1590,7 +1589,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sat 2:07p",
+    "built": "Sat 2:17p",
     "skipped": []
    },
    "app": {
@@ -1610,7 +1609,7 @@
    "opponent": "Last Resort",
    "opp_proj": null,
    "roster_synced": null,
-   "proj": 172.7,
+   "proj": 157.5,
    "starters": [
     {
      "slot": "QB",
@@ -1672,15 +1671,15 @@
      "kickoff": "2026-12-26T21:30:00Z",
      "started": false,
      "proj": 15.2,
-     "status": "Q",
-     "why": "ESPN: QUESTIONABLE",
+     "status": "OUT",
+     "why": "ESPN: Out",
      "flags": [
-      "Q"
+      "OUT"
      ],
      "exp": "RB13 this week, RB16 lately",
      "news": {
-      "note": "Brown (ankle) is expected to play Saturday against the Colts, Ian Rapoport of NFL Network reports.",
-      "at": "2026-12-26T19:10:00Z",
+      "note": "Brown (ankle) is inactive for Saturday's game against the Colts, Mike Petraglia of CLNSCincy.com reports.",
+      "at": "2026-12-26T20:08:00Z",
       "url": "https://www.espn.com/nfl/player/_/id/4362238/chase-brown"
      }
     },
@@ -1910,10 +1909,12 @@
     }
    ],
    "advice": {
-    "matchup": "172.7 projected vs Last Resort",
+    "matchup": "157.5 projected vs Last Resort",
     "draft": null,
     "danger": false,
-    "fixes": [],
+    "fixes": [
+     "Chase Brown (RB) OUT (ESPN: Out) \u2192 start Ollie Gordon II (13.5 proj) [ESPN, Dec 26 2:08p: Brown (ankle) is inactive for Saturday's game against the Colts, Mike Petraglia of CLNSCincy.com reports.]"
+    ],
     "moves": [],
     "adds": [
      "Add Sam Darnold (QB, SEA, 17.1/gm, value 3,078) for David Montgomery (RB, your RB7, 0.0/gm): better backup QB, +4.1 pts over the next 2 weeks",
@@ -1928,8 +1929,8 @@
     },
     "values": null,
     "notes": [
-     "Chase Brown (RB) is Questionable, plays Sat 3:30p [ESPN, Dec 26 1:10p: Brown (ankle) is expected to play Saturday against the Colts, Ian Rapoport of NFL Network reports.]",
-     "2 starters play today, first locks Sat 3:30p"
+     "2 starters play today, first locks Sat 3:30p",
+     "(roster as of the laptop read Sat 7:34a; check it's still current)"
     ],
     "cats": null,
     "radar": null,
@@ -1961,7 +1962,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sat 2:07p",
+    "built": "Sat 2:17p",
     "skipped": []
    },
    "app": {
@@ -2278,7 +2279,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Sat 2:07p",
+    "built": "Sat 2:17p",
     "skipped": []
    },
    "app": {
@@ -2796,7 +2797,7 @@
        "verdict": "worth a start on his next game day (no game today; his value -2.7/g beats your weakest starter, Santi Aldama, at -6.8/g)"
       },
       {
-       "text": "Jaxson Hayes (C, UTAH), free agent, rostered 9% (+0.3% in 3 days): minutes 14 \u2192 22 in his last 3 games (Dec 18\u2013Dec 23) vs 22 before, played 14 of them, since Darryn Peterson went out [ESPN Dec 15: Out, Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of\u2026]. Fits FG% (losing), REB (close). 2 games left this week, 3 next week (back-to-back Sat\u2013Sun).",
+       "text": "Jaxson Hayes (C, UTAH), free agent, rostered 9% (+0.3% in 3 days): minutes 14 \u2192 22 in his last 3 games (Dec 18\u2013Dec 23) vs 22 before, played 14 of them, since Darryn Peterson went out [ESPN Dec 26: Out, Peterson (adductor) will be re-evaluated in one week.]. Fits FG% (losing), REB (close). 2 games left this week, 3 next week (back-to-back Sat\u2013Sun).",
        "short": "Jaxson Hayes (UTAH, FA 9%): minutes 14 \u2192 22; fits FG%, REB (ESPN game logs through Dec 23)",
        "links": [
         [
@@ -2804,7 +2805,7 @@
          "https://www.espn.com/nba/player/gamelog/_/id/4397077"
         ],
         [
-         "ESPN Dec 15",
+         "ESPN Dec 26",
          "https://www.espn.com/nba/player/_/id/5041955/darryn-peterson"
         ]
        ],
@@ -3085,7 +3086,7 @@
      },
      "streamers": [
       "Paul Reed (PF/C, DET, 25% rostered): 2 games this week (Sa/Su, back-to-back), +4.7 this week, helps FG%, REB, STL",
-      "Jusuf Nurkic (C, UTAH, 32% rostered, day-to-day (ESPN: questionable), next game counted at 50%; today: questionable (right foot injury management) per NBA injury report, 1:45pm): 2 games this week (Sa/Su, back-to-back), +3.4 this week, helps REB, FG%, AST",
+      "Jusuf Nurkic (C, UTAH, 32% rostered, day-to-day (ESPN: questionable), next game counted at 50%; today: questionable (right foot injury management) per NBA injury report, 2:00pm): 2 games this week (Sa/Su, back-to-back), +3.4 this week, helps REB, FG%, AST",
       "Jaxson Hayes (C, UTAH, 9% rostered): 2 games this week (Sa/Su, back-to-back), +2.0 this week, helps FG%, BLK"
      ],
      "basis": "Games from ESPN's NBA schedule; yours and theirs count a game only when a starting spot is free that day. Streamers: free agents worth the most over those games, on the categories you need this week (the Players page \"Wk\", need-weighted)."
@@ -3103,7 +3104,7 @@
      "source": "3-Ball league sheet: picks updated 3/19/26, minors log through 8/20/26; read 2026-10-30"
     },
     "experts": null,
-    "built": "Sat 2:07p",
+    "built": "Sat 2:17p",
     "skipped": []
    },
    "app": {
@@ -3111,7 +3112,7 @@
     "lineup": "https://fantasy.espn.com/basketball/team?leagueId=184031&teamId=7",
     "add": "https://fantasy.espn.com/basketball/players/add?leagueId=184031&teamId=7"
    },
-   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (1:45pm CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
+   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (2:00pm CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
   },
   "Ball is Life": {
    "name": "Ball is Life",
@@ -3573,7 +3574,7 @@
        "verdict": "worth a start on his next game day (no game today; his value +2.9/g beats your weakest starter, Khaman Maluach, at -4.4/g)"
       },
       {
-       "text": "Jaxson Hayes (C, UTAH), free agent, rostered 9% (+0.3% in 3 days): minutes 14 \u2192 22 in his last 3 games (Dec 18\u2013Dec 23) vs 22 before, played 14 of them, since Darryn Peterson went out [ESPN Dec 15: Out, Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of\u2026]. Fits FG% (close), REB (losing). 2 games left this week, 3 next week (back-to-back Sat\u2013Sun).",
+       "text": "Jaxson Hayes (C, UTAH), free agent, rostered 9% (+0.3% in 3 days): minutes 14 \u2192 22 in his last 3 games (Dec 18\u2013Dec 23) vs 22 before, played 14 of them, since Darryn Peterson went out [ESPN Dec 26: Out, Peterson (adductor) will be re-evaluated in one week.]. Fits FG% (close), REB (losing). 2 games left this week, 3 next week (back-to-back Sat\u2013Sun).",
        "short": "Jaxson Hayes (UTAH, FA 9%): minutes 14 \u2192 22; fits FG%, REB (ESPN game logs through Dec 23)",
        "links": [
         [
@@ -3581,7 +3582,7 @@
          "https://www.espn.com/nba/player/gamelog/_/id/4397077"
         ],
         [
-         "ESPN Dec 15",
+         "ESPN Dec 26",
          "https://www.espn.com/nba/player/_/id/5041955/darryn-peterson"
         ]
        ],
@@ -3861,7 +3862,7 @@
     },
     "assets": null,
     "experts": null,
-    "built": "Sat 2:07p",
+    "built": "Sat 2:17p",
     "skipped": []
    },
    "app": {
@@ -3869,7 +3870,7 @@
     "lineup": "https://fantasy.espn.com/basketball/team?leagueId=190278&teamId=5",
     "add": "https://fantasy.espn.com/basketball/players/add?leagueId=190278&teamId=5"
    },
-   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (1:45pm CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
+   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (2:00pm CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
   }
  }
 }
