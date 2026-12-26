@@ -21,7 +21,7 @@
   "recommended_bids_total": 0,
   "dollars_per_win_point": null,
   "reserve_released": false,
-  "my_cut_risk": 0.134
+  "my_cut_risk": 0.123
  },
  "settings": {
   "projections": "Sleeper weekly",
@@ -36,12 +36,12 @@
   "price_model": "rival by rival (fitted on 3028 rival-player chances)"
  },
  "me": {
-  "cut_risk_next_week": 0.134,
+  "cut_risk_next_week": 0.123,
   "expected_weeks_left": 1.1,
-  "win_odds": 0.254,
-  "top2_odds": 0.866,
+  "win_odds": 0.243,
+  "top2_odds": 0.877,
   "goal_odds": 0.56,
-  "projected_next_week": 175.2
+  "projected_next_week": 176.5
  },
  "cut_risks": [
   {
@@ -50,32 +50,32 @@
    "faab": 0,
    "boldest_bid_pct": 100,
    "projected_next_week": 145.4,
-   "cut_risk_next_week": 0.796,
+   "cut_risk_next_week": 0.808,
    "expected_weeks_left": 0.3,
-   "win_odds": 0.066,
-   "top2_odds": 0.204
+   "win_odds": 0.063,
+   "top2_odds": 0.192
   },
   {
    "team": "michaelbryan",
    "me": true,
    "faab": 1,
    "boldest_bid_pct": 86,
-   "projected_next_week": 175.2,
-   "cut_risk_next_week": 0.134,
+   "projected_next_week": 176.5,
+   "cut_risk_next_week": 0.123,
    "expected_weeks_left": 1.1,
-   "win_odds": 0.254,
-   "top2_odds": 0.866
+   "win_odds": 0.243,
+   "top2_odds": 0.877
   },
   {
    "team": "damonhawk1",
    "me": false,
    "faab": 5,
    "boldest_bid_pct": 100,
-   "projected_next_week": 183,
-   "cut_risk_next_week": 0.071,
+   "projected_next_week": 183.6,
+   "cut_risk_next_week": 0.069,
    "expected_weeks_left": 1.6,
-   "win_odds": 0.681,
-   "top2_odds": 0.929
+   "win_odds": 0.694,
+   "top2_odds": 0.931
   }
  ],
  "freed_players": [],
@@ -90,7 +90,7 @@
    "ir": false,
    "season_avg": 22.9,
    "last3_avg": 14.4,
-   "proj_next_week": 29.3,
+   "proj_next_week": 30.3,
    "bye_week": null
   },
   {
@@ -142,7 +142,7 @@
    "ir": false,
    "season_avg": 15.1,
    "last3_avg": 12,
-   "proj_next_week": 15.1,
+   "proj_next_week": 15.5,
    "bye_week": null
   },
   {
@@ -220,7 +220,7 @@
    "ir": false,
    "season_avg": 5,
    "last3_avg": 7.9,
-   "proj_next_week": 16.2,
+   "proj_next_week": 16.1,
    "bye_week": null
   },
   {
@@ -3058,7 +3058,7 @@
  "worst_case_spend": 0,
  "rules": {
   "reserve": 5,
-  "reserve_rule": "keeps $5 while your cut risk this week is under 25%; at 25% or more, a claim that lowers it by 2+ pts may use it (now 13%: kept)",
+  "reserve_rule": "keeps $5 while your cut risk this week is under 25%; at 25% or more, a claim that lowers it by 2+ pts may use it (now 12%: kept)",
   "league_winners": [],
   "big_bid_cap": 3,
   "marginal": "K, DEF and adds worth under 2 lineup pts a week go in at $0",
