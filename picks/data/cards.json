@@ -1,28 +1,21 @@
 {
  "meta": {
   "stage": "final",
-  "stage_label": "FINAL",
+  "stage_label": "FINAL - BACKUP (no fresh research)",
   "week_label": "CFBD week 17 (BTO week 16)",
   "week": 17,
-  "generated": "Thu Dec 24, 08:13 PM CT",
-  "generated_iso": "2026-12-25T02:13:38.911168+00:00",
+  "generated": "Sat Dec 26, 04:36 AM CT",
+  "generated_iso": "2026-12-26T10:36:41.948834+00:00",
   "calibration": [
    "This season, your Yahoo games (weeks 10-14, 109 graded): market favorite won 69%, stats pick 69%; when they disagreed (8): market right 4, stats 4; close games (40-60%, 26): market 14, stats 14.",
    "Preseason test, all college games wks 1-8 (run Oct 31, 444 games): picks rated 60-70% hit 65%, 70-80% hit 70%, 80-90% hit 83%, 90%+ hit 86%; winners picked: stats 70%, market favorite 75%.",
-   "Market lines: ESPN DraftKings Thu 08:13 PM CT for 7 games; CFBD consensus for the rest."
+   "Market lines: ESPN Draft Kings Sat 04:36 AM CT for 7 games; CFBD consensus for the rest.",
+   "CFBD lines unavailable at build (no CFBD API key is set); used older saved CFBD lines (save time unknown) for 170 games and ESPN's scoreboard for 7 games."
   ],
   "alerts": [
    "Differs from your decision on Nov 28: never stake 100% of the balance without your typed yes \u2192 one bet of the full $5,890, because One Bet mode requires 100%; you already saved this exact bet on the site"
   ],
-  "breakdowns": "Thu 08:14 PM CT",
-  "checked": {
-   "text": "Checked: one bet of the full balance, 4 line points, deadline, no locked game, decisions, saved bet matches, numbers and current line",
-   "stage": "final",
-   "at": "Thu 08:14 PM CT",
-   "auto_passed": 9,
-   "auto_total": 9,
-   "auto_fails": []
-  }
+  "breakdowns": "Sat 04:36 AM CT"
  },
  "cards": [
   {
@@ -49,8 +42,8 @@
     "Sizing sim (1 week left, $3,675 pot if all 49 paid): 100% of $5,890 \u2192 expected prize $47. P(top 12) 64%, P(top 4) 2%.",
     "One Bet mode: the rules make you bet 100% on one game this week.",
     "Your saved bet stays: no other side is a clear upgrade (60%+ and 10+ points better).",
-    "Also worth a look: James Madison -0.5 (LP 4), cover 66% (kicks off Sat 12/26 1:00 PM CT)",
-    "Also worth a look: GB +7.5 (LP 4), cover 65% (kicks off Fri 12/25 12:00 PM CT)"
+    "Also worth a look: James Madison -0.5 (LP 4), cover 68% (kicks off Sat 12/26 1:00 PM CT)",
+    "Also worth a look: KC +7 (LP 4), cover 65% (kicks off Sun 12/27 3:25 PM CT)"
    ]
   },
   {
@@ -142,23 +135,23 @@
      ],
      "o_havoc": [
       0.162,
-      91
+      92
      ],
      "d_havoc": [
       0.116,
       133
      ],
      "sp": [
-      -5.5,
-      92
+      null,
+      null
      ],
      "talent": [
-      609.22,
-      89
+      null,
+      null
      ],
      "pace": [
       58.0,
-      107
+      108
      ],
      "runrate": [
       0.5477,
@@ -244,15 +237,15 @@
      ],
      "d_havoc": [
       0.148,
-      87
+      88
      ],
      "sp": [
-      0.6,
-      70
+      null,
+      null
      ],
      "talent": [
-      696.03,
-      56
+      null,
+      null
      ],
      "pace": [
       64.5,
@@ -272,35 +265,35 @@
    "teams": {
     "HOU": {
      "o_epa": [
-      0.0203,
+      0.0206,
       16
      ],
      "d_epa": [
-      -0.0089,
+      -0.0059,
       10
      ],
      "o_sr": [
-      0.4249,
-      25
+      0.4245,
+      26
      ],
      "d_sr": [
-      0.4116,
-      5
+      0.4113,
+      4
      ],
      "o_pass": [
-      0.114,
+      0.1133,
       11
      ],
      "d_pass": [
-      0.0189,
-      10
+      0.0221,
+      12
      ],
      "o_rush": [
-      -0.1651,
+      -0.1631,
       32
      ],
      "d_rush": [
-      -0.0691,
+      -0.0662,
       13
      ],
      "o_expl": [
@@ -331,35 +324,35 @@
     },
     "PHI": {
      "o_epa": [
-      -0.0636,
+      -0.0632,
       32
      ],
      "d_epa": [
-      0.0483,
-      22
+      0.0504,
+      24
      ],
      "o_sr": [
-      0.3923,
+      0.3924,
       31
      ],
      "d_sr": [
-      0.4435,
+      0.4437,
       16
      ],
      "o_pass": [
-      -0.0389,
-      29
+      -0.039,
+      28
      ],
      "d_pass": [
-      0.1109,
+      0.113,
       23
      ],
      "o_rush": [
-      -0.1171,
+      -0.1165,
       27
      ],
      "d_rush": [
-      -0.0407,
+      -0.0382,
       21
      ],
      "o_expl": [
@@ -397,36 +390,36 @@
    "teams": {
     "GB": {
      "o_epa": [
-      0.0518,
+      0.0499,
       9
      ],
      "d_epa": [
-      0.0038,
+      0.0032,
       13
      ],
      "o_sr": [
-      0.439,
+      0.4392,
       16
      ],
      "d_sr": [
-      0.4527,
+      0.4529,
       21
      ],
      "o_pass": [
-      0.1688,
+      0.1648,
       6
      ],
      "d_pass": [
-      0.0638,
+      0.0624,
       16
      ],
      "o_rush": [
-      -0.1322,
+      -0.1302,
       30
      ],
      "d_rush": [
-      -0.0725,
-      10
+      -0.073,
+      11
      ],
      "o_expl": [
       0.0931,
@@ -456,36 +449,36 @@
     },
     "CHI": {
      "o_epa": [
-      0.0571,
+      0.0558,
       8
      ],
      "d_epa": [
-      -0.004,
+      -0.0045,
       11
      ],
      "o_sr": [
-      0.4569,
+      0.4572,
       8
      ],
      "d_sr": [
-      0.436,
+      0.4362,
       11
      ],
      "o_pass": [
-      0.1201,
+      0.1188,
       10
      ],
      "d_pass": [
-      0.0026,
+      0.0029,
       7
      ],
      "o_rush": [
-      -0.0191,
+      -0.0202,
       10
      ],
      "d_rush": [
-      -0.025,
-      29
+      -0.0266,
+      28
      ],
      "o_expl": [
       0.0916,
@@ -522,35 +515,35 @@
    "teams": {
     "BUF": {
      "o_epa": [
-      0.1258,
+      0.1235,
       2
      ],
      "d_epa": [
-      0.0113,
+      0.0119,
       15
      ],
      "o_sr": [
-      0.4834,
-      6
+      0.4841,
+      5
      ],
      "d_sr": [
-      0.4583,
+      0.458,
       25
      ],
      "o_pass": [
-      0.18,
+      0.1774,
       2
      ],
      "d_pass": [
-      0.0196,
-      11
+      0.0214,
+      10
      ],
      "o_rush": [
-      0.023,
+      0.0209,
       1
      ],
      "d_rush": [
-      -0.0048,
+      -0.0059,
       31
      ],
      "o_expl": [
@@ -581,11 +574,11 @@
     },
     "DEN": {
      "o_epa": [
-      0.0267,
+      0.0262,
       14
      ],
      "d_epa": [
-      -0.016,
+      -0.0154,
       8
      ],
      "o_sr": [
@@ -593,7 +586,7 @@
       23
      ],
      "d_sr": [
-      0.4094,
+      0.4095,
       3
      ],
      "o_pass": [
@@ -601,15 +594,15 @@
       17
      ],
      "d_pass": [
-      0.0101,
+      0.0115,
       8
      ],
      "o_rush": [
-      -0.0432,
+      -0.0439,
       14
      ],
      "d_rush": [
-      -0.0517,
+      -0.0513,
       18
      ],
      "o_expl": [
@@ -639,7 +632,7 @@
      "games": 14
     }
    },
-   "stats_home_margin": -0.6
+   "stats_home_margin": -0.5
   },
   "bd-nfl-LAR-SEA": {
    "source": "nflverse play-by-play",
@@ -647,36 +640,36 @@
    "teams": {
     "LAR": {
      "o_epa": [
-      0.0509,
+      0.0498,
       10
      ],
      "d_epa": [
-      -0.0596,
+      -0.0568,
       4
      ],
      "o_sr": [
-      0.4876,
+      0.4883,
       4
      ],
      "d_sr": [
-      0.4255,
-      7
+      0.4251,
+      6
      ],
      "o_pass": [
-      0.0785,
+      0.0778,
       16
      ],
      "d_pass": [
-      -0.0292,
+      -0.0254,
       4
      ],
      "o_rush": [
-      0.009,
+      0.0079,
       3
      ],
      "d_rush": [
-      -0.0959,
-      4
+      -0.0951,
+      5
      ],
      "o_expl": [
       0.0874,
@@ -706,35 +699,35 @@
     },
     "SEA": {
      "o_epa": [
-      0.0255,
+      0.0246,
       15
      ],
      "d_epa": [
-      -0.0712,
+      -0.068,
       3
      ],
      "o_sr": [
-      0.455,
-      10
+      0.4552,
+      9
      ],
      "d_sr": [
-      0.3982,
+      0.3981,
       1
      ],
      "o_pass": [
-      0.1452,
+      0.1429,
       7
      ],
      "d_pass": [
-      -0.0344,
+      -0.0305,
       3
      ],
      "o_rush": [
-      -0.0995,
+      -0.0996,
       24
      ],
      "d_rush": [
-      -0.1306,
+      -0.1276,
       2
      ],
      "o_expl": [
@@ -853,12 +846,12 @@
       47
      ],
      "sp": [
-      8.8,
-      38
+      null,
+      null
      ],
      "talent": [
-      700.18,
-      53
+      null,
+      null
      ],
      "pace": [
       57.5833,
@@ -944,19 +937,19 @@
      ],
      "o_havoc": [
       0.162,
-      92
+      93
      ],
      "d_havoc": [
       0.162,
-      56
+      58
      ],
      "sp": [
-      10.5,
-      31
+      null,
+      null
      ],
      "talent": [
-      688.32,
-      60
+      null,
+      null
      ],
      "pace": [
       62.1667,
@@ -1057,12 +1050,12 @@
       65
      ],
      "sp": [
-      14.1,
-      25
+      null,
+      null
      ],
      "talent": [
-      588.31,
-      101
+      null,
+      null
      ],
      "pace": [
       63.9167,
@@ -1155,16 +1148,16 @@
       19
      ],
      "sp": [
-      3.6,
-      53
+      null,
+      null
      ],
      "talent": [
-      675.02,
-      64
+      null,
+      null
      ],
      "pace": [
       60.4167,
-      77
+      79
      ],
      "runrate": [
       0.5078,
@@ -1261,12 +1254,12 @@
       113
      ],
      "sp": [
-      3.7,
-      52
+      null,
+      null
      ],
      "talent": [
-      704.01,
-      51
+      null,
+      null
      ],
      "pace": [
       61.75,
@@ -1352,23 +1345,23 @@
      ],
      "o_havoc": [
       0.143,
-      49
+      47
      ],
      "d_havoc": [
       0.117,
       132
      ],
      "sp": [
-      3.5,
-      55
+      null,
+      null
      ],
      "talent": [
-      767.89,
-      29
+      null,
+      null
      ],
      "pace": [
       60.4167,
-      79
+      78
      ],
      "runrate": [
       0.4655,
@@ -1458,23 +1451,23 @@
      ],
      "o_havoc": [
       0.155,
-      78
+      77
      ],
      "d_havoc": [
       0.153,
       75
      ],
      "sp": [
-      -9.8,
-      108
+      null,
+      null
      ],
      "talent": [
-      594.71,
-      97
+      null,
+      null
      ],
      "pace": [
       67.5833,
-      15
+      14
      ],
      "runrate": [
       0.5414,
@@ -1556,23 +1549,23 @@
      ],
      "o_havoc": [
       0.116,
-      12
+      11
      ],
      "d_havoc": [
       0.142,
-      106
+      107
      ],
      "sp": [
-      -12.2,
-      116
+      null,
+      null
      ],
      "talent": [
-      540.01,
-      125
+      null,
+      null
      ],
      "pace": [
       56.5,
-      124
+      123
      ],
      "runrate": [
       0.6591,
@@ -1662,19 +1655,19 @@
      ],
      "o_havoc": [
       0.175,
-      115
+      116
      ],
      "d_havoc": [
       0.184,
-      24
+      25
      ],
      "sp": [
-      -3.0,
-      85
+      null,
+      null
      ],
      "talent": [
-      728.79,
-      41
+      null,
+      null
      ],
      "pace": [
       55.25,
@@ -1760,19 +1753,19 @@
      ],
      "o_havoc": [
       0.175,
-      114
+      117
      ],
      "d_havoc": [
       0.137,
-      114
+      115
      ],
      "sp": [
-      0.5,
-      71
+      null,
+      null
      ],
      "talent": [
-      672.14,
-      66
+      null,
+      null
      ],
      "pace": [
       56.8333,
@@ -1792,36 +1785,36 @@
    "teams": {
     "WSH": {
      "o_epa": [
-      -0.0056,
+      -0.0057,
       18
      ],
      "d_epa": [
-      0.0355,
+      0.0333,
       20
      ],
      "o_sr": [
-      0.4337,
-      19
+      0.4341,
+      18
      ],
      "d_sr": [
-      0.4567,
+      0.4565,
       23
      ],
      "o_pass": [
-      0.0147,
+      0.0139,
       22
      ],
      "d_pass": [
-      0.0939,
+      0.0909,
       20
      ],
      "o_rush": [
-      -0.0587,
+      -0.0585,
       18
      ],
      "d_rush": [
-      -0.088,
-      7
+      -0.09,
+      6
      ],
      "o_expl": [
       0.0789,
@@ -1851,36 +1844,36 @@
     },
     "MIN": {
      "o_epa": [
-      -0.0615,
-      31
+      -0.0582,
+      28
      ],
      "d_epa": [
-      -0.0886,
+      -0.0855,
       1
      ],
      "o_sr": [
-      0.4246,
-      26
+      0.4254,
+      25
      ],
      "d_sr": [
-      0.4003,
+      0.4018,
       2
      ],
      "o_pass": [
-      -0.0335,
-      26
+      -0.029,
+      25
      ],
      "d_pass": [
-      -0.1042,
+      -0.0992,
       1
      ],
      "o_rush": [
-      -0.0846,
-      23
+      -0.0818,
+      21
      ],
      "d_rush": [
-      -0.0894,
-      6
+      -0.0891,
+      7
      ],
      "o_expl": [
       0.0829,
@@ -1909,7 +1902,7 @@
      "games": 14
     }
    },
-   "stats_home_margin": 5.8
+   "stats_home_margin": 5.7
   },
   "bd-nfl-SF-KC": {
    "source": "nflverse play-by-play",
@@ -1917,35 +1910,35 @@
    "teams": {
     "SF": {
      "o_epa": [
-      0.1649,
+      0.1624,
       1
      ],
      "d_epa": [
-      -0.0126,
+      -0.0139,
       9
      ],
      "o_sr": [
-      0.513,
+      0.514,
       1
      ],
      "d_sr": [
-      0.4422,
+      0.4416,
       14
      ],
      "o_pass": [
-      0.2785,
+      0.275,
       1
      ],
      "d_pass": [
-      0.0304,
+      0.0284,
       13
      ],
      "o_rush": [
-      0.0134,
+      0.0122,
       2
      ],
      "d_rush": [
-      -0.0866,
+      -0.0864,
       8
      ],
      "o_expl": [
@@ -1976,36 +1969,36 @@
     },
     "KC": {
      "o_epa": [
-      0.0698,
+      0.0689,
       7
      ],
      "d_epa": [
-      -0.045,
+      -0.0448,
       5
      ],
      "o_sr": [
-      0.4716,
+      0.472,
       7
      ],
      "d_sr": [
-      0.4253,
-      6
+      0.4256,
+      7
      ],
      "o_pass": [
-      0.1058,
+      0.1057,
       12
      ],
      "d_pass": [
-      -0.0115,
+      -0.0113,
       6
      ],
      "o_rush": [
-      0.0022,
-      5
+      0.0003,
+      6
      ],
      "d_rush": [
-      -0.0958,
-      5
+      -0.0954,
+      4
      ],
      "o_expl": [
       0.0896,
@@ -2034,7 +2027,7 @@
      "games": 14
     }
    },
-   "stats_home_margin": -0.5
+   "stats_home_margin": -0.6
   },
   "bd-nfl-JAX-DAL": {
    "source": "nflverse play-by-play",
@@ -2042,35 +2035,35 @@
    "teams": {
     "JAX": {
      "o_epa": [
-      0.0385,
+      0.0383,
       12
      ],
      "d_epa": [
-      -0.0787,
+      -0.0775,
       2
      ],
      "o_sr": [
-      0.4537,
+      0.4539,
       11
      ],
      "d_sr": [
-      0.4114,
-      4
+      0.4122,
+      5
      ],
      "o_pass": [
-      0.104,
+      0.1032,
       13
      ],
      "d_pass": [
-      -0.0482,
+      -0.0465,
       2
      ],
      "o_rush": [
-      -0.0359,
+      -0.0353,
       11
      ],
      "d_rush": [
-      -0.1727,
+      -0.172,
       1
      ],
      "o_expl": [
@@ -2101,35 +2094,35 @@
     },
     "DAL": {
      "o_epa": [
-      0.111,
+      0.1089,
       3
      ],
      "d_epa": [
-      0.141,
+      0.1386,
       32
      ],
      "o_sr": [
-      0.4985,
+      0.4983,
       2
      ],
      "d_sr": [
-      0.4994,
+      0.4995,
       32
      ],
      "o_pass": [
-      0.1776,
+      0.1754,
       4
      ],
      "d_pass": [
-      0.2354,
+      0.233,
       32
      ],
      "o_rush": [
-      0.0071,
+      0.006,
       4
      ],
      "d_rush": [
-      0.0228,
+      0.0199,
       32
      ],
      "o_expl": [
@@ -2159,7 +2152,7 @@
      "games": 14
     }
    },
-   "stats_home_margin": -4.1
+   "stats_home_margin": -4.0
   },
   "bd-401874423": {
    "source": "CFBD game advanced stats, opponent-adjusted; SP+ and talent via CFBD",
@@ -2248,12 +2241,12 @@
       135
      ],
      "sp": [
-      -1.8,
-      77
+      null,
+      null
      ],
      "talent": [
-      303.83,
-      136
+      null,
+      null
      ],
      "pace": [
       59.75,
@@ -2339,19 +2332,19 @@
      ],
      "o_havoc": [
       0.156,
-      80
+      79
      ],
      "d_havoc": [
       0.198,
       9
      ],
      "sp": [
-      -0.4,
-      74
+      null,
+      null
      ],
      "talent": [
-      769.12,
-      27
+      null,
+      null
      ],
      "pace": [
       64.0,
@@ -2445,23 +2438,23 @@
      ],
      "o_havoc": [
       0.151,
-      67
+      71
      ],
      "d_havoc": [
       0.155,
-      67
+      69
      ],
      "sp": [
-      6.6,
-      46
+      null,
+      null
      ],
      "talent": [
-      668.47,
-      69
+      null,
+      null
      ],
      "pace": [
       59.5833,
-      89
+      90
      ],
      "runrate": [
       0.4756,
@@ -2543,19 +2536,19 @@
      ],
      "o_havoc": [
       0.143,
-      47
+      48
      ],
      "d_havoc": [
       0.168,
-      45
+      46
      ],
      "sp": [
-      17.8,
-      17
+      null,
+      null
      ],
      "talent": [
-      699.59,
-      54
+      null,
+      null
      ],
      "pace": [
       62.0,
@@ -2575,36 +2568,36 @@
    "teams": {
     "NYG": {
      "o_epa": [
-      0.0291,
+      0.0279,
       13
      ],
      "d_epa": [
-      0.0509,
-      24
+      0.0493,
+      23
      ],
      "o_sr": [
       0.4337,
-      18
+      19
      ],
      "d_sr": [
-      0.4489,
-      18
+      0.449,
+      17
      ],
      "o_pass": [
-      0.0812,
-      14
+      0.0806,
+      15
      ],
      "d_pass": [
-      0.1243,
+      0.1233,
       26
      ],
      "o_rush": [
-      -0.0555,
+      -0.0573,
       17
      ],
      "d_rush": [
-      -0.0286,
-      27
+      -0.0322,
+      24
      ],
      "o_expl": [
       0.0821,
@@ -2638,31 +2631,31 @@
       4
      ],
      "d_epa": [
-      0.0486,
-      23
+      0.0488,
+      22
      ],
      "o_sr": [
-      0.4845,
-      5
+      0.483,
+      6
      ],
      "d_sr": [
-      0.4661,
+      0.466,
       26
      ],
      "o_pass": [
-      0.1782,
+      0.1768,
       3
      ],
      "d_pass": [
-      0.0949,
+      0.0954,
       21
      ],
      "o_rush": [
-      -0.0075,
+      -0.0057,
       8
      ],
      "d_rush": [
-      -0.0463,
+      -0.0468,
       19
      ],
      "o_expl": [
