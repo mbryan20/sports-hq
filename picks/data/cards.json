@@ -1,21 +1,21 @@
 {
  "meta": {
-  "stage": "final",
-  "stage_label": "FINAL - BACKUP (no fresh research)",
+  "stage": "refresh",
+  "stage_label": "SAT REFRESH - BACKUP (no fresh research)",
   "week_label": "CFBD week 17 (BTO week 16)",
   "week": 17,
-  "generated": "Sat Dec 26, 04:36 AM CT",
-  "generated_iso": "2026-12-26T10:36:41.948834+00:00",
+  "generated": "Sat Dec 26, 01:06 PM CT",
+  "generated_iso": "2026-12-26T19:06:07.092219+00:00",
   "calibration": [
    "This season, your Yahoo games (weeks 10-14, 109 graded): market favorite won 69%, stats pick 69%; when they disagreed (8): market right 4, stats 4; close games (40-60%, 26): market 14, stats 14.",
    "Preseason test, all college games wks 1-8 (run Oct 31, 444 games): picks rated 60-70% hit 65%, 70-80% hit 70%, 80-90% hit 83%, 90%+ hit 86%; winners picked: stats 70%, market favorite 75%.",
-   "Market lines: ESPN Draft Kings Sat 04:36 AM CT for 7 games; CFBD consensus for the rest.",
-   "CFBD lines unavailable at build (no CFBD API key is set); used older saved CFBD lines (save time unknown) for 170 games and ESPN's scoreboard for 7 games."
+   "Market lines: ESPN DraftKings Sat 01:06 PM CT for 6 games; CFBD consensus for the rest.",
+   "CFBD lines unavailable at build (no CFBD API key is set); used older saved CFBD lines (save time unknown) for 170 games and ESPN's scoreboard for 6 games."
   ],
   "alerts": [
    "Differs from your decision on Nov 28: never stake 100% of the balance without your typed yes \u2192 one bet of the full $5,890, because One Bet mode requires 100%; you already saved this exact bet on the site"
   ],
-  "breakdowns": "Sat 04:36 AM CT"
+  "breakdowns": "Sat 01:06 PM CT"
  },
  "cards": [
   {
@@ -24,25 +24,27 @@
    "deadline": "Due Fri 8:00pm CT (games lock at kickoff)",
    "rows": [
     {
-     "game": "NYG @ DET",
-     "pick": "DET -1.5 (LP 4)",
-     "model": 0.6347,
+     "game": "James Madison @ Pittsburgh",
+     "pick": "James Madison -0.5 (LP 4)",
+     "model": 0.7712,
      "market": null,
      "wager": "$5,890",
-     "why": "Market DET -6; line points cut it to -1.5, past 3",
-     "source": "https://www.espn.com/nfl/scoreboard/_/week/16/year/2026/seasontype/2",
-     "key": "NYG@DET",
-     "pick_team": "DET",
-     "changed": false,
-     "bd": "bd-nfl-NYG-DET"
+     "why": "Pool -4.5 vs market -11.5; cover 77% after line points",
+     "source": "https://www.espn.com/college-football/game/_/gameId/401874418",
+     "key": "James Madison@Pittsburgh",
+     "pick_team": "James Madison",
+     "changed": true,
+     "was": "not on last card; dropped DET -1.5 (LP 4)",
+     "bd": "bd-401874418"
     }
    ],
+   "saved_vs": "cover chance: yours DET -1.5 63% vs card James Madison -0.5 (LP 4) 77%",
    "notes": [
     "Goal: prize money. BTO pays the top 3 (4th gets the buy-in back) and the top-12 playoffs pay too (rules page).",
-    "Sizing sim (1 week left, $3,675 pot if all 49 paid): 100% of $5,890 \u2192 expected prize $47. P(top 12) 64%, P(top 4) 2%.",
+    "Your saved bet differs. Cover chance: yours DET -1.5 63% vs card James Madison -0.5 (LP 4) 77%.",
+    "Sizing sim (1 week left, $3,675 pot if all 49 paid): 100% of $5,890 \u2192 expected prize $57. P(top 12) 77%, P(top 4) 3%.",
     "One Bet mode: the rules make you bet 100% on one game this week.",
-    "Your saved bet stays: no other side is a clear upgrade (60%+ and 10+ points better).",
-    "Also worth a look: James Madison -0.5 (LP 4), cover 68% (kicks off Sat 12/26 1:00 PM CT)",
+    "Also worth a look: Marshall +0.5 (LP 4), cover 66% (kicks off Sat 12/26 4:30 PM CT)",
     "Also worth a look: KC +7 (LP 4), cover 65% (kicks off Sun 12/27 3:25 PM CT)"
    ]
   },
@@ -237,7 +239,7 @@
      ],
      "d_havoc": [
       0.148,
-      88
+      87
      ],
      "sp": [
       null,
@@ -249,7 +251,7 @@
      ],
      "pace": [
       64.5,
-      30
+      29
      ],
      "runrate": [
       0.5625,
@@ -839,7 +841,7 @@
      ],
      "o_havoc": [
       0.122,
-      14
+      16
      ],
      "d_havoc": [
       0.168,
@@ -855,7 +857,7 @@
      ],
      "pace": [
       57.5833,
-      111
+      112
      ],
      "runrate": [
       0.561,
@@ -1047,7 +1049,7 @@
      ],
      "d_havoc": [
       0.156,
-      65
+      64
      ],
      "sp": [
       null,
@@ -1145,7 +1147,7 @@
      ],
      "d_havoc": [
       0.187,
-      19
+      17
      ],
      "sp": [
       null,
@@ -1157,7 +1159,7 @@
      ],
      "pace": [
       60.4167,
-      79
+      78
      ],
      "runrate": [
       0.5078,
@@ -1263,7 +1265,7 @@
      ],
      "pace": [
       61.75,
-      57
+      59
      ],
      "runrate": [
       0.464,
@@ -1345,7 +1347,7 @@
      ],
      "o_havoc": [
       0.143,
-      47
+      48
      ],
      "d_havoc": [
       0.117,
@@ -1361,7 +1363,7 @@
      ],
      "pace": [
       60.4167,
-      78
+      80
      ],
      "runrate": [
       0.4655,
@@ -1455,7 +1457,7 @@
      ],
      "d_havoc": [
       0.153,
-      75
+      72
      ],
      "sp": [
       null,
@@ -1549,7 +1551,7 @@
      ],
      "o_havoc": [
       0.116,
-      11
+      12
      ],
      "d_havoc": [
       0.142,
@@ -1565,7 +1567,7 @@
      ],
      "pace": [
       56.5,
-      123
+      124
      ],
      "runrate": [
       0.6591,
@@ -1659,7 +1661,7 @@
      ],
      "d_havoc": [
       0.184,
-      25
+      24
      ],
      "sp": [
       null,
@@ -1753,11 +1755,11 @@
      ],
      "o_havoc": [
       0.175,
-      117
+      114
      ],
      "d_havoc": [
       0.137,
-      115
+      114
      ],
      "sp": [
       null,
@@ -2332,7 +2334,7 @@
      ],
      "o_havoc": [
       0.156,
-      79
+      80
      ],
      "d_havoc": [
       0.198,
@@ -2438,11 +2440,11 @@
      ],
      "o_havoc": [
       0.151,
-      71
+      68
      ],
      "d_havoc": [
       0.155,
-      69
+      67
      ],
      "sp": [
       null,
@@ -2454,7 +2456,7 @@
      ],
      "pace": [
       59.5833,
-      90
+      89
      ],
      "runrate": [
       0.4756,
@@ -2536,7 +2538,7 @@
      ],
      "o_havoc": [
       0.143,
-      48
+      47
      ],
      "d_havoc": [
       0.168,
