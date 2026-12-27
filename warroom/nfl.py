@@ -5,6 +5,8 @@ import csv
 import io
 import time
 
+import requests
+
 from shq.common import CACHE, session
 
 DIR = CACHE / "warroom"
@@ -34,6 +36,20 @@ def f(x):
         return 0.0
 
 
+def download(url, waits=(5, 15, 45)):
+    """The file's bytes. A busy or unreachable host gets another try after each wait; a 404 fails at once."""
+    for wait in (*waits, None):
+        try:
+            r = session.get(url, timeout=180)
+            r.raise_for_status()
+            return r.content
+        except (requests.ConnectionError, requests.Timeout, requests.HTTPError) as e:
+            status = getattr(getattr(e, "response", None), "status_code", None)
+            if wait is None or (status and status < 500 and status != 429):
+                raise
+            time.sleep(wait)
+
+
 def fetch(season):
     """{name: rows} for every file, re-downloaded when older than an hour."""
     DIR.mkdir(parents=True, exist_ok=True)
@@ -41,9 +57,7 @@ def fetch(season):
     for name, url in URLS.items():
         path = DIR / name
         if not path.exists() or time.time() - path.stat().st_mtime > MAX_AGE:
-            r = session.get(url.format(season=season), timeout=180)
-            r.raise_for_status()
-            path.write_bytes(r.content)
+            path.write_bytes(download(url.format(season=season)))
         out[name] = list(csv.DictReader(io.StringIO(path.read_text(encoding="utf-8"))))
     return out
 
