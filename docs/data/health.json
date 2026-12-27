@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-26T08:55:40Z",
+ "generated": "2026-12-27T08:55:52Z",
  "summary": {
-  "ok": 16,
+  "ok": 14,
   "watch": 3,
-  "drift": 3,
+  "drift": 2,
   "weak": 2,
   "waiting": 2,
   "info": 21,
@@ -36,14 +36,12 @@
   },
   {
    "section": "warroom",
-   "id": "wr.ladder_cov50",
-   "label": "Bids at the ladder's 50% price that won",
-   "value": 0.66,
-   "n": 324,
-   "unit": "%",
-   "target": 0.5,
-   "tolerance": 0.15,
-   "status": "drift"
+   "id": "wr.prices",
+   "label": "Price ladder check failed: HTTPError: 503 Server Error: Backend.max_conn reached for url: https://raw.githubusercontent.com/dynastyprocess/data/master/files/db_playerids.csv",
+   "value": null,
+   "n": 0,
+   "unit": "",
+   "status": "error"
   },
   {
    "section": "recs",
@@ -61,8 +59,8 @@
    "section": "radar",
    "id": "radar.held",
    "label": "Radar free agents shown on the site whose bigger role held (next 3 team games)",
-   "value": 0.6,
-   "n": 15,
+   "value": 0.59,
+   "n": 17,
    "unit": "%",
    "baseline": 0.7,
    "baseline_set": "2026-11-10",
@@ -73,8 +71,8 @@
    "section": "radar",
    "id": "radar.edge",
    "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-   "value": -3.85,
-   "n": 63,
+   "value": -3.48,
+   "n": 62,
    "unit": "z",
    "baseline": 0.34,
    "baseline_set": "2026-11-10",
@@ -9826,7 +9824,7 @@
   {
    "id": "warroom",
    "title": "War Room v2 (guillotine bids)",
-   "status": "drift",
+   "status": "error",
    "checks": [
     {
      "id": "wr.proj_mae",
@@ -9910,35 +9908,12 @@
      "status": "info"
     },
     {
-     "id": "wr.price_est_mae",
-     "label": "Raw price estimate miss",
-     "value": 6.4,
-     "n": 324,
-     "unit": "$",
-     "baseline": 9.3,
-     "baseline_set": "2026-11-03",
-     "tolerance": 3.0,
-     "status": "ok"
-    },
-    {
-     "id": "wr.ladder_cov50",
-     "label": "Bids at the ladder's 50% price that won",
-     "value": 0.66,
-     "n": 324,
-     "unit": "%",
-     "target": 0.5,
-     "tolerance": 0.15,
-     "status": "drift"
-    },
-    {
-     "id": "wr.ladder_cov80",
-     "label": "Bids at the ladder's 80% price that won",
-     "value": 0.81,
-     "n": 324,
-     "unit": "%",
-     "target": 0.8,
-     "tolerance": 0.12,
-     "status": "ok"
+     "id": "wr.prices",
+     "label": "Price ladder check failed: HTTPError: 503 Server Error: Backend.max_conn reached for url: https://raw.githubusercontent.com/dynastyprocess/data/master/files/db_playerids.csv",
+     "value": null,
+     "n": 0,
+     "unit": "",
+     "status": "error"
     }
    ],
    "details": {
@@ -10124,74 +10099,7 @@
       "cut_team_chance": 0.15
      }
     },
-    "prices": {
-     "n": 324,
-     "cov50": 0.66,
-     "cov80": 0.81,
-     "est_mae": 6.4,
-     "by": {
-      "pos DEF": {
-       "n": 46,
-       "cov50": 0.78,
-       "cov80": 0.87,
-       "est_mae": 1.7
-      },
-      "pos K": {
-       "n": 33,
-       "cov50": 0.94,
-       "cov80": 0.97,
-       "est_mae": 2.4
-      },
-      "pos QB": {
-       "n": 39,
-       "cov50": 0.74,
-       "cov80": 0.9,
-       "est_mae": 8.2
-      },
-      "pos RB": {
-       "n": 68,
-       "cov50": 0.49,
-       "cov80": 0.78,
-       "est_mae": 10.8
-      },
-      "pos TE": {
-       "n": 38,
-       "cov50": 0.66,
-       "cov80": 0.84,
-       "est_mae": 5.0
-      },
-      "pos WR": {
-       "n": 100,
-       "cov50": 0.6,
-       "cov80": 0.69,
-       "est_mae": 6.7
-      },
-      "legs 1-7": {
-       "n": 164,
-       "cov50": 0.55,
-       "cov80": 0.71,
-       "est_mae": 9.2
-      },
-      "legs 8-15": {
-       "n": 160,
-       "cov50": 0.78,
-       "cov80": 0.9,
-       "est_mae": 3.5
-      },
-      "estimate $10+": {
-       "n": 66,
-       "cov50": 0.52,
-       "cov80": 0.8,
-       "est_mae": 15.8
-      },
-      "estimate under $10": {
-       "n": 258,
-       "cov50": 0.7,
-       "cov80": 0.81,
-       "est_mae": 4.0
-      }
-     }
-    }
+    "prices": null
    },
    "notes": [
     "Far-week misses as shown on the page: 1 wk ahead 26.8 pts (n=49), 2 wk ahead 29.1 pts (n=39), 3 wk ahead 32.9 pts (n=30), 4 wk ahead 35.3 pts (n=22)"
@@ -13450,8 +13358,8 @@
     {
      "id": "radar.held",
      "label": "Radar free agents shown on the site whose bigger role held (next 3 team games)",
-     "value": 0.6,
-     "n": 15,
+     "value": 0.59,
+     "n": 17,
      "unit": "%",
      "baseline": 0.7,
      "baseline_set": "2026-11-10",
@@ -13461,7 +13369,7 @@
     {
      "id": "radar.held_all",
      "label": "Every flagged free agent whose bigger role held, shown or not",
-     "value": 0.62,
+     "value": 0.58,
      "n": 65,
      "unit": "%",
      "status": "info"
@@ -13469,8 +13377,8 @@
     {
      "id": "radar.edge",
      "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-     "value": -3.85,
-     "n": 63,
+     "value": -3.48,
+     "n": 62,
      "unit": "z",
      "baseline": 0.34,
      "baseline_set": "2026-11-10",
@@ -13481,30 +13389,30 @@
    ],
    "details": {
     "mornings": 14,
-    "wire_mornings": 10,
-    "wire_value": 0.21,
+    "wire_mornings": 11,
+    "wire_value": -0.05,
     "shown": {
-     "n": 15,
-     "held": 9,
-     "held_rate": 0.6,
-     "value": -5.04,
-     "edge_n": 15,
-     "edge": -5.25,
-     "added_later": 4
+     "n": 17,
+     "held": 10,
+     "held_rate": 0.59,
+     "value": -4.33,
+     "edge_n": 17,
+     "edge": -4.28,
+     "added_later": 2
     },
     "flags": {
      "n": 65,
-     "held": 40,
-     "held_rate": 0.62,
-     "value": -3.64,
-     "edge_n": 63,
-     "edge": -3.85,
+     "held": 38,
+     "held_rate": 0.58,
+     "value": -3.53,
+     "edge_n": 62,
+     "edge": -3.48,
      "added_later": 11
     },
-    "every_value": -5.63
+    "every_value": -5.56
    },
    "notes": [
-    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 10 mornings (state/nba_owned.json starts Nov 3); shown flags alone -5.25 (n=15)."
+    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 11 mornings (state/nba_owned.json starts Nov 3); shown flags alone -4.28 (n=17)."
    ]
   },
   {
@@ -18437,7 +18345,7 @@
       "hit": true
      }
     ],
-    "pending": 20,
+    "pending": 24,
     "lost": 0,
     "done": [
      "3-Ball BB|2026-11-06",
@@ -18822,7 +18730,7 @@
        }
       }
      },
-     "pending": 20,
+     "pending": 24,
      "lost": 0,
      "unmatched": []
     }
@@ -18837,7 +18745,7 @@
     "Week ending 2026-12-06: 0 swaps, gain n/a/g, add ahead in 0; 22 streamer pairs, edge -1.24/g.",
     "Week ending 2026-12-13: 0 swaps, gain n/a/g, add ahead in 0; 21 streamer pairs, edge +1.60/g.",
     "Week ending 2026-12-20: 0 swaps, gain n/a/g, add ahead in 0; 18 streamer pairs, edge +0.81/g.",
-    "Waiting for their week to finish: 20 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
+    "Waiting for their week to finish: 24 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
     "How: what the basketball tabs showed at the first data commit from 8am CT, judged over the rest of that fantasy week on ESPN's game logs, in the league's categories weighted by that morning's need, above a waiver-level player (the \"+N this week\" units); a missed game adds 0. A swap or pair shown on several mornings of a week counts once."
    ]
   },
