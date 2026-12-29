@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T21:17:00Z",
+ "updated": "2026-12-29T21:27:00Z",
  "week": 17,
  "leagues": {
   "Kosmonauts": {
@@ -261,7 +261,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 3:17p",
+    "built": "Tue 3:27p",
     "skipped": []
    },
    "app": {
@@ -769,7 +769,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 3:17p",
+    "built": "Tue 3:27p",
     "skipped": []
    },
    "app": {
@@ -789,7 +789,7 @@
    "opponent": null,
    "opp_proj": null,
    "roster_synced": null,
-   "proj": 164.6,
+   "proj": 168.4,
    "starters": [
     {
      "slot": "QB",
@@ -838,17 +838,17 @@
     },
     {
      "slot": "WR",
-     "name": "Jameson Williams",
+     "name": "Amon-Ra St. Brown",
      "team": "DET",
      "pos": "WR",
      "opp": "@CHI",
      "kickoff": "2027-01-03T21:25:00Z",
      "started": false,
-     "proj": 11.3,
+     "proj": 15.1,
      "status": null,
      "why": "",
      "flags": [],
-     "exp": "WR25 this week, WR13 lately",
+     "exp": "WR4 this week, WR2 lately",
      "news": null
     },
     {
@@ -994,21 +994,6 @@
     },
     {
      "slot": "BN",
-     "name": "Amon-Ra St. Brown",
-     "team": "DET",
-     "pos": "WR",
-     "opp": "@CHI",
-     "kickoff": "2027-01-03T21:25:00Z",
-     "started": false,
-     "proj": 15.1,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "exp": "WR4 this week, WR2 lately",
-     "news": null
-    },
-    {
-     "slot": "BN",
      "name": "Javonte Williams",
      "team": "DAL",
      "pos": "RB",
@@ -1021,6 +1006,21 @@
      "flags": [],
      "exp": "RB10 this week",
      "news": null
+    },
+    {
+     "slot": "BN",
+     "name": "Jameson Williams",
+     "team": "DET",
+     "pos": "WR",
+     "opp": "@CHI",
+     "kickoff": "2027-01-03T21:25:00Z",
+     "started": false,
+     "proj": 11.3,
+     "status": null,
+     "why": "",
+     "flags": [],
+     "exp": "WR25 this week, WR13 lately",
+     "news": null
     }
    ],
    "advice": {
@@ -1029,7 +1029,6 @@
     "danger": true,
     "fixes": [],
     "moves": [
-     "Start Amon-Ra St. Brown (15.1) over Jameson Williams (11.3) at WR, +3.8",
      "Start Javonte Williams (15.3) over Tony Pollard (12.9) at RB, +2.4"
     ],
     "adds": [
@@ -1058,7 +1057,7 @@
       "Joe Burrow": "QB3 this week",
       "Chuba Hubbard": "RB6 this week, RB2 lately",
       "Tony Pollard": "RB13 this week, RB5 lately",
-      "Jameson Williams": "WR25 this week, WR13 lately",
+      "Amon-Ra St. Brown": "WR4 this week, WR2 lately",
       "Tee Higgins": "WR18 this week, WR9 lately",
       "Jaxon Smith-Njigba": "WR1 this week, WR2 lately",
       "Trey McBride": "TE3 this week, TE1 lately",
@@ -1066,16 +1065,15 @@
       "Sean Tucker": "RB11 this week, RB15 lately",
       "Matthew Golden": "WR12 this week, WR5 lately",
       "DJ Moore": "WR17 this week, WR18 lately",
-      "Amon-Ra St. Brown": "WR4 this week, WR2 lately",
-      "Javonte Williams": "RB10 this week"
+      "Javonte Williams": "RB10 this week",
+      "Jameson Williams": "WR25 this week, WR13 lately"
      },
      "disagree": [
-      "Free agent Malik Nabers (NYG) is WR6 with the experts this week, ahead of your starter Jameson Williams (WR25); we project 13.4 vs 11.3.",
-      "Experts would start Amon-Ra St. Brown (WR4) over your Tee Higgins (WR18) at WR; we keep Tee Higgins: 16.4 vs 15.1 projected."
+      "Free agent Malik Nabers (NYG) is WR6 with the experts this week, ahead of your starter Tee Higgins (WR18); we project 13.4 vs 16.4."
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 3:17p",
+    "built": "Tue 3:27p",
     "skipped": [],
     "guillotine": {
      "week": 17,
@@ -1757,7 +1755,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 3:17p",
+    "built": "Tue 3:27p",
     "skipped": []
    },
    "app": {
@@ -2126,7 +2124,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 3:17p",
+    "built": "Tue 3:27p",
     "skipped": []
    },
    "app": {
@@ -2447,7 +2445,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Tue 3:17p",
+    "built": "Tue 3:27p",
     "skipped": []
    },
    "app": {
@@ -3298,7 +3296,7 @@
      "source": "3-Ball league sheet: picks updated 3/19/26, minors log through 8/20/26; read 2026-10-30"
     },
     "experts": null,
-    "built": "Tue 3:17p",
+    "built": "Tue 3:27p",
     "skipped": []
    },
    "app": {
@@ -3306,7 +3304,7 @@
     "lineup": "https://fantasy.espn.com/basketball/team?leagueId=184031&teamId=7",
     "add": "https://fantasy.espn.com/basketball/players/add?leagueId=184031&teamId=7"
    },
-   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (3:00pm CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
+   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (3:15pm CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
   },
   "Ball is Life": {
    "name": "Ball is Life",
@@ -3974,7 +3972,7 @@
     },
     "assets": null,
     "experts": null,
-    "built": "Tue 3:17p",
+    "built": "Tue 3:27p",
     "skipped": []
    },
    "app": {
@@ -3982,7 +3980,7 @@
     "lineup": "https://fantasy.espn.com/basketball/team?leagueId=190278&teamId=5",
     "add": "https://fantasy.espn.com/basketball/players/add?leagueId=190278&teamId=5"
    },
-   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (3:00pm CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
+   "status_basis": "Status: ESPN's injury report, updated for today's games from the NBA injury report (3:15pm CT) and Sleeper. The official report wins when it's newer than ESPN's note; Sleeper fills gaps; sources that disagree with nothing official are shown as unconfirmed and nothing acts on them. A rest day (Out, injury management) counts for that game only."
   }
  }
 }
