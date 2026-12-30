@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-29T08:55:41Z",
+ "generated": "2026-12-30T08:55:37Z",
  "summary": {
-  "ok": 16,
-  "watch": 3,
+  "ok": 15,
+  "watch": 4,
   "drift": 3,
   "weak": 2,
   "waiting": 2,
@@ -23,6 +23,19 @@
    "status": "watch"
   },
   {
+   "section": "moved",
+   "id": "moved.mae_gap",
+   "label": "Their miss minus everyone else's",
+   "value": 1.0,
+   "n": 129,
+   "unit": "pts",
+   "baseline": -0.4,
+   "baseline_set": "2026-11-12",
+   "tolerance": 1.5,
+   "status": "watch",
+   "week": 16
+  },
+  {
    "section": "warroom",
    "id": "wr.proj_mae",
    "label": "Team-score miss with Sleeper projections (1 week ahead)",
@@ -38,8 +51,8 @@
    "section": "warroom",
    "id": "wr.ladder_cov50",
    "label": "Bids at the ladder's 50% price that won",
-   "value": 0.66,
-   "n": 323,
+   "value": 0.67,
+   "n": 340,
    "unit": "%",
    "target": 0.5,
    "tolerance": 0.15,
@@ -49,8 +62,8 @@
    "section": "recs",
    "id": "rec.win_brier",
    "label": "Win-chance accuracy of our bids (Brier, 0 = perfect)",
-   "value": 0.186,
-   "n": 23,
+   "value": 0.237,
+   "n": 25,
    "unit": "",
    "baseline": 0.125,
    "baseline_set": "2026-11-04",
@@ -61,8 +74,8 @@
    "section": "radar",
    "id": "radar.held",
    "label": "Radar free agents shown on the site whose bigger role held (next 3 team games)",
-   "value": 0.6,
-   "n": 15,
+   "value": 0.57,
+   "n": 14,
    "unit": "%",
    "baseline": 0.7,
    "baseline_set": "2026-11-10",
@@ -73,8 +86,8 @@
    "section": "radar",
    "id": "radar.edge",
    "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-   "value": -2.5,
-   "n": 60,
+   "value": -2.11,
+   "n": 62,
    "unit": "z",
    "baseline": 0.34,
    "baseline_set": "2026-11-10",
@@ -136,7 +149,7 @@
     "paused": {}
    },
    "notes": [
-    "Calls logged today; each matures 12 weeks later and is right when FantasyCalc moved our way against the same position in that league. Under half right over the last 30 pauses that position (site and advice go back to the market) until a review passes it again."
+    "Calls logged weekly on Tuesdays, Sep-Jan; each matures 12 weeks later and is right when FantasyCalc moved our way against the same position in that league. Under half right over the last 30 pauses that position (site and advice go back to the market) until a review passes it again."
    ]
   },
   {
@@ -359,61 +372,61 @@
   {
    "id": "moved",
    "title": "Traded, injured and new starters",
-   "status": "ok",
+   "status": "watch",
    "checks": [
     {
      "id": "moved.zeroed",
      "label": "Hurt, traded or new-starter players we projected at 0 who scored 5+",
-     "value": 1,
-     "n": 146,
+     "value": 0,
+     "n": 129,
      "unit": "",
      "baseline": 0,
      "baseline_set": "2026-11-12",
      "tolerance": 2,
      "status": "ok",
-     "week": 15
+     "week": 16
     },
     {
      "id": "moved.inactive",
      "label": "Hurt, traded or new-starter players we projected at 5+ who did not play",
-     "value": 0,
-     "n": 146,
+     "value": 1,
+     "n": 129,
      "unit": "",
      "baseline": 0,
      "baseline_set": "2026-11-12",
      "tolerance": 2,
      "status": "ok",
-     "week": 15
+     "week": 16
     },
     {
      "id": "moved.mae",
      "label": "Their average projection miss",
-     "value": 3.6,
-     "n": 146,
+     "value": 4.8,
+     "n": 129,
      "unit": "pts",
      "status": "info",
-     "week": 15
+     "week": 16
     },
     {
      "id": "moved.others_mae",
      "label": "Everyone else's average projection miss",
-     "value": 4.1,
-     "n": 298,
+     "value": 3.8,
+     "n": 312,
      "unit": "pts",
      "status": "info",
-     "week": 15
+     "week": 16
     },
     {
      "id": "moved.mae_gap",
      "label": "Their miss minus everyone else's",
-     "value": -0.5,
-     "n": 146,
+     "value": 1.0,
+     "n": 129,
      "unit": "pts",
      "baseline": -0.4,
      "baseline_set": "2026-11-12",
      "tolerance": 1.5,
-     "status": "ok",
-     "week": 15
+     "status": "watch",
+     "week": 16
     }
    ],
    "details": {
@@ -9815,20 +9828,1348 @@
         ]
        }
       ]
+     },
+     "16": {
+      "v": 1,
+      "week": 16,
+      "players_version": "2028859",
+      "players_as_of": "2026-12-25T01:07:09Z",
+      "teams_from": "the players file as of Dec 11",
+      "n": 129,
+      "n_others": 312,
+      "tagged": 125,
+      "new_team": 0,
+      "new_starters": 4,
+      "zeroed": 0,
+      "inactive": 1,
+      "mae": 4.8,
+      "others_mae": 3.8,
+      "mae_n": 45,
+      "others_mae_n": 305,
+      "flagged": [
+       {
+        "sid": "12535",
+        "name": "Isaac TeSlaa",
+        "pos": "WR",
+        "team": "DET",
+        "league": "3-Ball FB",
+        "proj": 6.7,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ],
+        "miss": "inactive"
+       }
+      ],
+      "flagged_total": 1,
+      "group": [
+       {
+        "name": "Trevor Lawrence",
+        "team": "JAX",
+        "proj": 21.2,
+        "actual": 14.6,
+        "played": true,
+        "why": [
+         "new starter (projected 0 the week before)"
+        ]
+       },
+       {
+        "name": "Amon-Ra St. Brown",
+        "team": "DET",
+        "proj": 18.0,
+        "actual": 15.4,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Bijan Robinson",
+        "team": "ATL",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Brock Bowers",
+        "team": "LV",
+        "proj": 18.2,
+        "actual": 19.0,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Malik Willis",
+        "team": "MIA",
+        "proj": 16.9,
+        "actual": 7.3,
+        "played": true,
+        "why": [
+         "on our IR list"
+        ]
+       },
+       {
+        "name": "Drake London",
+        "team": "ATL",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Carnell Tate",
+        "team": "TEN",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Rhamondre Stevenson",
+        "team": "NE",
+        "proj": 14.9,
+        "actual": 8.4,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Bhayshul Tuten",
+        "team": "JAX",
+        "proj": 16.3,
+        "actual": 11.5,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Mike Evans",
+        "team": "SF",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Tommy DeVito",
+        "team": "NE",
+        "proj": 14.9,
+        "actual": 2.0,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Zach Charbonnet",
+        "team": "SEA",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Will Howard",
+        "team": "PIT",
+        "proj": 12.5,
+        "actual": 0.6,
+        "played": true,
+        "why": [
+         "new starter (projected 0 the week before)"
+        ]
+       },
+       {
+        "name": "Travis Etienne Jr.",
+        "team": "NO",
+        "proj": 12.5,
+        "actual": 6.7,
+        "played": true,
+        "why": [
+         "on our IR list"
+        ]
+       },
+       {
+        "name": "Chase Brown",
+        "team": "CIN",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "KC Concepcion Jr.",
+        "team": "CLE",
+        "proj": 12.2,
+        "actual": 5.5,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Daniel Jones",
+        "team": "ATL",
+        "proj": 10.1,
+        "actual": 6.8,
+        "played": true,
+        "why": [
+         "new starter (projected 0 the week before)"
+        ]
+       },
+       {
+        "name": "Stefon Diggs",
+        "team": "WAS",
+        "proj": 11.0,
+        "actual": 1.7,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Jalen Coker",
+        "team": "CAR",
+        "proj": 11.2,
+        "actual": 14.8,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Aaron Jones Sr.",
+        "team": "MIN",
+        "proj": 10.8,
+        "actual": 12.5,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "RJ Harvey",
+        "team": "DEN",
+        "proj": 10.2,
+        "actual": 13.2,
+        "played": true,
+        "why": [
+         "on our IR list"
+        ]
+       },
+       {
+        "name": "Tanner McKee",
+        "team": "PHI",
+        "proj": 10.1,
+        "actual": 5.3,
+        "played": true,
+        "why": [
+         "new starter (projected 0 the week before)"
+        ]
+       },
+       {
+        "name": "Ollie Gordon II",
+        "team": "MIA",
+        "proj": 8.8,
+        "actual": 14.8,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Antonio Williams",
+        "team": "WAS",
+        "proj": 9.2,
+        "actual": 21.3,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Tyrone Tracy Jr.",
+        "team": "NYG",
+        "proj": 9.2,
+        "actual": 5.8,
+        "played": true,
+        "why": [
+         "on our IR list"
+        ]
+       },
+       {
+        "name": "Kyle Pitts Sr.",
+        "team": "ATL",
+        "proj": 10.0,
+        "actual": 6.6,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Tank Bigsby",
+        "team": "PHI",
+        "proj": 10.0,
+        "actual": 13.7,
+        "played": true,
+        "why": [
+         "on our IR list"
+        ]
+       },
+       {
+        "name": "Davante Adams",
+        "team": "LAR",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Pat Freiermuth",
+        "team": "PIT",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Deebo Samuel Sr.",
+        "team": "SF",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Bucky Irving",
+        "team": "TB",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Jacory Croskey-Merritt",
+        "team": "WAS",
+        "proj": 8.5,
+        "actual": 21.2,
+        "played": true,
+        "why": [
+         "on our IR list"
+        ]
+       },
+       {
+        "name": "Romeo Doubs",
+        "team": "NE",
+        "proj": 8.5,
+        "actual": 1.7,
+        "played": true,
+        "why": [
+         "on our IR list"
+        ]
+       },
+       {
+        "name": "DeMario Douglas",
+        "team": "NE",
+        "proj": 8.1,
+        "actual": 1.3,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Michael Mayer",
+        "team": "LV",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Raheim Sanders",
+        "team": "CLE",
+        "proj": 6.3,
+        "actual": 1.4,
+        "played": true,
+        "why": [
+         "on our IR list"
+        ]
+       },
+       {
+        "name": "Tre' Harris",
+        "team": "LAC",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Darren Waller",
+        "team": "CAR",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Quinshon Judkins",
+        "team": "CLE",
+        "proj": 5.4,
+        "actual": 5.0,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "David Njoku",
+        "team": "LAC",
+        "proj": 7.0,
+        "actual": 4.1,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Tank Dell",
+        "team": "HOU",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Brian Robinson Jr.",
+        "team": "ATL",
+        "proj": 12.5,
+        "actual": 5.2,
+        "played": true,
+        "why": [
+         "on our IR list"
+        ]
+       },
+       {
+        "name": "Andrei Iosivas",
+        "team": "CIN",
+        "proj": 5.7,
+        "actual": 0,
+        "played": true,
+        "why": [
+         "on our IR list"
+        ]
+       },
+       {
+        "name": "Josh Cuevas",
+        "team": "BAL",
+        "proj": 4.2,
+        "actual": 0,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Jonathon Brooks",
+        "team": "CAR",
+        "proj": 4.2,
+        "actual": 2.5,
+        "played": true,
+        "why": [
+         "on our IR list"
+        ]
+       },
+       {
+        "name": "Isaac TeSlaa",
+        "team": "DET",
+        "proj": 6.7,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Chris Brooks",
+        "team": "GB",
+        "proj": 4.4,
+        "actual": 0,
+        "played": true,
+        "why": [
+         "on our IR list"
+        ]
+       },
+       {
+        "name": "Jalen McMillan",
+        "team": "TB",
+        "proj": 4.1,
+        "actual": 0,
+        "played": true,
+        "why": [
+         "on our IR list"
+        ]
+       },
+       {
+        "name": "Roman Wilson",
+        "team": "PIT",
+        "proj": 3.5,
+        "actual": 3.8,
+        "played": true,
+        "why": [
+         "on our IR list"
+        ]
+       },
+       {
+        "name": "Jaylen Wright",
+        "team": "MIA",
+        "proj": 4.3,
+        "actual": 1.3,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Kimani Vidal",
+        "team": "LAC",
+        "proj": 3.6,
+        "actual": 0,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Michael Pittman Jr.",
+        "team": "PIT",
+        "proj": 3.0,
+        "actual": 1.4,
+        "played": true,
+        "why": [
+         "on our IR list"
+        ]
+       },
+       {
+        "name": "TreVeyon Henderson",
+        "team": "NE",
+        "proj": 3.3,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Austin Hooper",
+        "team": "ATL",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Chris Rodriguez Jr.",
+        "team": "JAX",
+        "proj": 3.5,
+        "actual": 0.3,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Kenny Gainwell",
+        "team": "TB",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Treylon Burks",
+        "team": "WAS",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Darius Cooper",
+        "team": "PHI",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Tyjae Spears",
+        "team": "TEN",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "LeQuint Allen Jr.",
+        "team": "JAX",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Darnell Mooney",
+        "team": "NYG",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Isiah Pacheco",
+        "team": "DET",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Tyler Badie",
+        "team": "DEN",
+        "proj": 1.7,
+        "actual": 0,
+        "played": true,
+        "why": [
+         "on our IR list"
+        ]
+       },
+       {
+        "name": "Will Shipley",
+        "team": "PHI",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "De'Zhaun Stribling",
+        "team": "SF",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Carlos Washington Jr.",
+        "team": "MIA",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Kaleb Johnson",
+        "team": "GB",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Jeshaun Jones",
+        "team": "MIN",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Keleki Latu",
+        "team": "BUF",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Jelani Woods",
+        "team": "NYJ",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Jeremy Ruckert",
+        "team": "NYJ",
+        "proj": 0.6,
+        "actual": 0,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Salvon Ahmed",
+        "team": "CHI",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Davis Allen",
+        "team": "LAR",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Marlin Klein",
+        "team": "HOU",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Skyy Moore",
+        "team": "GB",
+        "proj": 0.5,
+        "actual": 2.0,
+        "played": true,
+        "why": [
+         "on our IR list"
+        ]
+       },
+       {
+        "name": "Grant Calcaterra",
+        "team": "PHI",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "CJ Donaldson",
+        "team": "NO",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Mo Alie-Cox",
+        "team": "IND",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Hunter Long",
+        "team": "ARI",
+        "proj": 0.3,
+        "actual": 0,
+        "played": true,
+        "why": [
+         "on our IR list"
+        ]
+       },
+       {
+        "name": "Thomas Fidone II",
+        "team": "NYG",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Isaac Guerendo",
+        "team": "SF",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged PUP"
+        ]
+       },
+       {
+        "name": "Demond Claiborne",
+        "team": "MIN",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Jalen Royals",
+        "team": "KC",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Joe Milton",
+        "team": "PHI",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Taylen Green",
+        "team": "CLE",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Terry McLaurin",
+        "team": "WAS",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Jalen Hurts",
+        "team": "PHI",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Tyquan Thornton",
+        "team": "KC",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Tucker Kraft",
+        "team": "GB",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Ty Simpson",
+        "team": "LAR",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Chris Brazzell II",
+        "team": "CAR",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Mason Rudolph",
+        "team": "PIT",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "De'Von Achane",
+        "team": "MIA",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Malik Washington",
+        "team": "MIA",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Jaylin Noel",
+        "team": "HOU",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Jadarian Price",
+        "team": "SEA",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Deshaun Watson",
+        "team": "CLE",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Christian Kirk",
+        "team": "SF",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Drew Lock",
+        "team": "SEA",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "A.J. Brown",
+        "team": "NE",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Puka Nacua",
+        "team": "LAR",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Michael Wilson",
+        "team": "ARI",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Trey Benson",
+        "team": "ARI",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Terrance Ferguson",
+        "team": "LAR",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Kendrick Bourne",
+        "team": "ARI",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Ricky Pearsall",
+        "team": "SF",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Jake Ferguson",
+        "team": "DAL",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Elijah Arroyo",
+        "team": "SEA",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "James Conner",
+        "team": "ARI",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Lamar Jackson",
+        "team": "BAL",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Wan'Dale Robinson",
+        "team": "TEN",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Dontayvion Wicks",
+        "team": "PHI",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Michael Penix Jr.",
+        "team": "ATL",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Jaxson Dart",
+        "team": "NYG",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "David Montgomery",
+        "team": "HOU",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Rashod Bateman",
+        "team": "BAL",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Calvin Austin III",
+        "team": "NYG",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Jayden Reed",
+        "team": "GB",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Drake Maye",
+        "team": "NE",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "George Holani",
+        "team": "SEA",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Quinn Ewers",
+        "team": "JAX",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged Q"
+        ]
+       },
+       {
+        "name": "Saquon Barkley",
+        "team": "PHI",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Brandon Aiyuk",
+        "team": "WAS",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged OUT"
+        ]
+       },
+       {
+        "name": "Alec Pierce",
+        "team": "IND",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Jake Tonges",
+        "team": "SF",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Xavier Legette",
+        "team": "CAR",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Jayden Higgins",
+        "team": "HOU",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Chimere Dike",
+        "team": "TEN",
+        "proj": 0.0,
+        "actual": 0.0,
+        "played": false,
+        "why": [
+         "tagged IR"
+        ]
+       },
+       {
+        "name": "Jeremiyah Love",
+        "team": "ARI",
+        "proj": 6.7,
+        "actual": 12.3,
+        "played": true,
+        "why": [
+         "tagged Q"
+        ]
+       }
+      ]
      }
     },
     "through_week": 17
    },
    "notes": [
+    "Week 16: 129 players were hurt, on a new team or newly starting going in (125 injury tags, 0 new teams, 4 new starting QBs). 0 we projected at 0 scored 5+; 1 we projected at 5+ did not play. Average miss 4.8 pts for them vs 3.8 for everyone else.",
+    "Week 16: Isaac TeSlaa (DET, tagged OUT): we projected 6.7, he did not play.",
     "Week 15: 146 players were hurt, on a new team or newly starting going in (145 injury tags, 1 new teams, 1 new starting QBs). 1 we projected at 0 scored 5+; 0 we projected at 5+ did not play. Average miss 3.6 pts for them vs 4.1 for everyone else.",
-    "Week 15: Carson Beck (ARI, tagged Q): we projected 0, he scored 13.5.",
     "Week 14: 130 players were hurt, on a new team or newly starting going in (124 injury tags, 5 new teams, 3 new starting QBs). 0 we projected at 0 scored 5+; 0 we projected at 5+ did not play. Average miss 4.8 pts for them vs 4.0 for everyone else.",
     "Week 13: 145 players were hurt, on a new team or newly starting going in (138 injury tags, 5 new teams, 5 new starting QBs). 2 we projected at 0 scored 5+; 0 we projected at 5+ did not play. Average miss 4.6 pts for them vs 4.0 for everyone else.",
     "Week 12: 125 players were hurt, on a new team or newly starting going in (121 injury tags, 1 new teams, 5 new starting QBs). 0 we projected at 0 scored 5+; 0 we projected at 5+ did not play. Average miss 3.1 pts for them vs 4.2 for everyone else.",
     "Week 11: 107 players were hurt, on a new team or newly starting going in (102 injury tags, 5 new teams, 0 new starting QBs). 0 we projected at 0 scored 5+; 0 we projected at 5+ did not play. Average miss 3.0 pts for them vs 3.9 for everyone else.",
     "Week 10: 134 players were hurt, on a new team or newly starting going in (126 injury tags, 4 new teams, 5 new starting QBs). 0 we projected at 0 scored 5+; 0 we projected at 5+ did not play. Average miss 4.9 pts for them vs 4.5 for everyone else.",
     "Week 9: 132 players were hurt, on a new team or newly starting going in (127 injury tags, 0 new teams, 6 new starting QBs). 0 we projected at 0 scored 5+; 0 we projected at 5+ did not play. Average miss 3.7 pts for them vs 4.1 for everyone else.",
-    "How: who is in the group comes from the players file as it stood before the week's first kickoff; our projection is what the file showed just before his own game (one league's number per player, Sleeper leagues first, actual points in that league's scoring); \"played\" means Sleeper recorded a game for him. New team = a team other than in the players file as of Dec 4. Byes are left out. Under 10 players in a week the checks are info only."
+    "How: who is in the group comes from the players file as it stood before the week's first kickoff; our projection is what the file showed just before his own game (one league's number per player, Sleeper leagues first, actual points in that league's scoring); \"played\" means Sleeper recorded a game for him. New team = a team other than in the players file as of Dec 11. Byes are left out. Under 10 players in a week the checks are info only."
    ]
   },
   {
@@ -9920,8 +11261,8 @@
     {
      "id": "wr.price_est_mae",
      "label": "Raw price estimate miss",
-     "value": 6.5,
-     "n": 323,
+     "value": 6.2,
+     "n": 340,
      "unit": "$",
      "baseline": 9.3,
      "baseline_set": "2026-11-03",
@@ -9931,8 +11272,8 @@
     {
      "id": "wr.ladder_cov50",
      "label": "Bids at the ladder's 50% price that won",
-     "value": 0.66,
-     "n": 323,
+     "value": 0.67,
+     "n": 340,
      "unit": "%",
      "target": 0.5,
      "tolerance": 0.15,
@@ -9942,7 +11283,7 @@
      "id": "wr.ladder_cov80",
      "label": "Bids at the ladder's 80% price that won",
      "value": 0.81,
-     "n": 323,
+     "n": 340,
      "unit": "%",
      "target": 0.8,
      "tolerance": 0.12,
@@ -10139,70 +11480,70 @@
      }
     },
     "prices": {
-     "n": 323,
-     "cov50": 0.66,
+     "n": 340,
+     "cov50": 0.67,
      "cov80": 0.81,
-     "est_mae": 6.5,
+     "est_mae": 6.2,
      "by": {
       "pos DEF": {
-       "n": 46,
-       "cov50": 0.78,
-       "cov80": 0.87,
+       "n": 48,
+       "cov50": 0.79,
+       "cov80": 0.88,
        "est_mae": 2.4
       },
       "pos K": {
-       "n": 33,
+       "n": 35,
        "cov50": 0.94,
        "cov80": 0.97,
-       "est_mae": 2.5
+       "est_mae": 2.3
       },
       "pos QB": {
-       "n": 39,
-       "cov50": 0.74,
+       "n": 41,
+       "cov50": 0.76,
        "cov80": 0.9,
-       "est_mae": 8.2
+       "est_mae": 7.8
       },
       "pos RB": {
-       "n": 67,
-       "cov50": 0.48,
-       "cov80": 0.75,
-       "est_mae": 10.9
+       "n": 72,
+       "cov50": 0.5,
+       "cov80": 0.78,
+       "est_mae": 10.1
       },
       "pos TE": {
-       "n": 38,
-       "cov50": 0.66,
-       "cov80": 0.89,
-       "est_mae": 4.8
+       "n": 39,
+       "cov50": 0.67,
+       "cov80": 0.85,
+       "est_mae": 4.9
       },
       "pos WR": {
-       "n": 100,
+       "n": 105,
        "cov50": 0.61,
-       "cov80": 0.71,
-       "est_mae": 6.8
+       "cov80": 0.7,
+       "est_mae": 6.3
       },
-      "legs 1-7": {
-       "n": 163,
+      "legs 1-8": {
+       "n": 185,
        "cov50": 0.55,
-       "cov80": 0.72,
-       "est_mae": 9.5
+       "cov80": 0.71,
+       "est_mae": 9.2
       },
-      "legs 8-15": {
-       "n": 160,
-       "cov50": 0.78,
-       "cov80": 0.9,
-       "est_mae": 3.5
+      "legs 9-16": {
+       "n": 155,
+       "cov50": 0.82,
+       "cov80": 0.92,
+       "est_mae": 2.6
       },
       "estimate $10+": {
-       "n": 68,
-       "cov50": 0.51,
-       "cov80": 0.79,
-       "est_mae": 16.2
+       "n": 66,
+       "cov50": 0.52,
+       "cov80": 0.8,
+       "est_mae": 15.8
       },
       "estimate under $10": {
-       "n": 255,
-       "cov50": 0.7,
-       "cov80": 0.82,
-       "est_mae": 4.0
+       "n": 274,
+       "cov50": 0.71,
+       "cov80": 0.81,
+       "est_mae": 3.9
       }
      }
     }
@@ -10219,16 +11560,16 @@
     {
      "id": "rec.would_win",
      "label": "Our recommended bids that would have won",
-     "value": 0.13,
-     "n": 23,
+     "value": 0.12,
+     "n": 25,
      "unit": "%",
      "status": "info"
     },
     {
      "id": "rec.win_brier",
      "label": "Win-chance accuracy of our bids (Brier, 0 = perfect)",
-     "value": 0.186,
-     "n": 23,
+     "value": 0.237,
+     "n": 25,
      "unit": "",
      "baseline": 0.125,
      "baseline_set": "2026-11-04",
@@ -10249,8 +11590,8 @@
     {
      "id": "gd.dash_price_mae",
      "label": "Dashboard likely-price miss vs what winners paid",
-     "value": 4.7,
-     "n": 63,
+     "value": 4.3,
+     "n": 70,
      "unit": "$",
      "baseline": 12.4,
      "baseline_set": "2026-11-04",
@@ -10267,7 +11608,8 @@
      12,
      13,
      14,
-     15
+     15,
+     16
     ],
     "winners_paid": {
      "1": [
@@ -10922,6 +12264,24 @@
        "paid": 6,
        "bids": 3,
        "second": 5
+      }
+     ],
+     "16": [
+      {
+       "player": "D'Andre Swift",
+       "pos": "RB",
+       "winner": "damonhawk1",
+       "paid": 2,
+       "bids": 1,
+       "second": 0
+      },
+      {
+       "player": "George Pickens",
+       "pos": "WR",
+       "winner": "damonhawk1",
+       "paid": 2,
+       "bids": 1,
+       "second": 0
       }
      ]
     },
@@ -12410,6 +13770,231 @@
       "paid": 0,
       "my_bid": null,
       "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "Matt Gay",
+      "call": "Bid",
+      "bid": 0,
+      "win_chance": 0.898,
+      "est_price": 0,
+      "value": 1,
+      "would_win": false,
+      "top_rival_bid": 0,
+      "winner": "damonhawk1",
+      "paid": 0,
+      "my_bid": 0,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "D'Andre Swift",
+      "call": "Bid",
+      "bid": 0,
+      "win_chance": 0.911,
+      "est_price": 0,
+      "value": 1,
+      "would_win": false,
+      "top_rival_bid": 2,
+      "winner": "damonhawk1",
+      "paid": 2,
+      "my_bid": null,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "Zay Flowers",
+      "call": "Skip",
+      "bid": 0,
+      "win_chance": 0.859,
+      "est_price": 0,
+      "value": 0,
+      "would_win": false,
+      "top_rival_bid": null,
+      "winner": null,
+      "paid": 0,
+      "my_bid": null,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "Malik Nabers",
+      "call": "Skip",
+      "bid": 0,
+      "win_chance": 0.859,
+      "est_price": 0,
+      "value": 0,
+      "would_win": false,
+      "top_rival_bid": null,
+      "winner": null,
+      "paid": 0,
+      "my_bid": null,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "Bhayshul Tuten",
+      "call": "Skip",
+      "bid": 0,
+      "win_chance": 0.911,
+      "est_price": 0,
+      "value": 0,
+      "would_win": false,
+      "top_rival_bid": null,
+      "winner": null,
+      "paid": 0,
+      "my_bid": null,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "Ashton Jeanty",
+      "call": "Skip",
+      "bid": 0,
+      "win_chance": 0.859,
+      "est_price": 0,
+      "value": 0,
+      "would_win": false,
+      "top_rival_bid": null,
+      "winner": null,
+      "paid": 0,
+      "my_bid": null,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "Josh Jacobs",
+      "call": "Skip",
+      "bid": 0,
+      "win_chance": 0.859,
+      "est_price": 0,
+      "value": 0,
+      "would_win": false,
+      "top_rival_bid": null,
+      "winner": null,
+      "paid": 0,
+      "my_bid": null,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "Trevor Lawrence",
+      "call": "Skip",
+      "bid": 0,
+      "win_chance": 0.911,
+      "est_price": 0,
+      "value": 0,
+      "would_win": false,
+      "top_rival_bid": null,
+      "winner": null,
+      "paid": 0,
+      "my_bid": null,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "Isaiah Likely",
+      "call": "Skip",
+      "bid": 0,
+      "win_chance": 0.911,
+      "est_price": 0,
+      "value": 0,
+      "would_win": false,
+      "top_rival_bid": null,
+      "winner": null,
+      "paid": 0,
+      "my_bid": null,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "George Pickens",
+      "call": "Skip",
+      "bid": 0,
+      "win_chance": 0.859,
+      "est_price": 0,
+      "value": 0,
+      "would_win": false,
+      "top_rival_bid": 2,
+      "winner": "damonhawk1",
+      "paid": 2,
+      "my_bid": null,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "Christian Watson",
+      "call": "Skip",
+      "bid": 0,
+      "win_chance": 0.911,
+      "est_price": 0,
+      "value": 0,
+      "would_win": false,
+      "top_rival_bid": null,
+      "winner": null,
+      "paid": 0,
+      "my_bid": null,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "Brock Purdy",
+      "call": "Skip",
+      "bid": 0,
+      "win_chance": 0.858,
+      "est_price": 0,
+      "value": 0,
+      "would_win": false,
+      "top_rival_bid": null,
+      "winner": null,
+      "paid": 0,
+      "my_bid": null,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "Parker Washington",
+      "call": "Skip",
+      "bid": 0,
+      "win_chance": 0.911,
+      "est_price": 0,
+      "value": 0,
+      "would_win": false,
+      "top_rival_bid": null,
+      "winner": null,
+      "paid": 0,
+      "my_bid": null,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "Bijan Robinson",
+      "call": "Skip",
+      "bid": 0,
+      "win_chance": null,
+      "est_price": 0,
+      "value": 0,
+      "would_win": false,
+      "top_rival_bid": null,
+      "winner": null,
+      "paid": 0,
+      "my_bid": null,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "HOU DEF",
+      "call": "Skip",
+      "bid": 0,
+      "win_chance": 0.911,
+      "est_price": 0,
+      "value": -2,
+      "would_win": false,
+      "top_rival_bid": null,
+      "winner": null,
+      "paid": 0,
+      "my_bid": null,
+      "i_won": false
      }
     ],
     "dash_rows": [
@@ -13294,15 +14879,113 @@
       "paid": 0,
       "my_bid": null,
       "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "San Francisco 49ers",
+      "call": "add free",
+      "bid": 0,
+      "est_price": 0,
+      "max": 0,
+      "would_win": false,
+      "top_rival_bid": 0,
+      "winner": "michaelbryan",
+      "paid": 0,
+      "my_bid": 0,
+      "i_won": true
+     },
+     {
+      "leg": 16,
+      "player": "Buffalo Bills",
+      "call": "add free",
+      "bid": 0,
+      "est_price": 0,
+      "max": 0,
+      "would_win": false,
+      "top_rival_bid": null,
+      "winner": null,
+      "paid": 0,
+      "my_bid": null,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "Bijan Robinson",
+      "call": "bid",
+      "bid": 0,
+      "est_price": 0,
+      "max": 0,
+      "would_win": false,
+      "top_rival_bid": null,
+      "winner": null,
+      "paid": 0,
+      "my_bid": null,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "D'Andre Swift",
+      "call": "bid",
+      "bid": 0,
+      "est_price": 0,
+      "max": 0,
+      "would_win": false,
+      "top_rival_bid": 2,
+      "winner": "damonhawk1",
+      "paid": 2,
+      "my_bid": null,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "Jahmyr Gibbs",
+      "call": "bid",
+      "bid": 0,
+      "est_price": 0,
+      "max": 0,
+      "would_win": false,
+      "top_rival_bid": null,
+      "winner": null,
+      "paid": 0,
+      "my_bid": null,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "Kenneth Walker III",
+      "call": "bid",
+      "bid": 0,
+      "est_price": 0,
+      "max": 0,
+      "would_win": false,
+      "top_rival_bid": null,
+      "winner": null,
+      "paid": 0,
+      "my_bid": null,
+      "i_won": false
+     },
+     {
+      "leg": 16,
+      "player": "Christian McCaffrey",
+      "call": "bid",
+      "bid": 0,
+      "est_price": 0,
+      "max": 0,
+      "would_win": false,
+      "top_rival_bid": null,
+      "winner": null,
+      "paid": 0,
+      "my_bid": null,
+      "i_won": false
      }
     ],
-    "would_win": 0.13,
-    "n_rec": 23,
-    "brier": 0.186,
+    "would_win": 0.12,
+    "n_rec": 25,
+    "brier": 0.237,
     "est_mae": 3.2,
     "n_est": 47,
-    "dash_est_mae": 4.7,
-    "n_dash": 63,
+    "dash_est_mae": 4.3,
+    "n_dash": 70,
     "bargains_skipped": [
      {
       "leg": 8,
@@ -13474,8 +15157,8 @@
     {
      "id": "radar.held",
      "label": "Radar free agents shown on the site whose bigger role held (next 3 team games)",
-     "value": 0.6,
-     "n": 15,
+     "value": 0.57,
+     "n": 14,
      "unit": "%",
      "baseline": 0.7,
      "baseline_set": "2026-11-10",
@@ -13485,16 +15168,16 @@
     {
      "id": "radar.held_all",
      "label": "Every flagged free agent whose bigger role held, shown or not",
-     "value": 0.65,
-     "n": 63,
+     "value": 0.64,
+     "n": 66,
      "unit": "%",
      "status": "info"
     },
     {
      "id": "radar.edge",
      "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-     "value": -2.5,
-     "n": 60,
+     "value": -2.11,
+     "n": 62,
      "unit": "z",
      "baseline": 0.34,
      "baseline_set": "2026-11-10",
@@ -13505,30 +15188,30 @@
    ],
    "details": {
     "mornings": 14,
-    "wire_mornings": 10,
-    "wire_value": -0.66,
+    "wire_mornings": 11,
+    "wire_value": -1.3,
     "shown": {
-     "n": 15,
-     "held": 9,
-     "held_rate": 0.6,
-     "value": -3.62,
-     "edge_n": 14,
-     "edge": -2.97,
-     "added_later": 1
+     "n": 14,
+     "held": 8,
+     "held_rate": 0.57,
+     "value": -3.55,
+     "edge_n": 13,
+     "edge": -2.24,
+     "added_later": 2
     },
     "flags": {
-     "n": 63,
-     "held": 41,
-     "held_rate": 0.65,
-     "value": -3.16,
-     "edge_n": 60,
-     "edge": -2.5,
+     "n": 66,
+     "held": 42,
+     "held_rate": 0.64,
+     "value": -3.41,
+     "edge_n": 62,
+     "edge": -2.11,
      "added_later": 13
     },
-    "every_value": -5.71
+    "every_value": -5.83
    },
    "notes": [
-    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 10 mornings (state/nba_owned.json starts Nov 3); shown flags alone -2.97 (n=14)."
+    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 11 mornings (state/nba_owned.json starts Nov 3); shown flags alone -2.24 (n=13)."
    ]
   },
   {
@@ -19049,7 +20732,7 @@
       "hit": false
      }
     ],
-    "pending": 4,
+    "pending": 8,
     "lost": 0,
     "done": [
      "3-Ball BB|2026-11-06",
@@ -19484,7 +21167,7 @@
        }
       }
      },
-     "pending": 4,
+     "pending": 8,
      "lost": 0,
      "unmatched": []
     }
@@ -19500,7 +21183,7 @@
     "Week ending 2026-12-13: 0 swaps, gain n/a/g, add ahead in 0; 21 streamer pairs, edge +1.60/g.",
     "Week ending 2026-12-20: 0 swaps, gain n/a/g, add ahead in 0; 18 streamer pairs, edge +0.81/g.",
     "Week ending 2026-12-27: 0 swaps, gain n/a/g, add ahead in 0; 21 streamer pairs, edge +1.36/g.",
-    "Waiting for their week to finish: 4 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
+    "Waiting for their week to finish: 8 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
     "How: what the basketball tabs showed at the first data commit from 8am CT, judged over the rest of that fantasy week on ESPN's game logs, in the league's categories weighted by that morning's need, above a waiver-level player (the \"+N this week\" units); a missed game adds 0. A swap or pair shown on several mornings of a week counts once."
    ]
   },
