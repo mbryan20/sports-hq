@@ -1,17 +1,17 @@
 {
  "league": "Damon’s Guillotine League 2026",
- "data_as_of": "Week 16 final; JHED1979 cut in week 16 (confirmed); moves through Mon 11:56p CT",
- "last_sleeper_move": "2026-12-29T05:56:25Z",
+ "data_as_of": "Week 16 final; JHED1979 cut in week 16 (confirmed); moves through Wed 2:16a CT",
+ "last_sleeper_move": "2026-12-30T08:16:30Z",
  "week": 17,
  "last_week": 17,
  "cut": {
   "team": "JHED1979",
   "week": 16,
   "confirmed": true,
-  "freed_status": "on waivers"
+  "freed_status": "cleared"
  },
- "waivers_open": true,
- "next_waiver_run": "2026-12-30T08:15:00Z",
+ "waivers_open": false,
+ "next_waiver_run": "2027-01-06T08:15:00Z",
  "waivers": "Wed 2:15a CT",
  "my_team": "michaelbryan",
  "my_faab": 1,
@@ -19,9 +19,9 @@
  "budget": {
   "spendable": 0,
   "recommended_bids_total": 0,
-  "dollars_per_win_point": 2.2,
+  "dollars_per_win_point": null,
   "reserve_released": true,
-  "my_cut_risk": 0.694
+  "my_cut_risk": 0.646
  },
  "settings": {
   "projections": "Sleeper weekly",
@@ -32,16 +32,16 @@
   "value": "goal odds: P(1st) + second_place_weight x P(2nd) (rule 30)",
   "second_place_weight": 0.5,
   "sims": 20000,
-  "price_ladder_claims": 323,
-  "price_model": "rival by rival (fitted on 3012 rival-player chances)"
+  "price_ladder_claims": 340,
+  "price_model": "rival by rival (fitted on 3029 rival-player chances)"
  },
  "me": {
-  "cut_risk_next_week": 0.694,
-  "expected_weeks_left": 0.3,
-  "win_odds": 0.306,
+  "cut_risk_next_week": 0.646,
+  "expected_weeks_left": 0.4,
+  "win_odds": 0.354,
   "top2_odds": 1,
-  "goal_odds": 0.653,
-  "projected_next_week": 171.9
+  "goal_odds": 0.677,
+  "projected_next_week": 178.6
  },
  "cut_risks": [
   {
@@ -49,206 +49,25 @@
    "me": true,
    "faab": 1,
    "boldest_bid_pct": 86,
-   "projected_next_week": 171.9,
-   "cut_risk_next_week": 0.694,
-   "expected_weeks_left": 0.3,
-   "win_odds": 0.306,
+   "projected_next_week": 178.6,
+   "cut_risk_next_week": 0.646,
+   "expected_weeks_left": 0.4,
+   "win_odds": 0.354,
    "top2_odds": 1
   },
   {
    "team": "damonhawk1",
    "me": false,
-   "faab": 5,
+   "faab": 1,
    "boldest_bid_pct": 100,
-   "projected_next_week": 188.5,
-   "cut_risk_next_week": 0.306,
-   "expected_weeks_left": 0.7,
-   "win_odds": 0.694,
+   "projected_next_week": 190.9,
+   "cut_risk_next_week": 0.354,
+   "expected_weeks_left": 0.6,
+   "win_odds": 0.646,
    "top2_odds": 1
   }
  ],
- "freed_players": [
-  {
-   "sleeper_id": "11632",
-   "name": "Malik Nabers",
-   "pos": "WR",
-   "team": "NYG",
-   "injury": null,
-   "ir": false,
-   "season_avg": 11.4,
-   "last3_avg": 11.2,
-   "proj_next_week": 13.3,
-   "bye_week": null
-  },
-  {
-   "sleeper_id": "12490",
-   "name": "Bhayshul Tuten",
-   "pos": "RB",
-   "team": "JAX",
-   "injury": null,
-   "ir": false,
-   "season_avg": 14.2,
-   "last3_avg": 12.9,
-   "proj_next_week": 11.5,
-   "bye_week": null
-  },
-  {
-   "sleeper_id": "12527",
-   "name": "Ashton Jeanty",
-   "pos": "RB",
-   "team": "LV",
-   "injury": null,
-   "ir": false,
-   "season_avg": 14.5,
-   "last3_avg": 17.9,
-   "proj_next_week": 13.5,
-   "bye_week": null
-  },
-  {
-   "sleeper_id": "5850",
-   "name": "Josh Jacobs",
-   "pos": "RB",
-   "team": "GB",
-   "injury": null,
-   "ir": false,
-   "season_avg": 12.2,
-   "last3_avg": 12.7,
-   "proj_next_week": 13.8,
-   "bye_week": null
-  },
-  {
-   "sleeper_id": "6083",
-   "name": "Matt Gay",
-   "pos": "K",
-   "team": "LV",
-   "injury": null,
-   "ir": false,
-   "season_avg": 10.1,
-   "last3_avg": 12.3,
-   "proj_next_week": 8.8,
-   "bye_week": null
-  },
-  {
-   "sleeper_id": "6790",
-   "name": "D'Andre Swift",
-   "pos": "RB",
-   "team": "CHI",
-   "injury": null,
-   "ir": false,
-   "season_avg": 15.5,
-   "last3_avg": 13,
-   "proj_next_week": 15.5,
-   "bye_week": null
-  },
-  {
-   "sleeper_id": "7523",
-   "name": "Trevor Lawrence",
-   "pos": "QB",
-   "team": "JAX",
-   "injury": null,
-   "ir": false,
-   "season_avg": 17.6,
-   "last3_avg": 12.1,
-   "proj_next_week": 22.4,
-   "bye_week": null
-  },
-  {
-   "sleeper_id": "8131",
-   "name": "Isaiah Likely",
-   "pos": "TE",
-   "team": "NYG",
-   "injury": null,
-   "ir": false,
-   "season_avg": 12.7,
-   "last3_avg": 12.7,
-   "proj_next_week": 11.8,
-   "bye_week": null
-  },
-  {
-   "sleeper_id": "8137",
-   "name": "George Pickens",
-   "pos": "WR",
-   "team": "DAL",
-   "injury": null,
-   "ir": false,
-   "season_avg": 13.9,
-   "last3_avg": 13.9,
-   "proj_next_week": 13.3,
-   "bye_week": null
-  },
-  {
-   "sleeper_id": "8167",
-   "name": "Christian Watson",
-   "pos": "WR",
-   "team": "GB",
-   "injury": null,
-   "ir": false,
-   "season_avg": 15.1,
-   "last3_avg": 12.2,
-   "proj_next_week": 13.2,
-   "bye_week": null
-  },
-  {
-   "sleeper_id": "8183",
-   "name": "Brock Purdy",
-   "pos": "QB",
-   "team": "SF",
-   "injury": null,
-   "ir": false,
-   "season_avg": 21.9,
-   "last3_avg": 15.9,
-   "proj_next_week": 25.7,
-   "bye_week": null
-  },
-  {
-   "sleeper_id": "9487",
-   "name": "Parker Washington",
-   "pos": "WR",
-   "team": "JAX",
-   "injury": null,
-   "ir": false,
-   "season_avg": 11.7,
-   "last3_avg": 7,
-   "proj_next_week": 12.6,
-   "bye_week": null
-  },
-  {
-   "sleeper_id": "9509",
-   "name": "Bijan Robinson",
-   "pos": "RB",
-   "team": "ATL",
-   "injury": "Out",
-   "ir": false,
-   "season_avg": 17.2,
-   "last3_avg": 11.7,
-   "proj_next_week": 0,
-   "bye_week": null
-  },
-  {
-   "sleeper_id": "9997",
-   "name": "Zay Flowers",
-   "pos": "WR",
-   "team": "BAL",
-   "injury": null,
-   "ir": false,
-   "season_avg": 12.8,
-   "last3_avg": 10.9,
-   "proj_next_week": 14.4,
-   "bye_week": null
-  },
-  {
-   "sleeper_id": "HOU",
-   "name": "HOU DEF",
-   "pos": "DEF",
-   "team": "HOU",
-   "injury": null,
-   "ir": false,
-   "season_avg": 5.9,
-   "last3_avg": 5.3,
-   "proj_next_week": 5.4,
-   "bye_week": null
-  }
- ],
+ "freed_players": [],
  "my_roster": [
   {
    "slot": "QB",
@@ -260,20 +79,20 @@
    "ir": false,
    "season_avg": 22.8,
    "last3_avg": 17.8,
-   "proj_next_week": 32.1,
+   "proj_next_week": 32.3,
    "bye_week": null
   },
   {
    "slot": "RB",
-   "sleeper_id": "7588",
-   "name": "Javonte Williams",
+   "sleeper_id": "11586",
+   "name": "Blake Corum",
    "pos": "RB",
-   "team": "DAL",
+   "team": "LAR",
    "injury": null,
    "ir": false,
-   "season_avg": 15.3,
-   "last3_avg": 6.8,
-   "proj_next_week": 15.3,
+   "season_avg": 13.1,
+   "last3_avg": 16,
+   "proj_next_week": 16.2,
    "bye_week": null
   },
   {
@@ -286,7 +105,7 @@
    "ir": false,
    "season_avg": 21.6,
    "last3_avg": 26.6,
-   "proj_next_week": 15.2,
+   "proj_next_week": 15.5,
    "bye_week": null
   },
   {
@@ -325,7 +144,7 @@
    "ir": false,
    "season_avg": 15.2,
    "last3_avg": 12.7,
-   "proj_next_week": 14.9,
+   "proj_next_week": 15.3,
    "bye_week": null
   },
   {
@@ -343,41 +162,28 @@
   },
   {
    "slot": "K",
-   "sleeper_id": "11786",
-   "name": "Cam Little",
+   "sleeper_id": "1264",
+   "name": "Justin Tucker",
    "pos": "K",
-   "team": "JAX",
+   "team": "KC",
    "injury": null,
    "ir": false,
-   "season_avg": 11,
-   "last3_avg": 13,
+   "season_avg": 8.5,
+   "last3_avg": 8.3,
    "proj_next_week": 7.2,
    "bye_week": null
   },
   {
    "slot": "DEF",
-   "sleeper_id": "NO",
-   "name": "NO DEF",
+   "sleeper_id": "SF",
+   "name": "SF DEF",
    "pos": "DEF",
-   "team": "NO",
+   "team": "SF",
    "injury": null,
    "ir": false,
-   "season_avg": 4.9,
-   "last3_avg": 7.7,
-   "proj_next_week": 6.6,
-   "bye_week": null
-  },
-  {
-   "slot": "FLEX",
-   "sleeper_id": "11586",
-   "name": "Blake Corum",
-   "pos": "RB",
-   "team": "LAR",
-   "injury": null,
-   "ir": false,
-   "season_avg": 13.1,
-   "last3_avg": 16,
-   "proj_next_week": 15,
+   "season_avg": 7.5,
+   "last3_avg": 8,
+   "proj_next_week": 12.5,
    "bye_week": null
   },
   {
@@ -390,11 +196,11 @@
    "ir": false,
    "season_avg": 6.6,
    "last3_avg": 14.7,
-   "proj_next_week": 14.8,
+   "proj_next_week": 14.9,
    "bye_week": null
   },
   {
-   "slot": "BN",
+   "slot": "FLEX",
    "sleeper_id": "12501",
    "name": "Matthew Golden",
    "pos": "WR",
@@ -416,7 +222,7 @@
    "ir": false,
    "season_avg": 11.5,
    "last3_avg": 18.4,
-   "proj_next_week": 12.6,
+   "proj_next_week": 12.7,
    "bye_week": null
   },
   {
@@ -429,7 +235,20 @@
    "ir": false,
    "season_avg": 14.7,
    "last3_avg": 19,
-   "proj_next_week": 12.9,
+   "proj_next_week": 12.8,
+   "bye_week": null
+  },
+  {
+   "slot": "BN",
+   "sleeper_id": "7588",
+   "name": "Javonte Williams",
+   "pos": "RB",
+   "team": "DAL",
+   "injury": null,
+   "ir": false,
+   "season_avg": 15.3,
+   "last3_avg": 6.8,
+   "proj_next_week": 13.6,
    "bye_week": null
   },
   {
@@ -442,805 +261,11 @@
    "ir": false,
    "season_avg": 12.2,
    "last3_avg": 17.4,
-   "proj_next_week": 11.2,
+   "proj_next_week": 11.4,
    "bye_week": null
   }
  ],
  "bids": [
-  {
-   "sleeper_id": "SF",
-   "name": "SF DEF",
-   "pos": "DEF",
-   "team": "SF",
-   "injury": null,
-   "ir": false,
-   "season_avg": 7.5,
-   "last3_avg": 8,
-   "proj_next_week": 12.5,
-   "bye_week": null,
-   "source": "free agent",
-   "gain_next_week": 5.9,
-   "gain_rest_of_season": 5.9,
-   "drop": "NO DEF",
-   "drop_id": "NO",
-   "extra_weeks_alive": 0.06,
-   "extra_win_odds": 0.032,
-   "est_price": 0,
-   "price_80": 0,
-   "value": 0,
-   "bid": 0,
-   "win_chance": null,
-   "your_max": 0,
-   "cut_risk_drop": 0.064,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Add free",
-   "why": "free agent",
-   "why_line": "starts for you 1 of the next 1 weeks; +3.2 pts of goal odds (1st + half of 2nd)",
-   "chain_drop": null,
-   "chain_order": null,
-   "fires_if": null,
-   "win_curve": null,
-   "can_outbid": [],
-   "bid_options": [],
-   "likely_rival_bids": []
-  },
-  {
-   "sleeper_id": "BUF",
-   "name": "BUF DEF",
-   "pos": "DEF",
-   "team": "BUF",
-   "injury": null,
-   "ir": false,
-   "season_avg": 5.4,
-   "last3_avg": 1,
-   "proj_next_week": 12.4,
-   "bye_week": null,
-   "source": "free agent",
-   "gain_next_week": 5.8,
-   "gain_rest_of_season": 5.8,
-   "drop": "NO DEF",
-   "drop_id": "NO",
-   "extra_weeks_alive": 0.06,
-   "extra_win_odds": 0.031,
-   "est_price": 0,
-   "price_80": 0,
-   "value": 0,
-   "bid": 0,
-   "win_chance": null,
-   "your_max": 0,
-   "cut_risk_drop": 0.062,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Add free",
-   "why": "free agent",
-   "why_line": "starts for you 1 of the next 1 weeks; +3.1 pts of goal odds (1st + half of 2nd)",
-   "chain_drop": null,
-   "chain_order": null,
-   "fires_if": null,
-   "win_curve": null,
-   "can_outbid": [],
-   "bid_options": [],
-   "likely_rival_bids": []
-  },
-  {
-   "sleeper_id": "6083",
-   "name": "Matt Gay",
-   "pos": "K",
-   "team": "LV",
-   "injury": null,
-   "ir": false,
-   "season_avg": 10.1,
-   "last3_avg": 12.3,
-   "proj_next_week": 8.8,
-   "bye_week": null,
-   "source": "freed",
-   "gain_next_week": 1.6,
-   "gain_rest_of_season": 1.6,
-   "drop": "Cam Little",
-   "drop_id": "11786",
-   "extra_weeks_alive": 0.02,
-   "extra_win_odds": 0.008,
-   "est_price": 0,
-   "price_80": 0,
-   "value": 1,
-   "bid": 0,
-   "win_chance": 0.898,
-   "your_max": 0,
-   "cut_risk_drop": 0.016,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Bid",
-   "why": "marginal (K): $0 claim, your rule",
-   "why_line": "$0 claim: a marginal add (your rule); starts for you 1 of the next 1 weeks; +0.8 pts of goal odds (1st + half of 2nd); can be outbid by damonhawk1 ($5, 10% to claim)",
-   "chain_drop": "Cam Little",
-   "chain_order": 1,
-   "fires_if": null,
-   "win_curve": [
-    0.9,
-    0.98
-   ],
-   "can_outbid": [
-    {
-     "team": "damonhawk1",
-     "faab": 5,
-     "claim_chance": 0.102
-    }
-   ],
-   "bid_options": [
-    {
-     "bid": 0,
-     "win_chance": 0.898,
-     "avg_payoff": 0.9,
-     "recommended": true,
-     "over_spendable": false
-    }
-   ],
-   "likely_rival_bids": [
-    {
-     "team": "damonhawk1",
-     "bid": 0,
-     "raw": 0,
-     "claim_chance": 0.102
-    }
-   ]
-  },
-  {
-   "sleeper_id": "6790",
-   "name": "D'Andre Swift",
-   "pos": "RB",
-   "team": "CHI",
-   "injury": null,
-   "ir": false,
-   "season_avg": 15.5,
-   "last3_avg": 13,
-   "proj_next_week": 15.5,
-   "bye_week": null,
-   "source": "freed",
-   "gain_next_week": 1,
-   "gain_rest_of_season": 1,
-   "drop": "Matthew Golden",
-   "drop_id": "12501",
-   "extra_weeks_alive": 0.01,
-   "extra_win_odds": 0.005,
-   "est_price": 0,
-   "price_80": 0,
-   "value": 1,
-   "bid": 0,
-   "win_chance": 0.911,
-   "your_max": 0,
-   "cut_risk_drop": 0.009,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Bid",
-   "why": "marginal (+1.0 lineup pts a week): $0 claim, your rule",
-   "why_line": "$0 claim: a marginal add (your rule); starts for you 1 of the next 1 weeks; +0.5 pts of goal odds (1st + half of 2nd); can be outbid by damonhawk1 ($5, 9% to claim)",
-   "chain_drop": "Matthew Golden",
-   "chain_order": 1,
-   "fires_if": null,
-   "win_curve": [
-    0.91,
-    0.93
-   ],
-   "can_outbid": [
-    {
-     "team": "damonhawk1",
-     "faab": 5,
-     "claim_chance": 0.089
-    }
-   ],
-   "bid_options": [
-    {
-     "bid": 0,
-     "win_chance": 0.911,
-     "avg_payoff": 0.9,
-     "recommended": true,
-     "over_spendable": false
-    }
-   ],
-   "likely_rival_bids": [
-    {
-     "team": "damonhawk1",
-     "bid": 1,
-     "raw": 1,
-     "claim_chance": 0.089
-    }
-   ]
-  },
-  {
-   "sleeper_id": "9997",
-   "name": "Zay Flowers",
-   "pos": "WR",
-   "team": "BAL",
-   "injury": null,
-   "ir": false,
-   "season_avg": 12.8,
-   "last3_avg": 10.9,
-   "proj_next_week": 14.4,
-   "bye_week": null,
-   "source": "freed",
-   "gain_next_week": 0.1,
-   "gain_rest_of_season": 0.1,
-   "drop": "Matthew Golden",
-   "drop_id": "12501",
-   "extra_weeks_alive": 0,
-   "extra_win_odds": 0.001,
-   "est_price": 0,
-   "price_80": 0,
-   "value": 0,
-   "bid": 0,
-   "win_chance": 0.859,
-   "your_max": 0,
-   "cut_risk_drop": 0.002,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Skip",
-   "why": "adds too little to matter",
-   "why_line": "bench depth (starts no week as rosters stand); +0.1 pts of goal odds (1st + half of 2nd)",
-   "chain_drop": null,
-   "chain_order": null,
-   "fires_if": null,
-   "win_curve": [
-    0.86,
-    0.93
-   ],
-   "can_outbid": [
-    {
-     "team": "damonhawk1",
-     "faab": 5,
-     "claim_chance": 0.141
-    }
-   ],
-   "bid_options": [],
-   "likely_rival_bids": [
-    {
-     "team": "damonhawk1",
-     "bid": 0,
-     "raw": 0,
-     "claim_chance": 0.141
-    }
-   ]
-  },
-  {
-   "sleeper_id": "11632",
-   "name": "Malik Nabers",
-   "pos": "WR",
-   "team": "NYG",
-   "injury": null,
-   "ir": false,
-   "season_avg": 11.4,
-   "last3_avg": 11.2,
-   "proj_next_week": 13.3,
-   "bye_week": null,
-   "source": "freed",
-   "gain_next_week": 0,
-   "gain_rest_of_season": 0,
-   "drop": "D.J. Moore",
-   "drop_id": "4983",
-   "extra_weeks_alive": 0,
-   "extra_win_odds": 0,
-   "est_price": 0,
-   "price_80": 0,
-   "value": 0,
-   "bid": 0,
-   "win_chance": 0.859,
-   "your_max": 0,
-   "cut_risk_drop": 0,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Skip",
-   "why": "adds too little to matter",
-   "why_line": "bench depth (starts no week as rosters stand)",
-   "chain_drop": null,
-   "chain_order": null,
-   "fires_if": null,
-   "win_curve": [
-    0.86,
-    0.93
-   ],
-   "can_outbid": [
-    {
-     "team": "damonhawk1",
-     "faab": 5,
-     "claim_chance": 0.141
-    }
-   ],
-   "bid_options": [],
-   "likely_rival_bids": [
-    {
-     "team": "damonhawk1",
-     "bid": 0,
-     "raw": 0,
-     "claim_chance": 0.141
-    }
-   ]
-  },
-  {
-   "sleeper_id": "12490",
-   "name": "Bhayshul Tuten",
-   "pos": "RB",
-   "team": "JAX",
-   "injury": null,
-   "ir": false,
-   "season_avg": 14.2,
-   "last3_avg": 12.9,
-   "proj_next_week": 11.5,
-   "bye_week": null,
-   "source": "freed",
-   "gain_next_week": 0,
-   "gain_rest_of_season": 0,
-   "drop": "D.J. Moore",
-   "drop_id": "4983",
-   "extra_weeks_alive": 0,
-   "extra_win_odds": 0,
-   "est_price": 0,
-   "price_80": 0,
-   "value": 0,
-   "bid": 0,
-   "win_chance": 0.911,
-   "your_max": 0,
-   "cut_risk_drop": 0,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Skip",
-   "why": "adds too little to matter",
-   "why_line": "bench depth (starts no week as rosters stand)",
-   "chain_drop": null,
-   "chain_order": null,
-   "fires_if": null,
-   "win_curve": [
-    0.91,
-    0.98
-   ],
-   "can_outbid": [
-    {
-     "team": "damonhawk1",
-     "faab": 5,
-     "claim_chance": 0.089
-    }
-   ],
-   "bid_options": [],
-   "likely_rival_bids": [
-    {
-     "team": "damonhawk1",
-     "bid": 0,
-     "raw": 0,
-     "claim_chance": 0.089
-    }
-   ]
-  },
-  {
-   "sleeper_id": "12527",
-   "name": "Ashton Jeanty",
-   "pos": "RB",
-   "team": "LV",
-   "injury": null,
-   "ir": false,
-   "season_avg": 14.5,
-   "last3_avg": 17.9,
-   "proj_next_week": 13.5,
-   "bye_week": null,
-   "source": "freed",
-   "gain_next_week": 0,
-   "gain_rest_of_season": 0,
-   "drop": "D.J. Moore",
-   "drop_id": "4983",
-   "extra_weeks_alive": 0,
-   "extra_win_odds": 0,
-   "est_price": 0,
-   "price_80": 0,
-   "value": 0,
-   "bid": 0,
-   "win_chance": 0.859,
-   "your_max": 0,
-   "cut_risk_drop": 0,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Skip",
-   "why": "adds too little to matter",
-   "why_line": "bench depth (starts no week as rosters stand)",
-   "chain_drop": null,
-   "chain_order": null,
-   "fires_if": null,
-   "win_curve": [
-    0.86,
-    0.93
-   ],
-   "can_outbid": [
-    {
-     "team": "damonhawk1",
-     "faab": 5,
-     "claim_chance": 0.141
-    }
-   ],
-   "bid_options": [],
-   "likely_rival_bids": [
-    {
-     "team": "damonhawk1",
-     "bid": 0,
-     "raw": 0,
-     "claim_chance": 0.141
-    }
-   ]
-  },
-  {
-   "sleeper_id": "5850",
-   "name": "Josh Jacobs",
-   "pos": "RB",
-   "team": "GB",
-   "injury": null,
-   "ir": false,
-   "season_avg": 12.2,
-   "last3_avg": 12.7,
-   "proj_next_week": 13.8,
-   "bye_week": null,
-   "source": "freed",
-   "gain_next_week": 0,
-   "gain_rest_of_season": 0,
-   "drop": "D.J. Moore",
-   "drop_id": "4983",
-   "extra_weeks_alive": 0,
-   "extra_win_odds": 0,
-   "est_price": 0,
-   "price_80": 0,
-   "value": 0,
-   "bid": 0,
-   "win_chance": 0.859,
-   "your_max": 0,
-   "cut_risk_drop": 0,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Skip",
-   "why": "adds too little to matter",
-   "why_line": "bench depth (starts no week as rosters stand)",
-   "chain_drop": null,
-   "chain_order": null,
-   "fires_if": null,
-   "win_curve": [
-    0.86,
-    0.93
-   ],
-   "can_outbid": [
-    {
-     "team": "damonhawk1",
-     "faab": 5,
-     "claim_chance": 0.141
-    }
-   ],
-   "bid_options": [],
-   "likely_rival_bids": [
-    {
-     "team": "damonhawk1",
-     "bid": 0,
-     "raw": 0,
-     "claim_chance": 0.141
-    }
-   ]
-  },
-  {
-   "sleeper_id": "7523",
-   "name": "Trevor Lawrence",
-   "pos": "QB",
-   "team": "JAX",
-   "injury": null,
-   "ir": false,
-   "season_avg": 17.6,
-   "last3_avg": 12.1,
-   "proj_next_week": 22.4,
-   "bye_week": null,
-   "source": "freed",
-   "gain_next_week": 0,
-   "gain_rest_of_season": 0,
-   "drop": "D.J. Moore",
-   "drop_id": "4983",
-   "extra_weeks_alive": 0,
-   "extra_win_odds": 0,
-   "est_price": 0,
-   "price_80": 0,
-   "value": 0,
-   "bid": 0,
-   "win_chance": 0.911,
-   "your_max": 0,
-   "cut_risk_drop": 0,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Skip",
-   "why": "adds too little to matter",
-   "why_line": "bench depth (starts no week as rosters stand)",
-   "chain_drop": null,
-   "chain_order": null,
-   "fires_if": null,
-   "win_curve": [
-    0.91,
-    0.93
-   ],
-   "can_outbid": [
-    {
-     "team": "damonhawk1",
-     "faab": 5,
-     "claim_chance": 0.089
-    }
-   ],
-   "bid_options": [],
-   "likely_rival_bids": [
-    {
-     "team": "damonhawk1",
-     "bid": 1,
-     "raw": 1,
-     "claim_chance": 0.089
-    }
-   ]
-  },
-  {
-   "sleeper_id": "8131",
-   "name": "Isaiah Likely",
-   "pos": "TE",
-   "team": "NYG",
-   "injury": null,
-   "ir": false,
-   "season_avg": 12.7,
-   "last3_avg": 12.7,
-   "proj_next_week": 11.8,
-   "bye_week": null,
-   "source": "freed",
-   "gain_next_week": 0,
-   "gain_rest_of_season": 0,
-   "drop": "D.J. Moore",
-   "drop_id": "4983",
-   "extra_weeks_alive": 0,
-   "extra_win_odds": 0,
-   "est_price": 0,
-   "price_80": 0,
-   "value": 0,
-   "bid": 0,
-   "win_chance": 0.911,
-   "your_max": 0,
-   "cut_risk_drop": 0,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Skip",
-   "why": "adds too little to matter",
-   "why_line": "bench depth (starts no week as rosters stand)",
-   "chain_drop": null,
-   "chain_order": null,
-   "fires_if": null,
-   "win_curve": [
-    0.91,
-    0.98
-   ],
-   "can_outbid": [
-    {
-     "team": "damonhawk1",
-     "faab": 5,
-     "claim_chance": 0.089
-    }
-   ],
-   "bid_options": [],
-   "likely_rival_bids": [
-    {
-     "team": "damonhawk1",
-     "bid": 0,
-     "raw": 0,
-     "claim_chance": 0.089
-    }
-   ]
-  },
-  {
-   "sleeper_id": "8137",
-   "name": "George Pickens",
-   "pos": "WR",
-   "team": "DAL",
-   "injury": null,
-   "ir": false,
-   "season_avg": 13.9,
-   "last3_avg": 13.9,
-   "proj_next_week": 13.3,
-   "bye_week": null,
-   "source": "freed",
-   "gain_next_week": 0,
-   "gain_rest_of_season": 0,
-   "drop": "D.J. Moore",
-   "drop_id": "4983",
-   "extra_weeks_alive": 0,
-   "extra_win_odds": 0,
-   "est_price": 0,
-   "price_80": 0,
-   "value": 0,
-   "bid": 0,
-   "win_chance": 0.859,
-   "your_max": 0,
-   "cut_risk_drop": 0,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Skip",
-   "why": "adds too little to matter",
-   "why_line": "bench depth (starts no week as rosters stand)",
-   "chain_drop": null,
-   "chain_order": null,
-   "fires_if": null,
-   "win_curve": [
-    0.86,
-    0.93
-   ],
-   "can_outbid": [
-    {
-     "team": "damonhawk1",
-     "faab": 5,
-     "claim_chance": 0.141
-    }
-   ],
-   "bid_options": [],
-   "likely_rival_bids": [
-    {
-     "team": "damonhawk1",
-     "bid": 0,
-     "raw": 0,
-     "claim_chance": 0.141
-    }
-   ]
-  },
-  {
-   "sleeper_id": "8167",
-   "name": "Christian Watson",
-   "pos": "WR",
-   "team": "GB",
-   "injury": null,
-   "ir": false,
-   "season_avg": 15.1,
-   "last3_avg": 12.2,
-   "proj_next_week": 13.2,
-   "bye_week": null,
-   "source": "freed",
-   "gain_next_week": 0,
-   "gain_rest_of_season": 0,
-   "drop": "D.J. Moore",
-   "drop_id": "4983",
-   "extra_weeks_alive": 0,
-   "extra_win_odds": 0,
-   "est_price": 0,
-   "price_80": 0,
-   "value": 0,
-   "bid": 0,
-   "win_chance": 0.911,
-   "your_max": 0,
-   "cut_risk_drop": 0,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Skip",
-   "why": "adds too little to matter",
-   "why_line": "bench depth (starts no week as rosters stand)",
-   "chain_drop": null,
-   "chain_order": null,
-   "fires_if": null,
-   "win_curve": [
-    0.91,
-    0.98
-   ],
-   "can_outbid": [
-    {
-     "team": "damonhawk1",
-     "faab": 5,
-     "claim_chance": 0.089
-    }
-   ],
-   "bid_options": [],
-   "likely_rival_bids": [
-    {
-     "team": "damonhawk1",
-     "bid": 0,
-     "raw": 0,
-     "claim_chance": 0.089
-    }
-   ]
-  },
-  {
-   "sleeper_id": "8183",
-   "name": "Brock Purdy",
-   "pos": "QB",
-   "team": "SF",
-   "injury": null,
-   "ir": false,
-   "season_avg": 21.9,
-   "last3_avg": 15.9,
-   "proj_next_week": 25.7,
-   "bye_week": null,
-   "source": "freed",
-   "gain_next_week": 0,
-   "gain_rest_of_season": 0,
-   "drop": "D.J. Moore",
-   "drop_id": "4983",
-   "extra_weeks_alive": 0,
-   "extra_win_odds": 0,
-   "est_price": 0,
-   "price_80": 0,
-   "value": 0,
-   "bid": 0,
-   "win_chance": 0.858,
-   "your_max": 0,
-   "cut_risk_drop": 0,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Skip",
-   "why": "adds too little to matter",
-   "why_line": "bench depth (starts no week as rosters stand)",
-   "chain_drop": null,
-   "chain_order": null,
-   "fires_if": null,
-   "win_curve": [
-    0.86,
-    0.9
-   ],
-   "can_outbid": [
-    {
-     "team": "damonhawk1",
-     "faab": 5,
-     "claim_chance": 0.142
-    }
-   ],
-   "bid_options": [],
-   "likely_rival_bids": [
-    {
-     "team": "damonhawk1",
-     "bid": 1,
-     "raw": 1,
-     "claim_chance": 0.142
-    }
-   ]
-  },
-  {
-   "sleeper_id": "9487",
-   "name": "Parker Washington",
-   "pos": "WR",
-   "team": "JAX",
-   "injury": null,
-   "ir": false,
-   "season_avg": 11.7,
-   "last3_avg": 7,
-   "proj_next_week": 12.6,
-   "bye_week": null,
-   "source": "freed",
-   "gain_next_week": 0,
-   "gain_rest_of_season": 0,
-   "drop": "D.J. Moore",
-   "drop_id": "4983",
-   "extra_weeks_alive": 0,
-   "extra_win_odds": 0,
-   "est_price": 0,
-   "price_80": 0,
-   "value": 0,
-   "bid": 0,
-   "win_chance": 0.911,
-   "your_max": 0,
-   "cut_risk_drop": 0,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Skip",
-   "why": "adds too little to matter",
-   "why_line": "bench depth (starts no week as rosters stand)",
-   "chain_drop": null,
-   "chain_order": null,
-   "fires_if": null,
-   "win_curve": [
-    0.91,
-    0.98
-   ],
-   "can_outbid": [
-    {
-     "team": "damonhawk1",
-     "faab": 5,
-     "claim_chance": 0.089
-    }
-   ],
-   "bid_options": [],
-   "likely_rival_bids": [
-    {
-     "team": "damonhawk1",
-     "bid": 0,
-     "raw": 0,
-     "claim_chance": 0.089
-    }
-   ]
-  },
   {
    "sleeper_id": "9509",
    "name": "Bijan Robinson",
@@ -1250,104 +275,34 @@
    "ir": false,
    "season_avg": 17.2,
    "last3_avg": 11.7,
-   "proj_next_week": 0,
+   "proj_next_week": 16.3,
    "bye_week": null,
-   "source": "freed",
-   "gain_next_week": 0,
-   "gain_rest_of_season": 0,
+   "source": "free agent",
+   "gain_next_week": 2.1,
+   "gain_rest_of_season": 2.1,
    "drop": "D.J. Moore",
    "drop_id": "4983",
-   "extra_weeks_alive": 0,
-   "extra_win_odds": 0,
+   "extra_weeks_alive": 0.02,
+   "extra_win_odds": 0.011,
    "est_price": 0,
    "price_80": 0,
    "value": 0,
    "bid": 0,
    "win_chance": null,
    "your_max": 0,
-   "cut_risk_drop": 0,
+   "cut_risk_drop": 0.023,
    "uses_reserve": false,
    "handcuff_check": null,
-   "call": "Skip",
-   "why": "out this week (injury or IR): not worth a roster spot now",
-   "why_line": "bench depth (starts no week as rosters stand) (Out: check news from the last 48 hours)",
+   "call": "Add free",
+   "why": "free agent",
+   "why_line": "starts for you 1 of the next 1 weeks; +1.1 pts of goal odds (1st + half of 2nd) (Out: check news from the last 48 hours)",
    "chain_drop": null,
    "chain_order": null,
    "fires_if": null,
-   "win_curve": [
-    0.91,
-    0.98
-   ],
-   "can_outbid": [
-    {
-     "team": "damonhawk1",
-     "faab": 5,
-     "claim_chance": 0.089
-    }
-   ],
+   "win_curve": null,
+   "can_outbid": [],
    "bid_options": [],
-   "likely_rival_bids": [
-    {
-     "team": "damonhawk1",
-     "bid": 0,
-     "raw": 0,
-     "claim_chance": 0.089
-    }
-   ]
-  },
-  {
-   "sleeper_id": "HOU",
-   "name": "HOU DEF",
-   "pos": "DEF",
-   "team": "HOU",
-   "injury": null,
-   "ir": false,
-   "season_avg": 5.9,
-   "last3_avg": 5.3,
-   "proj_next_week": 5.4,
-   "bye_week": null,
-   "source": "freed",
-   "gain_next_week": -1.2,
-   "gain_rest_of_season": -1.2,
-   "drop": "NO DEF",
-   "drop_id": "NO",
-   "extra_weeks_alive": -0.01,
-   "extra_win_odds": -0.006,
-   "est_price": 0,
-   "price_80": 0,
-   "value": -2,
-   "bid": 0,
-   "win_chance": 0.911,
-   "your_max": -2,
-   "cut_risk_drop": -0.012,
-   "uses_reserve": false,
-   "handcuff_check": null,
-   "call": "Skip",
-   "why": "adds too little to matter",
-   "why_line": "starts for you 1 of the next 1 weeks; -0.6 pts of goal odds (1st + half of 2nd)",
-   "chain_drop": null,
-   "chain_order": null,
-   "fires_if": null,
-   "win_curve": [
-    0.91,
-    0.98
-   ],
-   "can_outbid": [
-    {
-     "team": "damonhawk1",
-     "faab": 5,
-     "claim_chance": 0.089
-    }
-   ],
-   "bid_options": [],
-   "likely_rival_bids": [
-    {
-     "team": "damonhawk1",
-     "bid": 0,
-     "raw": 0,
-     "claim_chance": 0.089
-    }
-   ]
+   "likely_rival_bids": []
   }
  ],
  "names": {
@@ -2906,11 +1861,6 @@
    "",
    ""
   ],
-  "11520": [
-   "Lucky Jackson",
-   "WR",
-   "DET"
-  ],
   "11533": [
    "Brandon Aubrey",
    "K",
@@ -3861,6 +2811,16 @@
    "WR",
    "JAX"
   ],
+  "13400": [
+   "Justin Joly",
+   "TE",
+   "TEN"
+  ],
+  "13403": [
+   "Jam Miller",
+   "RB",
+   "ATL"
+  ],
   "13405": [
    "Kaytron Allen",
    "RB",
@@ -4172,40 +3132,11 @@
    "WAS"
   ]
  },
- "claim_list": [
-  {
-   "order": 1,
-   "name": "D'Andre Swift",
-   "pos": "RB",
-   "team": "CHI",
-   "sleeper_id": "6790",
-   "bid": 0,
-   "drop": "Matthew Golden",
-   "drop_id": "12501",
-   "win_chance": 0.911,
-   "kind": "claim",
-   "fires_if": null,
-   "why": "$0 claim: a marginal add (your rule); starts for you 1 of the next 1 weeks; +0.5 pts of goal odds (1st + half of 2nd); can be outbid by damonhawk1 ($5, 9% to claim)"
-  },
-  {
-   "order": 2,
-   "name": "Matt Gay",
-   "pos": "K",
-   "team": "LV",
-   "sleeper_id": "6083",
-   "bid": 0,
-   "drop": "Cam Little",
-   "drop_id": "11786",
-   "win_chance": 0.898,
-   "kind": "claim",
-   "fires_if": null,
-   "why": "$0 claim: a marginal add (your rule); starts for you 1 of the next 1 weeks; +0.8 pts of goal odds (1st + half of 2nd); can be outbid by damonhawk1 ($5, 10% to claim)"
-  }
- ],
+ "claim_list": [],
  "worst_case_spend": 0,
  "rules": {
   "reserve": 5,
-  "reserve_rule": "keeps $5 while your cut risk this week is under 25%; at 25% or more, a claim that lowers it by 2+ pts may use it (now 69%: released)",
+  "reserve_rule": "keeps $5 while your cut risk this week is under 25%; at 25% or more, a claim that lowers it by 2+ pts may use it (now 65%: released)",
   "league_winners": [],
   "big_bid_cap": 3,
   "marginal": "K, DEF and adds worth under 2 lineup pts a week go in at $0",
