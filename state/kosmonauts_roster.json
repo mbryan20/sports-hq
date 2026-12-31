@@ -1,5 +1,5 @@
 {
- "captured": "2026-12-31T00:39:08Z",
+ "captured": "2026-12-31T13:34:47Z",
  "players": [
   {
    "slot": "QB",
@@ -257,6 +257,18 @@
   },
   {
    "slot": "FA",
+   "name": "Spencer Rattler",
+   "yahoo_id": "41043",
+   "key": null,
+   "team": "NO",
+   "pos": "QB",
+   "eligible": [
+    "QB"
+   ],
+   "status": null
+  },
+  {
+   "slot": "FA",
    "name": "Geno Smith",
    "yahoo_id": "26662",
    "key": null,
@@ -273,18 +285,6 @@
    "yahoo_id": "31833",
    "key": null,
    "team": "MIN",
-   "pos": "QB",
-   "eligible": [
-    "QB"
-   ],
-   "status": null
-  },
-  {
-   "slot": "FA",
-   "name": "Spencer Rattler",
-   "yahoo_id": "41043",
-   "key": null,
-   "team": "NO",
    "pos": "QB",
    "eligible": [
     "QB"
@@ -485,22 +485,22 @@
   },
   {
    "slot": "FA",
-   "name": "Kaelon Black",
-   "yahoo_id": "42712",
+   "name": "Audric Estime",
+   "yahoo_id": "41019",
    "key": null,
-   "team": "SF",
+   "team": "NO",
    "pos": "RB",
    "eligible": [
     "RB"
    ],
-   "status": null
+   "status": "Questionable"
   },
   {
    "slot": "FA",
-   "name": "Tank Bigsby",
-   "yahoo_id": "40095",
+   "name": "Kaelon Black",
+   "yahoo_id": "42712",
    "key": null,
-   "team": "PHI",
+   "team": "SF",
    "pos": "RB",
    "eligible": [
     "RB"
@@ -593,10 +593,10 @@
   },
   {
    "slot": "FA",
-   "name": "Elic Ayomanor",
-   "yahoo_id": "41904",
+   "name": "Marvin Harrison Jr.",
+   "yahoo_id": "40893",
    "key": null,
-   "team": "TEN",
+   "team": "HOU",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -605,10 +605,22 @@
   },
   {
    "slot": "FA",
-   "name": "Marvin Harrison Jr.",
-   "yahoo_id": "40893",
+   "name": "Antonio Williams",
+   "yahoo_id": "42693",
    "key": null,
-   "team": "HOU",
+   "team": "WAS",
+   "pos": "WR",
+   "eligible": [
+    "WR"
+   ],
+   "status": null
+  },
+  {
+   "slot": "FA",
+   "name": "Elic Ayomanor",
+   "yahoo_id": "41904",
+   "key": null,
+   "team": "TEN",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -657,18 +669,6 @@
    "yahoo_id": "40051",
    "key": null,
    "team": "LAC",
-   "pos": "WR",
-   "eligible": [
-    "WR"
-   ],
-   "status": null
-  },
-  {
-   "slot": "FA",
-   "name": "Antonio Williams",
-   "yahoo_id": "42693",
-   "key": null,
-   "team": "WAS",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -1049,18 +1049,6 @@
   },
   {
    "slot": "FA",
-   "name": "Chiefs",
-   "yahoo_id": "100012",
-   "key": null,
-   "team": "KC",
-   "pos": "DEF",
-   "eligible": [
-    "DEF"
-   ],
-   "status": null
-  },
-  {
-   "slot": "FA",
    "name": "Jaguars",
    "yahoo_id": "100030",
    "key": null,
@@ -1085,10 +1073,10 @@
   },
   {
    "slot": "FA",
-   "name": "Saints",
-   "yahoo_id": "100018",
+   "name": "Rams",
+   "yahoo_id": "100014",
    "key": null,
-   "team": "NO",
+   "team": "LAR",
    "pos": "DEF",
    "eligible": [
     "DEF"
@@ -1097,10 +1085,10 @@
   },
   {
    "slot": "FA",
-   "name": "Lions",
-   "yahoo_id": "100008",
+   "name": "Saints",
+   "yahoo_id": "100018",
    "key": null,
-   "team": "DET",
+   "team": "NO",
    "pos": "DEF",
    "eligible": [
     "DEF"
@@ -1121,6 +1109,18 @@
   },
   {
    "slot": "FA",
+   "name": "Lions",
+   "yahoo_id": "100008",
+   "key": null,
+   "team": "DET",
+   "pos": "DEF",
+   "eligible": [
+    "DEF"
+   ],
+   "status": null
+  },
+  {
+   "slot": "FA",
    "name": "Bengals",
    "yahoo_id": "100004",
    "key": null,
@@ -1133,10 +1133,10 @@
   },
   {
    "slot": "FA",
-   "name": "Jets",
-   "yahoo_id": "100020",
+   "name": "Patriots",
+   "yahoo_id": "100017",
    "key": null,
-   "team": "NYJ",
+   "team": "NE",
    "pos": "DEF",
    "eligible": [
     "DEF"
@@ -1145,10 +1145,10 @@
   },
   {
    "slot": "FA",
-   "name": "Patriots",
-   "yahoo_id": "100017",
+   "name": "Jets",
+   "yahoo_id": "100020",
    "key": null,
-   "team": "NE",
+   "team": "NYJ",
    "pos": "DEF",
    "eligible": [
     "DEF"
@@ -1217,10 +1217,10 @@
   },
   {
    "slot": "FA",
-   "name": "Falcons",
-   "yahoo_id": "100001",
+   "name": "Titans",
+   "yahoo_id": "100010",
    "key": null,
-   "team": "ATL",
+   "team": "TEN",
    "pos": "DEF",
    "eligible": [
     "DEF"
@@ -1228,5 +1228,5 @@
    "status": null
   }
  ],
- "fa_captured": "2026-12-31T00:39:08Z"
+ "fa_captured": "2026-12-31T13:34:47Z"
 }
