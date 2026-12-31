@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T22:37:00Z",
+ "updated": "2026-12-31T22:47:00Z",
  "week": 17,
  "leagues": {
   "Kosmonauts": {
@@ -253,7 +253,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Thu 4:37p",
+    "built": "Thu 4:47p",
     "skipped": []
    },
    "app": {
@@ -772,7 +772,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Thu 4:37p",
+    "built": "Thu 4:47p",
     "skipped": []
    },
    "app": {
@@ -1077,7 +1077,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Thu 4:37p",
+    "built": "Thu 4:47p",
     "skipped": [],
     "guillotine": {
      "week": 17,
@@ -1285,11 +1285,17 @@
      "kickoff": "2027-01-03T21:25:00Z",
      "started": false,
      "proj": 21.8,
-     "status": null,
-     "why": "",
-     "flags": [],
+     "status": "Q",
+     "why": "ESPN: QUESTIONABLE",
+     "flags": [
+      "Q"
+     ],
      "exp": "RB2 this week, RB3 lately",
-     "news": null
+     "news": {
+      "note": "McCaffrey (undisclosed) wasn't seen during the portion of Thursday's practice open to the media, Cam Inman of Bay Area News Group reports.",
+      "at": "2026-12-31T21:15:00Z",
+      "url": "https://www.espn.com/nfl/player/_/id/3117251/christian-mccaffrey"
+     }
     },
     {
      "slot": "TE",
@@ -1629,7 +1635,7 @@
      ],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Thu 4:37p",
+    "built": "Thu 4:47p",
     "skipped": []
    },
    "app": {
@@ -1644,12 +1650,12 @@
    "week": 17,
    "sport": "nfl",
    "format": null,
-   "snapshot": "2026-12-31T13:35:21Z",
+   "snapshot": "2026-12-31T22:35:56Z",
    "league": "Stempak Family and Friends 2026",
    "opponent": "Last Resort",
    "opp_proj": null,
    "roster_synced": null,
-   "proj": 170.7,
+   "proj": 170.8,
    "starters": [
     {
      "slot": "QB",
@@ -1674,7 +1680,7 @@
      "opp": "@CHI",
      "kickoff": "2027-01-03T21:25:00Z",
      "started": false,
-     "proj": 18.2,
+     "proj": 18.3,
      "status": null,
      "why": "",
      "flags": [],
@@ -1792,17 +1798,11 @@
      "kickoff": "2027-01-03T18:00:00Z",
      "started": false,
      "proj": 13.3,
-     "status": "Q",
-     "why": "ESPN: QUESTIONABLE",
-     "flags": [
-      "Q"
-     ],
+     "status": null,
+     "why": "",
+     "flags": [],
      "exp": "RB26 this week, RB15 lately",
-     "news": {
-      "note": "Gordon (ankle) was a full participant in Thursday's practice, David Furones of the South Florida Sun Sentinel reports.",
-      "at": "2026-12-31T22:13:00Z",
-      "url": "https://www.espn.com/nfl/player/_/id/4711533/ollie-gordon-ii"
-     }
+     "news": null
     },
     {
      "slot": "K",
@@ -1943,7 +1943,7 @@
     }
    ],
    "advice": {
-    "matchup": "170.7 projected vs Last Resort",
+    "matchup": "170.8 projected vs Last Resort",
     "draft": null,
     "danger": false,
     "fixes": [],
@@ -1991,7 +1991,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Thu 4:37p",
+    "built": "Thu 4:47p",
     "skipped": []
    },
    "app": {
@@ -2006,12 +2006,12 @@
    "week": 17,
    "sport": "nfl",
    "format": null,
-   "snapshot": "2026-12-31T13:35:21Z",
+   "snapshot": "2026-12-31T22:35:56Z",
    "league": "Bro-vid19",
    "opponent": "Inglorious Staffords",
    "opp_proj": null,
    "roster_synced": null,
-   "proj": 132.5,
+   "proj": 137.1,
    "starters": [
     {
      "slot": "WR",
@@ -2021,7 +2021,7 @@
      "opp": "vs BAL",
      "kickoff": "2027-01-01T01:15:00Z",
      "started": false,
-     "proj": 20.9,
+     "proj": 21,
      "status": null,
      "why": "",
      "flags": [],
@@ -2042,6 +2042,27 @@
      "flags": [],
      "exp": "WR26 this week, WR14 lately",
      "news": null
+    },
+    {
+     "slot": "FLEX",
+     "name": "Drake London",
+     "team": "ATL",
+     "pos": "WR/FLEX",
+     "opp": "vs NO",
+     "kickoff": "2027-01-03T18:00:00Z",
+     "started": false,
+     "proj": 14.8,
+     "status": "Q",
+     "why": "ESPN: QUESTIONABLE",
+     "flags": [
+      "Q"
+     ],
+     "exp": "WR15 this week, WR14 lately",
+     "news": {
+      "note": "London (concussion) was a full participant at Thursday's practice, Tori McElhaney of the Falcons' official site reports.",
+      "at": "2026-12-31T20:58:00Z",
+      "url": "https://www.espn.com/nfl/player/_/id/4426502/drake-london"
+     }
     },
     {
      "slot": "WR",
@@ -2104,21 +2125,6 @@
      "news": null
     },
     {
-     "slot": "FLEX",
-     "name": "KC Concepcion",
-     "team": "CLE",
-     "pos": "WR/FLEX",
-     "opp": "vs IND",
-     "kickoff": "2027-01-03T18:00:00Z",
-     "started": false,
-     "proj": 10.3,
-     "status": null,
-     "why": "",
-     "flags": [],
-     "exp": "WR40 this week, WR20 lately",
-     "news": null
-    },
-    {
      "slot": "RB",
      "name": "RJ Harvey",
      "team": "DEN",
@@ -2165,27 +2171,6 @@
    "bench": [
     {
      "slot": "BN",
-     "name": "Drake London",
-     "team": "ATL",
-     "pos": "WR/FLEX",
-     "opp": "vs NO",
-     "kickoff": "2027-01-03T18:00:00Z",
-     "started": false,
-     "proj": 14.8,
-     "status": "Q",
-     "why": "ESPN: QUESTIONABLE",
-     "flags": [
-      "Q"
-     ],
-     "exp": "WR15 this week, WR14 lately",
-     "news": {
-      "note": "London (concussion) was a full participant at Thursday's practice, Tori McElhaney of the Falcons' official site reports.",
-      "at": "2026-12-31T20:58:00Z",
-      "url": "https://www.espn.com/nfl/player/_/id/4426502/drake-london"
-     }
-    },
-    {
-     "slot": "BN",
      "name": "Jordan Mason",
      "team": "MIN",
      "pos": "RB/FLEX",
@@ -2212,6 +2197,21 @@
      "why": "",
      "flags": [],
      "exp": "RB33 this week, RB24 lately",
+     "news": null
+    },
+    {
+     "slot": "BN",
+     "name": "KC Concepcion",
+     "team": "CLE",
+     "pos": "WR/FLEX",
+     "opp": "vs IND",
+     "kickoff": "2027-01-03T18:00:00Z",
+     "started": false,
+     "proj": 10.3,
+     "status": null,
+     "why": "",
+     "flags": [],
+     "exp": "WR40 this week, WR20 lately",
      "news": null
     },
     {
@@ -2260,7 +2260,7 @@
      "started": false,
      "proj": 4.6,
      "status": "OUT",
-     "why": "ESPN: Out",
+     "why": "ESPN: OUT",
      "flags": [
       "OUT"
      ],
@@ -2273,13 +2273,11 @@
     }
    ],
    "advice": {
-    "matchup": "132.5 projected vs Inglorious Staffords",
+    "matchup": "137.1 projected vs Inglorious Staffords",
     "draft": null,
     "danger": false,
     "fixes": [],
-    "moves": [
-     "Start Drake London (14.8) over KC Concepcion (10.3) at FLEX, +4.5"
-    ],
+    "moves": [],
     "adds": [
      "Add Eddy Pineiro (K, SF, 9 proj this week), drop Joey Slye (7.5 proj)",
      "Add Makai Lemon (WR, PHI, 6.0/gm, value 579) for Brian Thomas Jr. (WR, your WR6, 3.5/gm): better backup WR, +0.2 pts over the next 1 weeks",
@@ -2305,15 +2303,15 @@
      "names": {
       "Ja'Marr Chase": "WR2 this week",
       "Nico Collins": "WR26 this week, WR14 lately",
+      "Drake London": "WR15 this week, WR14 lately",
       "Garrett Wilson": "WR23 this week, WR17 lately",
       "Jaylen Warren": "RB21 this week, RB14 lately",
       "Joe Burrow": "QB3 this week",
       "Travis Kelce": "TE4 this week, TE6 lately",
-      "KC Concepcion": "WR40 this week, WR20 lately",
       "RJ Harvey": "RB18 this week, RB25 lately",
-      "Drake London": "WR15 this week, WR14 lately",
       "Jordan Mason": "RB43 this week, RB26 lately",
       "Aaron Jones Sr.": "RB33 this week, RB24 lately",
+      "KC Concepcion": "WR40 this week, WR20 lately",
       "Brenton Strange": "TE21 this week, TE14 lately",
       "Sione Vaki": "RB67 this week, RB41 lately",
       "Brian Thomas Jr.": "WR91 this week, WR47 lately",
@@ -2323,7 +2321,7 @@
      "disagree": [],
      "basis": "ESPN experts: ESPN's fantasy analysts' weekly PPR position ranks, averaged (players ranked by 3+ of them; QB/RB/WR/TE). \"Lately\" = median of their last 3 weekly ranks with him as a real option (weeks he was out or on a bye skipped). Big disagreement = QB 6+, TE 6+, RB 10+, WR 10+ spots. Which experts: ESPN's feed identifies each analyst only by a number, not a name (usually about 8 analysts), so Sports HQ can't show who ranked whom; tap a player to see how many ranked him and their best-to-worst range. ESPN's weekly rankings articles on espn.com name the panel. Our calls still use Sleeper's projections: in weeks 1-9, a 50/50 blend with the experts picked the better of two players 57.9% of the time vs 57.5% for Sleeper alone, and won only 5 of 9 weeks, so the nightly health check keeps testing it."
     },
-    "built": "Thu 4:37p",
+    "built": "Thu 4:47p",
     "skipped": []
    },
    "app": {
@@ -3145,7 +3143,7 @@
      "source": "3-Ball league sheet: picks updated 3/19/26, minors log through 8/20/26; read 2026-10-30"
     },
     "experts": null,
-    "built": "Thu 4:37p",
+    "built": "Thu 4:47p",
     "skipped": []
    },
    "app": {
@@ -3161,7 +3159,7 @@
    "week": 11,
    "sport": "nba",
    "format": null,
-   "snapshot": "2026-12-31T13:35:21Z",
+   "snapshot": "2026-12-31T22:35:56Z",
    "league": "We playin basketball",
    "opponent": "Huevos Bancheros",
    "opp_proj": null,
@@ -3473,14 +3471,13 @@
     "fixes": [],
     "moves": [],
     "adds": [
-     "Drop Allen Graves (value -7.0/g, 21 min/g), add Jaxson Hayes (C, UTAH, value -2.7/g, 23 min/g, 10% rostered): +4.2/g for the rest of the season (helps FG%, REB, PTS).",
-     "Drop Marcus Smart (value -5.8/g, 22 min/g), add Tre Jones (PG, CHI, value -3.1/g, 21 min/g, 17% rostered): +2.8/g for the rest of the season (helps FG%, PTS, AST).",
-     "Drop Bilal Coulibaly (value -5.6/g, 24 min/g), add Pelle Larsson (SG/SF, MIA, value -3.3/g, 27 min/g, 5% rostered): +2.3/g for the rest of the season (helps AST, FT%, PTS)."
+     "Leave Darius Garland in IR for now: moving him out takes a drop with your roster full, and every player you could drop has a real role. No pickups today (ESPN blocks adds and drops until he moves); take the zero."
     ],
     "trades": null,
     "values": null,
     "notes": [
-     "5 of 9 starters play tonight"
+     "5 of 9 starters play tonight",
+     "(roster as of the laptop read Thu 4:35p; check it's still current)"
     ],
     "cats": {
      "rows": [
@@ -3550,11 +3547,13 @@
      ],
      "chase": [
       "FT% is close. Keep in the lineup: Austin Reaves (3 games, .889 on 7.0 FTA/g) and Mikel Brown Jr. (2 games, .830 on 2.7 FTA/g).",
-      "3PM is close. Keep in the lineup: Austin Reaves (3 games, 2.4/g) and LaMelo Ball (2 games, 3.4/g).",
-      "AST is close. Keep in the lineup: Austin Reaves (3 games, 5.4/g) and LaMelo Ball (2 games, 6.4/g)."
+      "3PM is close. Keep in the lineup: Austin Reaves (3 games, 2.4/g) and LaMelo Ball (2 games, 3.3/g).",
+      "AST is close. Keep in the lineup: Austin Reaves (3 games, 5.4/g) and LaMelo Ball (2 games, 6.3/g)."
      ],
      "adds": [
-      "For 3PM: Donte DiVincenzo (PG/SG, MIN), 2 games left, 2.5/g"
+      "For FT%: Jordan Poole (PG/SG, BKN), 2 games left, .932 on 3.5 FTA/g",
+      "For 3PM: Donte DiVincenzo (PG/SG, MIN), 2 games left, 2.5/g",
+      "For AST: Malik Monk (PG/SG, SAC), 3 games left, 3.1/g"
      ]
     },
     "radar": {
@@ -3867,7 +3866,7 @@
     },
     "assets": null,
     "experts": null,
-    "built": "Thu 4:37p",
+    "built": "Thu 4:47p",
     "skipped": []
    },
    "app": {
