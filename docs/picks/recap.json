@@ -2,14 +2,14 @@
  "year": 2026,
  "weeks": [
   8,
-  16
+  17
  ],
  "net": -100,
  "net_unknown": [
   "Yahoo Pick'em (Kosmos)"
  ],
  "headline": {
-  "sentence": "Yahoo 4th of 14 after week 14; BTO peaked at $9,200 after week 12, now $5,890 and still alive; CFP climbed to 23,808 pts then busted Nov 28.",
+  "sentence": "Yahoo 4th of 14 after week 14; BTO peaked at $11,780 after week 17, now $11,780 and still alive; CFP climbed to 23,808 pts then busted Nov 28.",
   "money": "Net so far: -$100 (entries only; Yahoo Pick'em (Kosmos) entry fee not confirmed)"
  },
  "pools": {
@@ -59,9 +59,21 @@
     [
      16,
      5890.0
+    ],
+    [
+     17,
+     11780.0
     ]
    ],
    "best": [
+    {
+     "week": 17,
+     "game": "NYG @ DET",
+     "pick": "DET -1.5 (LP 4)",
+     "won": true,
+     "margin": 5.5,
+     "amount": 5890.0
+    },
     {
      "week": 14,
      "game": "North Dakota State @ New Mexico",
@@ -77,14 +89,6 @@
      "won": true,
      "margin": 28.5,
      "amount": 3070.0
-    },
-    {
-     "week": 12,
-     "game": "MIN @ SF",
-     "pick": "SF -0.5",
-     "won": true,
-     "margin": 24.5,
-     "amount": 3060.0
     }
    ],
    "worst": [
@@ -113,15 +117,15 @@
      "amount": -1840.0
     }
    ],
-   "graded_picks": 21,
+   "graded_picks": 22,
    "finish": {
     "status": "Still alive.",
     "rank": [
-     14,
+     8,
      49
     ],
-    "rank_week": 16,
-    "standing": "$5,890, #14 of 49 (BTO week 15: 1-2, net -$1,470; now One Bet mode); playoff line #12 $7,270; leader $25,900"
+    "rank_week": 17,
+    "standing": "$11,780, #8 of 49 (BTO week 16: 1-0, net +$5,890); made the 12-man playoffs as the #8 seed; playoff line #12 $9,410, #13 $8,150; leader $21,900"
    },
    "money": {
     "entry": 75,
@@ -130,7 +134,7 @@
    },
    "card_vs_entry": {
     "better": 3,
-    "same": 3,
+    "same": 4,
     "worse": 1,
     "diff": 8000.0,
     "weeks": [
@@ -189,6 +193,14 @@
       "card_net": 2940.0,
       "entered_net": -1470.0,
       "diff": 4410.0
+     },
+     {
+      "week": 17,
+      "card": "1-0",
+      "entered": "1-0",
+      "card_net": 5890.0,
+      "entered_net": 5890.0,
+      "diff": 0.0
      }
     ]
    }
@@ -238,6 +250,10 @@
     ],
     [
      16,
+     0.0
+    ],
+    [
+     17,
      0.0
     ]
    ],
@@ -402,6 +418,10 @@
     ],
     [
      16,
+     209.0
+    ],
+    [
+     17,
      209.0
     ]
    ],

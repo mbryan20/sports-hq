@@ -240,3 +240,29 @@ The Tuesday 8pm run started late, Wed 9:00am. All three sites were read read-onl
 **Next: BTO week 16 (Dec 24-28), the last regular-season week**
 - 16 games are posted and saved for tonight's draft; nothing was picked on the site when read. Bets are due Fri Dec 25, 8:00pm CT, but two games lock Thursday (San Diego State @ UNLV 6:00pm, Texans @ Eagles 7:15pm) and three lock Friday from noon.
 - One Bet mode: the site requires one bet of the whole $5,890 with 4 line points. The top 12 make the playoffs; a win puts him at $11,780, a loss at $0.
+
+## Week 17 (CFBD 17, BTO's own "Week 16", Dec 24-28) — graded Wed Dec 30, 2026
+The Tuesday 8pm run started late, Wed 6:31pm. BTO and Yahoo were read read-only in Michael's Chrome. The CFP pool site was signed out, so it wasn't read; that pool is over and had no games. Only BTO had games. The card changed during the week: Detroit on Wednesday, Thursday and early Saturday, then James Madison on Saturday's automatic backup card (1:06pm). The grader scores the last card posted.
+
+**Records (card vs entered)**
+- BTO card (last posted): 1-0, net +$5,890. James Madison -0.5 (4 line points) won 31-17 over Pittsburgh.
+- BTO entered: 1-0, net +$5,890. Detroit -1.5 (4 line points) won 17-10 over the Giants. This was also Thursday's FINAL card.
+- CFP and Yahoo: no games; both seasons are over.
+
+**Standings**
+- BTO: $11,780, #8 of 49 (was #14). He made the 12-player playoffs as the #8 seed. The last playoff spot had $9,410, #13 had $8,150, and the leader finished with $21,900. Regular-season prize money went to the top 4.
+- CFP: not read (signed out). It was 0 pts, out, at the last read on Dec 23.
+- Yahoo: 209 pts, 4th of 14, final. 1st 219, 2nd 217, 3rd 213. Still 12 points dropped.
+
+**Differences (judged on pre-kickoff information)**
+- Entered Detroit -1.5 vs last card James Madison -0.5: entering Detroit was right on what he had in time. Thursday's card gave Detroit 63% to cover and James Madison 66%, too small a gap to switch under the toss-up rule. By Saturday the market had moved to James Madison -11.5 against the pool's -4.5 and the card had it at 77%, a real edge. That card went up at 1:06pm, 6 minutes after James Madison kicked off and after Friday's 8:00pm deadline, so he couldn't have used it. Both bets won, so it cost nothing.
+
+**Process vs outcome**
+- Good decision that won: Detroit. The market had it at -6, and the line points took the pool line from -5.5 to -1.5, past the key number 3. It won by 7, so it would have covered the pool's -5.5 even without them. At 63% it still loses more than 1 time in 3, and a loss would have meant $0 and no playoffs.
+- Card vs entries: no value added or lost. He entered Thursday's final card exactly, and it paid the same as the later pick. One bet says nothing about whose judgment is better.
+- Lesson: a card posted after the deadline shouldn't change the pick. The backup card swapped in a game that had already started, which can only confuse. The backup should hold the last card once BTO has locked. Not fixed in this run.
+
+**Next: BTO playoffs, round 1 (locks Thu Dec 31, 8:00pm CT)**
+- #8 vs #9, best of 5, no wagers and no line points. Each player ranks the same five games and picks a side on each: Iowa @ Notre Dame (-9.5), Texas (-3.5) @ Wake Forest, Seahawks (-3.5) @ Panthers, Broncos (-2.5) @ Patriots, and the Texas-Wake Forest total (45.5). He chooses 1st, 3rd and 5th.
+- Nothing was ranked when read Wed ~6:40pm. If only one player submits, that player gets all five preferred sides.
+- The games are saved for tonight's 9pm draft, the last scheduled card before the lock. The card builder only sizes wagers, so the draft has to rank these five by hand.
