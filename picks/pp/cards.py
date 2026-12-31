@@ -799,12 +799,27 @@ def build_cfp_slate(W, slate):
 
 def build_bto(W, slate):
     b = slate["bto"]
+    if b.get("mode") == "playoff":
+        return build_bto_playoff(b)
     if not b.get("games"):
         return {"id": "bto", "title": "BTO Beat the Odds", "deadline": "Deadline shows once BTO posts the games",
                 "status": b["status"], "rows": [],
                 "notes": [f"Balance ${b.get('balance', 0):,} ({b.get('balance_note', '')}), #{b.get('rank', '?')} of {b.get('players', 49)}; mode {b.get('mode', '?')}" + (": exactly 3 bets incl. Big Game, 50%+ of balance, 4 line points." if b.get("mode") in ("Three Bet", "three") else "."),
                           f"Playoff line (12th) ${b.get('twelfth', 0):,}; leader ${b.get('leader', 0):,}."]}
     return build_bto_slate(W, slate)
+
+
+def build_bto_playoff(b):
+    """Playoff round (from Dec 30 2026): five shared games ranked in order of preference, a side on each, no wagers or
+    line points. The ranking is hand-researched in the slate (`ranking`: [{pick, game, p, why, source}], most wanted
+    first; RUNBOOK "BTO playoffs"). No card rows: the wager checks, sizing sim and grader don't fit this format."""
+    rk = b.get("ranking") or []
+    order = "; ".join(f"{i}. {r['pick']}" for i, r in enumerate(rk, 1))
+    return {"id": "bto", "title": "BTO Beat the Odds", "deadline": b.get("deadline_text", ""), "rows": [], "n_picks": len(rk),
+            "status": f"{b['status']} Rank: {order}." if rk else b["status"],
+            "notes": [f"<b>{i}. {html.escape(r['pick'])}</b> ({html.escape(r['game'])}): about {r['p'] * 100:.0f}%. "
+                      f"{html.escape(r['why'])} <a href=\"{html.escape(r['source'])}\">link</a>" for i, r in enumerate(rk, 1)]
+                     + [html.escape(n) for n in b.get("notes") or []]}
 
 
 def build_bto_slate(W, slate):
@@ -1155,7 +1170,8 @@ def render(cards, meta, games=()):
         extra = "".join(f"<li>{t}</li>" for t in c.get("tiebreakers", []) + c.get("notes", []))
         status = f"<p class='st'>{html.escape(c['status'])}</p>" if c.get("status") else ""
         n_chg = sum(1 for r in c["rows"] if r.get("changed"))
-        line = f"{len(c['rows'])} pick{'s' if len(c['rows']) != 1 else ''}" + (f" · {n_chg} changed" if n_chg else "")
+        n = c.get("n_picks", len(c["rows"]))
+        line = f"{n} pick{'s' if n != 1 else ''}" + (f" · {n_chg} changed" if n_chg else "")
         body.append(f"<details class='pool'{' open' if n_chg else ''}><summary><h2>{html.escape(c['title'])}</h2>"
                     f"<span class='dl'>{html.escape(line)}{' · ' + html.escape(c.get('deadline', '')) if c.get('deadline') else ''}</span></summary>"
                     f"{status}{table}" + (f"<ul>{extra}</ul>" if extra else "") + "</details>")

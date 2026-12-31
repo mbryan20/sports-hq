@@ -170,5 +170,17 @@ Grade last week. Last week = the CFBD week whose games just finished, which is `
 ### Wednesday catch-up
 At the start of every Wed 9pm draft run, check whether `data/postmortem/2026-wNN.json` exists for last week. If it doesn't (the Tuesday run was missed), run the whole postmortem above first, including its publish and push, and then do the draft.
 
+## BTO playoffs (from Dec 30 2026; replaces the wager card)
+Michael is the #8 seed. Four rounds, one a week; each is best of 5. The site's My Picks page shows five shared games (four
+spreads, one over/under): rank all five, most wanted first, and choose a side on each. No wagers, line points or Big Game.
+The better seed gets turns 1, 3 and 5; whoever doesn't choose a game takes the other side. Rankings stay hidden until the round locks.
+- Slate: `bto.mode` = "playoff", `games` = [] and `ranking` = `[{pick, game, p, why, source}]` in order (see `slates/2026-w18.json`),
+  plus `status`, `deadline_text` and `notes`. Never the opponent's name (public repo): use the seed.
+- Rank by how far the pool's frozen number is from today's betting lines, across several books, plus news. On a near tie, put
+  first the side the opponent is likelier to want too. Re-check lines each run; move a pick only for news or a line move that
+  changes the order, and say what moved.
+- Read whether he has submitted (the "N of 5 ranked" badge). If he hasn't, the push says so. Skip `pp.checks` wager rules.
+- If he's out, say so in `status` with an empty `ranking`. Eliminated players still get consolation games.
+
 ## If something fails
 Publish what you have. Never leave the page stale without saying so. Send a push that names the failure in one line.
