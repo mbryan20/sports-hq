@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T08:55:37Z",
+ "generated": "2026-12-31T08:55:38Z",
  "summary": {
   "ok": 15,
   "watch": 4,
@@ -74,8 +74,8 @@
    "section": "radar",
    "id": "radar.held",
    "label": "Radar free agents shown on the site whose bigger role held (next 3 team games)",
-   "value": 0.57,
-   "n": 14,
+   "value": 0.56,
+   "n": 16,
    "unit": "%",
    "baseline": 0.7,
    "baseline_set": "2026-11-10",
@@ -86,8 +86,8 @@
    "section": "radar",
    "id": "radar.edge",
    "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-   "value": -2.11,
-   "n": 62,
+   "value": -2.5,
+   "n": 65,
    "unit": "z",
    "baseline": 0.34,
    "baseline_set": "2026-11-10",
@@ -112,8 +112,8 @@
    "section": "picks",
    "id": "picks.card_ats",
    "label": "Posted card picks that won against the spread",
-   "value": 0.685,
-   "n": 162,
+   "value": 0.687,
+   "n": 163,
    "unit": "%",
    "baseline": 0.733,
    "baseline_set": "2026-11-04",
@@ -161,15 +161,15 @@
      "id": "exp.sleeper_acc",
      "label": "Start/sit pairs Sleeper's projections called right (season so far)",
      "value": 0.5838,
-     "n": 27859,
+     "n": 27858,
      "unit": "%",
      "status": "info"
     },
     {
      "id": "exp.experts_acc",
      "label": "Start/sit pairs ESPN's experts called right (season so far)",
-     "value": 0.572,
-     "n": 27859,
+     "value": 0.5719,
+     "n": 27858,
      "unit": "%",
      "status": "info"
     },
@@ -177,7 +177,7 @@
      "id": "exp.blend_edge",
      "label": "50/50 experts + Sleeper blend vs Sleeper alone (pairs called right)",
      "value": 0.0002,
-     "n": 27859,
+     "n": 27858,
      "unit": "%",
      "status": "info"
     },
@@ -185,7 +185,7 @@
      "id": "exp.last_week_edge",
      "label": "Blend vs Sleeper alone, last completed week",
      "value": -0.0164,
-     "n": 1584,
+     "n": 1583,
      "unit": "%",
      "status": "info"
     },
@@ -211,7 +211,7 @@
    ],
    "details": {
     "acc": {
-     "n": 27859,
+     "n": 27858,
      "weeks": {
       "1": {
        "sleeper": 0.5449,
@@ -304,14 +304,14 @@
        "n": 1764
       },
       "16": {
-       "sleeper": 0.6247,
-       "experts": 0.584,
-       "blend": 0.6083,
-       "n": 1584
+       "sleeper": 0.6244,
+       "experts": 0.5837,
+       "blend": 0.608,
+       "n": 1583
       }
      },
      "sleeper": 0.5838,
-     "experts": 0.572,
+     "experts": 0.5719,
      "blend": 0.584,
      "edge": 0.0002,
      "blend_wins": 7
@@ -364,7 +364,7 @@
     ]
    },
    "notes": [
-    "Weeks 1-16: 27859 pairs of players at a position ranked within 12 spots by the experts, both played, half-PPR. Sleeper 58.4%, experts 57.2%, blend 58.4%; the blend beat Sleeper in 7 of 16 weeks.",
+    "Weeks 1-16: 27858 pairs of players at a position ranked within 12 spots by the experts, both played, half-PPR. Sleeper 58.4%, experts 57.2%, blend 58.4%; the blend beat Sleeper in 7 of 16 weeks.",
     "Start/sit stays on Sleeper's projections; the experts are shown next to each call (switch when the blend is 1%+ better in 70%+ of weeks).",
     "Our lineup moves: 10 of 17 right; the experts disagreed on 6 and we were right on 3 of those."
    ]
@@ -15157,8 +15157,8 @@
     {
      "id": "radar.held",
      "label": "Radar free agents shown on the site whose bigger role held (next 3 team games)",
-     "value": 0.57,
-     "n": 14,
+     "value": 0.56,
+     "n": 16,
      "unit": "%",
      "baseline": 0.7,
      "baseline_set": "2026-11-10",
@@ -15169,15 +15169,15 @@
      "id": "radar.held_all",
      "label": "Every flagged free agent whose bigger role held, shown or not",
      "value": 0.64,
-     "n": 66,
+     "n": 70,
      "unit": "%",
      "status": "info"
     },
     {
      "id": "radar.edge",
      "label": "Radar flags' value over the old suggestion (z per game, next 3 team games)",
-     "value": -2.11,
-     "n": 62,
+     "value": -2.5,
+     "n": 65,
      "unit": "z",
      "baseline": 0.34,
      "baseline_set": "2026-11-10",
@@ -15188,30 +15188,30 @@
    ],
    "details": {
     "mornings": 14,
-    "wire_mornings": 11,
-    "wire_value": -1.3,
+    "wire_mornings": 10,
+    "wire_value": -0.79,
     "shown": {
-     "n": 14,
-     "held": 8,
-     "held_rate": 0.57,
-     "value": -3.55,
-     "edge_n": 13,
-     "edge": -2.24,
+     "n": 16,
+     "held": 9,
+     "held_rate": 0.56,
+     "value": -3.5,
+     "edge_n": 15,
+     "edge": -2.72,
      "added_later": 2
     },
     "flags": {
-     "n": 66,
-     "held": 42,
+     "n": 70,
+     "held": 45,
      "held_rate": 0.64,
-     "value": -3.41,
-     "edge_n": 62,
-     "edge": -2.11,
-     "added_later": 13
+     "value": -3.29,
+     "edge_n": 65,
+     "edge": -2.5,
+     "added_later": 14
     },
-    "every_value": -5.83
+    "every_value": -5.84
    },
    "notes": [
-    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 11 mornings (state/nba_owned.json starts Nov 3); shown flags alone -2.24 (n=13)."
+    "14 mornings replayed; each free agent counted once, at his first flag, on his team's next 3 games (a missed game = 0 min). Shown = the 4 a morning the site lists. Edge: every flag vs the 3 most-owned free agents by that morning's % rostered, 10 mornings (state/nba_owned.json starts Nov 3); shown flags alone -2.72 (n=15)."
    ]
   },
   {
@@ -20732,7 +20732,7 @@
       "hit": false
      }
     ],
-    "pending": 8,
+    "pending": 12,
     "lost": 0,
     "done": [
      "3-Ball BB|2026-11-06",
@@ -21167,7 +21167,7 @@
        }
       }
      },
-     "pending": 8,
+     "pending": 12,
      "lost": 0,
      "unmatched": []
     }
@@ -21183,7 +21183,7 @@
     "Week ending 2026-12-13: 0 swaps, gain n/a/g, add ahead in 0; 21 streamer pairs, edge +1.60/g.",
     "Week ending 2026-12-20: 0 swaps, gain n/a/g, add ahead in 0; 18 streamer pairs, edge +0.81/g.",
     "Week ending 2026-12-27: 0 swaps, gain n/a/g, add ahead in 0; 21 streamer pairs, edge +1.36/g.",
-    "Waiting for their week to finish: 8 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
+    "Waiting for their week to finish: 12 shown swaps or streamer pairs (a repeat on a later morning counts again here, once when judged).",
     "How: what the basketball tabs showed at the first data commit from 8am CT, judged over the rest of that fantasy week on ESPN's game logs, in the league's categories weighted by that morning's need, above a waiver-level player (the \"+N this week\" units); a missed game adds 0. A swap or pair shown on several mornings of a week counts once."
    ]
   },
@@ -21571,8 +21571,8 @@
     {
      "id": "picks.card_ats",
      "label": "Posted card picks that won against the spread",
-     "value": 0.685,
-     "n": 162,
+     "value": 0.687,
+     "n": 163,
      "unit": "%",
      "baseline": 0.733,
      "baseline_set": "2026-11-04",
@@ -21597,21 +21597,22 @@
      13,
      14,
      15,
-     16
+     16,
+     17
     ],
     "card": {
-     "w": 111,
+     "w": 112,
      "l": 51,
      "p": 0
     },
-    "card_ats": 0.685,
-    "card_n": 162,
+    "card_ats": 0.687,
+    "card_n": 163,
     "entered": {
-     "w": 116,
+     "w": 117,
      "l": 73,
      "p": 0
     },
-    "entered_rate": 0.614
+    "entered_rate": 0.616
    },
    "notes": [
     "Backtest 2026_w1-8.json is re-run by the laptop (needs the CFBD key); this job reads it."
