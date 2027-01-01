@@ -1,5 +1,5 @@
 {
- "captured": "2026-12-31T22:35:51Z",
+ "captured": "2027-01-01T13:36:04Z",
  "players": [
   {
    "slot": "QB",
@@ -135,7 +135,7 @@
   },
   {
    "slot": "DEF",
-   "name": "Steelers",
+   "name": "Pittsburgh",
    "yahoo_id": "100023",
    "key": null,
    "team": "PIT",
@@ -245,6 +245,18 @@
   },
   {
    "slot": "FA",
+   "name": "Spencer Rattler",
+   "yahoo_id": "41043",
+   "key": null,
+   "team": "NO",
+   "pos": "QB",
+   "eligible": [
+    "QB"
+   ],
+   "status": null
+  },
+  {
+   "slot": "FA",
    "name": "Jalen Hurts",
    "yahoo_id": "32723",
    "key": null,
@@ -257,10 +269,10 @@
   },
   {
    "slot": "FA",
-   "name": "Spencer Rattler",
-   "yahoo_id": "41043",
+   "name": "Kyler Murray",
+   "yahoo_id": "31833",
    "key": null,
-   "team": "NO",
+   "team": "MIN",
    "pos": "QB",
    "eligible": [
     "QB"
@@ -281,15 +293,15 @@
   },
   {
    "slot": "FA",
-   "name": "Kyler Murray",
-   "yahoo_id": "31833",
+   "name": "Jaxson Dart",
+   "yahoo_id": "41810",
    "key": null,
-   "team": "MIN",
+   "team": "NYG",
    "pos": "QB",
    "eligible": [
     "QB"
    ],
-   "status": null
+   "status": "IR"
   },
   {
    "slot": "FA",
@@ -302,18 +314,6 @@
     "QB"
    ],
    "status": "Out"
-  },
-  {
-   "slot": "FA",
-   "name": "Jaxson Dart",
-   "yahoo_id": "41810",
-   "key": null,
-   "team": "NYG",
-   "pos": "QB",
-   "eligible": [
-    "QB"
-   ],
-   "status": "IR"
   },
   {
    "slot": "FA",
@@ -389,22 +389,22 @@
   },
   {
    "slot": "FA",
-   "name": "Emanuel Wilson",
-   "yahoo_id": "40707",
-   "key": null,
-   "team": "SEA",
-   "pos": "RB",
-   "eligible": [
-    "RB"
-   ],
-   "status": "Questionable"
-  },
-  {
-   "slot": "FA",
    "name": "Rico Dowdle",
    "yahoo_id": "33100",
    "key": null,
    "team": "PIT",
+   "pos": "RB",
+   "eligible": [
+    "RB"
+   ],
+   "status": null
+  },
+  {
+   "slot": "FA",
+   "name": "Emanuel Wilson",
+   "yahoo_id": "40707",
+   "key": null,
+   "team": "SEA",
    "pos": "RB",
    "eligible": [
     "RB"
@@ -449,10 +449,10 @@
   },
   {
    "slot": "FA",
-   "name": "Brian Robinson Jr.",
-   "yahoo_id": "34054",
+   "name": "J.K. Dobbins",
+   "yahoo_id": "32725",
    "key": null,
-   "team": "ATL",
+   "team": "JAX",
    "pos": "RB",
    "eligible": [
     "RB"
@@ -461,10 +461,10 @@
   },
   {
    "slot": "FA",
-   "name": "J.K. Dobbins",
-   "yahoo_id": "32725",
+   "name": "Brian Robinson Jr.",
+   "yahoo_id": "34054",
    "key": null,
-   "team": "JAX",
+   "team": "ATL",
    "pos": "RB",
    "eligible": [
     "RB"
@@ -485,18 +485,6 @@
   },
   {
    "slot": "FA",
-   "name": "Kaelon Black",
-   "yahoo_id": "42712",
-   "key": null,
-   "team": "SF",
-   "pos": "RB",
-   "eligible": [
-    "RB"
-   ],
-   "status": null
-  },
-  {
-   "slot": "FA",
    "name": "Audric Estime",
    "yahoo_id": "41019",
    "key": null,
@@ -506,6 +494,18 @@
     "RB"
    ],
    "status": "Questionable"
+  },
+  {
+   "slot": "FA",
+   "name": "Rachaad White",
+   "yahoo_id": "34047",
+   "key": null,
+   "team": "WAS",
+   "pos": "RB",
+   "eligible": [
+    "RB"
+   ],
+   "status": null
   },
   {
    "slot": "FA",
@@ -557,18 +557,6 @@
   },
   {
    "slot": "FA",
-   "name": "A.J. Brown",
-   "yahoo_id": "31883",
-   "key": null,
-   "team": "NE",
-   "pos": "WR",
-   "eligible": [
-    "WR"
-   ],
-   "status": "IR"
-  },
-  {
-   "slot": "FA",
    "name": "Keenan Allen",
    "yahoo_id": "26699",
    "key": null,
@@ -578,6 +566,18 @@
     "WR"
    ],
    "status": null
+  },
+  {
+   "slot": "FA",
+   "name": "A.J. Brown",
+   "yahoo_id": "31883",
+   "key": null,
+   "team": "NE",
+   "pos": "WR",
+   "eligible": [
+    "WR"
+   ],
+   "status": "IR"
   },
   {
    "slot": "FA",
@@ -617,10 +617,10 @@
   },
   {
    "slot": "FA",
-   "name": "Elic Ayomanor",
-   "yahoo_id": "41904",
+   "name": "Chris Godwin Jr.",
+   "yahoo_id": "30197",
    "key": null,
-   "team": "TEN",
+   "team": "TB",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -629,10 +629,10 @@
   },
   {
    "slot": "FA",
-   "name": "Chris Godwin Jr.",
-   "yahoo_id": "30197",
+   "name": "Elic Ayomanor",
+   "yahoo_id": "41904",
    "key": null,
-   "team": "TB",
+   "team": "TEN",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -1049,10 +1049,10 @@
   },
   {
    "slot": "FA",
-   "name": "Browns",
-   "yahoo_id": "100005",
+   "name": "Seahawks",
+   "yahoo_id": "100026",
    "key": null,
-   "team": "CLE",
+   "team": "SEA",
    "pos": "DEF",
    "eligible": [
     "DEF"
@@ -1109,10 +1109,10 @@
   },
   {
    "slot": "FA",
-   "name": "Saints",
-   "yahoo_id": "100018",
+   "name": "Bengals",
+   "yahoo_id": "100004",
    "key": null,
-   "team": "NO",
+   "team": "CIN",
    "pos": "DEF",
    "eligible": [
     "DEF"
@@ -1121,10 +1121,10 @@
   },
   {
    "slot": "FA",
-   "name": "Bengals",
-   "yahoo_id": "100004",
+   "name": "Saints",
+   "yahoo_id": "100018",
    "key": null,
-   "team": "CIN",
+   "team": "NO",
    "pos": "DEF",
    "eligible": [
     "DEF"
@@ -1228,5 +1228,5 @@
    "status": null
   }
  ],
- "fa_captured": "2026-12-31T22:35:51Z"
+ "fa_captured": "2027-01-01T13:36:04Z"
 }
