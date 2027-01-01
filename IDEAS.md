@@ -42,3 +42,9 @@ From `reviews/2026-12.md` (ranked there; nothing is built without Michael's OK):
 - Hermetic tests: no origin/main or live ESPN reads in test_push_dedupe / test_nba_one_answer; numpy in a dev requirements file; the cloud review unshallows before pulling.
 - Season-end housekeeping: pause Picks tasks and picks-backup crons after CFP wk 14 / BTO wk 16; bye fixes become "urgent" only on game day.
 - Two-way features: keep GitHub; when Ask use grows, try a private claude.ai artifact Ask (sample + screenshot + private db rows) on the phone, GitHub still at work.
+
+From `reviews/2027-01.md` (ranked there; nothing is built without Michael's OK):
+- Fix the DARKO reading (no reading since Dec 16; darko.app's page changed) and push once when any daily source (DARKO, ESPN snapshots, Kosmonauts roster) is over 24h old, not only on laptop-down.
+- A game-day loop that hands off cleanly isn't marked failed for one passing network error (Yahoo 504 Dec 15, ESPN 403 Dec 17, github.com Dec 18), and the "pass failed" push waits for 2 failed passes in a row.
+- Laptop reliability: 4 missed snapshot windows in December (Dec 17–18, Dec 21 late, Dec 21–23, Dec 27–30); find the cause on the home computer or move the ESPN snapshots to the cloud.
+- Season-end shutdown checklist for football (after NFL week 18) and pools: pause the crons and laptop tasks, and have pages and pushes stop saying football things.
