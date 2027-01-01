@@ -1,5 +1,5 @@
 {
- "captured": "2027-01-01T13:36:04Z",
+ "captured": "2027-01-01T22:34:30Z",
  "players": [
   {
    "slot": "QB",
@@ -95,7 +95,7 @@
    "eligible": [
     "WR"
    ],
-   "status": "Questionable"
+   "status": "Out"
   },
   {
    "slot": "BN",
@@ -135,7 +135,7 @@
   },
   {
    "slot": "DEF",
-   "name": "Pittsburgh",
+   "name": "Steelers",
    "yahoo_id": "100023",
    "key": null,
    "team": "PIT",
@@ -269,6 +269,18 @@
   },
   {
    "slot": "FA",
+   "name": "Joe Milton",
+   "yahoo_id": "41060",
+   "key": null,
+   "team": "PHI",
+   "pos": "QB",
+   "eligible": [
+    "QB"
+   ],
+   "status": "IR"
+  },
+  {
+   "slot": "FA",
    "name": "Kyler Murray",
    "yahoo_id": "31833",
    "key": null,
@@ -313,19 +325,7 @@
    "eligible": [
     "QB"
    ],
-   "status": "Out"
-  },
-  {
-   "slot": "FA",
-   "name": "Jacoby Brissett",
-   "yahoo_id": "29325",
-   "key": null,
-   "team": "BAL",
-   "pos": "QB",
-   "eligible": [
-    "QB"
-   ],
-   "status": null
+   "status": "IR"
   },
   {
    "slot": "FA",
@@ -333,6 +333,18 @@
    "yahoo_id": "41821",
    "key": null,
    "team": "CLE",
+   "pos": "RB",
+   "eligible": [
+    "RB"
+   ],
+   "status": null
+  },
+  {
+   "slot": "FA",
+   "name": "Aaron Jones Sr.",
+   "yahoo_id": "30295",
+   "key": null,
+   "team": "MIN",
    "pos": "RB",
    "eligible": [
     "RB"
@@ -350,18 +362,6 @@
     "RB"
    ],
    "status": "Out"
-  },
-  {
-   "slot": "FA",
-   "name": "Aaron Jones Sr.",
-   "yahoo_id": "30295",
-   "key": null,
-   "team": "MIN",
-   "pos": "RB",
-   "eligible": [
-    "RB"
-   ],
-   "status": null
   },
   {
    "slot": "FA",
@@ -509,6 +509,18 @@
   },
   {
    "slot": "FA",
+   "name": "Mike Evans",
+   "yahoo_id": "27535",
+   "key": null,
+   "team": "SF",
+   "pos": "WR",
+   "eligible": [
+    "WR"
+   ],
+   "status": "Out"
+  },
+  {
+   "slot": "FA",
    "name": "Jakobi Meyers",
    "yahoo_id": "32231",
    "key": null,
@@ -557,18 +569,6 @@
   },
   {
    "slot": "FA",
-   "name": "Keenan Allen",
-   "yahoo_id": "26699",
-   "key": null,
-   "team": "SF",
-   "pos": "WR",
-   "eligible": [
-    "WR"
-   ],
-   "status": null
-  },
-  {
-   "slot": "FA",
    "name": "A.J. Brown",
    "yahoo_id": "31883",
    "key": null,
@@ -581,10 +581,10 @@
   },
   {
    "slot": "FA",
-   "name": "Tre Tucker",
-   "yahoo_id": "40114",
+   "name": "Antonio Williams",
+   "yahoo_id": "42693",
    "key": null,
-   "team": "LV",
+   "team": "WAS",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -593,10 +593,10 @@
   },
   {
    "slot": "FA",
-   "name": "Antonio Williams",
-   "yahoo_id": "42693",
+   "name": "Tre Tucker",
+   "yahoo_id": "40114",
    "key": null,
-   "team": "WAS",
+   "team": "LV",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -629,10 +629,10 @@
   },
   {
    "slot": "FA",
-   "name": "Elic Ayomanor",
-   "yahoo_id": "41904",
+   "name": "Makai Lemon",
+   "yahoo_id": "42642",
    "key": null,
-   "team": "TEN",
+   "team": "PHI",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -641,10 +641,10 @@
   },
   {
    "slot": "FA",
-   "name": "Makai Lemon",
-   "yahoo_id": "42642",
+   "name": "Elic Ayomanor",
+   "yahoo_id": "41904",
    "key": null,
-   "team": "PHI",
+   "team": "TEN",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -665,10 +665,10 @@
   },
   {
    "slot": "FA",
-   "name": "Quentin Johnston",
-   "yahoo_id": "40051",
+   "name": "Ryan Flournoy",
+   "yahoo_id": "41087",
    "key": null,
-   "team": "LAC",
+   "team": "DAL",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -677,10 +677,10 @@
   },
   {
    "slot": "FA",
-   "name": "Devaughn Vele",
-   "yahoo_id": "41097",
+   "name": "Quentin Johnston",
+   "yahoo_id": "40051",
    "key": null,
-   "team": "NO",
+   "team": "LAC",
    "pos": "WR",
    "eligible": [
     "WR"
@@ -757,7 +757,7 @@
    "eligible": [
     "TE"
    ],
-   "status": "Questionable"
+   "status": null
   },
   {
    "slot": "FA",
@@ -937,7 +937,7 @@
    "eligible": [
     "K"
    ],
-   "status": "Questionable"
+   "status": null
   },
   {
    "slot": "FA",
@@ -1228,5 +1228,5 @@
    "status": null
   }
  ],
- "fa_captured": "2027-01-01T13:36:04Z"
+ "fa_captured": "2027-01-01T22:34:30Z"
 }
