@@ -376,6 +376,8 @@ def message(cards, slate, stage_label, due=None, now=None, final_call=False, pre
     then"): only what changed since the last card plus the CHANGE / Differs lines, no per-pool summary."""
     alerts, body = compose(cards, slate, due, now, final_call)
     since = since_lines(cards, prev)
+    if (slate.get("bto") or {}).get("mode") == "playoff" and since[1:] == ["no pick, line or wager changed."]:
+        since = []  # playoff picks have no card rows to compare, so this line would be false (Dec 31)
     # Dec 4: a card TB1 that only took on the score he already saved is not a change to report
     mine = tuple(f"→ {v}" for v in (((slate.get("yahoo") or {}).get("saved") or {}).get("tb1") or {}).values())
     if mine and any(l.startswith("Yahoo: TB1") and l.endswith(mine) for l in since):

@@ -816,7 +816,7 @@ def build_bto_playoff(b):
     rk = b.get("ranking") or []
     order = "; ".join(f"{i}. {r['pick']}" for i, r in enumerate(rk, 1))
     return {"id": "bto", "title": "BTO Beat the Odds", "deadline": b.get("deadline_text", ""), "rows": [], "n_picks": len(rk),
-            "status": f"{b['status']} Rank: {order}." if rk else b["status"],
+            "status": f"{b['status']} {'Your sides' if b.get('locked') else 'Rank'}: {order}." if rk else b["status"],
             "notes": [f"<b>{i}. {html.escape(r['pick'])}</b> ({html.escape(r['game'])}): about {r['p'] * 100:.0f}%. "
                       f"{html.escape(r['why'])} <a href=\"{html.escape(r['source'])}\">link</a>" for i, r in enumerate(rk, 1)]
                      + [html.escape(n) for n in b.get("notes") or []]}

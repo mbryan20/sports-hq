@@ -1,10 +1,10 @@
 {
  "cfbd_week": 18,
  "label": "BTO playoffs, round 1 (site week 17)",
- "read_at": "2026-12-30T21:14:00-06:00",
+ "read_at": "2026-12-31T20:12:26-06:00",
  "yahoo": null,
  "bto": {
-  "status": "Playoffs round 1, #8 seed vs #9: first to win 3 of 5 games.",
+  "status": "Playoffs round 1, #8 seed vs #9: LOCKED. You need 3 of 5 to advance. You got your top three choices; the opponent took Wake Forest +3.5 and Carolina +3.5, so you have Texas and Seattle.",
   "deadline": "2026-12-31T20:00:00-06:00",
   "mode": "playoff",
   "balance": 11780,
@@ -16,7 +16,7 @@
   "games": [],
   "games_note": "games is empty on purpose: pp.cards only builds wager cards (Three Bet, One Bet, normal), so this makes a status card. The five series games are in playoff.games.",
   "saved": {
-   "read": "2026-12-30T21:14:00-06:00",
+   "read": "2026-12-31T20:12:26-06:00",
    "bets": [],
    "ranking": [
     "UNDER 45.5",
@@ -83,54 +83,72 @@
      "type": "total",
      "total": 45.5
     }
-   ]
+   ],
+   "submitted_ranking": [
+    "UNDER 45.5",
+    "Denver -2.5",
+    "Notre Dame -9.5",
+    "Wake Forest +3.5",
+    "Carolina +3.5"
+   ],
+   "resolved": {
+    "read": "2026-12-31T20:12:26-06:00",
+    "mine": [
+     "UNDER 45.5",
+     "Denver -2.5",
+     "Notre Dame -9.5",
+     "Texas -3.5",
+     "Seattle -3.5"
+    ],
+    "my_choices": 3
+   }
   },
   "ranking": [
    {
-    "pick": "UNDER 45.5",
-    "game": "Texas @ Wake Forest",
+    "pick": "UNDER 45.5 (Texas-Wake Forest)",
+    "game": "Texas @ Wake Forest, Fri 7:00pm CT",
     "p": 0.55,
-    "why": "Books now 43.5 (opened near 51); heavy rain and a flood watch in Pasadena.",
-    "source": "https://www.wagertalk.com/news/college-football/texas-vs-wake-forest-predictions-picks-odds-january-1-2027/"
+    "why": "Your 1st choice. DraftKings total is 43.5 tonight; rain forecast.",
+    "source": "https://www.espn.com/college-football/scoreboard/_/date/20270101/group/80"
    },
    {
     "pick": "Denver -2.5",
-    "game": "Denver @ New England",
+    "game": "Denver @ New England, Sun 7:20pm CT",
     "p": 0.53,
-    "why": "Six books at -2.5, FanDuel -3. Patriots backup QB Tommy DeVito is expected to start; he was limited Wednesday with a chest injury.",
-    "source": "https://www.patspulpit.com/new-england-patriots-news/149141/patriots-vs-broncos-wednesday-injury-report-three-christian-elliss-darius-muasau-namdi-obiazor-sidelined"
+    "why": "Your 2nd choice. DeVito (chest) limited again Thursday; Maye still out.",
+    "source": "https://www.patspulpit.com/new-england-patriots-news/149205/patriots-vs-broncos-thursday-injury-report-rhamondre-stevenson-new-non-participant"
    },
    {
     "pick": "Notre Dame -9.5",
-    "game": "Iowa @ Notre Dame",
+    "game": "Iowa @ Notre Dame, Fri 11:00am CT",
     "p": 0.53,
-    "why": "Four books at -10.5, two at -10; a 10-point win covers here.",
-    "source": "https://www.vegasinsider.com/college-football/odds/las-vegas/"
+    "why": "Your 3rd choice. DraftKings has Notre Dame -10.5 tonight.",
+    "source": "https://www.espn.com/college-football/scoreboard/_/date/20270101/group/80"
    },
    {
-    "pick": "Wake Forest +3.5",
-    "game": "Texas @ Wake Forest",
-    "p": 0.517,
-    "why": "Near coin flip; books charge extra for Wake at this number.",
-    "source": "https://www.wagertalk.com/news/college-football/texas-vs-wake-forest-predictions-picks-odds-january-1-2027/"
+    "pick": "Texas -3.5",
+    "game": "Texas @ Wake Forest, Fri 7:00pm CT",
+    "p": 0.483,
+    "why": "Opponent took Wake Forest. DraftKings still has Texas -3.5.",
+    "source": "https://www.espn.com/college-football/scoreboard/_/date/20270101/group/80"
    },
    {
-    "pick": "Carolina +3.5",
-    "game": "Seattle @ Carolina",
-    "p": 0.517,
-    "why": "Near coin flip; line fell from 5.5 to 3.5, and books charge extra for Carolina.",
-    "source": "https://www.vegasinsider.com/nfl/odds/las-vegas/"
+    "pick": "Seattle -3.5",
+    "game": "Seattle @ Carolina, Sun 12:00pm CT",
+    "p": 0.483,
+    "why": "Opponent took Carolina. DraftKings still has Seattle -3.5.",
+    "source": "https://www.espn.com/nfl/scoreboard/_/week/17/year/2026/seasontype/2"
    }
   ],
   "notes": [
-   "You choose on turns 1, 3 and 5; the opponent gets the other side of each of your games, and you get the other side of theirs.",
-   "No wagers and no line points in the playoffs. Percentages are estimates from betting lines.",
-   "No changes since the 8:02pm card. Lines re-read Wed Dec 30, 9:14pm CT: no line moved enough to change a side or the order. Your saved rankings on the site match this card (5 of 5). Only the top three spots matter; #4 and #5 can go either way."
+   "Chance to win the series: about 53%, treating the five games as independent. Percentages are estimates from betting lines.",
+   "No wagers and no line points in the playoffs."
   ],
-  "deadline_text": "Submit by Thu Dec 31, 8:00pm CT (can lock sooner)"
+  "deadline_text": "Locked Thu Dec 31, 8:00pm CT. Nothing to enter.",
+  "locked": true
  },
  "decisions": {
-  "read": "2026-12-30T21:14:00-06:00",
+  "read": "2026-12-31T20:12:26-06:00",
   "differs": []
  }
 }

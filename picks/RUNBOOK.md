@@ -180,6 +180,8 @@ The better seed gets turns 1, 3 and 5; whoever doesn't choose a game takes the o
   first the side the opponent is likelier to want too. Re-check lines each run; move a pick only for news or a line move that
   changes the order, and say what moved.
 - Read whether he has submitted (the "N of 5 ranked" badge). If he hasn't, the push says so. Skip `pp.checks` wager rules.
+- After the lock: My Picks highlights HIS side of every game (the site's code, read Dec 31); "<name>'s choice" means the opponent
+  chose and he has the other side. Set `bto.locked` = true and list his five actual sides in `ranking`; the card then says "Your sides".
 - If he's out, say so in `status` with an empty `ranking`. Eliminated players still get consolation games.
 
 ## If something fails
